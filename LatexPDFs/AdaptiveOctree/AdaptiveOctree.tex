@@ -1148,10 +1148,16 @@ constant and up to $252$ if it is of degree one), so the step taken is the one w
 $|\delta T_1|^2+(c\,\cE)^2$ for each unknown it adds, with the test that keeps the rule from stalling.
 In a tree of two degrees $c\,\cE$ becomes a sum of two products, one for the constant leaves and one
 for those of degree one, each a constant times the projection error of the leaves of that degree. The
-constants are read, not fitted here: from the solved single-degree trees of
-Tables~\ref{tab:treesfree} and~\ref{tab:treesdeg1}. The predicted error beyond first order is the same
-sum with the constants of those trees for the rest over $\cE$, which are $0.0164$ and $0.0156$ for the
-two degrees at $k_Sa=0.5$, and $0.086$ and $0.096$ at $4$. That the second term of a mixed tree is this
+constants are read, not fitted here: from the solved single-degree trees behind
+Tables~\ref{tab:treesfree} and~\ref{tab:treesdeg1}, as the mean over the ten stored trees of each
+degree, which are those of both growth rules and of every size, the small trees that the tables do not
+show among them. The predicted error beyond first order is the same sum with the means of the rest over
+$\cE$ on those trees, which are $0.0164$ and $0.0156$ for the two degrees at $k_Sa=0.5$, and $0.086$
+and $0.096$ at $4$. (The rows of the two tables themselves give $0.0166$ to $0.0167$ and $0.0161$ to
+$0.0162$ at $k_Sa=0.5$; the means are a little lower because six of the seven stored trees of each
+degree that the tables leave out, the smaller ones and those of the other growth rule, lie below the
+rows shown, at $0.0162$ to $0.0165$ for constant leaves and $0.0149$ to $0.0159$ for degree one, the
+seventh giving $0.0168$ and $0.0162$.) That the second term of a mixed tree is this
 sum is the premise, and the solved trees test it. Three kinds of tree were grown on the sharp sphere by this one rule, from two cells across,
 with a smallest half-width of $a/64$: constant leaves only, degree-one leaves only, and the mixture.
 Each was solved at $4500$, $9000$ and $19\,500$ unknowns, the last being the limit of the dense solver.
