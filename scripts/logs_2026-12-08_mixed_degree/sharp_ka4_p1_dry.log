@@ -1,0 +1,9 @@
+leaves of mixed degree by the error law: k_S a = 4, core = 1 a, shape sharp, mode p1, smallest half-width 0.15625; exact terms in 0.1 s
+  constants read from the solved single-degree trees: C_0 = 2.056e-05 (1.984e-05 to 2.138e-05), C_1 = 2.302e-05 (2.187e-05 to 2.455e-05)
+     4608 unknowns,    128 leaves {'h2.5_p1': 46, 'h1.25_p1': 82}: dT1 4.470e-02, C E 1.027e-02, predicted error 3.443e-02 to 5.497e-02
+     9144 unknowns,    254 leaves {'h2.5_p1': 26, 'h1.25_p1': 228}: dT1 1.544e-02, C E 7.743e-03, predicted error 7.698e-03 to 2.318e-02
+    19512 unknowns,    542 leaves {'h2.5_p1': 8, 'h1.25_p1': 294, 'h0.625_p1': 240}: dT1 3.705e-03, C E 4.961e-03, predicted error 1.255e-03 to 8.666e-03
+    36072 unknowns,   1002 leaves {'h1.25_p1': 278, 'h0.625_p1': 708, 'h0.3125_p1': 16}: dT1 1.765e-03, C E 4.042e-03, predicted error 2.277e-03 to 5.807e-03
+    72072 unknowns,   2002 leaves {'h1.25_p1': 160, 'h0.625_p1': 1242, 'h0.3125_p1': 563, 'h0.15625_p1': 37}: dT1 5.350e-04, C E 2.391e-03, predicted error 1.856e-03 to 2.926e-03
+   144144 unknowns,   4004 leaves {'h1.25_p1': 160, 'h0.625_p1': 876, 'h0.3125_p1': 2920, 'h0.15625_p1': 48}: dT1 3.764e-04, C E 1.787e-03, predicted error 1.411e-03 to 2.163e-03
+  wrote /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_octree_mixed_degree_ka4_core1_sharp_p1_dry.json

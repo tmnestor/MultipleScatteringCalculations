@@ -1,0 +1,141 @@
+{
+  "ka_s": 4.0,
+  "core_frac": 0.75,
+  "shape": "s5",
+  "mode": "p1",
+  "h_min": 0.15625,
+  "guard_factor": 0.25,
+  "growth_directions": 40,
+  "constants": {
+    "p0": {
+      "C": 2.6927495249731665e-05,
+      "C_min": 2.5856344700953803e-05,
+      "C_max": 2.817245608249738e-05,
+      "c": 7.68402203223033e-15,
+      "c_min": 7.157309242344922e-15,
+      "c_max": 8.04147783936906e-15,
+      "trees": 5,
+      "files": [
+        "measure_octree_first_order_greedy_ka4_core0.75_hybrid0.25_matrixfree.json"
+      ]
+    },
+    "p1": {
+      "C": 4.10121598693484e-05,
+      "C_min": 3.557547205844741e-05,
+      "C_max": 4.5555698801715495e-05,
+      "c": 1.0974879988757992e-14,
+      "c_min": 9.96290828426092e-15,
+      "c_max": 1.2021280345945424e-14,
+      "trees": 10,
+      "files": [
+        "measure_octree_first_order_greedy_ka4_core0.75_p1_hybrid0.25_matrixfree.json",
+        "measure_octree_first_order_greedy_ka4_core0.75_p1_twoterm0.25_matrixfree.json"
+      ]
+    }
+  },
+  "trees": [
+    {
+      "target": 4500,
+      "unknowns": 4644,
+      "cells": 129,
+      "leaves": {
+        "h2.5_p1": 43,
+        "h1.25_p1": 86
+      },
+      "dT1_test": 0.022951305727727845,
+      "energy_p0": 0.0,
+      "energy_p1": 121.65287982181727,
+      "beyond_first_predicted": 0.004989247355818997,
+      "error_predicted_in_phase": 0.027940553083546843,
+      "error_predicted_antiphase": 0.017962058371908847,
+      "steps": 29,
+      "grow_seconds": 10.464967250009067
+    },
+    {
+      "target": 9000,
+      "unknowns": 9144,
+      "cells": 254,
+      "leaves": {
+        "h2.5_p1": 22,
+        "h1.25_p1": 232
+      },
+      "dT1_test": 0.010211874954357901,
+      "energy_p0": 0.0,
+      "energy_p1": 70.13569396092971,
+      "beyond_first_predicted": 0.0028764162932733424,
+      "error_predicted_in_phase": 0.013088291247631244,
+      "error_predicted_antiphase": 0.007335458661084558,
+      "steps": 50,
+      "grow_seconds": 21.961819707998075
+    },
+    {
+      "target": 19500,
+      "unknowns": 19584,
+      "cells": 544,
+      "leaves": {
+        "h1.25_p1": 388,
+        "h0.625_p1": 156
+      },
+      "dT1_test": 0.0021788205192680783,
+      "energy_p0": 0.0,
+      "energy_p1": 34.87670608700855,
+      "beyond_first_predicted": 0.001430369045756671,
+      "error_predicted_in_phase": 0.0036091895650247493,
+      "error_predicted_antiphase": 0.0007484514735114074,
+      "steps": 92,
+      "grow_seconds": 53.52099324995652
+    },
+    {
+      "target": 36000,
+      "unknowns": 36072,
+      "cells": 1002,
+      "leaves": {
+        "h1.25_p1": 322,
+        "h0.625_p1": 680
+      },
+      "dT1_test": 0.001151979601421959,
+      "energy_p0": 0.0,
+      "energy_p1": 23.31153390980878,
+      "beyond_first_predicted": 0.000956056355508814,
+      "error_predicted_in_phase": 0.0021080359569307728,
+      "error_predicted_antiphase": 0.00019592324591314496,
+      "steps": 158,
+      "grow_seconds": 98.42370512499474
+    },
+    {
+      "target": 72000,
+      "unknowns": 72216,
+      "cells": 2006,
+      "leaves": {
+        "h1.25_p1": 154,
+        "h0.625_p1": 1852
+      },
+      "dT1_test": 0.00025899988819212645,
+      "energy_p0": 0.0,
+      "energy_p1": 4.525418096297804,
+      "beyond_first_predicted": 0.00018559717044100782,
+      "error_predicted_in_phase": 0.0004445970586331343,
+      "error_predicted_antiphase": 7.340271775111863e-05,
+      "steps": 326,
+      "grow_seconds": 156.82403341599274
+    },
+    {
+      "target": 144000,
+      "unknowns": 144072,
+      "cells": 4002,
+      "leaves": {
+        "h1.25_p1": 62,
+        "h0.625_p1": 2100,
+        "h0.3125_p1": 1840
+      },
+      "dT1_test": 8.062808019962747e-05,
+      "energy_p0": 0.0,
+      "energy_p1": 3.1742516781269794,
+      "beyond_first_predicted": 0.00013018291728889112,
+      "error_predicted_in_phase": 0.0002108109974885186,
+      "error_predicted_antiphase": 4.955483708926365e-05,
+      "steps": 648,
+      "grow_seconds": 283.3787404160248
+    }
+  ]
+}

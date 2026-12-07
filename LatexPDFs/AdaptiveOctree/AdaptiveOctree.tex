@@ -60,7 +60,7 @@
 \title{\bfseries Degree or Cell Size?\\[4pt]
 \large Choosing Polynomial Voxels for Elastic Waves by an Error Known before the Solve}
 \author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
-\date{Draft, 24 November 2026}
+\date{Draft, 8 December 2026}
 
 \begin{document}
 \maketitle
@@ -90,8 +90,11 @@ product with the matrix of a tree is made exact and matrix-free, since a leaf is
 smallest size. With it trees of the sharp sphere are solved to $16\,000$ leaves, where a tree needs
 between a quarter and a third of the cells of a uniform grid of the same error; on the two smooth bodies
 the largest trees need from a third of the cells to all of them, and there the degree is the large
-factor and the tree a small one. The trees carry leaves of one degree; a tree of low degree at a surface
-and high degree elsewhere is what the results point to and has not been built.
+factor and the tree a small one. A tree that mixes constant and degree-one leaves, which these results
+point to, was grown by the same law and solved to $19\,500$ unknowns. It gains a factor of $1.06$ to
+$1.9$ over the better tree of one degree on those small trees, the law holds on it to $7\%$, and the law
+says that the gain is gone at $144\,000$ unknowns, where four fifths of the unknowns of a degree-one
+tree are already in the leaves that the surface cuts.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -380,9 +383,9 @@ towards a singularity gives exponential convergence for problems with piecewise 
 \citep{Guo1986,Babuska1994}. What is particular to the present scheme is where the smoothness is
 measured. In a finite element method it is the smoothness of the solution, which is not known in
 advance; here the second term of the error is the projection error of the \emph{medium}, which is. The
-trees of this paper carry leaves of one degree each; a tree whose leaves are of low degree at a surface
-and of high degree elsewhere is what these results point to, and has not been built
-(\S\ref{sec:conclusions}).
+trees of this paper carry leaves of one degree each, with one exception. A tree whose leaves are of low
+degree at a surface and of high degree elsewhere is what these results point to; \S\ref{sec:saves}
+grows one of constant and degree-one leaves, and finds that it gains on small trees only.
 
 \section{Where to refine}\label{sec:where}
 
@@ -1127,6 +1130,105 @@ that the predictions are measured against are themselves finite differences of t
 the contrast; whether those differences or the terms of third order are what is left has not been
 separated, and the figures are given as they stand.
 
+\paragraph{Leaves of two degrees in one tree.} Every tree so far carries leaves of one degree. The
+results suggest a tree that mixes them: constant leaves where the surface cuts them, since no degree
+follows a jump, and leaves of degree one inside, where the wave has to be resolved. The matrix-free
+product takes one degree for the whole tree, so before it was changed the law was asked what such a tree
+would gain, and the dense solver, which takes a degree for each leaf
+(\path{cubic_scattering/graded_voxel/octree.py}), was used to check the answer on the trees within its
+reach (\path{scripts/measure_octree_mixed_degree.py}).
+
+Both terms of the law can be had for a tree of mixed degrees with no solve, because both are sums over
+the leaves of quantities that belong to one leaf: its first-order far field, and what it loses of the
+medium, each at the leaf's own degree. The rule that grows by both terms therefore extends to three
+kinds of step. A leaf may be divided into eight of its own degree; a constant leaf may be raised to
+degree one; and a degree-one leaf may be divided into eight constant ones. The steps differ in cost (a
+raised leaf gains $27$ unknowns; a leaf divided into eight of its own degree gains up to $63$ if it is
+constant and up to $252$ if it is of degree one), so the step taken is the one with the largest fall of
+$|\delta T_1|^2+(c\,\cE)^2$ for each unknown it adds, with the test that keeps the rule from stalling.
+In a tree of two degrees $c\,\cE$ becomes a sum of two products, one for the constant leaves and one
+for those of degree one, each a constant times the projection error of the leaves of that degree. The
+constants are read, not fitted here: from the solved single-degree trees of
+Tables~\ref{tab:treesfree} and~\ref{tab:treesdeg1}. The predicted error beyond first order is the same
+sum with the constants of those trees for the rest over $\cE$, which are $0.0164$ and $0.0156$ for the
+two degrees at $k_Sa=0.5$, and $0.086$ and $0.096$ at $4$. That the second term of a mixed tree is this
+sum is the premise, and the solved trees test it. Three kinds of tree were grown on the sharp sphere by this one rule, from two cells across,
+with a smallest half-width of $a/64$: constant leaves only, degree-one leaves only, and the mixture.
+Each was solved at $4500$, $9000$ and $19\,500$ unknowns, the last being the limit of the dense solver.
+\begin{table}[htbp]
+\centering
+\caption{Trees of mixed degree on the sharp uniform sphere against trees of one degree, all grown by the
+same rule to the same number of unknowns and solved densely. \emph{Constant} and \emph{degree one} are
+the solved errors of the two single-degree trees. For the mixed tree: its leaves of each degree, its
+relative projection error $\cE$ (each leaf at its own degree), the solved error beyond first order over
+$\cE$, and the solved error. \emph{Gain} is the smaller of the two single-degree errors divided by the
+mixed tree's.}\label{tab:treesmixed}
+\small
+\begin{tabular}{@{}lrllrrcclc@{}}
+\toprule
+ & & & & \multicolumn{5}{c}{mixed} & \\
+$k_Sa$ & unknowns & constant & degree one & \multicolumn{2}{c}{leaves, $p=0$ and $1$} & $\cE$ & rest$/\cE$ & error & gain \\
+\midrule
+$0.5$ & $4500$     & $1.68\times10^{-3}$ & $1.70\times10^{-3}$ & $211$ & $73$  & $0.0901$ & $0.0149$ & $1.23\times10^{-3}$ & $1.36$ \\
+      & $9000$     & $1.19\times10^{-3}$ & $1.16\times10^{-3}$ & $208$ & $198$ & $0.0559$ & $0.0160$ & $8.64\times10^{-4}$ & $1.34$ \\
+      & $19\,500$  & $9.48\times10^{-4}$ & $7.62\times10^{-4}$ & $188$ & $498$ & $0.0438$ & $0.0162$ & $7.16\times10^{-4}$ & $1.06$ \\
+\midrule
+$4$   & $4500$     & $7.67\times10^{-2}$ & $3.95\times10^{-2}$ & $196$ & $76$  & $0.1037$ & $0.0870$ & $2.10\times10^{-2}$ & $1.88$ \\
+      & $9000$     & $2.48\times10^{-2}$ & $1.63\times10^{-2}$ & $236$ & $191$ & $0.0604$ & $0.0911$ & $1.19\times10^{-2}$ & $1.37$ \\
+      & $19\,500$  & $1.18\times10^{-2}$ & $4.12\times10^{-3}$ & $517$ & $413$ & $0.0506$ & $0.0940$ & $3.52\times10^{-3}$ & $1.17$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the last row. At $k_Sa=4$ and $19\,500$ unknowns the tree of $2171$ constant leaves has an error of
+$1.18\times10^{-2}$ and the tree of $542$ degree-one leaves $4.12\times10^{-3}$. The mixed tree has $517$
+constant leaves and $413$ of degree one, a relative projection error of $0.0506$ and an error of
+$3.52\times10^{-3}$: smaller than the better single-degree tree's by a factor of $1.17$. Its error
+beyond first order is $0.0940$ of its $\cE$, between the two constants it was predicted from.
+
+Three things follow. First, the law holds on trees of mixed degree. The second term predicted with no
+solve, from the two constants and the projection errors of the leaves of each degree, is within $7\%$
+of the solved error beyond first order on all six mixed trees, and within $4\%$ on the two largest; and
+the two terms with their phases, the second from one product with the tree's matrix, give the six
+solved errors to $6\%$. Secondly, a mixture gains, but on small trees: the gain is $1.36$, $1.34$ and
+$1.06$ at $k_Sa=0.5$ and $1.88$, $1.37$ and $1.17$ at $4$ as the trees grow from $4500$ to $19\,500$
+unknowns. Thirdly, the law says where that ends, and it is not far off. Grown on by the same rule with
+nothing solved, to the $144\,000$ unknowns of the largest trees of Tables~\ref{tab:treesfree}
+and~\ref{tab:treesdeg1}, the three kinds of tree have relative projection errors of $0.0195$, $0.0183$
+and $0.0182$ at $k_Sa=0.5$ (constant, degree one, mixed) and of $0.0259$, $0.0185$ and $0.0202$ at $4$.
+The first-order errors of the degree-one and the mixed tree are $1.4\times10^{-6}$ and
+$1.2\times10^{-5}$ at $k_Sa=0.5$ and $3.8\times10^{-4}$ and $5.7\times10^{-4}$ at $4$, each small
+against its second term (about $2.8\times10^{-4}$ and $1.8$ to $1.9\times10^{-3}$). At that size the
+mixed tree is predicted to hold the surface as the degree-one tree does at the lower frequency and
+$9\%$ less well at the higher, and to gain nothing. On the way there its projection error is below the
+degree-one tree's by $6\%$ and $22\%$ at $36\,000$ unknowns, at the two frequencies, and by $1\%$ and
+nothing at $72\,000$. These are predictions and not solved errors: a tree of mixed degree of that size
+is beyond the dense solver.
+
+The reason can be counted. Left free to choose, the rule builds what is nearly a degree-one tree: of the
+$144\,000$ unknowns of the largest mixed trees, $3\%$ are in constant leaves at $k_Sa=0.5$ and $9\%$ at
+$4$. And in the degree-one trees of that size, $81\%$ and $78\%$ of the unknowns are in leaves that the
+surface cuts. At a cut leaf raising the degree and dividing the leaf are the same trade (the paragraph
+on trees of degree-one cells above), so four fifths of the tree are indifferent to the choice that a
+mixture offers, and in the remaining fifth, inside the sphere, degree one is the better choice already.
+On small trees the choice is not yet indifferent: at $k_Sa=0.5$ the mixed trees of $4500$ and $9000$
+unknowns have projection errors $12\%$ and $26\%$ below the better single-degree tree's, and at
+$k_Sa=4$ the mixed tree of $4500$ unknowns has less than half the first-order error of either. Both
+advantages fall away as the trees grow.
+
+On the two smooth bodies the same rule was run at $k_Sa=4$ to $144\,000$ unknowns with nothing solved.
+On the halo the mixed tree has the predicted second term of the degree-one tree to $4\%$ and three
+times its first-order error; on the graded shell a second term $21\%$ larger and a first-order error
+$1.4$ times larger. No gain is predicted there either, as was to be expected where degree one already
+has an error $34$ and $89$ times smaller than constant cells at this frequency
+(Table~\ref{tab:treessmooth}).
+
+A product for leaves of several degrees has therefore not been built. For degrees $0$ and $1$ the law,
+which the dense solver confirms on mixed trees, says that the gain of a mixture is confined to small
+trees, and the larger part of it to trees that the dense solver reaches already. Two cases were not
+tried: degree two in the mixture, and a body that has both a jump and a medium that varies smoothly
+inside it.
+
 \section{Cautions}\label{sec:cautions}
 
 Three bodies, all radial. The comparison of degrees (\S\ref{sec:degree}) is on uniform grids; its
@@ -1139,7 +1241,12 @@ Tables~\ref{tab:treesfree}, \ref{tab:treesdeg1} and \ref{tab:treessmooth} invert
 uniform grids, and on the halo, whose uniform-grid errors do not fall evenly, they are no better than a
 guide. The degree-one trees were held to a smallest half-width of $a/32$ and to $4000$
 leaves, and their comparison with constant trees is at equal unknowns, which is not equal time: a
-product costs what the uniform grid of the smallest cells costs, at either degree. Against
+product costs what the uniform grid of the smallest cells costs, at either degree. The trees of mixed
+degree (Table~\ref{tab:treesmixed}) are solved only within reach of the dense solver, to $19\,500$
+unknowns; beyond it their errors are predictions of the law, with the constants of the single-degree
+trees, and on the two smooth bodies they are predictions throughout. The mixture is of degrees $0$ and
+$1$ alone, and its growth rule is a rule of single best steps, so that its failure to gain on large trees
+is weaker evidence than a gain would have been. Against
 uniform grids the product's tree on the graded shell at $k_Sa=4$ is a little worse (a uniform grid of
 $912$ cells gives $0.039$ by interpolation, the tree $0.043$): at that frequency the wave must be
 resolved wherever there is contrast, and on that body a tree has little to save.
@@ -1194,10 +1301,18 @@ alone. On the two smooth bodies they gain a factor of $6.5$ to $101$ in error at
 the gain of the higher order and is had on a uniform grid as well: on a smooth body the degree is the
 large factor, and the tree a small one.
 
-\paragraph{What remains.} First, leaves of different degrees in one tree: low degree in small leaves at
-a surface, high degree in large leaves where the medium is smooth. Every result of this paper points to
-it, the law says what it would gain, and it has not been built. Then a body without radial symmetry, and
-a product whose cost follows the leaves and not the smallest cell.
+\paragraph{Leaves of two degrees in one tree gain on small trees only.} A tree of constant and
+degree-one leaves, grown by both terms with the degree of each leaf open to the rule, has a solved error
+$1.06$ to $1.9$ times smaller than the better single-degree tree at $4500$ to $19\,500$ unknowns on the
+sharp sphere, the gain falling as the tree grows. The law holds on these trees (its second term to
+$7\%$ with no solve) and predicts no gain at $144\,000$ unknowns: four fifths of the unknowns of a
+degree-one tree of that size are in leaves that the surface cuts, where the degree and the refinement
+are interchangeable. The product for leaves of several degrees was therefore not built, and the law
+was what decided it.
+
+\paragraph{What remains.} Degree two in a tree of mixed degree, and a body with both a jump and a smooth
+variation inside it, on which the prediction above has not been made. Then a body without radial
+symmetry, and a product whose cost follows the leaves and not the smallest cell.
 
 \section*{Data availability}
 The solver is the Python package \path{cubic_scattering}; the trees and their matrix-free product are in

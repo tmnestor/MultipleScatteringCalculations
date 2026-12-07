@@ -1,0 +1,6 @@
+leaves of mixed degree by the error law: k_S a = 4, core = 1 a, shape sharp, mode mixed, smallest half-width 0.15625; exact terms in 0.1 s
+  constants read from the solved single-degree trees: C_0 = 2.056e-05 (1.984e-05 to 2.138e-05), C_1 = 2.302e-05 (2.187e-05 to 2.455e-05)
+     4500 unknowns,    272 leaves {'h2.5_p1': 24, 'h1.25_p0': 196, 'h1.25_p1': 52}: dT1 1.970e-02, C E 9.499e-03, predicted error 1.020e-02 to 2.920e-02; SOLVED error 2.097e-02, beyond first order 9.028e-03 (predicted 9.499e-03), two terms with phase 2.151e-02, 13 s
+     9000 unknowns,    427 leaves {'h1.25_p0': 210, 'h1.25_p1': 191, 'h0.625_p0': 26}: dT1 1.741e-02, C E 5.651e-03, predicted error 1.176e-02 to 2.306e-02; SOLVED error 1.192e-02, beyond first order 5.507e-03 (predicted 5.651e-03), two terms with phase 1.154e-02, 35 s
+    19521 unknowns,    930 leaves {'h1.25_p1': 282, 'h0.625_p0': 469, 'h0.625_p1': 131, 'h0.3125_p0': 48}: dT1 3.727e-03, C E 4.802e-03, predicted error 1.075e-03 to 8.529e-03; SOLVED error 3.522e-03, beyond first order 4.761e-03 (predicted 4.802e-03), two terms with phase 3.739e-03, 288 s
+  wrote /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_octree_mixed_degree_ka4_core1_sharp_mixed.json

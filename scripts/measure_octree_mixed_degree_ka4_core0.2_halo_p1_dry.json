@@ -1,0 +1,142 @@
+{
+  "ka_s": 4.0,
+  "core_frac": 0.2,
+  "shape": "halo",
+  "mode": "p1",
+  "h_min": 0.15625,
+  "guard_factor": 0.25,
+  "growth_directions": 40,
+  "constants": {
+    "p0": {
+      "C": 0.00018387720834689756,
+      "C_min": 0.00016510976561776892,
+      "C_max": 0.00019876421614981006,
+      "c": 1.0864565908838873e-14,
+      "c_min": 1.0026079942219712e-14,
+      "c_max": 1.1341708641476511e-14,
+      "trees": 5,
+      "files": [
+        "measure_octree_first_order_greedy_ka4_core0.2_halo_hybrid0.25_matrixfree.json"
+      ]
+    },
+    "p1": {
+      "C": 0.00023735371490630087,
+      "C_min": 0.00020968625476855892,
+      "C_max": 0.0002757456545562333,
+      "c": 1.139488970784043e-14,
+      "c_min": 9.95175497829605e-15,
+      "c_max": 1.3548364558747607e-14,
+      "trees": 10,
+      "files": [
+        "measure_octree_first_order_greedy_ka4_core0.2_halo_p1_hybrid0.25_matrixfree.json",
+        "measure_octree_first_order_greedy_ka4_core0.2_halo_p1_twoterm0.25_matrixfree.json"
+      ]
+    }
+  },
+  "trees": [
+    {
+      "target": 4500,
+      "unknowns": 4500,
+      "cells": 125,
+      "leaves": {
+        "h2.5_p1": 47,
+        "h1.25_p1": 78
+      },
+      "dT1_test": 0.02326735674839054,
+      "energy_p0": 0.0,
+      "energy_p1": 7.953567878154609,
+      "beyond_first_predicted": 0.0018878088826394213,
+      "error_predicted_in_phase": 0.02515516563102996,
+      "error_predicted_antiphase": 0.02137954786575112,
+      "steps": 25,
+      "grow_seconds": 12.501146125025116
+    },
+    {
+      "target": 9000,
+      "unknowns": 9216,
+      "cells": 256,
+      "leaves": {
+        "h2.5_p1": 24,
+        "h1.25_p1": 232
+      },
+      "dT1_test": 0.010184179052402787,
+      "energy_p0": 0.0,
+      "energy_p1": 7.148088752930525,
+      "beyond_first_predicted": 0.0016966254199880075,
+      "error_predicted_in_phase": 0.011880804472390795,
+      "error_predicted_antiphase": 0.008487553632414779,
+      "steps": 48,
+      "grow_seconds": 26.33099295804277
+    },
+    {
+      "target": 19500,
+      "unknowns": 19728,
+      "cells": 548,
+      "leaves": {
+        "h1.25_p1": 388,
+        "h0.625_p1": 160
+      },
+      "dT1_test": 0.0018127183638924486,
+      "energy_p0": 0.0,
+      "energy_p1": 2.913206636927694,
+      "beyond_first_predicted": 0.0006914604175644794,
+      "error_predicted_in_phase": 0.002504178781456928,
+      "error_predicted_antiphase": 0.0011212579463279692,
+      "steps": 92,
+      "grow_seconds": 59.034022958017886
+    },
+    {
+      "target": 36000,
+      "unknowns": 36072,
+      "cells": 1002,
+      "leaves": {
+        "h1.25_p1": 302,
+        "h0.625_p1": 700
+      },
+      "dT1_test": 0.0007923827893415678,
+      "energy_p0": 0.0,
+      "energy_p1": 1.21049192755415,
+      "beyond_first_predicted": 0.0002873147558690663,
+      "error_predicted_in_phase": 0.0010796975452106341,
+      "error_predicted_antiphase": 0.0005050680334725015,
+      "steps": 178,
+      "grow_seconds": 101.23801441700198
+    },
+    {
+      "target": 72000,
+      "unknowns": 72072,
+      "cells": 2002,
+      "leaves": {
+        "h1.25_p1": 160,
+        "h0.625_p1": 1730,
+        "h0.3125_p1": 112
+      },
+      "dT1_test": 0.00022082665091908833,
+      "energy_p0": 0.0,
+      "energy_p1": 0.8760040755598308,
+      "beyond_first_predicted": 0.00020792282160718572,
+      "error_predicted_in_phase": 0.00042874947252627405,
+      "error_predicted_antiphase": 1.2903829311902606e-05,
+      "steps": 334,
+      "grow_seconds": 161.49531583301723
+    },
+    {
+      "target": 144000,
+      "unknowns": 144036,
+      "cells": 4001,
+      "leaves": {
+        "h1.25_p1": 39,
+        "h0.625_p1": 2202,
+        "h0.3125_p1": 1760
+      },
+      "dT1_test": 2.3391949755570343e-05,
+      "energy_p0": 0.0,
+      "energy_p1": 0.1705243054949057,
+      "beyond_first_predicted": 4.04745773910328e-05,
+      "error_predicted_in_phase": 6.386652714660314e-05,
+      "error_predicted_antiphase": 1.7082627635462456e-05,
+      "steps": 661,
+      "grow_seconds": 300.5034232920734
+    }
+  ]
+}
