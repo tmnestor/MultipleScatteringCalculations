@@ -165,3 +165,26 @@ def test_an_expired_run_does_not_block_the_runner(runs, monkeypatch):
     msc._save(_rec("20261031-120000-old", age=40 * DAY))
     msc._save(_rec("20261208-120000-new", age=5.0))
     assert msc._runs_in_progress("i-0aaa") == ["20261208-120000-new"]
+
+
+@pytest.mark.parametrize("upload_fails", [False, True])
+def test_the_temporary_file_of_an_upload_is_removed(monkeypatch, upload_fails):
+    """_s3_put_bytes hands the bytes to the CLI in a temporary file, and removes it whether or not the copy works."""
+    seen: dict = {}
+
+    def fake_aws(*args, **kwargs):
+        seen["path"] = Path(args[3])
+        seen["bytes"] = seen["path"].read_bytes()
+        seen["url"] = args[4]
+        if upload_fails:
+            raise SystemExit("aws s3 cp failed")
+        return _reply(0)
+
+    monkeypatch.setattr(msc, "aws", fake_aws)
+    if upload_fails:
+        with pytest.raises(SystemExit):
+            msc._s3_put_bytes(b"bundle", "s3://b/runs/x/code.tgz")
+    else:
+        msc._s3_put_bytes(b"bundle", "s3://b/runs/x/code.tgz")
+    assert (seen["bytes"], seen["url"]) == (b"bundle", "s3://b/runs/x/code.tgz")
+    assert not seen["path"].exists()

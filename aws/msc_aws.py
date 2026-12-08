@@ -352,7 +352,7 @@ def _s3_put_bytes(data: bytes, url: str) -> None:
     try:
         aws("s3", "cp", "--only-show-errors", t.name, url, parse=False)
     finally:
-        os.unlink(t.name)
+        Path(t.name).unlink()
 
 
 def _s3_text(url: str) -> str | None:
