@@ -87,7 +87,11 @@ the layer predicts, and against its exact solution the second term settles on on
 shrink, for constant and degree-one cells. On a sphere with a sharp boundary the projection error of
 constant cells falls only as the first power of the cell, so the second term overtakes the first and the
 scheme becomes first order, as grids solved to $1.33$ million unknowns confirm with the law's constant
-unchanged. The constant is also nearly the same for cells of degree $0$, $1$ and $2$, so whether the
+unchanged. With the contrast raised to $32$ times, a P impedance $2.6$ times the background's, the law
+holds to a tenth while less than a fifth of the response is nonlinear and overstates the second term
+beyond; and there the Gibbs overshoot of a polynomial fitted across a sharp surface leaves a cut cell of
+degree one or two with no admissible medium, at any cell size, so that only constant cells hold the
+surface. The constant is also nearly the same for cells of degree $0$, $1$ and $2$, so whether the
 unknowns are better spent on the degree or on smaller cells rests on the medium and is settled before
 the solve: from the two terms and one solve of $64$ cells, the degree with the smallest error at a given
 number of unknowns is named correctly in $44$ of $45$ comparisons on three bodies. Where the medium is
@@ -2936,9 +2940,134 @@ $k_Sa=0.5$ is a factor of about $1.4$ ($4.38\times10^{-4}$ on $1.0\times10^5$ un
 $6.2\times10^{-4}$ for constant cells by interpolation); at $k_Sa=4$, where the constant cells still
 carry a first-order error that the degree-one cells do not, it is about $3$. And the matched-degree rule of
 \S\ref{sec:which} has a sharper reading here: where the medium jumps within a cell no degree matches
-it, and what remains to be done is to make the cut cells small. \S\ref{sec:degree} asks whether smaller
-cells or a higher degree is the better use of the unknowns, and \S\ref{sec:trees} what an octree of small
-cells at the surface saves.
+it, and what remains to be done is to make the cut cells small.
+
+\paragraph{Strong contrasts.} Every body so far has the contrast of \S\ref{sec:convergence} or less:
+$11\%$ of the background's $\lambda$, $4\%$ of its shear modulus and $4\%$ of its density, for which the
+nonlinear fraction is a few hundredths. Table~\ref{tab:sharpcontrast} tested the third factor of the law
+only downwards from there, and the media of the crust are not so mild. The whole contrast was therefore
+multiplied by $2$, $4$, $8$, $16$ and $32$ (\texttt{--scale}), the exact solution taken at the same
+multiple, and the graded shell and the sharp sphere solved at $k_Sa=2$ with cells of degree $0$, $1$ and
+$2$ on uniform grids of $8$, $16$ and $24$ across. As media: at $8$ times, the body's $\lambda$ is $91\%$
+above the background's, its shear modulus $36\%$ and its density $32\%$; at $32$ times they are $366\%$,
+$142\%$ and $128\%$. Because the density is multiplied with the moduli, the wave speeds move far less
+than the moduli: at $32$ times the P speed is $16\%$ above the background's and the S speed $3\%$, while
+the P impedance is $2.6$ times the background's. The sweep is therefore one of impedance more than of
+speed, and all its contrasts are positive. Table~\ref{tab:strongcontrast} gives, for each multiple, the
+nonlinear fraction $\nu$ and the factor $F$ of Table~\ref{tab:sharpcontrast}: the solved error less the
+first-order error, divided by $\nu\,\cE$. Where the law's form, which is linear in $\nu$, is exact, $F$
+does not change with the multiple (\path{scripts/analyse_contrast_sweep.py}, from the grids stored by
+\path{scripts/measure_two_term_fft.py}).
+\begin{table}[htbp]
+\centering
+\caption{The two-term law at strong contrasts: $k_Sa=2$, uniform grids of $24$ cells across.
+\emph{Multiple} is the number by which the contrast of \S\ref{sec:convergence} is multiplied, in
+$\lambda$, the shear modulus and the density together; $\Delta\lambda/\lambda$ is the contrast of
+$\lambda$ that results, as a fraction of the background's, and $Z_P$ the P impedance of the body over the
+background's. $\nu$ is the nonlinear fraction of the exact response, as in Table~\ref{tab:sharpcontrast}.
+$F$ is the solved error less the first-order error, divided by $\nu\,\cE$, for cells of degree $p=0$, $1$
+and $2$. \emph{Products} is the number of products with the matrix that the solve took, as the range
+over the degrees. \emph{Refused}: at that degree the medium that a cut cell holds has a negative
+$\lambda$, shear modulus or density somewhere in the cell, and nothing was solved (see the text). The
+first entry of the graded shell at $p=0$ is from the grid of $16$ across; on that of $32$ across it is
+$1.15$.}\label{tab:strongcontrast}
+\small
+\begin{tabular}{@{}lrccclllc@{}}
+\toprule
+body & multiple & $\Delta\lambda/\lambda$ & $Z_P$ & $\nu$ & $F$, $p=0$ & $p=1$ & $p=2$ & products \\
+\midrule
+graded shell, core $0.75a$ & $1$  & $0.11$ & $1.05$ & $0.0265$ & $1.14$ & $1.03$ & $1.01$ & $7$ to $8$ \\
+                           & $2$  & $0.23$ & $1.10$ & $0.0519$ & $1.13$ & $1.02$ & $1.02$ & $9$ \\
+                           & $4$  & $0.46$ & $1.21$ & $0.0995$ & $1.09$ & $1.00$ & $1.03$ & $10$ to $11$ \\
+                           & $8$  & $0.91$ & $1.41$ & $0.185$  & $1.04$ & $0.95$ & $1.05$ & $13$ \\
+                           & $16$ & $1.83$ & $1.82$ & $0.342$  & $0.92$ & $0.80$ & $0.99$ & $16$ to $17$ \\
+                           & $32$ & $3.66$ & $2.64$ & $0.743$  & $0.85$ & $0.64$ & $0.89$ & $21$ to $23$ \\
+\midrule
+sharp uniform sphere       & $1$  & $0.11$ & $1.05$ & $0.0319$ & $1.07$ & $1.04$ & $1.03$ & $8$ \\
+                           & $2$  & $0.23$ & $1.10$ & $0.0615$ & $1.08$ & $1.04$ & $1.04$ & $9$ \\
+                           & $4$  & $0.46$ & $1.21$ & $0.117$  & $1.06$ & $1.03$ & $1.02$ & $11$ \\
+                           & $8$  & $0.91$ & $1.41$ & $0.216$  & $1.02$ & $0.98$ & refused & $13$ \\
+                           & $16$ & $1.83$ & $1.82$ & $0.405$  & $0.86$ & refused & refused & $17$ \\
+                           & $32$ & $3.66$ & $2.64$ & $0.867$  & $0.64$ & refused & refused & $27$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the graded shell at degree $0$. From the standard contrast to eight times it the nonlinear fraction
+grows sevenfold, from $0.0265$ to $0.185$, and $F$ moves from $1.14$ to $1.04$. Over the same range it
+moves from $1.03$ to $0.95$ at degree $1$ and from $1.01$ to $1.05$ at degree $2$, and on the sharp
+sphere from $1.07$ to $1.02$ and from $1.04$ to $0.98$. So up to a contrast of $91\%$ in $\lambda$ and a
+third in the shear modulus and the density, where a fifth of the response is nonlinear, the law holds as
+it stands to about a tenth. Beyond that $F$ falls. At $16$ times, with $\nu=0.34$ and $0.40$, it is
+$0.80$ to $0.99$ on the graded shell and $0.86$ on the sharp sphere; at $32$ times, where three quarters
+and more of the response is nonlinear, it is $0.64$ to $0.89$ and $0.64$. The law then overstates the
+second term, by a factor of up to $1.6$: a form that is linear in $\nu$ cannot remain exact as $\nu$
+approaches one, and no closed form is offered here for what replaces it. Two things in the table are
+not explained. The three degrees part company at the strongest contrasts ($0.85$, $0.64$ and $0.89$ at
+$32$ times), where at the standard contrast they agree to $0.13$. And at degree $2$ the factor is still
+rising with the grid there ($0.94$ and $0.99$ on $16$ and $24$ across at $16$ times, $0.78$ and $0.89$ at
+$32$ times), where at degrees $0$ and $1$ the grids of $16$ and $24$ across agree to $0.02$ at every
+multiple.
+
+Two things do not depend on the form of the law. The scheme converges at every contrast that was run:
+at $32$ times the constant cells on the graded shell have errors of $4.95\times10^{-2}$,
+$1.46\times10^{-2}$ and $6.91\times10^{-3}$ on $8$, $16$ and $24$ across, falling by $3.4$ and then by
+$2.1$ where second order gives $4$ and $2.25$, and at $16$
+times the cells of degree $2$ reach $6.1\times10^{-6}$ on $24$ across, against $4.8\times10^{-7}$ at the
+standard contrast. And the cost of the solve is set by the contrast and not by the grid: the number of
+products with the matrix rises from $7$ or $8$ at the standard contrast to between $21$ and $27$ at $32$
+times, and on the three grids it is the same to within one at every multiple but the last of the sharp
+sphere ($25$, $22$ and $27$).
+
+\paragraph{The Gibbs overshoot in a cut cell.} The entries marked \emph{refused} are not failures of the
+solver. A cell of degree one or two holds the fit of the medium by its polynomials in the mean square,
+and a polynomial fitted to a jump overshoots on both sides of it: the Gibbs overshoot. Take a surface
+parallel to a face that cuts the cell at the local coordinate $c$, with the body on the side $\xi>c$. The
+fit of degree one is $\phi+3m\,\xi$ with $\phi=(1-c)/2$ and $m=(1-c^2)/4$, and at the far face, $\xi=-1$,
+it is $-(1-c)(1+3c)/4$: negative for every $c>-1/3$, and $-1/3$ at its lowest, although the indicator
+it fits is nowhere below zero. On the sphere, whose surface crosses the cells obliquely, it is larger.
+The lowest value of the fit over the cut cells, taken at the $27$ points of each cell at which the
+implementation tests it (the corners, the midpoints of the edges, the centres of the faces and the
+centre), is $-0.67$, $-0.69$, $-0.74$ and $-0.74$ for degree one on grids of $8$, $16$, $24$ and $32$
+across, and $-1.18$, $-1.27$, $-1.21$ and $-1.15$ for degree two; inside the surface, where the indicator
+is one, the fit rises to between $1.74$ and $1.78$ for degree one and between $1.91$ and $2.18$ for
+degree two (\path{scripts/measure_cut_cell_overshoot.py}). The overshoot does not fall as the cells are
+made smaller, because the fit in a cut cell depends on how the surface crosses the cell and not on the
+size of the cell, and it is larger at degree two than at degree one.
+
+At the standard contrast this does no harm: the cell holds the background plus the contrast times the
+fit, which stays near the background, and Table~\ref{tab:sharpdeg1} stands. At a strong contrast what
+the cell holds is no longer a medium. With the contrast multiplied by $s$, the fitted $\lambda$ is
+$\lambda_0$ plus $s\,\Delta\lambda$ times the fit, and it is negative at a corner of some cut cell once
+$s$ exceeds $11.8$ for degree one and $6.9$ for degree two; the bulk modulus follows at $16.5$ and
+$9.6$, the shear modulus at $30$ and $18$ and the density at $34$ and $20$. A
+negative density or shear modulus is no medium at all. A negative $\lambda$ is elastically stable while
+the bulk modulus is positive, but it is a Poisson's ratio below zero, which no rock has. The
+implementation refuses a cell whose fitted medium has a density that is not positive, a shear modulus or
+a $\lambda$ that is negative, or a bulk modulus that is not positive, and solves nothing
+(\path{cubic_scattering/graded_voxel/site.py}); that is why the sharp sphere has no entry at degree two
+from $8$ times the contrast and none at degree one from $16$. For a body that is softer or lighter than
+the background the same happens on the other side of the surface and sooner: the overshoot above one
+takes a property to zero once its contrast exceeds $1/1.78=56\%$ of the background's value for degree
+one and $1/2.18=46\%$ for degree two. A constant cell holds the fraction of its volume inside the body,
+which lies between zero and one, and is never refused.
+
+On a smooth body the overshoot is that of a steep profile not yet resolved, and refinement removes it.
+On the graded shell the lowest value of the fit is $-0.48$, $-0.32$, $-0.17$ and $-0.11$ at degree one
+on the four grids, and $-0.71$, $-0.18$, $-0.04$ and $-0.005$ at degree two. So at $32$ times the
+contrast its cells of degree one are refused on $8$ and $16$ across and accepted on $24$, and its cells
+of degree two are refused on $8$ across at $16$ and $32$ times and accepted on $16$.
+
+Two cautions belong with this. The refusal is a rule on the fitted medium and not a measured failure of
+the scheme: whether the solved error suffers when the fit in a cut cell passes through zero was not
+tested. And the remedy was not tried: a cut cell could hold a fit kept within the range of the two media
+it contains, at its simplest the mean alone, at the price of the projection error of a constant cell
+there. What the sweep establishes is narrower. With the cells as they are, a strong contrast across a
+sharp surface can be held by constant cells only, on which the scheme is of first order
+(Table~\ref{tab:sharpsolved}).
+
+\S\ref{sec:degree} asks whether smaller cells or a higher degree is the better use of the unknowns, and
+\S\ref{sec:trees} what an octree of small cells at the surface saves.
 
 
 \subsection{Degree or cell size, chosen before the solve}\label{sec:degree}
@@ -3383,9 +3512,16 @@ keeps apart for a homogeneous cube \citep{NestorLegendre2026}. A graded voxel th
 first-moment block; that voxel is the degree-one cell of Part~II (\S\ref{sec:cells3d}). The numerical evidence is at moderate, physically typical contrasts (up to
 $15\%$ in density and moduli) and at $k_Sh\le0.3$, the range in which the single-site $T$-matrix is
 validated; the closed forms are first order in the contrast, and the departures from them at the
-full contrast are of second order. What is established is the \emph{order} of convergence and its
-leading constant, not the behaviour at strong contrast, where the single site's own closure may
-limit the accuracy before the lattice coupling does. The single site's dynamic error is in closed
+full contrast are of second order. What is established in the layer is the \emph{order} of convergence
+and its leading constant, not the behaviour at strong contrast, where the single site's own closure may
+limit the accuracy before the lattice coupling does. In three dimensions the two-term law was carried to
+$32$ times the contrast of \S\ref{sec:convergence} on two spheres at one frequency (\S\ref{sec:jump},
+Table~\ref{tab:strongcontrast}): it holds to about a tenth while the nonlinear fraction of the response
+is below a fifth, and overstates the second term by up to $1.6$ beyond. That sweep multiplies one
+contrast, density with moduli, so it is strong in impedance (to $2.6$ times the background's) and weak
+in speed (to $16\%$ in the P speed), and every contrast in it is positive; a strong contrast of speed, a
+body softer than the background, and a cut cell whose fitted medium stays admissible at a strong
+contrast are not covered. The single site's dynamic error is in closed
 form for a sphere only; for a cube, for which no exact solution exists, it is known through the layer
 (\S\S\ref{sec:convergence}--\ref{sec:fourth}). Two extensions follow directly. The first is
 a fast three-dimensional solver. The second is a stratified \emph{background}, a layered
@@ -3463,6 +3599,18 @@ surface as well as constant trees at equal unknowns and no better; and a tree of
 factor of $1.06$ to $1.9$ on trees of up to $19\,500$ unknowns, solved densely, and is predicted to gain
 nothing at $144\,000$. Not established: degree two in a tree of mixed degree, a body with both a jump
 and a smooth variation inside it, and a body without radial symmetry.
+\item \emph{Measured against exact solutions, by one solver.} Strong contrasts
+(Table~\ref{tab:strongcontrast}): with the contrast multiplied by up to $32$, on the graded shell and the
+sharp sphere at $k_Sa=2$, the factor of the law stays within a tenth of its value at the standard
+contrast while the nonlinear fraction is below $0.2$ (eight times the contrast, $91\%$ in $\lambda$), and
+falls to between $0.64$ and $0.89$ at $32$ times, where the law overstates the second term; the scheme
+converges at every contrast run, and the products of the solve rise from $7$ or $8$ to between $21$ and $27$ with the contrast
+and not with the grid. Measured on the fits alone, with nothing solved: the Gibbs overshoot of a cut
+cell of degree one or two, which does not fall with the cell size and which makes the fitted medium
+inadmissible from $11.8$ and $6.9$ times the contrast. Not established: the factor that replaces the
+linear form at a large nonlinear fraction; why the three degrees differ there; a strong contrast of
+speed; a negative contrast; whether the scheme's error suffers where the fitted medium is inadmissible;
+and a cut cell that keeps it admissible.
 \item \emph{Size.} The dense solver stops near $20\,000$ unknowns ($1256$ constant cells or $408$
 degree-one cells). The two-term table and the factor of the second term no longer rest on it: the
 matrix-free solver has carried them to $2.56$ million unknowns. The other three-dimensional results of
@@ -3546,7 +3694,11 @@ at $2200$ leaves and a quarter to a third at $16\,000$ on the sharp sphere, and 
 since its product runs on the lattice of its smallest cells. A tree that mixes constant and degree-one
 leaves gains a factor of $1.06$ to $1.9$ on trees of up to $19\,500$ unknowns and is predicted to gain
 nothing at $144\,000$, where four fifths of the unknowns are in cells that the surface cuts; the product
-for such a tree was not built, and the law was what decided it.
+for such a tree was not built, and the law was what decided it. At a strong contrast the choice at a
+sharp surface is not free at all (\S\ref{sec:jump}): the Gibbs overshoot of a polynomial fitted across
+the surface gives a cut cell of degree one or two a negative $\lambda$ or density once the contrast is
+some seven to twelve times the standard one, at any cell size, and only constant cells can hold the
+surface.
 
 \paragraph{The error is known in advance.} For every discretisation studied here the error is not
 something to be discovered by refining until the answer stops changing. Its order and its leading
@@ -3592,7 +3744,10 @@ Table~\ref{tab:twoterm} is \path{scripts/measure_octree_two_term.py} (dense solv
 and Figs.~\ref{fig:twotermlaw} and \ref{fig:factorfreq} are drawn from those files by
 \path{scripts/plot_error_law_figures.py}; Table~\ref{tab:secondenergy} is
 \path{scripts/measure_octree_first_order_greedy.py} and Tables~\ref{tab:sharpsolved} to
-\ref{tab:sharpdeg1} are \path{scripts/measure_two_term_fft.py}; Tables~\ref{tab:degreelaw} and
+\ref{tab:sharpdeg1} are \path{scripts/measure_two_term_fft.py}; Table~\ref{tab:strongcontrast} is
+\path{scripts/analyse_contrast_sweep.py}, from the grids stored by
+\path{scripts/measure_two_term_fft.py}, and the overshoot of the cut cells is
+\path{scripts/measure_cut_cell_overshoot.py}; Tables~\ref{tab:degreelaw} and
 \ref{tab:degreebudget} are \path{scripts/analyse_degree_vs_size.py}, from the grids stored by
 \path{scripts/measure_two_term_fft.py}; the trees of \S\ref{sec:trees} are
 \path{scripts/measure_octree_product_indicator.py},
@@ -3616,7 +3771,9 @@ is neglected and how small it is, and the numerical parameters of each evaluatio
 $\beta=3000$\,m\,s$^{-1}$ and $\rho=2500$\,kg\,m$^{-3}$. The contrast is $\Delta\lambda=2$\,GPa,
 $\Delta\mu=1$\,GPa and $\Delta\rho=100$\,kg\,m$^{-3}$ times the profile, or the stiffness alone
 ($\Delta\rho=0$) where the long-wave derivations of \S\S\ref{sec:factor3d} and \ref{sec:higher} are
-tested, since the density enters the second and third terms only at higher order in $k_Sa$. The
+tested, since the density enters the second and third terms only at higher order in $k_Sa$. In the
+sweep of contrast of \S\ref{sec:jump} the three are multiplied together, by $0.1$ to $32$, and the exact
+solution is taken at the same multiple. The
 incident wave is a P wave along axis $1$. The scattered field is observed at nine angles from $0.2$ to
 $\pi-0.2$\,rad in the plane of axes $1$ and $2$, at $5\times10^8$ radii, where the near-field terms
 are negligible, and split into its P part (radial) and its S part (transverse).
