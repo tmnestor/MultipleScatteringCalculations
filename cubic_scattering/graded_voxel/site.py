@@ -21,7 +21,76 @@ from ..effective_contrasts import MaterialContrast, ReferenceMedium
 from ..voigt_tmatrix import effective_stiffness_voigt
 from .basis import CONTRAST_NORMS, contrast_values, gram_test, gram_test_source, source_expansion
 
-PHYSICAL_LIMIT = 0.52
+#: a modulus within this fraction of the background's of zero is zero to round-off
+_ZERO_MODULUS = 1e-12
+
+
+def _check_medium(
+    fitted: NDArray,
+    centres: NDArray,
+    h: float,
+    contrast: MaterialContrast,
+    ref: ReferenceMedium,
+    degree: int,
+) -> None:
+    """Refuse a fitted contrast that makes a medium no rock can be, somewhere in a cell.
+
+    The medium at a point is the background plus the contrast times the fitted profile there. It must have
+
+    * a positive density;
+    * a shear modulus that is not negative (zero is a fluid);
+    * a lambda that is not negative. Stability alone would allow lambda down to -2 mu / 3, a Poisson's
+      ratio below zero, but the package models waves in rocks, whose Poisson's ratio is not negative
+      (V_P / V_S of at least the square root of two), so a negative lambda is an error of the input or
+      of the fit and is refused;
+    * a positive bulk modulus, lambda + 2 mu / 3 (which the two before it leave open only where both are
+      zero).
+
+    There is no upper limit: a cell several times stiffer or denser than the background is a medium. A
+    polynomial fit can overshoot the profile it fits, so a profile that is itself admissible can still be
+    refused on a coarse grid, most of all in a cell cut by a sharp surface at a strong contrast.
+
+    Args:
+        fitted: The fitted profile of each cell at its probe points, shape (N, P).
+        centres: The cells' centres (m), shape (N, 3).
+        h: Cell half-width (m).
+        contrast: The contrast the profile scales.
+        ref: Background medium.
+        degree: The degree of the fit, for the message.
+
+    Raises:
+        ValueError: naming the quantity, its value, the background's and the first cell at fault.
+    """
+    rho = ref.rho + fitted * contrast.Drho
+    mu = ref.mu + fitted * contrast.Dmu
+    lam = ref.lam + fitted * contrast.Dlambda
+    bulk = lam + 2.0 * mu / 3.0
+    bulk_ref = ref.lam + 2.0 * ref.mu / 3.0
+    zero = _ZERO_MODULUS * bulk_ref
+    for name, unit, value, background, refused, rule in (
+        ("density", "kg/m^3", rho, ref.rho, rho.min(axis=1) <= 0.0, "must be positive"),
+        ("shear modulus", "Pa", mu, ref.mu, mu.min(axis=1) < -zero, "must not be negative"),
+        (
+            "lambda",
+            "Pa",
+            lam,
+            ref.lam,
+            lam.min(axis=1) < -zero,
+            "must not be negative (a rock's Poisson's ratio is not negative)",
+        ),
+        ("bulk modulus", "Pa", bulk, bulk_ref, bulk.min(axis=1) <= zero, "must be positive"),
+    ):
+        lowest = value.min(axis=1)
+        bad = np.flatnonzero(refused)
+        if bad.size:
+            n = int(bad[0])
+            raise ValueError(
+                f"cell_contrast_coefficients: the degree-{degree} fit of the profile makes the {name} "
+                f"{lowest[n]:.4g} {unit} at a point of the cell (cell centre {centres[n]} m, half-width "
+                f"{h} m), where the background has {background:.4g} {unit}; the {name} {rule}. Fix: "
+                "refine the grid (smaller h), so that the fit overshoots the profile less, or pass a "
+                "gentler profile or a contrast that keeps the medium admissible."
+            )
 
 
 def contrast_operator(dlam: float, dmu: float, drho: float, omega: float) -> NDArray:
@@ -86,19 +155,7 @@ def _cell_projection(
     # a linear fit is extreme at the corners; a quadratic one is sampled on the 27 points {-1, 0, 1}^3
     probes = np.array([[s0, s1, s2] for s0 in (-1, 0, 1) for s1 in (-1, 0, 1) for s2 in (-1, 0, 1)])
     corners = coeff @ contrast_values(probes)[: len(coeff)]
-    for name, value, background in (
-        ("Dlambda", contrast.Dlambda, ref.lam),
-        ("Dmu", contrast.Dmu, ref.mu),
-        ("Drho", contrast.Drho, ref.rho),
-    ):
-        worst = float(np.max(np.abs(corners * value)) / background)
-        if worst >= PHYSICAL_LIMIT:
-            raise ValueError(
-                f"cell_contrast_coefficients: the degree-{degree} fit of the profile reaches {worst:.0%} "
-                f"of the background {name} inside the cell (cell centre {np.asarray(centre)} m, "
-                f"half-width {h} m); the allowed range is below 52% of the background. Fix: refine the "
-                "grid (smaller h) or pass a gentler profile or contrast."
-            )
+    _check_medium(corners[None, :], np.asarray(centre, dtype=float)[None, :], h, contrast, ref, degree)
     return coeff
 
 
@@ -151,21 +208,7 @@ def _projection_all(
     coeff[:, :n_keep] = f @ (contrast_values(xi)[:n_keep] * ww).T / np.array(CONTRAST_NORMS[:n_keep])
     probes = np.array([[s0, s1, s2] for s0 in (-1, 0, 1) for s1 in (-1, 0, 1) for s2 in (-1, 0, 1)])
     corners = coeff @ contrast_values(probes)[: coeff.shape[1]]  # (N, 27)
-    for name, value, background in (
-        ("Dlambda", contrast.Dlambda, ref.lam),
-        ("Dmu", contrast.Dmu, ref.mu),
-        ("Drho", contrast.Drho, ref.rho),
-    ):
-        worst = np.max(np.abs(corners * value), axis=1) / background
-        bad = np.flatnonzero(worst >= PHYSICAL_LIMIT)
-        if bad.size:
-            n = int(bad[0])
-            raise ValueError(
-                f"cell_contrast_coefficients: the degree-{degree} fit of the profile reaches "
-                f"{worst[n]:.0%} of the background {name} inside the cell (cell centre {centres[n]} m, "
-                f"half-width {h} m); the allowed range is below 52% of the background. Fix: refine the "
-                "grid (smaller h) or pass a gentler profile or contrast."
-            )
+    _check_medium(corners, centres, h, contrast, ref, degree)
     return coeff
 
 

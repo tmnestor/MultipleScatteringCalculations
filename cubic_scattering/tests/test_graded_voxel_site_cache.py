@@ -59,6 +59,13 @@ def test_another_profile_or_grid_is_not_served_the_old_projection() -> None:
 
 
 def test_the_physical_range_check_still_fires() -> None:
-    strong = MaterialContrast(Dlambda=2.0e10, Dmu=2.0e10, Drho=100.0)
-    with pytest.raises(ValueError, match="allowed range is below 52%"):
-        site.cell_contrast_coefficients_all(Counting(), CENTRES, H, strong, REF, 300.0, 1)
+    negative_shear = MaterialContrast(Dlambda=2.0e9, Dmu=-3.0e10, Drho=100.0)
+    with pytest.raises(ValueError, match="shear modulus.*must not be negative"):
+        site.cell_contrast_coefficients_all(Counting(), CENTRES, H, negative_shear, REF, 300.0, 1)
+
+
+def test_a_strong_positive_contrast_is_not_refused() -> None:
+    """Ten times the background's moduli, formerly refused at 52%: a medium, so it is projected."""
+    strong = MaterialContrast(Dlambda=2.0e11, Dmu=2.0e11, Drho=100.0)
+    got = site.cell_contrast_coefficients_all(Counting(), CENTRES, H, strong, REF, 300.0, 1)
+    assert got.shape == (len(CENTRES), 4, 9, 9)

@@ -132,8 +132,63 @@ def test_unphysical_projected_contrast_fails_fast():
     def steep(pos):
         return 1.0 + 40.0 * pos[0]
 
-    with pytest.raises(ValueError, match="52%") as err:
+    with pytest.raises(ValueError, match="density") as err:
         cell_contrast_coefficients(steep, np.zeros(3), H, CON, REF, OMEGA, degree=1)
     msg = str(err.value)
-    for part in ("cell centre", "allowed", "Fix"):
+    for part in ("cell centre", "half-width", "must be positive", "Fix"):
+        assert part in msg
+
+
+def _uniform(pos):
+    return 1.0
+
+
+@pytest.mark.parametrize("factor", [0.6, 2.0, 40.0])
+def test_a_strong_stiff_and_dense_contrast_is_accepted(factor):
+    """No upper limit: a medium several times stiffer and denser than the background is a medium."""
+    con = MaterialContrast(factor * REF.lam, factor * REF.mu, factor * REF.rho)
+    got = cell_contrast_coefficients(_uniform, np.zeros(3), H, con, REF, OMEGA, degree=1)
+    base = contrast_operator(con.Dlambda, con.Dmu, con.Drho, OMEGA)
+    assert np.abs(got[0] - base).max() <= 1e-13 * np.abs(base).max()
+    assert np.abs(got[1:]).max() <= 1e-13 * np.abs(base).max()
+
+
+def test_a_contrast_of_minus_sixty_percent_is_accepted():
+    """Softer and lighter by 60%: beyond the old limit of 52%, and still a medium."""
+    con = MaterialContrast(-0.6 * REF.lam, -0.6 * REF.mu, -0.6 * REF.rho)
+    got = cell_contrast_coefficients(_uniform, np.zeros(3), H, con, REF, OMEGA, degree=0)
+    base = contrast_operator(con.Dlambda, con.Dmu, con.Drho, OMEGA)
+    assert np.abs(got[0] - base).max() <= 1e-13 * np.abs(base).max()
+
+
+def test_a_fluid_is_accepted():
+    """A shear modulus of zero is a fluid: the edge of the allowed range, and inside it."""
+    fluid = MaterialContrast(0.0, -REF.mu, 0.0)
+    got = cell_contrast_coefficients(_uniform, np.zeros(3), H, fluid, REF, OMEGA, degree=0)
+    base = contrast_operator(0.0, -REF.mu, 0.0, OMEGA)
+    assert np.abs(got[0] - base).max() <= 1e-13 * np.abs(base).max()
+
+
+def test_a_negative_lambda_is_refused_though_the_medium_is_stable():
+    """Stability allows lambda down to -2 mu / 3; rocks do not go there, so the package refuses it."""
+    auxetic = MaterialContrast(-1.2 * REF.lam, 0.0, 0.0)
+    assert REF.lam + auxetic.Dlambda < 0 < REF.lam + auxetic.Dlambda + 2.0 * REF.mu / 3.0  # stable
+    with pytest.raises(ValueError, match="lambda.*must not be negative.*Poisson"):
+        cell_contrast_coefficients(_uniform, np.zeros(3), H, auxetic, REF, OMEGA, degree=0)
+
+
+@pytest.mark.parametrize(
+    ("con", "name"),
+    [
+        (MaterialContrast(0.0, 0.0, -1.1 * REF.rho), "density"),
+        (MaterialContrast(0.0, -1.1 * REF.mu, 0.0), "shear modulus"),
+        (MaterialContrast(-1.2 * REF.lam, 0.0, 0.0), "lambda"),
+        (MaterialContrast(-REF.lam, -REF.mu, 0.0), "bulk modulus"),  # lambda and mu both zero
+    ],
+)
+def test_a_medium_that_cannot_exist_is_refused_by_name(con, name):
+    with pytest.raises(ValueError, match=name) as err:
+        cell_contrast_coefficients(_uniform, np.zeros(3), H, con, REF, OMEGA, degree=0)
+    msg = str(err.value)
+    for part in ("cell centre", "half-width", "background", "Fix"):
         assert part in msg

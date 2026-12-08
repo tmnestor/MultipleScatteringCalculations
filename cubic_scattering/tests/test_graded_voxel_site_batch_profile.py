@@ -48,6 +48,14 @@ def test_the_wrapper_answers_a_single_point() -> None:
 
 
 def test_the_physical_range_check_fires_through_the_batch() -> None:
+    hollow = site.BatchProfile(lambda pts: np.full(len(pts), -40.0))  # density 2500 - 40 x 100 kg/m^3
+    with pytest.raises(ValueError, match=r"density.*cell centre"):
+        site.cell_contrast_coefficients_all(hollow, CENTRES[:1] + 100.0, H, CON, REF, 300.0, 1)
+
+
+def test_a_strong_positive_contrast_passes_through_the_batch() -> None:
+    """Forty times the test contrast (lambda 457%, mu 178%, density 160% of the background) is a medium."""
     strong = site.BatchProfile(lambda pts: np.full(len(pts), 40.0))
-    with pytest.raises(ValueError, match=r"cell centre.*below 52% of the background"):
-        site.cell_contrast_coefficients_all(strong, CENTRES[:1] + 100.0, H, CON, REF, 300.0, 1)
+    got = site.cell_contrast_coefficients_all(strong, CENTRES[:1] + 100.0, H, CON, REF, 300.0, 1)
+    want = 40.0 * site.contrast_operator(CON.Dlambda, CON.Dmu, CON.Drho, 300.0)
+    assert np.abs(got[0, 0] - want).max() <= 1e-13 * np.abs(want).max()
