@@ -80,7 +80,7 @@ degree, so the choice between degree and cell size rests on the medium alone. Wh
 smooth the unknowns belong in the degree: at $300\,000$ unknowns degree one has an error $8$ to $130$
 times smaller than constant cells, and degree two an error smaller again by $2.3$ to $4.5$. Where a
 surface cuts the cells the error is of first order at every degree, degree two is within $6\%$ of
-degree one, and the unknowns belong in small cells of low degree. Predicted from the two terms and one
+degree one, and the degree and the cell size are interchangeable. Predicted from the two terms and one
 solve of $64$ cells, the degree with the smallest error is the solved one in $44$ of $45$ comparisons.
 Small cells at a surface and nowhere else are an octree, and the second part of the paper builds one.
 Both terms of the error are computed for a tree with nothing solved, the second from one product with
@@ -124,7 +124,14 @@ unknowns. In electromagnetics, large volume elements carry fields of high polyno
 \citep{Chobanyan2013}, with the material represented to an order of its own \citep{Chobanyan2015}, and
 voxels with a degree-one field are solved with fast Fourier transforms \citep{Georgakis2020}. Where
 error is estimated for such methods it is estimated \emph{a posteriori}, from a computed solution that
-is then refined and solved again \citep{Beilina2022}. For elastic waves the volume integral equation is
+is then refined and solved again \citep{Beilina2022}. The scalar
+equation is the exception. For it \citet{Bannister2026} analyse \emph{a priori} a Galerkin method with
+discontinuous piecewise polynomials of degree $p$, refined in the mesh width or in the degree: the
+solution converges at order $\min(p+1,s)$ in the mesh width when it lies in the Sobolev space $H^s$,
+and a linear functional of it, such as the far field, at up to twice that order, $2p+2$, with $s$
+limited by the regularity of the refractive index and of the boundary of the body. Their bounds give
+orders and not constants, they are expressed through the regularity of the solution, and the refractive
+index is integrated exactly on every element. For elastic waves the volume integral equation is
 solved on uniform grids at low order \citep{Shekhar2023}. The balance of degree against cell size has
 its classical answer in the finite element method, whose $h$-$p$ version raises the degree where the
 solution is smooth and refines the mesh towards its singularities, with exponential convergence for
@@ -370,9 +377,12 @@ is already the practical choice for moderate accuracy and degree two the choice 
 the accuracy asked is high.
 \item \emph{Where the medium jumps, the degree buys nothing beyond the first-order error.} The error is
 of first order in the cell at every degree, and at equal unknowns degrees one and two are within $6\%$.
-Since an unknown of low degree is the cheaper one, the unknowns at a surface belong in small cells of
-low degree. That is the case for a tree (\S\ref{sec:where} onwards): it puts small cells at the surface
-and nowhere else.
+At a cut cell, raising the degree from $0$ to $1$ and dividing the cell once cost the same unknowns and
+reduce the projection error by nearly the same factor ($0.45$ and a half), so at a surface the degree
+and the cell size are interchangeable: what the surface needs is unknowns, in either form, and a higher
+degree is worth having there only for the first-order error it removes. Small cells at the surface and
+nowhere else are a tree (\S\ref{sec:where} onwards), and \S\ref{sec:saves} finds that a tree left free
+to choose the degree of each leaf does not choose a low one at the surface.
 \item \emph{Which of the two a given body needs is known before it is solved.} The constant of the law
 does not depend on the degree, so the ranking of the candidate grids is the ranking of
 $\delta T_1+C\,\cE$, in which only $C$ needs a solve, and a solve of $64$ cells.
@@ -381,7 +391,9 @@ The first two are what the theory of the $h$-$p$ version of the finite element m
 expect: there, raising the degree where the solution is smooth and refining the mesh geometrically
 towards a singularity gives exponential convergence for problems with piecewise analytic data
 \citep{Guo1986,Babuska1994}. What is particular to the present scheme is where the smoothness is
-measured. In a finite element method it is the smoothness of the solution, which is not known in
+measured. For the scalar volume integral equation the two refinements have been analysed \emph{a priori}
+\citep{Bannister2026}, with rates set by the regularity of the solution, as in the finite element
+method. In a finite element method it is the smoothness of the solution, which is not known in
 advance; here the second term of the error is the projection error of the \emph{medium}, which is. The
 trees of this paper carry leaves of one degree each, with one exception. A tree whose leaves are of low
 degree at a surface and of high degree elsewhere is what these results point to; \S\ref{sec:saves}
@@ -734,6 +746,22 @@ across the solved error falls by $3.80$, $4.01$ and $3.99$ at the three frequenc
 the second term's and no other's, it is predicted in size by a quantity computed from the medium and the
 grid, and volume fractions do not prevent it: they make the first-order term second order and leave the
 projection error of a discontinuous medium on constant cells where it was.
+
+\paragraph{Comparison with the scalar equation.} For the scalar equation the orders at a jump are
+proved. \citet{Bannister2026} take a contrast that is constant in the body and zero outside it,
+for bodies that are attractors of iterated function systems, whose boundary has Hausdorff dimension $d$
+with $n-1\le d<n$ in $n$ dimensions (a square or a cube has $d=n-1$). With piecewise polynomials of
+degree $p$ on a mesh that does not follow the boundary, and the integrals over the cut elements taken
+exactly, they bound the error of the far field by the mesh width to the power
+$\min\bigl(p+1,\tfrac{n-d}{2}+2\bigr)+\tfrac{n-d}{2}$, less an arbitrarily small amount: for $d=n-1$
+just under $3/2$, $5/2$ and $3$ for $p=0$, $p=1$ and $p\ge2$. On a mesh that follows the boundary the
+power is $2\min\bigl(p+1,\tfrac{n-d}{2}+2\bigr)$. The first order measured here at every degree is
+lower than those bounds, and it is not covered by them, for two reasons. In the scalar equation the
+contrast multiplies the field, which is continuous with its gradient across the surface; in the elastic
+equation it multiplies the strain, which jumps there. And a cut cell of the present scheme holds a
+projection of the medium onto its polynomials, not the medium. What the two results share is their
+conclusion: on cells that a surface cuts, raising the degree does not restore the order of the smooth
+case, and a mesh that follows the surface does.
 
 \paragraph{The contrast.} The law has a third factor, the nonlinear fraction $\nu$ of the response
 (\S I.\ref{E-sec:rest}), and on the sharp sphere it can be tested by solving at a reduced contrast. The whole
@@ -1267,8 +1295,8 @@ of the projection error, with the first-order error beside it, and neither needs
 medium is smooth the projection error falls with order $2$, $4$ and nearly $6$ for the three degrees and
 the unknowns belong in the degree; at $300\,000$ unknowns the three degrees are separated by factors of
 $8$ to $130$ and then $2.3$ to $4.5$. Where a surface cuts the cells it falls with order one at every
-degree, degree two is within $6\%$ of degree one at equal unknowns, and the unknowns belong in small
-cells of low degree. The degree with the smallest solved error was named in advance in $44$ of $45$
+degree, degree two is within $6\%$ of degree one at equal unknowns, and the degree and the cell size
+are interchangeable. The degree with the smallest solved error was named in advance in $44$ of $45$
 comparisons. In time, on the smooth bodies, degrees one and two are level, degree two needing a third to
 three fifths of the unknowns.
 
