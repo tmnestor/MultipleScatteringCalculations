@@ -55,6 +55,11 @@ DEFAULT_TYPE = {"cpu": (["r7g", "r8g", "m7g"], "2xlarge"), "gpu": (["g6e", "g6",
 CPU_FAMILIES = ["c8g", "c7g", "m8g", "m7g", "r8g", "r7g"]
 GPU_FAMILIES = ["g6e", "g6", "g5"]
 TERMINAL = {"SUCCEEDED", "FAILED", "Success", "Failed", "Cancelled", "TimedOut", "Cancelling"}
+#: the state of a run on a runner that AWS no longer has a record of (SSM keeps a command's history for about
+#: 30 days) and whose outcome was neither stored in its run.json nor fetched: finished long ago, outcome unknown
+EXPIRED = "Expired"
+#: seconds after a run is sent within which "no such invocation" means that SSM has not registered it yet
+PENDING_GRACE = 300.0
 
 G: argparse.Namespace  # the global options, set in main
 
@@ -556,9 +561,35 @@ def cmd_run(a: argparse.Namespace) -> None:
         print(f"  follow:  python3 aws/msc_aws.py logs {run_id} --follow")
 
 
+def _settled(rec: dict, st: str, detail: str) -> tuple[str, str]:
+    """Store a finished run's outcome in its run.json, so that it outlives AWS's own record of the run."""
+    if rec.get("final") != st or rec.get("final_detail") != detail:  # an absent detail counts as not stored
+        rec["final"], rec["final_detail"] = st, detail
+        _save(rec)
+    return st, detail
+
+
+def _fetched_outcome(rec: dict) -> tuple[str, str] | None:
+    """A run's outcome from the status.json that fetch brought back (aws/job.py writes it), if there is one."""
+    try:
+        code = json.loads((RUNS / rec["id"] / "s3" / "status.json").read_text())["exit_code"]
+    except (OSError, ValueError, KeyError):
+        return None
+    return ("Success" if code == 0 else "Failed"), f"exit {code}"
+
+
 def state(rec: dict) -> tuple[str, str]:
-    """(state, detail) of a run."""
+    """(state, detail) of a run.
+
+    On a runner the state is SSM's, and SSM answers "no such invocation" in two quite different cases: in the
+    first seconds after the command is sent, and for good once its history has expired (about 30 days). Only the
+    first is "Pending". So a finished run's outcome is stored in its run.json when it is first seen, and an old
+    run that SSM has forgotten takes its outcome from there, else from its fetched results, else is EXPIRED.
+    """
     if rec["on"] == "ec2":
+        known = rec.get("final")
+        if known and "final_detail" in rec:  # a finished run is not asked about again
+            return known, rec["final_detail"]
         inv = aws(
             "ssm",
             "get-command-invocation",
@@ -569,10 +600,21 @@ def state(rec: dict) -> tuple[str, str]:
             check=False,
             parse=False,
         )
-        if inv.returncode != 0:
+        if inv.returncode == 0:
+            j = json.loads(inv.stdout)
+            detail = f"exit {j['ResponseCode']}" if j["ResponseCode"] >= 0 else ""
+            return _settled(rec, j["Status"], detail) if j["Status"] in TERMINAL else (j["Status"], detail)
+        error = re.search(r"An error occurred \((\w+)\)", inv.stderr or "")
+        forgotten = error is not None and error.group(1) == "InvocationDoesNotExist"
+        if known:  # stored by an earlier version, without the exit status: AWS was asked for it once more
+            return _settled(rec, known, "") if forgotten else (known, "")
+        if not forgotten:
+            return "unknown", f"(aws: {error.group(1) if error else 'error'})"  # credentials, network, ...
+        if time.time() - rec["submitted"] < PENDING_GRACE:
             return "Pending", ""
-        j = json.loads(inv.stdout)
-        return j["Status"], f"exit {j['ResponseCode']}" if j["ResponseCode"] >= 0 else ""
+        # Not stored as final: the same answer comes back when the lookup is made in the wrong account or region.
+        fetched = _fetched_outcome(rec)
+        return _settled(rec, *fetched) if fetched else (EXPIRED, "(record expired at AWS)")
     job = aws("batch", "describe-jobs", "--jobs", rec["job_id"])["jobs"]
     if not job:
         return "unknown", "(expired from Batch)"
@@ -596,7 +638,11 @@ def _follow(rec: dict, index: int | None = None) -> None:
     """Print the log as it grows (aws/job.py uploads it every 20 s) until the run ends."""
     shown = 0
     while True:
-        st = state(rec)[0]
+        st, detail = state(rec)
+        if st == EXPIRED:  # nothing more can arrive: without this the loop would wait for ever
+            kept = f"aws-runs/{rec['id']}/s3/log.txt"
+            print(f"{rec['id']}: {detail}; its log is kept only if it was fetched ({kept})")
+            return
         text = _s3_text(_log_url(rec, index)) or ""
         if len(text) > shown:
             sys.stdout.write(text[shown:])
@@ -632,11 +678,9 @@ def _runs_in_progress(instance_id: str, recent: int = 20) -> list[str]:
     for r in recs:
         if r.get("on") != "ec2" or r.get("instance") != instance_id or r.get("final"):
             continue
-        st = state(r)[0]
-        if st in TERMINAL:
-            r["final"] = st  # finished runs are not asked about again
-            _save(r)
-        else:
+        st = state(r)[0]  # state stores a finished run's outcome, so that it is not asked about again
+        # an expired run finished long ago: it does not hold the runner
+        if st not in TERMINAL and st != EXPIRED:
             going.append(r["id"])
     return going
 
