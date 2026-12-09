@@ -120,7 +120,6 @@ Technical reports of the stratified-background programme.
 | `cubic_tmatrix/` | 10 Mar 2026 | The Rayleigh-regime T-matrix of a cube with the full Green's tensor. For the uniform-strain closure exact at every frequency, see the Error paper, Appendix F |
 | `coupled_foldylax/` | 26 Jul 2026 | The coupled Foldy–Lax T-matrix extended to resonance in density and both moduli |
 | `mode_converted_reflections/` | 12 Jun 2026 | Mode-converted specular reflections and evanescent incidence in the periodic slab solver. Its sphere comparison predates the corrections above |
-| `multipolar_mie/` | 9 Mar 2026 | Multipolar effective sources and elastic Mie theory |
 | `nearfield_verification/` | 9 Mar 2026 | The elastodynamic near-field Green's tensor, derived and verified |
 | `psvsh_optical_theorem/` | 25 Sep 2026 | The P-SV-SH optical theorem: forward amplitude, flux weights, extinction |
 | `psvsh_reciprocity/` | 25 Sep 2026 | P-SV-SH reciprocity: mode conversion, flux normalisation, the T-matrix metric |

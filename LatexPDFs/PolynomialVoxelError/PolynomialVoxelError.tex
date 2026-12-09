@@ -340,7 +340,8 @@ coupling fails, and \S\ref{sec:tiling} why the source-averaged coupling succeeds
 basis and its projection error. Part~II carries the law to three dimensions: the Galerkin cells
 (\S\ref{sec:cells3d}), the graded sphere (\S\ref{sec:sphere}), what the Galerkin cell gains over point
 matching (\S\ref{sec:gain}), the error in two terms
-(\S\ref{sec:twoterm}) and the matching of the bases (\S\ref{sec:which}). \S\ref{sec:discussion}
+(\S\ref{sec:twoterm}), the matching of the bases (\S\ref{sec:which}) and a packing of small spheres
+in place of the voxels (\S\ref{sec:spheres}). \S\ref{sec:discussion}
 discusses what the results imply, \S\ref{sec:status} states what is established, and
 \S\ref{sec:summary} concludes. Every result is derived symbolically in Mathematica and checked against an
 independent Python/Fortran implementation or an exact solution.
@@ -3381,6 +3382,385 @@ worse than a constant one, as on the smooth body, and for the scalar problem \ci
 find that high order is lost at jumps of the medium unless the grid follows them.
 
 
+\section{Small spheres in place of cubes}\label{sec:spheres}
+
+A cube fills space, but a polynomial in a cube cannot follow a surface that cuts it (\S\ref{sec:jump}).
+A sphere is the opposite case: its response to an incident wave is known exactly at any contrast
+\citep{YingTruell1956,PaoMow1973}, with the conditions on its own surface satisfied, but spheres do not
+fill space. This section puts a small sphere in the place of each voxel and asks two things: how many
+multipoles a small elastic sphere must carry, and how the packing compares with the voxels, on the sharp
+sphere of \S\ref{sec:jump}.
+
+\paragraph{The scheme.} The cube $[-a,a]^3$ is divided into $n^3$ cells of side $d=2a/n$, as for the
+voxels, and each cell that the body reaches holds one sphere of radius $b=d/2$ at its centre: touching
+spheres on a simple cubic lattice, which fill $\pi/6=0.524$ of space. The contrast of a sphere is the
+body's, in $\lambda$, the shear modulus and the density alike, times the fraction of its cell's volume
+that lies inside the body and divided by $\pi/6$, so that at first order and at long wavelengths the
+packing has the body's volume exactly, as the constant voxels have through their volume fractions. Each
+sphere carries outgoing vector multipoles to an order $n_{\max}$: the longitudinal family, $(n_{\max}+1)^2$
+of them, and the two transverse families, $(n_{\max}+1)^2-1$ each, which is $10$, $25$ and $46$ unknowns
+for $n_{\max}=1$, $2$ and $3$. The response of a sphere is its exact $T$-matrix cut off at that order, and
+the spheres are coupled by re-expanding the outgoing multipoles of one about the centre of another, which
+is exact at the order kept; the system is solved densely (\path{cubic_scattering/sphere_cluster.py}). The
+large sphere itself, treated as a cluster of one sphere at order $10$, agrees with the exact reference of
+the voxel tests to $5\times10^{-15}$ of the peak; a coupled pair of unlike spheres conserves energy and is
+reciprocal, in each of the four pairs of wave types, to $10^{-6}$ or better.
+
+\paragraph{The order a small sphere needs.} Take a body of volume $V$, small against the wavelengths, and
+an incident P wave of unit displacement along $\hat{\mathbf k}$. At first order in the contrast
+\citep{Wu1985} the
+scattered displacement at a great distance $r$, in the direction $\hat{\mathbf r}$ at the angle $\theta$
+to $\hat{\mathbf k}$ and with $\hat{\boldsymbol\theta}$ the unit vector of increasing $\theta$, is
+$\bigl[A_P\,\hat{\mathbf r}\,\mathrm{e}^{\mathrm{i}k_Pr}
++A_S\,\hat{\boldsymbol\theta}\,\mathrm{e}^{\mathrm{i}k_Sr}\bigr]/r$ with
+\begin{equation}\label{eq:smallbody}
+\begin{aligned}
+  A_P&=\frac{k_P^2V}{4\pi}\Bigl[\frac{\Delta\rho}{\rho}\cos\theta-\frac{\Delta\lambda}{M_P}
+        -\frac{2\,\Delta\mu}{M_P}\cos^2\theta\Bigr],\\
+  A_S&=-\frac{k_S^2V}{4\pi}\Bigl[\frac{\Delta\rho}{\rho}\sin\theta
+        -\frac{\beta}{\alpha}\,\frac{\Delta\mu}{\mu}\,\sin2\theta\Bigr].
+\end{aligned}
+\end{equation}
+The three properties are three sources, and all three are of the same order, $k^2V$. The density is a
+force, and radiates as a dipole: $\cos\theta$ in the P wave and $\sin\theta$ in the S wave, which are the
+angular order $n=1$. $\lambda$ is an isotropic stress, and radiates a P wave equally in all directions,
+$n=0$. The shear modulus is a stress with a deviatoric part. Since
+$\cos^2\theta=\tfrac13+\tfrac23P_2(\cos\theta)$, its P wave is part monopole, which with that of $\lambda$
+makes the contrast of the bulk modulus, $\Delta\lambda+\tfrac23\Delta\mu$, and part quadrupole, $n=2$;
+and its S wave, $\sin2\theta$, is a quadrupole alone. So the quadrupole of a small elastic body is of
+leading order wherever the shear modulus differs from the background's. It is not a correction that
+making the body smaller removes, and a scheme of small spheres cut off at $n_{\max}=1$ discards it at
+every radius.
+
+Equation~\eqref{eq:smallbody} was set against the $T$-matrix of a sphere with $k_Sb=0.01$ at a thousandth
+of the standard contrast, by fitting its far field in $200$ directions to the angular functions of the
+brackets: the five fitted coefficients are those of Eq.~\eqref{eq:smallbody} to within $6\times10^{-5}$,
+and the fits leave residuals of $9\times10^{-7}$ and $3\times10^{-6}$ of the peak
+(\path{scripts/measure_packing_multipole_order.py}). Table~\ref{tab:sphereorders} then takes the exact
+response of a sphere at the full contrast apart by order, for three media: the standard contrast of
+\S\ref{sec:convergence}, the same with the shear modulus left at the background's, and the contrast of
+the shear modulus alone.
+\begin{table}[htbp]
+\centering
+\caption{The far field of one small sphere, by angular order: an incident P wave at the frequency of
+$k_Sa=2$, and the exact $T$-matrix of the sphere to order $4$. \emph{Share} is the largest length of the
+far-field vector, P or S, over $200$ directions, of the multipoles of order $n$ alone, divided by that of
+the whole field, for a sphere with $k_Sb=0.125$; the shares do not add to one, because the orders peak in
+different directions. \emph{Exponent} is the power of the radius with which the amplitude of that order
+falls between $k_Sb=0.25$ and $0.125$ at the fixed frequency; a source of the leading order, $k^2V$, has
+the exponent $3$. \emph{Standard} is the contrast of \S\ref{sec:convergence} in $\lambda$, the shear
+modulus and the density.}\label{tab:sphereorders}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{share, order $n$} & \multicolumn{4}{c}{exponent, order $n$} \\
+medium & $0$ & $1$ & $2$ & $3$ & $0$ & $1$ & $2$ & $3$ \\
+\midrule
+standard                       & $0.26$ & $0.70$ & $0.45$ & $4.7\times10^{-4}$ & $2.99$ & $2.99$ & $2.98$ & $4.99$ \\
+shear modulus unchanged        & $0.28$ & $1.00$ & $9.4\times10^{-4}$ & $3.5\times10^{-7}$ & $2.99$ & $2.99$ & $4.99$ & $6.99$ \\
+shear modulus alone            & $0.15$ & $7.3\times10^{-4}$ & $1.00$ & $1.0\times10^{-3}$ & $3.00$ & $4.99$ & $2.99$ & $4.99$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the first row. At the standard contrast the quadrupole of a sphere with $k_Sb=0.125$ is $0.45$ of
+the largest far-field amplitude, against $0.70$ for the dipole and $0.26$ for the
+monopole, and it falls with the radius as the third power, as they do: halving the sphere does not make
+it smaller beside them. With the shear modulus unchanged (second row) the quadrupole is a thousandth and
+falls as the fifth power, and the sphere is a monopole and a dipole. With the shear modulus alone (third
+row) it is the whole field but for a monopole of $0.15$, and the dipole is the term that falls as the
+fifth power. In every row the octupole, $n=3$, is a thousandth or less and falls as the fifth power or
+faster.
+
+Table~\ref{tab:packingorder} shows what this does to the packing. The sharp sphere is solved with the
+three media, with the spheres cut off at $n_{\max}=1$ and at $n_{\max}=2$.
+\begin{table}[htbp]
+\centering
+\caption{The packing of small spheres on the sharp sphere at $k_Sa=2$, cut off at the dipole and at the
+quadrupole. \emph{Across} is the number of spheres across the diameter. Each entry is the error of the
+far field, measured as for the voxels: the largest difference from the exact field over the nine points
+of observation and the three components, divided by the peak of the exact field. The exact field is that
+of the large sphere with the medium of the row. The media are those of
+Table~\ref{tab:sphereorders}.}\label{tab:packingorder}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{$n_{\max}=1$, across} & \multicolumn{3}{c}{$n_{\max}=2$, across} \\
+medium & $4$ & $6$ & $8$ & $4$ & $6$ & $8$ \\
+\midrule
+standard                & $0.707$  & $0.727$  & $0.734$  & $0.114$  & $0.0567$ & $0.0348$ \\
+shear modulus unchanged & $0.0807$ & $0.0373$ & $0.0212$ & $0.0805$ & $0.0372$ & $0.0211$ \\
+shear modulus alone     & $0.984$  & $0.988$  & $0.989$  & $0.0603$ & $0.0311$ & $0.0203$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With the shear modulus unchanged the two columns agree to three parts in a thousand: the dipole is
+enough, at $10$ unknowns a sphere. With a contrast of the shear modulus the packing cut off at the dipole
+does not converge. At the standard contrast its error is $71\%$ on $4$ across and $73\%$ on $8$, and with
+the shear modulus alone it is $98\%$ and $99\%$: nearly the whole field is missing, at every size of
+sphere. Cut off at the quadrupole, the same packings converge, the error falling by $3.3$ and by $3.0$
+from $4$ to $8$ across where second order gives $4$. A small elastic sphere in a medium whose shear modulus
+varies therefore needs $n_{\max}=2$ and $25$ unknowns, not $10$.
+
+A constant voxel carries the three sources and nothing else. Its nine unknowns are the displacement,
+which with the contrast of the density is the force, and the six components of the strain, which with
+the contrasts of the moduli are the stress, isotropic and deviatoric: $3+1+5$.
+
+\paragraph{Against the voxels.} Table~\ref{tab:spherevoxel} sets the packing beside the voxels of
+\S\ref{sec:jump} on the same body, at the standard contrast, grid for grid
+(\path{scripts/measure_sphere_packing_vs_voxels.py}, which reads the voxel errors from the grids stored
+by \path{scripts/measure_two_term_fft.py}).
+\begin{table}[htbp]
+\centering
+\caption{Small spheres against voxels on the sharp sphere, $k_Sa=2$, standard contrast. \emph{Across} is
+the number of cells, or of spheres, across the diameter; on a grid of $8$ across there are $408$ of
+either. For each scheme the first number is its unknowns and the second its error, measured as in
+Table~\ref{tab:packingorder}. The spheres carry multipoles to order $n_{\max}$ and the voxels
+polynomials of degree $p$ in the field and in the medium. At $6$ across the voxel grid counts $24$ cells
+that the body touches at a corner only, which hold no sphere. The voxel errors are those of the stored
+grids behind Table~\ref{tab:strongcontrast} at the multiple $1$.}\label{tab:spherevoxel}
+\small
+\begin{tabular}{@{}crlrlrlrlrl@{}}
+\toprule
+ & \multicolumn{4}{c}{spheres} & \multicolumn{6}{c}{voxels} \\
+across & \multicolumn{2}{c}{$n_{\max}=2$} & \multicolumn{2}{c}{$n_{\max}=3$}
+ & \multicolumn{2}{c}{$p=0$} & \multicolumn{2}{c}{$p=1$} & \multicolumn{2}{c}{$p=2$} \\
+\midrule
+$4$ & $1600$ & $0.114$ & $2944$ & $0.112$
+ & $576$ & $0.120$ & $2304$ & $0.00805$ & $5760$ & $0.00231$ \\
+$6$ & $4600$ & $0.0567$ & $8464$ & $0.0558$
+ & $1872$ & $0.0569$ & $7488$ & $0.00237$ & $18\,720$ & $0.00178$ \\
+$8$ & $10\,200$ & $0.0348$ & $18\,768$ & $0.0343$
+ & $3672$ & $0.0329$ & $14\,688$ & $0.00190$ & $36\,720$ & $0.00127$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things can be read from it. First, the packing cut off at the quadrupole has the error of the
+constant voxels on the same grid, to within $6\%$ of it on each of the three grids, with $25$ unknowns
+where the voxel has $9$. Second, the octupole buys nothing: at $n_{\max}=3$ the error is lower by less
+than $2\%$ for $1.84$ times the unknowns. Raising the order refines the response of each sphere, which
+Table~\ref{tab:sphereorders} shows to be complete at the quadrupole to a thousandth, and leaves what the
+packing gets wrong where it was. Third, the packing therefore has nothing that does what the degree of a
+voxel does. On the same grid the voxels of degree one have an error $14$ to $24$ times smaller than the
+spheres at the quadrupole, with $1.4$ to $1.6$ times their unknowns.
+
+The error of the packing is of first order in the contrast in kind, like the first term of the voxels'
+law. With the coupling between the spheres switched off, each scattering the incident wave alone, the
+errors at $n_{\max}=2$ are $1.08\times10^{-1}$, $5.23\times10^{-2}$ and $3.42\times10^{-2}$, within $8\%$ of
+those of the coupled packing.
+
+\paragraph{Strong contrasts, and the rule for the contrast of a sphere.} A strong contrast across a sharp
+surface is where the voxels of degree one and two fail (\S\ref{sec:jump}) and where a sphere, exact at
+its own surface, might be expected to gain. The contrast was multiplied by $2$ to $32$ as in
+Table~\ref{tab:strongcontrast} and the packing solved at the quadrupole. Under the rule above, which
+matches the volume, it stops converging (Table~\ref{tab:spherecontrast}, first three columns): at $8$
+times the contrast the error is $0.0855$ on $6$ across and $0.0871$ on $8$, and at $32$ times
+$0.163$ and $0.159$. The octupole does not restore it: with $n_{\max}=3$ the errors on $8$ across are
+$0.0858$ and $0.156$. There are two causes, and each can be removed.
+
+The first is the rule. A stiff sphere lowers the strain inside itself. A small sphere whose bulk
+modulus exceeds the background's by $x$ responds to a uniform strain as its volume times
+$x/(1+x/A_K)$, with $A_K=K+\tfrac43\mu$, and one whose shear modulus exceeds it by $x$ as its volume
+times $x/(1+x/A_\mu)$, with $A_\mu=5\mu(3K+4\mu)/\bigl(6(K+2\mu)\bigr)$; $K$ and $\mu$ are the bulk and shear
+moduli of the background \citep{Eshelby1957}. Set against the $T$-matrix of a sphere with $k_Sb=0.01$ at
+each multiple to $24$, the coefficients of Eq.~\eqref{eq:smallbody} with the contrasts so reduced are right to
+$3\times10^{-5}$, where the unreduced contrasts overstate the monopole by $5\%$ at the standard contrast
+and by a factor of $2.3$ at $24$ times. Let $f$ be the fraction of space that the spheres fill, $\pi/6$
+here. The volume rule gives a sphere $1/f=1.91$ times the contrast of its cell, and beyond first order
+such a sphere responds less than the cell it stands for. A second rule gives the sphere the response of
+a sphere of the whole cell's volume that holds the cell's mean contrast $D$, the contrast of the body
+times the fraction of the cell inside it:
+\begin{equation}\label{eq:responserule}
+  f\,\frac{x}{1+x/A}=\frac{D}{1+D/A},
+  \qquad\text{so}\qquad
+  x=\frac{D}{f-(1-f)\,D/A},
+\end{equation}
+for the bulk modulus with $A_K$ and for the shear modulus with $A_\mu$; the density, whose response is
+not reduced, is divided by $f$ as before. At first order in the contrast this is the volume rule.
+It has no solution once $D$ reaches $A\,f/(1-f)$, which is $1.10\,A$ for $f=\pi/6$: a rigid sphere of
+$0.52$ of the cell's volume responds less than the cell would. For this body the bulk modulus reaches
+that limit at $26$ times the standard contrast.
+\begin{table}[htbp]
+\centering
+\caption{The simple cubic packing and the constant voxels as the contrast grows: the sharp sphere at
+$k_Sa=2$. \emph{Multiple} is the number by which the standard contrast is multiplied, as in
+Table~\ref{tab:strongcontrast}. Each entry is the error of the far field, measured as in
+Table~\ref{tab:packingorder}, on a grid of the number of spheres or cells across the diameter given at
+the head of its column; $8$ across is $10\,200$ unknowns for the spheres and $3672$ for the voxels. The
+spheres carry multipoles to $n_{\max}=2$. \emph{Volume rule}: the contrast of a sphere is the mean
+contrast of its cell divided by $\pi/6$. \emph{Response rule}: it is that of
+Eq.~\eqref{eq:responserule}. \emph{Lattice rule}: the response rule with the two shear channels of the
+quadrupole set apart by Eq.~\eqref{eq:latticerule}. Neither of the last two has a solution at $32$
+times. The voxels are constant cells ($p=0$), from the grids stored for
+Table~\ref{tab:strongcontrast}.}\label{tab:spherecontrast}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rcccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{volume rule} & \multicolumn{3}{c}{response rule}
+ & \multicolumn{3}{c}{lattice rule} & voxels \\
+multiple & $4$ & $6$ & $8$ & $4$ & $6$ & $8$ & $4$ & $6$ & $8$ & $8$ \\
+\midrule
+$1$  & $0.114$ & $0.0567$ & $0.0348$ & $0.109$ & $0.0510$ & $0.0287$ & $0.111$ & $0.0526$ & $0.0305$ & $0.0329$ \\
+$2$  & $0.119$ & $0.0617$ & $0.0406$ & $0.109$ & $0.0509$ & $0.0283$ & $0.113$ & $0.0543$ & $0.0318$ & $0.0344$ \\
+$4$  & $0.127$ & $0.0702$ & $0.0581$ & $0.110$ & $0.0505$ & $0.0293$ & $0.116$ & $0.0572$ & $0.0342$ & $0.0372$ \\
+$8$  & $0.137$ & $0.0855$ & $0.0871$ & $0.109$ & $0.0551$ & $0.0447$ & $0.120$ & $0.0618$ & $0.0382$ & $0.0423$ \\
+$16$ & $0.152$ & $0.111$  & $0.117$  & $0.118$ & $0.0855$ & $0.0838$ & $0.125$ & $0.0693$ & $0.0476$ & $0.0511$ \\
+$32$ & $0.190$ & $0.163$  & $0.159$  & \multicolumn{3}{c}{no solution} & \multicolumn{3}{c}{no solution} & $0.0682$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the columns of the response rule. Up to four times the contrast it removes the loss altogether: on
+$8$ across the error is $0.0287$, $0.0283$ and $0.0293$ at $1$, $2$ and $4$ times. From $8$ times the
+packing stalls again. At $16$ times the error is $0.0855$ on $6$ across and $0.0838$ on $8$, and at $24$
+times, close to the limit of the rule, it is $0.116$ on both (not in the table). It is not the order: at
+$16$ times $n_{\max}=3$ gives $0.0864$ on $8$ across. Nor is it the multiple scattering between the
+spheres left undone: with the coupling switched off the error at $16$ times is $0.41$.
+
+\paragraph{A cubic lattice of spheres is a cubic medium.} The second cause is the lattice. Each sphere
+is strained by the stress sources that the others carry. For dipoles on a cubic lattice the sum of the
+fields of the neighbours at a site vanishes, which is why a rule made for one sphere can serve a lattice
+of them. For the stress sources of elasticity it does not. The strain of a stress source falls as the
+cube of the distance with an angular dependence of orders $2$ and $4$; summed over the sites inside a
+large sphere, the part of order $2$ cancels by the symmetry of the cube and the part of order $4$
+remains. With $\boldsymbol\tau$ the stress source of one cell per unit of its volume, the strain that
+remains at a site is
+\begin{equation}\label{eq:latticestrain}
+  \varepsilon_{ij}=\kappa\,T_{ijkl}\,\tau_{kl},\qquad
+  T_{ijkl}=\delta_{ijkl}-\tfrac15\bigl(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}\bigr),
+  \qquad
+  \kappa=\frac{\bigl(15\,s_3-42\,(b/c)^2\,s_5\bigr)\,v}{16\pi\mu(1-\nu)},
+\end{equation}
+where $\delta_{ijkl}$ is one when the four indices are equal and zero otherwise, $\nu$ is Poisson's ratio
+of the background, $c$ the side of the cubic cell of the lattice, $v\,c^3$ the volume of space to one
+sphere, and $s_3$ and $s_5$ are $\tfrac56\sum(x^4+y^4+z^4-\tfrac35R^4)/R^n$ over the sites
+$\mathbf R=(x,y,z)\neq0$ in units of $c$, with $n=7$ and $n=9$; the term in $s_5$ is the size of the
+spheres, source and receiver each taken as uniformly strained. $T$ gives nothing on a compression,
+$\tfrac35$ on a shear along the axes of the lattice ($\varepsilon_{xx}-\varepsilon_{yy}$, a channel of
+dimension two) and $-\tfrac25$ on a shear across them ($\varepsilon_{xy}$, of dimension three). A shear strain
+$\boldsymbol\varepsilon$ in cells whose shear modulus exceeds the background's by $D$ is a stress source
+$2D\boldsymbol\varepsilon$ per unit volume, so the lattice adds $\Delta_c=2\kappa\,t_c$ to $1/A_\mu$ in the
+channel $c$, with $t_c=\tfrac35$ or $-\tfrac25$. For the
+simple cubic lattice $s_3=1.556$ and $s_5=1.776$ (the first sum converges conditionally and is taken
+over a ball, as the argument requires), and for the background of the tests $\Delta_c$ is
+$+29\%$ of $1/A_\mu$ in the first channel and $-19\%$ in the second
+(\texttt{lattice\_shift} in \path{scripts/measure_sphere_packing_vs_voxels.py}).
+
+A lattice of isotropic spheres is therefore a cubic medium, with two shear moduli where the body has
+one. Under the response rule its shear contrast in the channel $c$ is $D/(1-D\,\Delta_c)$: at $16$ times the standard contrast it is $11\%$ too stiff in one
+shear and $6\%$ too soft in the other, whatever the size of the spheres, and the misfit grows with the
+contrast. That is a stall. A sphere of an isotropic material has one shear response and cannot match
+two, but the scatterer need not be such a sphere. The \emph{lattice rule} gives the quadrupole of the
+scatterer two responses, that of a sphere with the shear excess $x_c$ on the components of each channel
+$c$, with
+\begin{equation}\label{eq:latticerule}
+  f\,\frac{x_c}{1+x_c/A_\mu}=\frac{D}{1+D/A_c},\qquad \frac1{A_c}=\frac1{A_\mu}+\Delta_c ,
+\end{equation}
+and leaves the monopole and the dipole as the response rule has them.
+
+Four things show that this is the cause. First, the stall is in shear alone. At $16$ times the contrast
+under the response rule, the body with its shear modulus left at the background's converges, with errors
+of $0.0778$, $0.0371$ and $0.0218$ on $4$, $6$ and $8$ across, and the body with the contrast of the
+shear modulus alone does not: $0.0965$, $0.102$ and $0.0997$. Second, the lattice rule restores the
+convergence (Table~\ref{tab:spherecontrast}): at $16$ times the errors are $0.125$, $0.0693$ and
+$0.0476$ where the response rule gave $0.118$, $0.0855$ and $0.0838$, and at $24$ times $0.134$,
+$0.0841$ and $0.0608$ against $0.132$, $0.116$ and $0.116$. Third, the size of the correction is the
+derived one and not a fitted one: on $6$ across at $16$ times the error is $0.142$ with the sign of
+$\Delta_c$ reversed, $0.0855$ without it, $0.0689$ and $0.0693$ at half and at the whole of the derived
+value, and $0.0770$ and $0.0857$ at one and a half times and twice it. Fourth, it is still not the
+order: with the lattice rule $n_{\max}=3$ gives $0.0486$ on $8$ across at $16$ times. One reservation
+remains. With the shear modulus alone the lattice rule gives $0.0446$, $0.0394$ and $0.0337$, a third
+of the stalled error but falling slowly; Eq.~\eqref{eq:latticestrain} takes each sphere as uniformly
+strained, and the scan allows a correction of between half and the whole of the derived size.
+
+For cubes there is nothing to correct. A single cube has a split of the same kind, two shear channels
+about the sphere's one with the compression unchanged (Appendix~\ref{app:pointcell}); but cubes fill
+space, and the coupling between them, averaged over the source cell, is the continuum's integral over
+that cell exactly (\S\ref{sec:tiling}), so that a uniform region cut into cubes is still that region.
+Spheres leave the remainder of Eq.~\eqref{eq:latticestrain} because they do not fill the cells they
+stand for.
+
+\paragraph{Close packing.} The simple cubic packing is the loosest of the regular ones, and it is also
+the most anisotropic. On a face-centred cubic lattice each sphere touches twelve others and the spheres
+fill $f=\pi/(3\sqrt2)=0.74$ of space. Three things change. The volume rule multiplies the contrast by
+$1.35$ where it was $1.91$. The limit of Eq.~\eqref{eq:responserule} moves from $1.10\,A$ to
+$2.85\,A$, which the bulk modulus of this body reaches at $67$ times the standard contrast. And the
+lattice sums are $s_3=-1.707$ and $s_5=-4.300$ in units of the side of the cubic cell, with
+$(b/c)^2=\tfrac18$ and $v=\tfrac14$, so that the lattice changes $1/A_\mu$ by $-4.7\%$ and $+3.1\%$: a
+sixth of the simple cubic lattice's anisotropy, and of the other sign. The cell of a sphere is now the
+region nearer to its centre than to any other, a rhombic dodecahedron, and the fraction of it inside the
+body is counted on a grid of some $290$ points across the diameter. Table~\ref{tab:closepacked} gives
+the errors.
+\begin{table}[htbp]
+\centering
+\caption{The close packing as the contrast grows: the sharp sphere at $k_Sa=2$, spheres on a
+face-centred cubic lattice with multipoles to $n_{\max}=2$. \emph{Across} is the number of cubic cells
+of the lattice across the diameter, each holding four spheres: $3$, $4$ and $5$ across are $116$, $225$
+and $417$ spheres and $2900$, $5625$ and $10\,425$ unknowns. The rules and the measure of the error are
+those of Table~\ref{tab:spherecontrast}. The last two columns are the constant voxels on $8$ and on
+$16$ cells across, with $3672$ and $24\,984$ unknowns.}\label{tab:closepacked}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rccccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{volume rule} & \multicolumn{3}{c}{response rule}
+ & \multicolumn{3}{c}{lattice rule} & \multicolumn{2}{c}{voxels} \\
+multiple & $3$ & $4$ & $5$ & $3$ & $4$ & $5$ & $3$ & $4$ & $5$ & $8$ & $16$ \\
+\midrule
+$1$  & $0.0913$ & $0.0555$ & $0.0341$ & $0.0893$ & $0.0535$ & $0.0321$ & $0.0891$ & $0.0532$ & $0.0318$ & $0.0329$ & $0.00882$ \\
+$4$  & $0.103$  & $0.0657$ & $0.0438$ & $0.0966$ & $0.0590$ & $0.0369$ & $0.0956$ & $0.0580$ & $0.0358$ & $0.0372$ & $0.0113$ \\
+$16$ & $0.128$  & $0.0921$ & $0.0752$ & $0.116$  & $0.0749$ & $0.0523$ & $0.113$  & $0.0725$ & $0.0502$ & $0.0511$ & $0.0208$ \\
+$32$ & $0.150$  & $0.119$  & $0.109$  & $0.133$  & $0.0924$ & $0.0711$ & $0.132$  & $0.0915$ & $0.0702$ & $0.0682$ & $0.0337$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things can be read from it. First, the close packing does not stall. Under the response rule alone
+the error falls from $4$ to $5$ across at every multiple, by $1.67$ at the standard contrast and by
+$1.30$ at $32$ times, where on the simple cubic packing the rule has no solution; and the lattice rule,
+whose correction is now small, lowers the error by $4\%$ at the most. The loose packing was the disadvantage, on
+both counts: the room that the rule has and the isotropy of the lattice. Second, at the standard
+contrast the packing makes no difference. At equal unknowns the two packings have the same error under
+the volume rule, $0.0341$ with $10\,425$ unknowns close-packed and $0.0348$ with $10\,200$ simple cubic;
+on $6$ across the close packing reaches $0.0273$ with $16\,875$. The dipole alone still fails ($0.73$ on
+$6$ across) and the octupole still buys nothing ($0.0334$ for $0.0341$ on $5$ across). Third, with the
+stall removed the packing is where it was at the standard contrast, beside the constant voxels at $2.8$
+times their unknowns, and it stays there at every contrast. The close-packed spheres with $10\,425$
+unknowns under the response rule have errors of $0.0321$, $0.0369$, $0.0523$ and $0.0711$ at $1$, $4$,
+$16$ and $32$ times; the constant voxels with $3672$ unknowns have $0.0329$, $0.0372$, $0.0511$ and
+$0.0682$. With $24\,984$ unknowns the voxels have a quarter to a half of those errors.
+
+On a machine with more memory the close packing under the response rule was carried to $6$ and $8$
+across, with $16\,875$ and $35\,825$ unknowns. The errors there are $0.0253$ and $0.0143$ at the standard
+contrast and $0.0458$ and $0.0307$ at $16$ times. From $4$ to $8$ across the error of the packing falls
+as the power $1.9$ of the spacing at the standard contrast and as the power $1.3$ at $16$ times; from
+$8$ to $16$ across the error of the constant voxels falls as the powers $1.9$ and $1.3$. The rate is the
+same for both and the contrast lowers it alike, as it would if the surface, held by volume fractions,
+set it. In unknowns the spheres stay behind: with $35\,825$ they have $0.0143$ at the standard
+contrast, where the constant voxels have $0.0152$ with $11\,520$, and $0.0307$ at $16$ times, where the
+voxels have $0.0208$ with $24\,984$.
+
+The exactness of a small sphere is exactness on a surface that is not in the problem. The surface of the
+body is still held by volume fractions, as the constant voxels hold it, and it sets the error of both.
+What the spheres add is the space between them, which has to be made up: by a quadrupole, by a rule for
+the contrast that holds beyond first order, and by a packing close enough to be nearly isotropic or a
+scatterer made cubic to compensate. With all three a packing of spheres does what constant voxels do, at
+any contrast tried, for nearly three times the unknowns, and it has no counterpart of the degree.
+
+\paragraph{Cautions.} This is one body at one frequency; the spheres have $k_Sb$ from $0.7$ to $0.18$,
+and the dense solve, on a machine of $16$~GB, was held to $20\,000$ unknowns, which is $8$ across for the
+simple cubic packing, so that its convergence rests on three grids. The close packing was run at four
+contrasts to $5$ across under the three rules, and to $8$ across (a matrix of $20.5$~GB, on a machine of
+$64$~GB) under the response rule alone, at the standard contrast and at $16$ times it. Spheres of several sizes, which fill more of space
+than $0.74$, were not tried. The lattice rule rests on Eq.~\eqref{eq:latticestrain}, which is derived
+for uniformly strained spheres in the static limit and is tested only through the errors above. The
+strong contrasts are those of Table~\ref{tab:strongcontrast}: of impedance more than of speed, and all
+positive.
+
+
 \section{Discussion}\label{sec:discussion}
 
 Figure~\ref{fig:convergence} collects the convergence of every test, with the order fitted to each by
@@ -3611,6 +3991,26 @@ inadmissible from $11.8$ and $6.9$ times the contrast. Not established: the fact
 linear form at a large nonlinear fraction; why the three degrees differ there; a strong contrast of
 speed; a negative contrast; whether the scheme's error suffers where the fitted medium is inadmissible;
 and a cut cell that keeps it admissible.
+\item \emph{Measured against the exact solution, by a second solver.} Small spheres in place of the
+voxels (\S\ref{sec:spheres}), on the sharp sphere at $k_Sa=2$ and the standard contrast, to $8$ across.
+The quadrupole of a small elastic sphere is of the same order as its monopole and dipole wherever the
+shear modulus differs (Eq.~\eqref{eq:smallbody}, Table~\ref{tab:sphereorders}), so that a packing cut
+off at the dipole does not converge, with an error of $71\%$ to $73\%$, and one cut off at the quadrupole
+does (Table~\ref{tab:packingorder}). At the quadrupole the packing has the error of the constant voxels
+on the same grid to within $6\%$, at $25$ unknowns against $9$; the octupole lowers it by less than
+$2\%$; the voxels of degree one are $14$ to $24$ times more accurate on the same grid
+(Table~\ref{tab:spherevoxel}). As the contrast grows (Table~\ref{tab:spherecontrast}) the simple cubic
+packing stops converging, for two reasons, and each was removed. With the contrast of a sphere set by
+volume it stalls from $8$ times; with it set by Eq.~\eqref{eq:responserule}, which matches the response
+of the sphere to that of its cell, it holds its accuracy to $4$ times and stalls from $8$. What then
+remains is in shear alone and is the cubic anisotropy of the lattice (Eq.~\eqref{eq:latticestrain}):
+with the two shear channels of the quadrupole set apart by the derived amount
+(Eq.~\eqref{eq:latticerule}) the packing converges at every multiple to $24$, and a close packing, a
+sixth as anisotropic, converges at every multiple to $32$ under the response rule alone
+(Table~\ref{tab:closepacked}). At every contrast the packing then has the error of the constant voxels
+at some $2.8$ times their unknowns. Not established: another frequency; grids finer than $8$ across, for
+either packing; the close packing beyond $5$ across at any but two contrasts; why the lattice rule
+leaves a slowly falling error when the shear modulus alone differs; spheres of several sizes.
 \item \emph{Size.} The dense solver stops near $20\,000$ unknowns ($1256$ constant cells or $408$
 degree-one cells). The two-term table and the factor of the second term no longer rest on it: the
 matrix-free solver has carried them to $2.56$ million unknowns. The other three-dimensional results of
@@ -3698,7 +4098,16 @@ for such a tree was not built, and the law was what decided it. At a strong cont
 sharp surface is not free at all (\S\ref{sec:jump}): the Gibbs overshoot of a polynomial fitted across
 the surface gives a cut cell of degree one or two a negative $\lambda$ or density once the contrast is
 some seven to twelve times the standard one, at any cell size, and only constant cells can hold the
-surface.
+surface. Small spheres in the place of the voxels do not change the choice at the standard contrast
+(\S\ref{sec:spheres}). A small elastic sphere must carry its quadrupole, which is of leading order
+wherever the shear modulus differs, and with it a packing of touching spheres has the error of constant
+voxels on the same grid at $2.8$ times the unknowns; a higher multipole order does not lower that error,
+as a higher degree lowers a voxel's. At a strong contrast a simple cubic packing stops converging, first
+because a stiff sphere responds less than the cell it stands for, and then because a cubic lattice of
+spheres is a cubic medium in shear. A rule for the contrast that matches the response, with a close
+packing or a scatterer made cubic to compensate, restores the convergence, and the packing is then
+beside the constant voxels again at nearly three times their unknowns: a sphere is exact on its own
+surface, which is not the body's.
 
 \paragraph{The error is known in advance.} For every discretisation studied here the error is not
 something to be discovered by refining until the answer stops changing. Its order and its leading
@@ -3747,7 +4156,10 @@ and Figs.~\ref{fig:twotermlaw} and \ref{fig:factorfreq} are drawn from those fil
 \ref{tab:sharpdeg1} are \path{scripts/measure_two_term_fft.py}; Table~\ref{tab:strongcontrast} is
 \path{scripts/analyse_contrast_sweep.py}, from the grids stored by
 \path{scripts/measure_two_term_fft.py}, and the overshoot of the cut cells is
-\path{scripts/measure_cut_cell_overshoot.py}; Tables~\ref{tab:degreelaw} and
+\path{scripts/measure_cut_cell_overshoot.py}; Tables~\ref{tab:sphereorders} and
+\ref{tab:packingorder} are \path{scripts/measure_packing_multipole_order.py} and
+Tables~\ref{tab:spherevoxel}, \ref{tab:spherecontrast} and \ref{tab:closepacked} are
+\path{scripts/measure_sphere_packing_vs_voxels.py}; Tables~\ref{tab:degreelaw} and
 \ref{tab:degreebudget} are \path{scripts/analyse_degree_vs_size.py}, from the grids stored by
 \path{scripts/measure_two_term_fft.py}; the trees of \S\ref{sec:trees} are
 \path{scripts/measure_octree_product_indicator.py},
