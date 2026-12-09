@@ -192,6 +192,30 @@ def test_the_coupling_of_a_pair_is_the_validated_translation() -> None:
     assert np.abs(usual - want).max() <= 1e-7 * np.abs(want).max()
 
 
+@pytest.mark.parametrize("offset", [(2.0, 0.0, 0.0), (0.0, -2.0, 2.0), (4.0, 2.0, -6.0), (1.2, -0.9, 1.9)])
+def test_the_coupler_gives_the_blocks_of_pair_block(offset: tuple) -> None:
+    """One projection sphere for every offset, and only the targets kept: the same blocks."""
+    coupler = sc.PairCoupler(K_P, K_S, PAIR_NMAX, min_distance=2.0)
+    want = sc.pair_block(np.array(offset), K_P, K_S, PAIR_NMAX)
+    got = coupler.block(np.array(offset))
+    assert np.abs(got - want).max() <= 1e-8 * np.abs(want).max()
+
+
+def test_a_cluster_solved_through_the_coupler_is_the_same() -> None:
+    khat = _unit((0.3, -0.5, 0.8))
+    want = _solve_pair("P", khat)
+    coupler = sc.PairCoupler(K_P, K_S, PAIR_NMAX, min_distance=float(np.linalg.norm(PAIR_CENTRES[1])))
+    got = sc.solve_cluster(PAIR_CENTRES, _pair_blocks(), K_P, K_S, PAIR_NMAX, "P", khat, coupler=coupler)
+    assert np.abs(got.scattered - want.scattered).max() <= 1e-8 * np.abs(want.scattered).max()
+
+
+def test_the_coupler_refuses_an_offset_shorter_than_it_was_built_for() -> None:
+    coupler = sc.PairCoupler(K_P, K_S, 1, min_distance=2.0)
+    with pytest.raises(ValueError, match="shorter than the least distance") as err:
+        coupler.block(np.array([1.0, 0.0, 0.0]))
+    assert "min_distance=" in str(err.value)
+
+
 def test_a_zero_offset_is_refused() -> None:
     with pytest.raises(ValueError, match="offset between the two centres is zero") as err:
         sc.pair_block(np.zeros(3), K_P, K_S, 1)

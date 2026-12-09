@@ -31,10 +31,12 @@ of observation must not be +-z; an incident direction may be.
 from dataclasses import dataclass
 
 import numpy as np
+import scipy.linalg
 from numpy.typing import NDArray
 
 from . import layer_kkr as lk
 from .effective_contrasts import MaterialContrast, ReferenceMedium
+from .special import spherical_jn
 
 #: Orders beyond n_max carried when a pair's coupling is formed (see ``pair_block``).
 DEFAULT_N_EXTRA = 12
@@ -116,6 +118,111 @@ def pair_block(
     return g
 
 
+class PairCoupler:
+    """``pair_block`` for many offsets at one frequency: everything that does not depend on the offset,
+    computed once.
+
+    The mathematics is that of ``layer_kkr.vector_coupling`` (see its module's notes): L to L is the scalar
+    translation; an outgoing M is a fixed combination of scalar multipoles times Cartesian vectors, and N
+    its curl, so their fields near the origin follow from the scalar translation and are read off as
+    regular M and N by projection on a sphere of radius rho0. Two things differ. The projection sphere is
+    the same for every offset, so the Gaunt table, the quadrature and the regular functions on the sphere
+    are built once; and only the targets up to n_max are projected, where ``vector_coupling`` projects
+    every order it carries. ``tests/test_sphere_cluster.py`` holds the two to the same blocks.
+
+    Args:
+        k_p: P wavenumber.
+        k_s: S wavenumber.
+        nmax: Highest multipole order kept.
+        min_distance: The least distance between two centres that will be asked for (m).
+        n_extra: Orders beyond nmax carried in the scalar translation.
+    """
+
+    def __init__(
+        self, k_p: complex, k_s: complex, nmax: int, min_distance: float, n_extra: int = DEFAULT_N_EXTRA
+    ) -> None:
+        self.k_p, self.k_s, self.nmax, self.min_distance = k_p, k_s, nmax, float(min_distance)
+        self.rho0 = min(PROJECTION_FRACTION * self.min_distance, PROJECTION_KS_MAX / abs(k_s))
+        self.n_eval = nmax + n_extra
+        self._tab = lk.GauntTable(nmax, self.n_eval)
+        self._src = lk.scalar_index(0, nmax)
+        self._tgt = lk.scalar_index(0, self.n_eval)
+        self._idx = multipole_index(nmax)
+        pos = {k: i for i, k in enumerate(self._idx)}
+        nt = self.n_eval + 8
+        u, wu = np.polynomial.legendre.leggauss(nt)
+        nph = 2 * nt
+        th_g, ph_g = np.meshgrid(np.arccos(u), 2.0 * np.pi * np.arange(nph) / nph, indexing="ij")
+        wts = (wu[:, None] * np.full(nph, 2.0 * np.pi / nph)[None, :]).ravel()
+        th, ph = th_g.ravel(), ph_g.ravel()
+        pts = self.rho0 * np.stack([np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)], -1)
+        _, _, _, rh, tt, pp = lk._frame(pts)
+        x0 = np.asarray(k_s * self.rho0)
+        #: the regular scalar functions of every carried order on the sphere, and their gradients
+        self._psi = np.array([lk._z(nu, x0, "j") * lk._y(nu, mu, th, ph) for nu, mu in self._tgt])
+        self._gpsi = np.array([lk.l_field(nu, mu, k_s, pts, "j") for nu, mu in self._tgt])
+        #: rows that read a vector field on the sphere as regular M (alpha) and N (beta), targets to nmax
+        low = lk.scalar_index(1, nmax)
+        self._rows_m = np.array([pos["M", nu, mu] for nu, mu in low], dtype=int)
+        self._rows_n = np.array([pos["N", nu, mu] for nu, mu in low], dtype=int)
+        self._proj_m = np.empty((len(low), len(th), 3), dtype=complex)
+        self._proj_n = np.empty((len(low), len(th), 3), dtype=complex)
+        for t, (nu, mu) in enumerate(low):
+            jn = spherical_jn(nu, k_s * self.rho0)
+            nn1 = nu * (nu + 1)
+            x = np.cross(lk._grad_s_y(nu, mu, th, ph, tt, pp), rh)
+            self._proj_m[t] = (wts[:, None] * np.conj(x)) / (jn * nn1)
+            self._proj_n[t] = (wts * np.conj(lk._y(nu, mu, th, ph)))[:, None] * rh / (nn1 * jn / self.rho0)
+        #: an outgoing M_nm as scalar multipoles (n, m'), each times a fixed Cartesian vector
+        spos = {nm: i for i, nm in enumerate(self._src)}
+        self._parts: list[tuple[int, int, list[tuple[int, NDArray]]]] = []
+        for n, m in low:
+            terms = []
+            for mp, amp, vec in (
+                (m + 1, np.sqrt(max((n - m) * (n + m + 1), 0)), np.array([0.5, 0.5 / 1j, 0.0])),
+                (m - 1, np.sqrt(max((n + m) * (n - m + 1), 0)), np.array([0.5, -0.5 / 1j, 0.0])),
+                (m, float(m), np.array([0.0, 0.0, 1.0])),
+            ):
+                if abs(mp) <= n and amp != 0.0:
+                    terms.append((spos[n, mp], -1j * amp * vec))
+            self._parts.append((pos["M", n, m], pos["N", n, m], terms))
+        self._rows_l = np.array([pos["L", n, m] for n, m in self._src], dtype=int)
+
+    def block(self, offset: NDArray) -> NDArray:
+        """G(R) on ``multipole_index(nmax)``, as ``pair_block``.
+
+        Raises:
+            ValueError: when the offset is shorter than the least distance the coupler was built for,
+                for which its projection sphere may be too large.
+        """
+        offset = np.asarray(offset, dtype=float)
+        dist = float(np.linalg.norm(offset))
+        if dist < self.min_distance * (1.0 - 1e-9):
+            raise ValueError(
+                f"PairCoupler.block: the offset has length {dist:.6g} m, shorter than the least distance "
+                f"{self.min_distance:.6g} m the coupler was built for. Build it with "
+                "PairCoupler(k_p, k_s, nmax, min_distance=<the least distance between two centres>)."
+            )
+        q = self.nmax + self.n_eval
+        d_p = lk.single_site_constants(self.k_p, offset, 2 * self.nmax)
+        d_s = lk.single_site_constants(self.k_s, offset, q)
+        nd = len(self._idx)
+        g = np.zeros((nd, nd), dtype=complex)
+        # L to L: the scalar translation, targets to nmax
+        g[np.ix_(self._rows_l, self._rows_l)] = lk._translation(d_p, self._src, self._src, self._tab)
+        # M and N: the scalar fields of the sources on the sphere, combined and projected
+        c_s = lk._translation(d_s, self._src, self._tgt, self._tab)  # (carried targets, sources)
+        sval = c_s.T @ self._psi  # (sources, points)
+        sgrad = np.einsum("ts,tpc->spc", c_s, self._gpsi)  # (sources, points, 3)
+        for col_m, col_n, terms in self._parts:
+            vm = sum(sval[s][:, None] * w[None, :] for s, w in terms)
+            vn = sum(np.cross(sgrad[s], w[None, :]) for s, w in terms)  # curl(w f) = grad f x w
+            for col, v in ((col_m, vm), (col_n, vn)):
+                g[self._rows_m, col] = np.einsum("tpc,pc->t", self._proj_m, v)
+                g[self._rows_n, col] = np.einsum("tpc,pc->t", self._proj_n, v)
+        return g
+
+
 def incident_vector(
     mode: str, khat: NDArray, k_p: complex, k_s: complex, nmax: int, pol: NDArray | None = None
 ) -> NDArray:
@@ -160,6 +267,7 @@ def solve_cluster(
     n_extra: int = DEFAULT_N_EXTRA,
     coupled: bool = True,
     pair_cache: dict[tuple[float, float, float], NDArray] | None = None,
+    coupler: PairCoupler | None = None,
 ) -> ClusterSolution:
     """Solve the spheres' coupled system for one incident plane wave, by a dense solve.
 
@@ -177,6 +285,8 @@ def solve_cluster(
         pair_cache: A dictionary in which the pairs' couplings are kept, by offset. Pass the same one to
             further solves at the SAME frequency, order and n_extra (other incident waves, other
             T-matrices) and each offset is computed once; never share it across frequencies.
+        coupler: A ``PairCoupler`` built for these wavenumbers and this order, for clusters of many
+            spheres; without one each offset goes through ``pair_block``.
 
     Returns:
         The cluster's solution.
@@ -198,7 +308,7 @@ def solve_cluster(
     wavenumber = k_p if mode == "P" else k_s
     a0 = incident_vector(mode, khat, k_p, k_s, nmax, pol)
     a = np.exp(1j * wavenumber * (centres @ khat))[:, None] * a0[None, :]
-    system = np.eye(n_sph * nd, dtype=complex)
+    system = np.eye(n_sph * nd, dtype=complex, order="F")
     if coupled:
         blocks = pair_cache if pair_cache is not None else {}
         for i in range(n_sph):
@@ -208,9 +318,17 @@ def solve_cluster(
                 offset = centres[j] - centres[i]
                 key = (round(float(offset[0]), 9), round(float(offset[1]), 9), round(float(offset[2]), 9))
                 if key not in blocks:
-                    blocks[key] = pair_block(offset, k_p, k_s, nmax, n_extra)
+                    blocks[key] = (
+                        coupler.block(offset)
+                        if coupler is not None
+                        else pair_block(offset, k_p, k_s, nmax, n_extra)
+                    )
                 system[i * nd : (i + 1) * nd, j * nd : (j + 1) * nd] = -blocks[key] @ t_blocks[j]
-    excitation = np.linalg.solve(system, a.ravel()).reshape(n_sph, nd)
+    # in place: the matrix is in Fortran order so that LAPACK factorises it where it lies, and the
+    # peak memory is one matrix (16 bytes times the square of the unknowns), not two
+    excitation = scipy.linalg.solve(
+        system, a.ravel(), overwrite_a=True, overwrite_b=True, check_finite=False
+    ).reshape(n_sph, nd)
     scattered = np.einsum("nij,nj->ni", t_blocks, excitation)
     return ClusterSolution(centres, scattered, excitation, nmax, k_p, k_s)
 
