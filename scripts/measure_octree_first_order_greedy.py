@@ -111,8 +111,14 @@ Results are written to ``scripts/measure_octree_first_order_greedy_ka<ka>_core<c
 
 Run small first:
     conda run -n seismic python -u scripts/measure_octree_first_order_greedy.py 4 0.75 --leaves=300
-    ... <k_S a> <core_frac> [--leaves=900,1700] [--hmin=0.625] [--dry]
+    ... <k_S a> <core_frac> [--leaves=900,1700] [--hmin=0.625] [--dry] [--scale=1.0]
 --dry grows the trees and prints their no-solve first-order errors without solving.
+
+--scale multiplies the contrast of the body (``_scale<s>`` appended to the name). The exact solution is
+taken at the multiplied contrast; the exact first and second Born terms, which are derivatives in the
+contrast at zero, are multiplied by the scale and by its square. The first-order error of a tree,
+divided by the first-order field, does not depend on the scale, so the rules that grow by it grow the
+tree they would grow at the standard contrast; what the scale changes is what the solved tree is worth.
 
 --matrixfree solves every tree, of whatever size, with the matrix-free product for cells of several
 sizes (``graded_voxel.octree_fft``): one FFT on the lattice of the smallest cells, with a spread before
@@ -150,6 +156,7 @@ from gate_sphere_cell_average_vs_mie import CONTRAST, REF, obs_points  # noqa: E
 from measure_graded_voxel_resolution import exact_field, radial  # noqa: E402
 from pilot_graded_sphere_vs_exact import RADIUS, THETA  # noqa: E402
 
+from cubic_scattering.effective_contrasts import MaterialContrast  # noqa: E402
 from cubic_scattering.graded_voxel.octree import (  # noqa: E402
     born_octree,
     born_series_octree,
@@ -197,6 +204,8 @@ def main() -> int:
         )
     per_leaf = 9 * (1 if p == 0 else 4)  # unknowns of a leaf
     factor = float(opts.get("factor", 1.0))
+    scale = float(opts.get("scale", "1.0"))
+    contrast = MaterialContrast(CONTRAST.Dlambda * scale, CONTRAST.Dmu * scale, CONTRAST.Drho * scale)
     if rule not in ("residual", "own", "hybrid", "twoterm"):
         raise SystemExit(
             f"measure_octree_first_order_greedy: --rule={rule} is not a rule. Allowed: residual (the step "
@@ -322,8 +331,8 @@ def main() -> int:
             - exact_field(ref_shape, core, omega, -EPS, points)
         ) / (2 * EPS)
 
-    born_exact = exact_born_at(all_pts)  # (directions, 3)
-    exact = exact_field(ref_shape, core, omega, 1.0, test_pts)
+    born_exact = scale * exact_born_at(all_pts)  # (directions, 3)
+    exact = exact_field(ref_shape, core, omega, scale, test_pts)
 
     def even_part(d: float) -> np.ndarray:
         return (
@@ -331,7 +340,8 @@ def main() -> int:
             + exact_field(ref_shape, core, omega, -d, all_pts)
         ) / (2 * d * d)
 
-    second_exact = (4.0 * even_part(D_STEP) - even_part(2 * D_STEP)) / 3.0  # the exact second Born term
+    # the exact second Born term
+    second_exact = scale**2 * (4.0 * even_part(D_STEP) - even_part(2 * D_STEP)) / 3.0
     peak = float(np.abs(exact).max())
 
     cache: dict = {}
@@ -345,7 +355,7 @@ def main() -> int:
             else:
                 set_scope(c[None, :], np.array([h]))
                 res = born_octree(
-                    omega, REF, CONTRAST, c[None, :], np.array([h]), prof, K_HAT, K_HAT, "P", p=p, r=p
+                    omega, REF, contrast, c[None, :], np.array([h]), prof, K_HAT, K_HAT, "P", p=p, r=p
                 )
                 cache[key] = sum(octree_far_field(res, all_dirs, rf))
         return cache[key]
@@ -374,6 +384,7 @@ def main() -> int:
             if rule == "residual"
             else f"_{rule}" + (f"{factor:g}" if rule in ("hybrid", "twoterm") and factor != 1.0 else "")
         )
+        + ("" if scale == 1.0 else f"_scale{scale:g}")
         + ("_uniformsecond" if "secondorder" in opts else "")
         + ("_matrixfree" if "--matrixfree" in sys.argv else "")
     )
@@ -383,6 +394,7 @@ def main() -> int:
         "core_frac": core_frac,
         "h_min": h_min,
         "shape": shape,
+        "contrast_scale": scale,
         "p": p,
         "unknowns_per_leaf": per_leaf,
         "rule": rule,
@@ -393,7 +405,7 @@ def main() -> int:
     }
     print(
         f"an octree of cells of degree {p} grown by its first-order error (rule: {rule}): k_S a = {ka}, "
-        f"core = {core_frac} a, shape {shape}, "
+        f"core = {core_frac} a, shape {shape}, contrast x {scale:g}, "
         f"{N_GROWTH} growth directions, judged on the nine test directions",
         flush=True,
     )
@@ -421,7 +433,7 @@ def main() -> int:
         cs_u, hs_u = np.array([c for c, _ in kept]), np.array([h for _, h in kept])
         set_scope(cs_u, hs_u)
         series_u = born_series_octree(
-            omega, REF, CONTRAST, cs_u, hs_u, prof, K_HAT, K_HAT, "P", 2, p=p, r=p, block_cache=block_cache
+            omega, REF, contrast, cs_u, hs_u, prof, K_HAT, K_HAT, "P", 2, p=p, r=p, block_cache=block_cache
         )
         d_t2_u = (sum(octree_far_field(series_u[1], all_dirs, rf)) - second_exact)[n_grow:]
         row_s = {
@@ -436,7 +448,7 @@ def main() -> int:
         if not dry and len(kept) * per_leaf <= DENSE_LIMIT:
             set_scope(cs_u, hs_u)
             res_u = solve_graded_octree(
-                omega, REF, CONTRAST, cs_u, hs_u, prof, K_HAT, K_HAT, "P", p=p, r=p, block_cache=block_cache
+                omega, REF, contrast, cs_u, hs_u, prof, K_HAT, K_HAT, "P", p=p, r=p, block_cache=block_cache
             )
             err_u = sum(octree_far_field(res_u, test_pts / rf, rf)) - exact
             row_s["error"] = float(np.abs(err_u).max() / peak)
@@ -496,7 +508,7 @@ def main() -> int:
         if not dry and (matrix_free or len(leaves) * per_leaf <= DENSE_LIMIT):
             t0 = time.perf_counter()
             set_scope(centres, hs)
-            tree_args = (omega, REF, CONTRAST, centres, hs, prof, K_HAT, K_HAT, "P")
+            tree_args = (omega, REF, contrast, centres, hs, prof, K_HAT, K_HAT, "P")
             if matrix_free:
                 operator = octree_operator_fft(*tree_args, p=p, r=p)
                 series = born_series_octree_fft(*tree_args, 2, p=p, r=p, operator=operator)
