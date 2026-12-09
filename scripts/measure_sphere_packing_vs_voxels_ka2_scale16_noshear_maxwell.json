@@ -1,0 +1,82 @@
+{
+ "ka_s": 2.0,
+ "contrast_scale": 16.0,
+ "rule": "maxwell",
+ "medium": "noshear",
+ "cubic_scale": 1.0,
+ "lattice": null,
+ "packing": "sc",
+ "fill": 0.5235987755982988,
+ "frame_check": null,
+ "eshelby_check": null,
+ "peak": 9.569021041430784e-10,
+ "rows": [
+  {
+   "n": 4,
+   "nmax": 2,
+   "spheres": 64,
+   "unknowns": 1600,
+   "error": 0.07774773069531127,
+   "uncoupled_error": 0.5066837123038375,
+   "ks_b": 0.5,
+   "volume_ratio": 1.0000017080594368,
+   "volume_recovered_by_count": null,
+   "full_cell_shear_excess": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "full_cell_lambda_excess": [
+    114415924223.0889,
+    114415924223.0889,
+    114415924223.0889
+   ],
+   "seconds": 9.958757082931697
+  },
+  {
+   "n": 6,
+   "nmax": 2,
+   "spheres": 184,
+   "unknowns": 4600,
+   "error": 0.03708146220136188,
+   "uncoupled_error": 0.5320162889375006,
+   "ks_b": 0.33333333333333337,
+   "volume_ratio": 1.000009059994045,
+   "volume_recovered_by_count": null,
+   "full_cell_shear_excess": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "full_cell_lambda_excess": [
+    114415924223.0889,
+    114415924223.0889,
+    114415924223.0889
+   ],
+   "seconds": 34.091174375033006
+  },
+  {
+   "n": 8,
+   "nmax": 2,
+   "spheres": 408,
+   "unknowns": 10200,
+   "error": 0.021831780730345494,
+   "uncoupled_error": 0.5383756727067179,
+   "ks_b": 0.25,
+   "volume_ratio": 1.0000008352342655,
+   "volume_recovered_by_count": null,
+   "full_cell_shear_excess": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "full_cell_lambda_excess": [
+    114415924223.0889,
+    114415924223.0889,
+    114415924223.0889
+   ],
+   "seconds": 88.9800210420508
+  }
+ ],
+ "voxels": {}
+}
