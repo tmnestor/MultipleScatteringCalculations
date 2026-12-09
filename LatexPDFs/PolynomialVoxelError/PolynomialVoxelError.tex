@@ -3278,8 +3278,8 @@ directions, which the growth never sees. The product with the matrix of a tree i
 since a leaf is a union of cells of the smallest size (Appendix~\ref{app:solver}), and it carries the
 trees from the $2200$ constant leaves of the dense solver to $16\,000$. The experiments are on the three
 bodies of \S\ref{sec:jump}. They are reported here in summary: the full record, with its nine tables of trees,
-each read row by row, is \path{LatexPDFs/AdaptiveOctree/AdaptiveOctree.pdf} in the repository. Six
-things were found.
+each read row by row, is \path{LatexPDFs/AdaptiveOctree/AdaptiveOctree.pdf} in the repository. Seven
+things were found, the last of them at a strong contrast and not in that record.
 \begin{enumerate}
 \item \emph{The law holds on cells of several sizes.} The two terms added as complex amplitudes,
 $\lvert\delta T_1+\delta T_2\rvert$ with nothing solved, are within $1.3\%$ of the solved error on the
@@ -3340,10 +3340,30 @@ this evidence it was left so.
 product on the uniform lattice of its smallest cells costs, at the highest degree in the tree. What a
 tree extends is the number of cells that a given memory for the unknowns can hold, not the speed of a
 product.
+\item \emph{At a strong contrast a tree saves more, and the rule that weighs the medium grows the better
+tree.} The trees of constant leaves on the sharp sphere at $k_Sa=2$ were grown again at $16$ times the
+standard contrast (Table~\ref{tab:strongcontrast}), where the nonlinear fraction of the response is
+$0.40$ and the uniform grids converge only as the first power of the cell: their errors are $0.0140$,
+$0.0106$, $0.0072$ and $0.0054$ on $24$, $32$, $48$ and $64$ cells across. A rule that grows by the
+first-order error is blind to the multiple and grows the tree it grew at the standard contrast. Solved,
+that tree of $16\,000$ leaves has an error of $0.0069$, which a uniform grid reaches with $69\,600$
+cells: a share of $0.23$, where it was $0.31$ at the standard contrast. The rule that adds the
+projection error of the medium to what it minimises puts more of the smallest leaves at the surface
+($10\,920$ of $16\,005$, against $9448$ of $16\,000$), and its trees of $8002$ and $16\,005$ leaves have
+errors of $0.0081$ and $0.0055$ and shares of $0.18$ and $0.11$. The larger has the error of the
+uniform grid of $64$ across, whose cells are its smallest leaves, with a ninth of that grid's cells:
+at this contrast nearly all of the error is at the surface. On the trees of $1301$ to $4003$ leaves the
+two rules differ by $4\%$ at most and the share is $0.33$ to $0.53$. What does not carry over is the
+prediction. The two terms with nothing solved give $0.041$ on the tree of $1301$ leaves, where the
+solved error is $0.020$; with two fifths of the response nonlinear, a series in the contrast cut off at
+its second term is not the error, and the second term serves the rule as a weight and no longer as a
+forecast. This is one frequency and one multiple
+(\path{scripts/measure_octree_first_order_greedy.py} with \texttt{--scale=16}, set against the uniform
+grids of \path{scripts/measure_two_term_fft.py} with the same option).
 \end{enumerate}
 
 \paragraph{What it means.} An octree of polynomial voxels is worth a factor of up to four in cells
-where a surface cuts the cells, little on a smooth body, and nothing in time; a higher degree is worth
+where a surface cuts the cells, and of up to nine at sixteen times the contrast, little on a smooth body, and nothing in time; a higher degree is worth
 far more than a tree where the medium is smooth, and no more than smaller cells where it jumps; and a
 mixture of degrees adds to these only on small trees. None of this recommends the tree. What it shows
 is the law at work: the first-order saving, the equal trade of degree and cell size at a surface, and
@@ -3741,7 +3761,8 @@ $8$ to $16$ across the error of the constant voxels falls as the powers $1.9$ an
 same for both and the contrast lowers it alike, as it would if the surface, held by volume fractions,
 set it. In unknowns the spheres stay behind: with $35\,825$ they have $0.0143$ at the standard
 contrast, where the constant voxels have $0.0152$ with $11\,520$, and $0.0307$ at $16$ times, where the
-voxels have $0.0208$ with $24\,984$.
+voxels have $0.0208$ with $24\,984$. A tree of constant cells with as many unknowns as the spheres
+($4003$ leaves, $36\,027$ unknowns; \S\ref{sec:trees}) has $0.0124$ at $16$ times.
 
 The exactness of a small sphere is exactness on a surface that is not in the problem. The surface of the
 body is still held by volume fractions, as the constant voxels hold it, and it sets the error of both.
