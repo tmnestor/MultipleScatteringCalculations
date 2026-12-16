@@ -1,6 +1,6 @@
 % Standalone source of the figure fig:ls9 of the Legendre-cell paper: the structure of the nine-component
 % Lippmann--Schwinger equation, psi = psi0 + int Gcal(x - y) Delta psi(y) dy, drawn as block shapes.
-% Build: pdflatex fig_ls9.tex; the paper includes the PDF. Grey scale only.
+% Build: lualatex fig_ls9.tex; the paper includes the PDF. Grey scale only.
 % One unit is one component. The state psi = (u, eps) has 3 + 6 components; the kernel's four blocks carry
 % zero, one, one and two derivatives of the Green's tensor (shaded by their singularity); the contrast is
 % block diagonal and turns the state into the sources: a force from the displacement, a moment from the strain.
@@ -41,7 +41,7 @@
     \node[font=\scriptsize, anchor=east] at (-0.2,1.5) {$\mathbf u$};
     \node[font=\scriptsize, anchor=east] at (-0.2,6) {$\boldsymbol\varepsilon$};
     \node[anchor=north, align=center] at (4.5,9.6)
-      {$\boldsymbol{\mathcal G}(\mathbf x-\mathbf y)$, \ $9\times9$\\[1pt]
+      {$\symbfcal{G}(\mathbf x-\mathbf y)$, \ $9\times9$\\[1pt]
        \footnotesize the background's Green's\\[-1pt]\footnotesize tensor and its derivatives};
   \end{scope}
   % ------------------------------------------------------------------ the contrast, 9 x 9 block diagonal

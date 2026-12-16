@@ -1,0 +1,18 @@
+% Fonts shared by the papers and their standalone figures. Build with lualatex.
+% Load after amsmath and mathtools; never with amssymb or bm, which unicode-math replaces.
+%
+% mathbf=sym: without it \mathbf takes its letters from the bold text font, upright, and bold-style=ISO has
+% no effect on it.
+\usepackage[math-style=ISO, bold-style=ISO, mathbf=sym]{unicode-math}
+% The STIX Two Text of macOS is a variable font, in which lualatex finds no bold face by itself and sets bold
+% text as regular. The bold faces are therefore named here, as the weight 700 of the same two files.
+\setmainfont{STIX Two Text}[
+  BoldFont           = {STIX Two Text},
+  BoldFeatures       = {RawFeature={axis={wght=700}}},
+  BoldItalicFont     = {STIX Two Text Italic},
+  BoldItalicFeatures = {RawFeature={axis={wght=700}}},
+]
+\setmathfont{STIX Two Math}
+% STIX Two Math has no bold version, so the \boldsymbol of amsmath would print a regular letter. Its bold
+% letters are characters of the one font, and \symbf selects them.
+\renewcommand{\boldsymbol}[1]{\symbf{#1}}

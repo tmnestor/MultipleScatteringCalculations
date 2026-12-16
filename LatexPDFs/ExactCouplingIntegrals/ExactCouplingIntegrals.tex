@@ -1,40 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 
-% --- Mathematics (must precede unicode-math) ---
-\usepackage{amsmath}
-\usepackage{mathtools}
-
-% --- Fonts (lualatex) ---
-\usepackage{fontspec}
-\usepackage{unicode-math}
-\setmathfont{KpMath-Regular.otf}
-\setmathfont{KpMath-Bold.otf}[version=bold]
-
-\usepackage{microtype}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[margin=25mm, top=30mm, bottom=30mm]{geometry}
-
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
+\input{../shared/preamble}
 \fancyhead[L]{\small\itshape The Coupling Integrals of Polynomial Cubes}
 \fancyhead[R]{\small\itshape Nestor (2026)}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\setcounter{secnumdepth}{3}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{graphicx}
-\usepackage{placeins}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
-\usepackage{setspace}
-\setstretch{1.15}
-\setlength{\parskip}{0.4em}
-\usepackage[colorlinks=true, linkcolor=blue!60!black,
-            citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
 
 % --- Macros ---
 \newcommand{\bK}{\mathbf{K}}
@@ -50,9 +18,7 @@
 \newcommand{\biota}{\boldsymbol{\iota}}
 \newcommand{\bxi}{\boldsymbol{\xi}}
 \newcommand{\bD}{\boldsymbol{\Delta}}
-% the differential of every integral and derivative is upright: \dd z, \dd^3x, \frac{\dd}{\dd z}
-\newcommand{\dd}{\mathrm{d}}
-% a hat centred over an upright bold letter (the accent otherwise sits to its right): the box under the
+% a hat centred over a bold letter (the accent otherwise sits to its right): the box under the
 % accent is narrowed by 3mu and the width restored after it, so spacing and subscripts are unchanged
 \newcommand{\uvec}[1]{{\hat{\mathbf{#1}\mkern-3mu}\mkern3mu}}
 \newcommand{\uhat}[1]{{\hat{#1\mkern-2mu}\mkern2mu}}
@@ -1137,9 +1103,11 @@ centre is at depth $z_c=1.5a$, and a plane P wave travels down onto it. The sect
 \paragraph{1. The plane-wave spectrum, and the exact reference.} Above the body the scattered displacement is a
 superposition of upgoing plane waves (the Weyl representation),
 \begin{equation}\label{eq:weyl}
+\begin{gathered}
   \bu(\mathbf x)=\int\dd^2k\,\Bigl[c_P(\mathbf k)\,\mathbf e_P\,\mathrm e^{\mathrm i(\mathbf k\cdot\boldsymbol\rho+k_z^P(z_c-z))}
-  +c_{SV}(\mathbf k)\,\mathbf e_{SV}\,\mathrm e^{\mathrm i(\mathbf k\cdot\boldsymbol\rho+k_z^S(z_c-z))}\Bigr],\qquad
-  k_z^{P,S}=\bigl(k_{P,S}^2-|\mathbf k|^2\bigr)^{1/2},\ \operatorname{Im}k_z\ge0,
+  +c_{SV}(\mathbf k)\,\mathbf e_{SV}\,\mathrm e^{\mathrm i(\mathbf k\cdot\boldsymbol\rho+k_z^S(z_c-z))}\Bigr],\\
+  k_z^{P,S}=\bigl(k_{P,S}^2-|\mathbf k|^2\bigr)^{1/2},\qquad \operatorname{Im}k_z\ge0,
+\end{gathered}
 \end{equation}
 with $\mathbf k$ the horizontal wavenumber and $\boldsymbol\rho$ the horizontal position. Where $|\mathbf k|$
 exceeds $k_P$ or $k_S$ the wave is evanescent. Eq.~\eqref{eq:weyl} is exact on every plane above the body, at

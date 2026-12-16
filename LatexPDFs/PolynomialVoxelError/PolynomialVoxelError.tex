@@ -1,40 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 
-% --- Mathematics (must precede unicode-math) ---
-\usepackage{amsmath}
-\usepackage{mathtools}
-
-% --- Fonts (lualatex) ---
-\usepackage{fontspec}
-\usepackage{unicode-math}
-\setmathfont{KpMath-Regular.otf}
-\setmathfont{KpMath-Bold.otf}[version=bold]
-
-\usepackage{microtype}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[margin=25mm, top=30mm, bottom=30mm]{geometry}
-
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
+\input{../shared/preamble}
 \fancyhead[L]{\small\itshape The Error of Polynomial Voxels}
 \fancyhead[R]{\small\itshape Nestor (2026), draft}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\setcounter{secnumdepth}{3}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{graphicx}
-\usepackage{placeins}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
-\usepackage{setspace}
-\setstretch{1.15}
-\setlength{\parskip}{0.4em}
-\usepackage[colorlinks=true, linkcolor=blue!60!black,
-            citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
 
 % --- Macros ---
 \newcommand{\bk}{\mathbf{k}}
@@ -50,8 +18,6 @@
 \newcommand{\bG}{\mathbf{G}}
 \newcommand{\sinc}{\operatorname{sinc}}
 \newcommand{\nb}[1]{\texttt{#1}}
-% the differential of every integral and derivative is upright; an italic d is the side of a cell
-\newcommand{\dd}{\mathrm{d}}
 
 \title{\bfseries The Error of Polynomial Voxels for Elastic Waves\\[4pt]
 \large Isolated Exactly on a Layer of Cubes,\\
@@ -543,9 +509,9 @@ with $p,q$ integers: a sum of samples of $f$ on the lattice equals a sum of samp
 transform on the reciprocal lattice, whose pitch is $2\pi/d$ (Fig.~\ref{fig:poisson}). Applied to the
 specular sum,
 \begin{equation}\label{eq:poisson}
-  \bS(m)=\frac1{d^2}\sum_{\mathbf g}\hat\bG(\mathbf g;\,m d),
+  \bS(m)=\frac1{d^2}\sum_{\mathbf g}\hat{\bG}(\mathbf g;\,m d),
 \end{equation}
-with $\hat\bG(\mathbf g;z)$ the two-dimensional (lateral) transform of the Green's tensor between planes
+with $\hat{\bG}(\mathbf g;z)$ the two-dimensional (lateral) transform of the Green's tensor between planes
 a distance $z$ apart. Each term has a physical meaning. Transformed laterally, the field of a plane of
 sources is a superposition of plane waves, one for each lateral wavenumber, and the lattice selects the
 wavenumbers $\mathbf g$. The order $\mathbf g=0$ is the laterally uniform plane wave that a continuous
@@ -618,7 +584,7 @@ the zeros of the curve.\par}
 
 \paragraph{Between planes.} For $m\neq0$ every evanescent order is removed and
 \begin{equation}\label{eq:between}
-  \bS_{\text{avg}}(m)=\frac1{d^2}\sum_{W=P,S}\hat\bG_W(0;\,m d)\,\sinc(k_W h),
+  \bS_{\text{avg}}(m)=\frac1{d^2}\sum_{W=P,S}\hat{\bG}_W(0;\,m d)\,\sinc(k_W h),
 \end{equation}
 the continuum's plane-wave term times the vertical form factor. The package's cell-averaged kernel
 agrees in all 81 entries to $2.8\times10^{-16}$ (\nb{ContinuumLimit\_AveragedSums.wl}).
@@ -4290,11 +4256,11 @@ cells (\path{scripts/measure_layer_t3_law.py}).
 between planes $i$ and $j$ at lateral wavenumber $\mathbf k_\parallel$ is
 \begin{equation}\label{eq:bloch}
   C_{ab}(i,j)=\frac1{d^2}\sum_{\mathbf g}L_a(\boldsymbol\kappa)\,L_b(-\boldsymbol\kappa)\,
-  \int\!\!\int\phi_a(z)\,\hat\bG(\boldsymbol\kappa;z-z')\,\phi_b(z')\,\dd z\,\dd z',
+  \int\!\!\int\phi_a(z)\,\hat{\bG}(\boldsymbol\kappa;z-z')\,\phi_b(z')\,\dd z\,\dd z',
   \qquad \boldsymbol\kappa=\mathbf k_\parallel+\mathbf g,
 \end{equation}
 with $L_a$ the lateral Legendre factors. The whole-space tensor decays as $1/k_z^2$ and the nine-component
-state adds at most two powers of $k_z$, so each entry of $\hat\bG(\boldsymbol\kappa;z)$ is a $\delta(z)$
+state adds at most two powers of $k_z$, so each entry of $\hat{\bG}(\boldsymbol\kappa;z)$ is a $\delta(z)$
 of constant weight plus, per mode, $[\mathrm{i}\alpha/2\gamma+\mathrm{i}\beta\,\mathrm{sgn}(z)/2]\,\mathrm{e}^{\mathrm{i}\gamma|z|}$,
 $\gamma^2=k_W^2-\kappa^2$: every $z$ integral is closed-form. Double averaging makes the lattice sum
 converge without Ewald splitting, to three digits at $|p|,|q|\le8$. Against the exact layer, for a P
@@ -4402,7 +4368,7 @@ The experiment is built in four steps.
 
 \emph{The kernel.} At each lateral wavenumber $\boldsymbol\kappa$ the whole-space kernel between two
 depths factorises over the plane-wave modes, three going down and three going up (P, SV, SH):
-$\hat\bG(\boldsymbol\kappa;z-z')=\mathsf{D}_\downarrow\,\mathsf{E}(z-z')\,\mathsf{S}_\downarrow$ for
+$\hat{\bG}(\boldsymbol\kappa;z-z')=\mathsf{D}_\downarrow\,\mathsf{E}(z-z')\,\mathsf{S}_\downarrow$ for
 $z>z'$, with $\mathsf{S}_\downarrow$ the $3\times9$ matrix of mode amplitudes radiated downwards by a
 nine-component source, $\mathsf{E}(L)=\operatorname{diag}(\mathrm{e}^{\mathrm{i}\gamma_mL})$ the
 propagation over a distance $L$ with $\gamma_m$ the vertical wavenumber of mode $m$, and
@@ -4416,7 +4382,7 @@ up, and the reverberation it sets up is
   \mathsf{d}_A&=\bigl(\mathsf{I}-\mathsf{R}_A\mathsf{E}(H)\mathsf{R}_B\mathsf{E}(H)\bigr)^{-1}\mathsf{R}_A
      \bigl[\mathsf{E}(z'-z_A)\,\mathsf{s}_\uparrow+\mathsf{E}(H)\,\mathsf{R}_B\,\mathsf{E}(z_B-z')\,\mathsf{s}_\downarrow\bigr],\\
   \mathsf{u}_B&=\mathsf{R}_B\bigl[\mathsf{E}(z_B-z')\,\mathsf{s}_\downarrow+\mathsf{E}(H)\,\mathsf{d}_A\bigr],\\
-  \hat\bG_{\text{rev}}(\boldsymbol\kappa;z,z')\,q&=\mathsf{D}_\downarrow\mathsf{E}(z-z_A)\,\mathsf{d}_A
+  \hat{\bG}_{\text{rev}}(\boldsymbol\kappa;z,z')\,q&=\mathsf{D}_\downarrow\mathsf{E}(z-z_A)\,\mathsf{d}_A
      +\mathsf{D}_\uparrow\mathsf{E}(z_B-z)\,\mathsf{u}_B ,
 \end{aligned}
 \end{equation}
@@ -5032,8 +4998,8 @@ in transmission ($z_o>D$) are, for any profile,
      \int_0^D\!\!\int_0^Df(z)f(z')\,\mathrm{e}^{\mathrm{i}k(z+z'+|z-z'|)}\,\dd z'\,\dd z
      -\frac{b^2k^2}{M_P}\int_0^Df(z)^2\,\mathrm{e}^{2\mathrm{i}kz}\,\dd z\Bigr],\\[4pt]
   T_2^{T}&=c^2\mathrm{e}^{\mathrm{i}k(z_o-z_s)}\Bigl[\,c\,\bigl(a-bk^2\bigr)^2
-     \int_0^D\!\!\int_0^{z}f(z)f(z')\,\dd z'\,\dd z
-     +c\,\bigl(a+bk^2\bigr)^2\int_0^D\!\!\int_z^{D}f(z)f(z')\,\mathrm{e}^{2\mathrm{i}k(z'-z)}\,\dd z'\,\dd z\\
+     \int_0^D\!\!\int_0^{z}f(z)f(z')\,\dd z'\,\dd z\\
+     &\hspace{9em}+c\,\bigl(a+bk^2\bigr)^2\int_0^D\!\!\int_z^{D}f(z)f(z')\,\mathrm{e}^{2\mathrm{i}k(z'-z)}\,\dd z'\,\dd z\\
      &\hspace{9em}+\frac{b^2k^2}{M_P}\int_0^Df(z)^2\,\dd z\Bigr].
 \end{aligned}
 \end{equation}

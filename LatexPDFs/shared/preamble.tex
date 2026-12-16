@@ -1,0 +1,43 @@
+% Preamble shared by the papers. Use, directly after \documentclass:  \input{../shared/preamble}
+% Each paper then sets its own running heads, macros, title and date. A package that must precede hyperref
+% (xr-hyper, longtable) is loaded by the paper before this file.
+
+% --- Mathematics (must precede unicode-math) ---
+\usepackage{amsmath}
+\usepackage{mathtools}
+
+% --- Fonts (lualatex) ---
+\input{../shared/fonts}
+
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[margin=25mm, top=30mm, bottom=30mm]{geometry}
+
+% --- Plots ---
+\input{../shared/plots}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setcounter{secnumdepth}{3}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parskip}{0.4em}
+% lines that would run into the margin are set looser instead (STIX Two Text has few places to break a file name)
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks=true, linkcolor=blue!60!black,
+            citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
+
+% the differential of every integral and derivative is upright: \dd z, \dd^3x, \frac{\dd}{\dd z};
+% an italic d is the side of a cell
+\newcommand{\dd}{\mathrm{d}}

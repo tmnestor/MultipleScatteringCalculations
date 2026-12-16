@@ -1,41 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 
-% --- Mathematics (must precede unicode-math) ---
-\usepackage{amsmath}
-\usepackage{mathtools}
-
-% --- Fonts (lualatex) ---
-\usepackage{fontspec}
-\usepackage{unicode-math}
-\setmathfont{KpMath-Regular.otf}
-\setmathfont{KpMath-Bold.otf}[version=bold]
-
-\usepackage{microtype}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[margin=25mm, top=30mm, bottom=30mm]{geometry}
-
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
+\usepackage{xr-hyper}
+\input{../shared/preamble}
 \fancyhead[L]{\small\itshape Polynomial Voxels on an Octree}
 \fancyhead[R]{\small\itshape Nestor (2026), draft}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\setcounter{secnumdepth}{3}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{graphicx}
-\usepackage{placeins}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
-\usepackage{setspace}
-\setstretch{1.15}
-\setlength{\parskip}{0.4em}
-\usepackage{xr-hyper}
-\usepackage[colorlinks=true, linkcolor=blue!60!black,
-            citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
 
 % labels of the companion paper, cited as I.<number>
 \externaldocument[E-]{../PolynomialVoxelError/PolynomialVoxelError}
@@ -54,8 +22,6 @@
 \newcommand{\bG}{\mathbf{G}}
 \newcommand{\sinc}{\operatorname{sinc}}
 \newcommand{\nb}[1]{\texttt{#1}}
-% the differential of every integral and derivative is upright; an italic d is the side of a cell
-\newcommand{\dd}{\mathrm{d}}
 
 \title{\bfseries Degree or Cell Size?\\[4pt]
 \large Choosing Polynomial Voxels for Elastic Waves by an Error Known before the Solve}

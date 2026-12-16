@@ -1,43 +1,10 @@
 \documentclass[11pt,a4paper]{article}
 
-% --- Mathematics (must precede unicode-math) ---
-\usepackage{amsmath}
-\usepackage{mathtools}
-
-% --- Fonts (lualatex) ---
-\usepackage{fontspec}
-\usepackage{unicode-math}
-\setmathfont{KpMath-Regular.otf}
-\setmathfont{KpMath-Bold.otf}[version=bold]
-
-\usepackage{microtype}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[margin=25mm, top=30mm, bottom=30mm]{geometry}
-
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
+\usepackage{longtable}
+\input{../shared/preamble}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
 \fancyhead[L]{\small\itshape Polynomial Cubes at a Welded Interface}
 \fancyhead[R]{\small\itshape Nestor (2026)}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-\setcounter{secnumdepth}{3}
-\usepackage{booktabs}
-\usepackage{longtable}
-\usepackage{array}
-\usepackage{graphicx}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
-\usepackage{placeins}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[font=small, labelfont=bf, labelsep=period]{caption}
-\usepackage{setspace}
-\setstretch{1.15}
-\setlength{\parskip}{0.4em}
-\usepackage[colorlinks=true, linkcolor=blue!60!black,
-            citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
 
 % --- Macros ---
 \newcommand{\bK}{\mathbf{K}}
@@ -54,7 +21,6 @@
 \newcommand{\bkappa}{\boldsymbol{\kappa}}
 \newcommand{\brho}{\boldsymbol{\rho}}
 \newcommand{\bxi}{\boldsymbol{\xi}}
-\newcommand{\dd}{\mathrm{d}}
 \newcommand{\ii}{\mathrm{i}}
 \newcommand{\ee}{\mathrm{e}}
 
@@ -191,7 +157,7 @@ the wave vector travelling down ($\sigma=+1$) or up ($\sigma=-1$). Its polarisat
   \be_{\mathrm{SV}}^\sigma=\frac{\beta}{\omega}\,\bk_{\mathrm{SV}}^\sigma\times\be_{\mathrm{SH}},
 \]
 with $\be_{\mathrm{SH}}=(0,1,0)$ at $\bk=\mathbf 0$. Each is a unit vector in the bilinear sense, $\be\cdot\be=1$,
-which, unlike $\be\cdot\bar\be=1$, continues analytically into the evanescent range $q>\omega/c_\nu$. The
+which, unlike $\be\cdot\bar{\be}=1$, continues analytically into the evanescent range $q>\omega/c_\nu$. The
 state of the wave is the nine-vector $\bd_\nu^\sigma=(\be,\boldsymbol\varepsilon)$ of its displacement and
 engineering strain, $\varepsilon_{ij}=\tfrac{\ii}{2}(k_ie_j+k_je_i)$ with $\bk=\bk_\nu^\sigma$ and the three
 shears doubled, and $\bM=\operatorname{diag}(1,1,1,1,1,1,\tfrac12,\tfrac12,\tfrac12)$ pairs the
@@ -365,9 +331,11 @@ and the derivative of $P_\nu$ in its degree at an integer,
 \end{equation}
 the finite part is
 \begin{equation}\label{eq:fppotentials}
+\begin{gathered}
   \Phi_j=\frac{(-1)^n}{2\pi\,n!}\Bigl\{\Bigl[c_j-\log\frac{R+\zeta}{2}\Bigr]R^nP_n\Bigl(\frac{\zeta}{R}\Bigr)
-  -2\sum_{k=0}^{n-1}(-1)^{n+k}\frac{2k+1}{(n-k)(n+k+1)}\,R^nP_k\Bigl(\frac{\zeta}{R}\Bigr)\Bigr\},
-  \qquad c_j=3\psi(j)-2\psi(2j-1),
+  -2\sum_{k=0}^{n-1}(-1)^{n+k}\frac{2k+1}{(n-k)(n+k+1)}\,R^nP_k\Bigl(\frac{\zeta}{R}\Bigr)\Bigr\},\\
+  c_j=3\psi(j)-2\psi(2j-1),
+\end{gathered}
 \end{equation}
 $\psi$ the digamma function. Each $R^nP_k(\zeta/R)$ is a polynomial in $R$ and $\zeta$, so every potential is
 a polynomial times $\log(R+\zeta)$ plus a polynomial; for instance
@@ -699,7 +667,8 @@ change in the reference when $q_s$ is halved, so that it measures the reference,
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
  & \multicolumn{2}{c}{static block} & \multicolumn{2}{c}{$\omega^2$ block} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}

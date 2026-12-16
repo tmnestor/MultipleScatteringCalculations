@@ -1,13 +1,13 @@
 % Standalone source of the figure fig:block of the coupling-integrals paper: the geometry of the coupling
 % block, Eq. (eq:block).
-% Build: pdflatex fig_block.tex; the paper includes the PDF. Grey scale only: line styles, not colour.
+% Build: lualatex fig_block.tex; the paper includes the PDF. Grey scale only: line styles, not colour.
 % (a) A source cell n and a field cell m in an oblique projection (receding axis to the upper right, as in
 % fig_neighbours), offset o = (2, 0, 1) so that every quantity can be labelled; units of h, cube side 2.
 % (b) A section through the centres of two cells in face contact, o = (1, 0, 0).
 \documentclass[border=2pt]{standalone}
 \input{fig_preamble}
 \usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing}
-\newcommand{\bxi}{\bm{\xi}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
 \newcommand{\bo}{\mathbf{o}}
 \newcommand{\bP}{\mathbf{P}}
 % projection of the point (x, y, z): x to the right, y receding to the upper right, z up
