@@ -1,5 +1,5 @@
 % LuaLaTeX document — compile with: lualatex tmatrix_point_vs_galerkin.tex
-% Then: biber tmatrix_point_vs_galerkin && lualatex tmatrix_point_vs_galerkin.tex
+% Then: bibtex tmatrix_point_vs_galerkin && lualatex tmatrix_point_vs_galerkin.tex
 \documentclass[11pt,a4paper]{article}
 
 \usepackage{fontspec}
@@ -10,8 +10,7 @@
 \usepackage{booktabs}
 \usepackage{geometry}
 \geometry{margin=2.5cm}
-\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
-\addbibresource{references.bib}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,urlcolor=blue!70!black}
 \usepackage{enumitem}
@@ -1292,6 +1291,7 @@ analogous expressions with $i_A$, $i_{B,11}$, and $i_{B,12}$ as building
 blocks.  Together these give $\Gamma_0$ in eq.~\eqref{eq:Gamma0}
 as $\Gamma_0 = (256/V)(A\,i_A + B\,i_{B,11})$.
 
-\printbibliography
+\bibliographystyle{unsrtnat}
+\bibliography{references}
 
 \end{document}
