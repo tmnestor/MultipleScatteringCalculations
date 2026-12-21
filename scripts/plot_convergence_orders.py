@@ -31,6 +31,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from cubic_scattering.convergence import least_squares_order  # noqa: E402
+
 MMA = ROOT / "Mathematica"
 FIG = ROOT / "LatexPDFs" / "PolynomialVoxelError" / "figures"
 OUT = FIG / "fig_convergence.pdf"
@@ -62,10 +66,13 @@ NAMES = {
 
 
 def fit_order(n: np.ndarray, err: np.ndarray) -> tuple[float, float, float]:
-    """Least-squares fit of log err = c - p log n; returns (p, standard error of p, c)."""
-    x, y = np.log(n), np.log(err)
-    (slope, c), cov = np.polyfit(x, y, 1, cov=True)
-    return -slope, float(np.sqrt(cov[0, 0])), c
+    """Least-squares fit of log err = c - p log n; returns (p, standard error of p, c).
+
+    The estimate is the one the paper's recorded orders are computed with (cubic_scattering.convergence), so
+    the legend and the text cannot differ.
+    """
+    fit = least_squares_order(n.tolist(), err.tolist())
+    return fit.order, fit.standard_error, fit.intercept
 
 
 def sci(x: float) -> str:

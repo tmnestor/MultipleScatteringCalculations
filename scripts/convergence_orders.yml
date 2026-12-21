@@ -1,0 +1,484 @@
+# Registry of the error sequences from which the papers' orders of convergence are computed.
+#
+# scripts/compute_convergence_orders.py reads this file, computes the orders and writes
+#   scripts/compute_convergence_orders.json   the record: errors, apparent orders, least-squares fits
+#   <tex_output>                              the definitions the papers read as \ord{sequence:4-16}
+# The estimates are derived in LatexPDFs/ConvergenceOrders/ConvergenceOrders.tex.
+#
+# Every key of a sequence is required:
+#   description   what was measured, in words
+#   produced_by   the script or notebook that wrote the data file
+#   source        the data file, from the repository root (.json, or .jsonl read as a list of records)
+#   n, error      where the refinements and the errors are in it: keys joined by full stops, [k] for the
+#                 k-th item of a list, [*] for every item, [*?key=value&key=value] for every matching row,
+#                 [?key=value] for the one matching row
+#   pairs         apparent orders wanted between grids that are not neighbours, [[4, 16]]; [] for none
+#                 (the order between each grid and the next is always computed)
+#   fit           first and last grid of the least-squares fit, [4, 32]; null for no fit
+#   spans         [[6, 24]] gives the smallest and largest apparent order between neighbouring grids
+#                 from 6 to 24; [] for none
+#   finest_above  a floor: gives the apparent order between the two finest grids whose error is above
+#                 it (0 for the two finest of all); null for none
+#   expand        one entry for a family of sequences: each {placeholder} of the name takes the short name
+#                 of a value and each {placeholder} of the text keys the value itself, for every
+#                 combination; a list where the two are the same; {} for a single sequence
+# groups: a name and a list of order keys (shell patterns allowed) gives the smallest and largest of
+# them, \ord{name:lo} and \ord{name:hi}; {} for none.
+
+tex_output: LatexPDFs/shared/convergence_orders.tex
+decimals: [1, 2, 3, 4]
+
+sequences:
+  # ---- Uniform layer, the chain of the full 9x9 system (Error paper, sec:convergence) ----
+  chain-{arm}-w{omega}:
+    description: Uniform layer, chain of the 9x9 system, {arm}, u_z above the layer, omega = {omega} rad/s
+    produced_by: Mathematica/ContinuumLimit_ErrorSequences.wl
+    source: Mathematica/ContinuumLimit_error_sequences.json
+    n: "chain.w{omega}.n"
+    error: "chain.w{omega}.{arm}"
+    pairs: [[4, 16]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {arm: {package: package_T, collocation: collocation}, omega: [60, 300, 600]}
+
+  # ---- Uniform layer, one-dimensional scheme in 40-digit arithmetic (Error paper, Part I) ----
+  # C collocation, G0 mean-only voxel, G1 first-moment voxel; R reflection, T transmission
+  layer-{scheme}-w{omega}-{part}:
+    description: Uniform layer, P at normal incidence, scheme {scheme}, {part}, omega = {omega} rad/s
+    produced_by: Mathematica/ContinuumLimit_ErrorSequences.wl
+    source: Mathematica/ContinuumLimit_error_sequences.json
+    n: "layer.{scheme}.w{omega}.n"
+    error: "layer.{scheme}.w{omega}.{part}"
+    pairs: [[4, 16], [2, 8]]
+    fit: [4, 32]
+    spans: []
+    finest_above: null
+    expand: {scheme: {collocation: C, mean: G0, first: G1}, omega: [60, 300, 600], part: [R, T]}
+  # G2 second-moment voxel
+  layer-second-w{omega}-{part}:
+    description: Uniform layer, P at normal incidence, scheme G2 (degree 2), {part}, omega = {omega} rad/s
+    produced_by: Mathematica/ContinuumLimit_ErrorSequences.wl
+    source: Mathematica/ContinuumLimit_error_sequences.json
+    n: "layer.G2.w{omega}.n"
+    error: "layer.G2.w{omega}.{part}"
+    pairs: [[2, 8]]
+    fit: [2, 8]
+    spans: []
+    finest_above: null
+    expand: {omega: [60, 300, 600], part: [R, T]}
+  # G3 third-moment voxel
+  layer-third-w300-{part}:
+    description: Uniform layer, P at normal incidence, scheme G3 (degree 3), {part}, omega = 300 rad/s
+    produced_by: Mathematica/ContinuumLimit_ErrorSequences.wl
+    source: Mathematica/ContinuumLimit_error_sequences.json
+    n: "layer.G3.w300.n"
+    error: "layer.G3.w300.{part}"
+    pairs: [[2, 8]]
+    fit: [2, 8]
+    spans: []
+    finest_above: null
+    expand: {part: [R, T]}
+
+  # ---- Uniform layer at 20 degrees, the converted S wave (Error paper, Fig. convergence (b)) ----
+  layer-oblique-{scheme}:
+    description: Uniform layer, P at 20 degrees, P to S, scheme {scheme}, omega = 300 rad/s
+    produced_by: Mathematica/ContinuumLimit_Figure.wl
+    source: Mathematica/ContinuumLimit_figure_data.json
+    n: "oblique.{scheme}[*][0]"
+    error: "oblique.{scheme}[*][1]"
+    pairs: [[2, 8]]
+    fit: [2, 8]
+    spans: []
+    finest_above: null
+    expand: {scheme: {mean: G0, first: G1}}
+  layer-sv-{scheme}:
+    description: Uniform layer, SV at 20 degrees, SV to S, scheme {scheme}, omega = 300 rad/s
+    produced_by: Mathematica/ContinuumLimit_Figure.wl
+    source: Mathematica/ContinuumLimit_figure_data.json
+    n: "incidentSV.{scheme}[*][0]"
+    error: "incidentSV.{scheme}[*][1]"
+    pairs: [[2, 8]]
+    fit: [2, 8]
+    spans: []
+    finest_above: null
+    expand: {scheme: {mean: G0, first: G1}}
+
+  # ---- Random stratified layer, m planes per model layer (Error paper, Table tab:hetero) ----
+  stratified-{wave}-{scheme}-{part}:
+    description: Stratified layer, normal incidence, {wave}, scheme {scheme}, component {part} of (R, T)
+    produced_by: Mathematica/ContinuumLimit_Heterogeneous.wl
+    source: Mathematica/ContinuumLimit_heterogeneous_convergence.json
+    n: "{wave}.m"
+    error: "{wave}.errors_R_T.{scheme}[*][{part}]"
+    pairs: [[4, 16]]
+    fit: [4, 16]
+    spans: []
+    finest_above: null
+    expand:
+      wave: {P: normal_P, S: normal_S}
+      scheme: {collocation: C, mean: G0, first: G1}
+      part: {R: 0, T: 1}
+  stratified-oblique-{scheme}-{part}:
+    description: Stratified layer, P at 20 degrees, scheme {scheme}, component {part} of (R_PP, R_PS)
+    produced_by: Mathematica/ContinuumLimit_Heterogeneous.wl
+    source: Mathematica/ContinuumLimit_heterogeneous_convergence.json
+    n: "oblique_P_20deg.m"
+    error: "oblique_P_20deg.errors_RPP_RPS.{scheme}[*][{part}]"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {scheme: {mean: G0, first: G1}, part: {PP: 0, PS: 1}}
+
+  # ---- Smoothly graded sphere against its exact solution (Error paper, sec:sphere) ----
+  sphere-mean-ka{ka}:
+    description: Graded sphere, k_S a = {ka}, mean-only voxel, far field against the exact solution
+    produced_by: scripts/pilot_graded_voxel_sphere.py
+    source: LatexPDFs/PolynomialVoxelError/figures/data_graded_sphere_ka{ka}.json
+    n: "n_sub"
+    error: "error_vs_exact"
+    pairs: []
+    fit: [6, 24]
+    spans: [[6, 24], [8, 24]]
+    finest_above: null
+    expand: {ka: {0.5: "0.5", 1: "1.0"}}
+  sphere-collocation-ka{ka}:
+    description: Graded sphere, k_S a = {ka}, collocation voxel at the centre value of the contrast
+    produced_by: scripts/measure_equal_degree_sphere.py
+    source: LatexPDFs/PolynomialVoxelError/figures/data_graded_sphere_ka{ka}.json
+    n: "collocation.n_sub"
+    error: "collocation.error_vs_exact"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {ka: {0.5: "0.5", 1: "1.0"}}
+  sphere-collocation-mean-ka{ka}:
+    description: Graded sphere, k_S a = {ka}, collocation voxel at the cell mean of the contrast
+    produced_by: scripts/measure_equal_degree_sphere.py
+    source: LatexPDFs/PolynomialVoxelError/figures/data_graded_sphere_ka{ka}.json
+    n: "collocation_cell_mean.n_sub"
+    error: "collocation_cell_mean.error_vs_exact"
+    pairs: []
+    fit: [6, 32]
+    spans: [[6, 32]]
+    finest_above: null
+    expand: {ka: {0.5: "0.5", 1: "1.0"}}
+
+  # ---- Three bodies at three frequencies and degrees 0 to 2 (Error paper, Table tab:degreelaw) ----
+  # 'error' is the solved far-field error, 'E' the relative projection error of the medium; a grid
+  # whose solved error is below 1e-7 is at the floor of the exact reference and is not used
+  deglaw-shell-ka{ka}-p{p}-{what}:
+    description: Graded shell, k_S a = {ka}, degree {p}, uniform grids, the quantity '{what}' of each run
+    produced_by: scripts/measure_two_term_fft.py
+    source: scripts/measure_two_term_fft_ka{ka}_core0.75_p{p}.json
+    n: "rows[*].n"
+    error: "rows[*].{what}"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: 1.0e-7
+    expand: {ka: [0.5, 2, 4], p: [0, 1, 2], what: [error, E]}
+  deglaw-halo-ka{ka}-p{p}-{what}:
+    description: Halo, k_S a = {ka}, degree {p}, uniform grids, the quantity '{what}' of each run
+    produced_by: scripts/measure_two_term_fft.py
+    source: scripts/measure_two_term_fft_ka{ka}_core0.2_p{p}_halo.json
+    n: "rows[*].n"
+    error: "rows[*].{what}"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: 1.0e-7
+    expand: {ka: [0.5, 2, 4], p: [0, 1, 2], what: [error, E]}
+  deglaw-sharp-ka{ka}-p{p}-{what}:
+    description: Sharp sphere, k_S a = {ka}, degree {p}, uniform grids, the quantity '{what}' of each run
+    produced_by: scripts/measure_two_term_fft.py
+    source: scripts/measure_two_term_fft_ka{ka}_core1_p{p}_sharp.json
+    n: "rows[*].n"
+    error: "rows[*].{what}"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: 1.0e-7
+    expand: {ka: [0.5, 2, 4], p: [0, 1, 2], what: [error, E]}
+
+  # ---- The layer at equal order: Galerkin voxel against the gradient hierarchy (Error paper, sec:gain) ----
+  eqacc-{scheme}-order{order}:
+    description: Uniform layer, {scheme} scheme of predicted order {order}, omega = 300 rad/s
+    produced_by: Mathematica/ContinuumLimit_EqualAccuracy.wl
+    source: Mathematica/ContinuumLimit_equal_accuracy.json
+    n: "rows[*?scheme={scheme}&order={order}].n"
+    error: "rows[*?scheme={scheme}&order={order}].error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: 0
+    expand: {scheme: [galerkin, hierarchy], order: [2, 4, 6, 8]}
+
+  # ---- The graded sphere read in the near field (Error paper, Table tab:spherenear) ----
+  # g0 mean-only voxel, g1 first-moment voxel; the observer at 1.25, 2 and 10 radii from the centre
+  spherenear-ka{ka}-{voxel}-{r}:
+    description: Graded sphere, k_S a = {ka}, voxel {voxel}, scattered displacement at {r} against the exact one
+    produced_by: scripts/measure_graded_sphere_near_field.py
+    source: scripts/measure_graded_sphere_near_field.json
+    n: "sequences.{ka}.{voxel}.{r}.n"
+    error: "sequences.{ka}.{voxel}.{r}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand:
+      ka: {0.5: ka0p5, 1: ka1}
+      voxel: {mean: g0, first: g1}
+      r: {1.25a: r1p25, 2a: r2, 10a: r10}
+
+  # ---- The first-moment voxel on the graded sphere (Error paper, app:solver) ----
+  sphere-first-weak-ka{ka}:
+    description: Graded sphere, {ka}, first-moment voxel, contrast scaled by 1e-6, far field against the exact sphere
+    produced_by: scripts/pilot_graded_voxel_sphere.py --weak
+    source: scripts/pilot_graded_voxel_sphere_weak.json
+    n: "sequences.{ka}.g1fft.n"
+    error: "sequences.{ka}.g1fft.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {ka: {0.5: ka0p5, 1: ka1}}
+  sphere-first-ka{ka}:
+    description: Graded sphere, {ka}, first-moment voxel, full contrast, far field against the exact sphere
+    produced_by: scripts/pilot_graded_voxel_sphere.py
+    source: scripts/pilot_graded_voxel_sphere_full.json
+    n: "sequences.{ka}.g1fft.n"
+    error: "sequences.{ka}.g1fft.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {ka: {0.5: ka0p5, 1: ka1}}
+
+  # ---- Uniform layer at oblique incidence and for incident S (Error paper, app:oblique) ----
+  # G0 mean-only voxel, G1 first-moment voxel, C collocation; omega = 300 rad/s, lattice sum |p|, |q| <= 8
+  oblique-P-{angle}-{scheme}-{part}:
+    description: Uniform layer, P incident at {angle}, scheme {scheme}, reflected {part}
+    produced_by: Mathematica/ContinuumLimit_ObliqueErrorSequences.wl
+    source: Mathematica/ContinuumLimit_oblique_error_sequences.json
+    n: "incidentP.{angle}.{scheme}.{part}.n"
+    error: "incidentP.{angle}.{scheme}.{part}.error"
+    pairs: [[2, 8]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {angle: {20: deg20, 40: deg40}, scheme: {mean: G0, first: G1}, part: [RPP, RPS]}
+  oblique-SV-{angle}-{scheme}-{part}:
+    description: Uniform layer, SV incident at {angle}, scheme {scheme}, reflected {part}
+    produced_by: Mathematica/ContinuumLimit_ObliqueErrorSequences.wl
+    source: Mathematica/ContinuumLimit_oblique_error_sequences.json
+    n: "incidentSV.{angle}.{scheme}.{part}.n"
+    error: "incidentSV.{angle}.{scheme}.{part}.error"
+    pairs: [[2, 8]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {angle: {20: deg20, 30: deg30}, scheme: {mean: G0, first: G1}, part: [RSS, RSP]}
+  oblique-SH-{angle}-{scheme}:
+    description: Uniform layer, SH incident at {angle}, scheme {scheme}, reflected SH
+    produced_by: Mathematica/ContinuumLimit_ObliqueErrorSequences.wl
+    source: Mathematica/ContinuumLimit_oblique_error_sequences.json
+    n: "incidentSH.{angle}.{scheme}.RSH.n"
+    error: "incidentSH.{angle}.{scheme}.RSH.error"
+    pairs: [[2, 8]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {angle: {20: deg20, 40: deg40}, scheme: {mean: G0, first: G1}}
+  normalS-{scheme}-{part}:
+    description: Uniform layer, S at normal incidence, one-dimensional scheme {scheme}, {part}
+    produced_by: Mathematica/ContinuumLimit_ObliqueErrorSequences.wl
+    source: Mathematica/ContinuumLimit_oblique_error_sequences.json
+    n: "normalS.{scheme}.n"
+    error: "normalS.{scheme}.{part}"
+    pairs: [[4, 16]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {scheme: {collocation: C, mean: G0, first: G1}, part: [R, T]}
+
+  # ---- Layer in a background of two half-spaces, normal incidence (Error paper, sec:stratified) ----
+  stratbg-{interface}-{profile}-p{p}:
+    description: Layer in two half-spaces, interface {interface}, profile {profile}, degree {p}, r = p
+    produced_by: scripts/measure_layer_stratified_background.py
+    source: scripts/measure_layer_stratified_background.json
+    n: "interfaces.{interface}.profiles.{profile}.p{p}.n"
+    error: "interfaces.{interface}.profiles.{profile}.p{p}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand:
+      interface: {below: below_layer, against: against_layer}
+      profile: {uniform: const, smooth: smooth}
+      p: [0, 1, 2]
+
+  # ---- Layer in a stratified background at 20 degrees (Error paper, Table tab:strat) ----
+  stratobl-{background}-{wave}-p{p}:
+    description: Layer in the background {background}, {wave} at 20 degrees, degree {p}, omega = 3000 rad/s
+    produced_by: scripts/measure_oblique_stratified_background.py
+    source: scripts/measure_oblique_stratified_background.json
+    n: "backgrounds.{background}.{wave}.p{p}.n"
+    error: "backgrounds.{background}.{wave}.p{p}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand:
+      background:
+        halfgap: two_half_spaces_gap
+        halfagainst: two_half_spaces_against
+        layergap: three_layer_gap
+        layeragainst: three_layer_against
+      wave: [P, SV, SH]
+      p: [0, 1, 2]
+
+  # ---- Degrees 0 to 2 at oblique incidence in the whole space (Error paper, Table tab:deg2) ----
+  obldeg-{case}-p{p}:
+    description: Uniform layer, case {case} (wave and angle), degree {p}, omega = 3000 rad/s
+    produced_by: scripts/measure_oblique_degree.py
+    source: scripts/measure_oblique_degree.json
+    n: "cases.{case}.p{p}.n"
+    error: "cases.{case}.p{p}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {case: {P0: P_0, P20: P_20, SV20: SV_20, SH20: SH_20, SH40: SH_40}, p: [0, 1, 2]}
+
+  # ---- The independent double-precision implementation (Error paper, app:implementation) ----
+  crosscheck-p{p}-{part}:
+    description: Uniform layer, independent implementation, degree {p}, {part}, omega = 1200 rad/s
+    produced_by: scripts/crosscheck_second_moment_voxel.py
+    source: scripts/crosscheck_second_moment_voxel.json
+    n: "full_contrast.p{p}.{part}.n"
+    error: "full_contrast.p{p}.{part}.error"
+    pairs: [[1, 4]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {p: [1, 2], part: [R, T]}
+  # the refinement here is the inverse thickness 1/D of one plane of voxels, so the order is the power of D
+  crosscheck-thin-p{p}:
+    description: One plane of voxels of degree {p} against the exact layer as the layer thins, n = 1/D
+    produced_by: scripts/crosscheck_second_moment_voxel.py
+    source: scripts/crosscheck_second_moment_voxel.json
+    n: "thin_layer.p{p}.n"
+    error: "thin_layer.p{p}.error"
+    pairs: [[1, 4]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {p: [0, 1, 2]}
+
+  # ---- Interface paper: shells of the lateral wavenumber of a plane-wave integral ----
+  # the refinement is the lower edge q h of the shell, so the order is the power of the cutoff
+  interface-{kind}-w{omega}-{remainder}:
+    description: Interface block {kind} (R reflected, T transmitted), omega = {omega}, remainder {remainder}
+    produced_by: scripts/extract_interface_shell_contributions.py
+    source: scripts/extract_interface_shell_contributions.json
+    n: "{kind}.w{omega}.{remainder}.n"
+    error: "{kind}.w{omega}.{remainder}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand:
+      kind: [R, T]
+      omega: [10, 60]
+      remainder: {full: Y, static: Y_less_Y0, omega2: Y_less_Y0_Y1}
+
+  # ---- Legendre-cell paper, Table tab:checks: the exact series of the self block truncated at (k_S h)^nmax ----
+  # the refinement is n = 1 / (k_S h), so the order is the power of k_S h
+  legendrecell-n{nmax}-{quantity}:
+    description: Self block series to (k_S h)^{nmax}, quantity {quantity}, error against the full evaluation
+    produced_by: scripts/derive_legendre_cell_dynamic.py
+    source: scripts/derive_legendre_cell_dynamic.json
+    n: "series_to_n{nmax}.{quantity}.n"
+    error: "series_to_n{nmax}.{quantity}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {nmax: [4, 6], quantity: {self: self_block, t36: t36}}
+
+  # ---- Interface paper, Table tab:subtraction: shells to q h = 640 of the reflected block ----
+  interface-shells-{kernel}:
+    description: Reflected interface block, shells of the lateral wavenumber, kernel {kernel}
+    produced_by: scripts/measure_interface_static_subtraction.py
+    source: scripts/measure_interface_static_subtraction.json
+    n: "{kernel}.n"
+    error: "{kernel}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {kernel: {full: reflected, static: less_static}}
+
+  # ---- Coupling-integrals paper: coefficients of the graded sphere's far field in powers of ka ----
+  sphereseries-p1-ka{q}:
+    description: Graded sphere, Legendre cells of degree one, coefficient of (ka)^{q} of the far field
+    produced_by: scripts/measure_graded_sphere_legendre_series.py
+    source: scripts/measure_graded_sphere_legendre_series.json
+    n: "sequences.p1r1.ka{q}.n"
+    error: "sequences.p1r1.ka{q}.error"
+    pairs: []
+    fit: null
+    spans: [[6, 20]]
+    finest_above: null
+    expand: {q: [2, 4, 5, 6, 7]}
+  sphereseries-p2-ka{q}:
+    description: Graded sphere, Legendre cells of degree two, coefficient of (ka)^{q} of the far field
+    produced_by: scripts/measure_graded_sphere_legendre_series.py
+    source: scripts/measure_graded_sphere_legendre_series.json
+    n: "sequences.p2r2.ka{q}.n"
+    error: "sequences.p2r2.ka{q}.error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {q: [2, 4, 5, 6, 7]}
+
+groups:
+  # Table tab:degreelaw: the solved error and the projection error E on the two smooth bodies, by degree
+  deglaw-smooth-p0-error: ["deglaw-shell-ka*-p0-error:finest", "deglaw-halo-ka*-p0-error:finest"]
+  deglaw-smooth-p1-error: ["deglaw-shell-ka*-p1-error:finest", "deglaw-halo-ka*-p1-error:finest"]
+  deglaw-smooth-p2-error: ["deglaw-shell-ka*-p2-error:finest", "deglaw-halo-ka*-p2-error:finest"]
+  deglaw-smooth-p0-E: ["deglaw-shell-ka*-p0-E:finest", "deglaw-halo-ka*-p0-E:finest"]
+  deglaw-smooth-p1-E: ["deglaw-shell-ka*-p1-E:finest", "deglaw-halo-ka*-p1-E:finest"]
+  deglaw-smooth-p2-E: ["deglaw-shell-ka*-p2-E:finest", "deglaw-halo-ka*-p2-E:finest"]
+  deglaw-sharp-p0-E: ["deglaw-sharp-ka*-p0-E:finest"]
+  deglaw-sharp-p1-E: ["deglaw-sharp-ka*-p1-E:finest"]
+  deglaw-sharp-p2-E: ["deglaw-sharp-ka*-p2-E:finest"]
+  deglaw-sharp-p1p2-error: ["deglaw-sharp-ka*-p1-error:finest", "deglaw-sharp-ka*-p2-error:finest"]
+  # Error paper, sec:gain: the collocation voxel at the centre value, from 6 cells across, both frequencies
+  sphere-collocation-6to32: ["sphere-collocation-ka*:6-8", "sphere-collocation-ka*:8-12", "sphere-collocation-ka*:12-16", "sphere-collocation-ka*:16-24", "sphere-collocation-ka*:24-32"]
+  # Error paper, Table tab:spherenear: the order from 12 to 16 across, all distances and both frequencies
+  spherenear-mean: ["spherenear-ka*-mean-*:12-16"]
+  spherenear-first: ["spherenear-ka*-first-*:12-16"]
+  # Error paper, Table tab:oblique: P at 40 degrees, both reflected waves
+  oblique-P-40-mean: ["oblique-P-40-mean-*:2-8"]
+  oblique-P-40-first: ["oblique-P-40-first-*:2-8"]
+  # Error paper, incident S at normal incidence, reflection and transmission
+  normalS-second: ["normalS-collocation-*:4-16", "normalS-mean-*:4-16"]
+  normalS-first: ["normalS-first-*:4-16"]
+  # Error paper, sec:stratified: both positions of the interface
+  stratbg-uniform-p0: ["stratbg-*-uniform-p0:8-16"]
+  stratbg-uniform-p1: ["stratbg-*-uniform-p1:8-16"]
+  stratbg-uniform-p2: ["stratbg-*-uniform-p2:2-4"]
+  stratbg-smooth-p0: ["stratbg-*-smooth-p0:8-16"]
+  stratbg-smooth-p1: ["stratbg-*-smooth-p1:8-16"]
+  stratbg-smooth-p2: ["stratbg-*-smooth-p2:8-16"]
+  # Interface paper: the transmitted block, both frequencies, every pair of neighbouring shells
+  interface-T-static: ["interface-T-w*-static:*"]
+  interface-T-omega2: ["interface-T-w*-omega2:*"]
+  # Coupling-integrals paper: every coefficient between the two finest grids
+  sphereseries-p1-finest: ["sphereseries-p1-ka*:18-20"]
+  sphereseries-p2-finest: ["sphereseries-p2-ka*:10-12"]
