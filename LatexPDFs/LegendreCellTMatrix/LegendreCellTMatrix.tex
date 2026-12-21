@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 
 \input{../shared/preamble}
+\input{../shared/convergence_orders}
 \fancyhead[L]{\small\itshape The Single-Site T-Matrix of a Legendre Cell}
 \fancyhead[R]{\small\itshape Nestor (2026)}
 
@@ -676,11 +677,11 @@ check & result \\
 $223$ exact moments, $m=-1$ to $7$, against the package's & $1.7\times10^{-15}$ \\
 self block, exact series to $n=6$, against the full series, $k_Sh=0.02,0.05,0.1,0.2$ &
 $1.1\times10^{-14}$, $6.6\times10^{-12}$, $8.4\times10^{-10}$, $1.1\times10^{-7}$ \\
-\quad apparent order of that difference & $7.00$ \\
+\quad apparent order of that difference, $k_Sh=0.1$ to $0.2$ & $\ord{legendrecell-n6-self:5-10}$ \\
 $\bT_{36}$ from the exact series against $\bT_{36}$ by quadrature, $k_Sh=0.05,0.1,0.2$ &
 $2.1\times10^{-13}$, $2.7\times10^{-11}$, $3.5\times10^{-9}$ \\
-\quad apparent order & $7.00$ \\
-\quad the same truncated at $n=4$ & $5.9\times10^{-10}$, $1.9\times10^{-8}$, $6.1\times10^{-7}$; order $5.00$ \\
+\quad apparent order, $k_Sh=0.1$ to $0.2$ & $\ord{legendrecell-n6-t36:5-10}$ \\
+\quad the same truncated at $n=4$ & $5.9\times10^{-10}$, $1.9\times10^{-8}$, $6.1\times10^{-7}$; order $\ord{legendrecell-n4-t36:5-10}$ \\
 invariance of every representation's span under every $\bK_n$ & exact (no residual) \\
 $\bT_{36}V_\Gamma=V_\Gamma\bT_\Gamma$, Eq.~\eqref{eq:tgamma}, worst over $\Gamma$, $k_Sh=0.05,0.1,0.2$ &
 $4.4\times10^{-13}$, $5.6\times10^{-11}$, $7.2\times10^{-9}$ \\
@@ -781,7 +782,9 @@ The derivation and its checks are \path{scripts/derive_legendre_cell_dynamic.py}
 \path{data/self_moments_exact.pkl} (every moment, exact) and \path{data/self_blocks_irreps.txt} (every
 reduced entry, on the six constants), in the repository
 \url{https://github.com/tmnestor/MultipleScatteringCalculations}. The cost of a sweep and the range of the
-truncated series are measured by \path{scripts/measure_legendre_cell_sweep.py}. The static blocks are
+truncated series are measured by \path{scripts/measure_legendre_cell_sweep.py}. The apparent orders of
+Table~\ref{tab:checks} are computed from the stored errors by \path{scripts/compute_convergence_orders.py}
+and read from its record (\path{scripts/compute_convergence_orders.json}). The static blocks are
 \path{scripts/derive_graded_voxel_site_blocks.py}.
 
 \section*{Acknowledgments}

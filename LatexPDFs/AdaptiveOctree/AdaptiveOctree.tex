@@ -2,6 +2,7 @@
 
 \usepackage{xr-hyper}
 \input{../shared/preamble}
+\input{../shared/convergence_orders}
 \fancyhead[L]{\small\itshape Polynomial Voxels on an Octree}
 \fancyhead[R]{\small\itshape Nestor (2026), draft}
 
@@ -202,25 +203,25 @@ the logarithm of the cells across, between the two finest grids.
 \centering
 \caption{The law at each degree, on uniform grids. \emph{Constant}: the error beyond first order divided
 by the relative projection error $\cE$ of the medium at that degree, smallest and largest over the
-grids. \emph{Order}: the slope of the solved error against the cell size between the two finest
-grids.}\label{tab:degreelaw}
+grids. \emph{Order}: the apparent order of the solved error between the two finest
+grids whose error is above $10^{-7}$.}\label{tab:degreelaw}
 \small
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
  & & \multicolumn{3}{c}{constant, rest$/\cE$} & \multicolumn{3}{c}{order of the error} \\
 body & $k_Sa$ & degree $0$ & degree $1$ & degree $2$ & $0$ & $1$ & $2$ \\
 \midrule
-graded shell & $0.5$ & $0.0149$--$0.0169$ & $0.0146$--$0.0155$ & $0.0143$--$0.0154$ & $1.98$ & $3.89$ & $5.43$ \\
- & $2$ & $0.0302$--$0.0317$ & $0.0267$--$0.0291$ & $0.0258$--$0.0269$ & $2.00$ & $3.89$ & $5.43$ \\
- & $4$ & $0.0565$--$0.0862$ & $0.1170$--$0.1230$ & $0.1063$--$0.1202$ & $2.00$ & $3.90$ & $5.54$ \\
+graded shell & $0.5$ & $0.0149$--$0.0169$ & $0.0146$--$0.0155$ & $0.0143$--$0.0154$ & $\ord{deglaw-shell-ka0.5-p0-error:finest}$ & $\ord{deglaw-shell-ka0.5-p1-error:finest}$ & $\ord{deglaw-shell-ka0.5-p2-error:finest}$ \\
+ & $2$ & $0.0302$--$0.0317$ & $0.0267$--$0.0291$ & $0.0258$--$0.0269$ & $\ord{deglaw-shell-ka2-p0-error:finest}$ & $\ord{deglaw-shell-ka2-p1-error:finest}$ & $\ord{deglaw-shell-ka2-p2-error:finest}$ \\
+ & $4$ & $0.0565$--$0.0862$ & $0.1170$--$0.1230$ & $0.1063$--$0.1202$ & $\ord{deglaw-shell-ka4-p0-error:finest}$ & $\ord{deglaw-shell-ka4-p1-error:finest}$ & $\ord{deglaw-shell-ka4-p2-error:finest}$ \\
 \midrule
-halo & $0.5$ & $0.0048$--$0.0055$ & $0.0047$--$0.0050$ & $0.0041$--$0.0050$ & $1.95$ & $3.85$ & $4.60$ \\
- & $2$ & $0.0078$--$0.0082$ & $0.0053$--$0.0076$ & $0.0051$--$0.0157$ & $2.00$ & $3.86$ & $5.32$ \\
- & $4$ & $0.0269$--$0.0317$ & $0.0306$--$0.0348$ & $0.0245$--$0.0350$ & $2.00$ & $3.96$ & $5.37$ \\
+halo & $0.5$ & $0.0048$--$0.0055$ & $0.0047$--$0.0050$ & $0.0041$--$0.0050$ & $\ord{deglaw-halo-ka0.5-p0-error:finest}$ & $\ord{deglaw-halo-ka0.5-p1-error:finest}$ & $\ord{deglaw-halo-ka0.5-p2-error:finest}$ \\
+ & $2$ & $0.0078$--$0.0082$ & $0.0053$--$0.0076$ & $0.0051$--$0.0157$ & $\ord{deglaw-halo-ka2-p0-error:finest}$ & $\ord{deglaw-halo-ka2-p1-error:finest}$ & $\ord{deglaw-halo-ka2-p2-error:finest}$ \\
+ & $4$ & $0.0269$--$0.0317$ & $0.0306$--$0.0348$ & $0.0245$--$0.0350$ & $\ord{deglaw-halo-ka4-p0-error:finest}$ & $\ord{deglaw-halo-ka4-p1-error:finest}$ & $\ord{deglaw-halo-ka4-p2-error:finest}$ \\
 \midrule
-sharp sphere & $0.5$ & $0.0163$--$0.0165$ & $0.0160$--$0.0161$ & $0.0160$--$0.0162$ & $0.99$ & $1.01$ & $1.01$ \\
- & $2$ & $0.0338$--$0.0369$ & $0.0329$--$0.0345$ & $0.0328$--$0.0340$ & $1.71$ & $1.01$ & $1.01$ \\
- & $4$ & $0.0880$--$0.0979$ & $0.0927$--$0.1138$ & $0.0927$--$0.1035$ & $1.79$ & $1.01$ & $1.01$ \\
+sharp sphere & $0.5$ & $0.0163$--$0.0165$ & $0.0160$--$0.0161$ & $0.0160$--$0.0162$ & $\ord{deglaw-sharp-ka0.5-p0-error:finest}$ & $\ord{deglaw-sharp-ka0.5-p1-error:finest}$ & $\ord{deglaw-sharp-ka0.5-p2-error:finest}$ \\
+ & $2$ & $0.0338$--$0.0369$ & $0.0329$--$0.0345$ & $0.0328$--$0.0340$ & $\ord{deglaw-sharp-ka2-p0-error:finest}$ & $\ord{deglaw-sharp-ka2-p1-error:finest}$ & $\ord{deglaw-sharp-ka2-p2-error:finest}$ \\
+ & $4$ & $0.0880$--$0.0979$ & $0.0927$--$0.1138$ & $0.0927$--$0.1035$ & $\ord{deglaw-sharp-ka4-p0-error:finest}$ & $\ord{deglaw-sharp-ka4-p1-error:finest}$ & $\ord{deglaw-sharp-ka4-p2-error:finest}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -240,10 +241,9 @@ $0.106$ to $0.123$; these are the grids on which a constant cell does not yet re
 first-order error is as large as the rest, so their difference is poorly determined. On the halo at
 $k_Sa=2$ the degree-two range is widened to $0.0157$ by the single finest grid, whose error of
 $1.8\times10^{-7}$ is at the floor of the reference. Secondly, the orders are those of the projection
-error: $2$, $3.9$ and $5.4$ on the smooth bodies, where $\cE$ itself falls with fitted orders $1.96$ to $1.99$,
-$3.85$ to $3.88$ and $5.43$ to $5.53$ against the asymptotic $2r+2=2$, $4$, $6$; and one on the sharp
-sphere at every degree, where $\cE$ falls with orders $0.99$, $1.00$ and $1.01$. (The orders of $1.7$ and
-$1.8$ for constant cells on the sharp sphere at $k_Sa=2$ and $4$ are of grids on which the first-order
+error. On the smooth bodies the solved error falls with orders $\ord{deglaw-smooth-p0-error:lo}$ to $\ord{deglaw-smooth-p0-error:hi}$, $\ord{deglaw-smooth-p1-error:lo}$ to $\ord{deglaw-smooth-p1-error:hi}$ and $\ord{deglaw-smooth-p2-error:lo}$ to $\ord{deglaw-smooth-p2-error:hi}$ at degrees $0$, $1$ and $2$ (the lowest of the last is the halo at $k_Sa=0.5$, whose finest error, $1.5\times10^{-7}$, is at the floor of the reference), where $\cE$ itself, between its two finest grids, falls with orders $\ord{deglaw-smooth-p0-E:lo}$ to $\ord{deglaw-smooth-p0-E:hi}$, $\ord{deglaw-smooth-p1-E:lo}$ to $\ord{deglaw-smooth-p1-E:hi}$ and $\ord{deglaw-smooth-p2-E:lo}$ to $\ord{deglaw-smooth-p2-E:hi}$ against the asymptotic $2r+2=2$, $4$, $6$. On the sharp
+sphere the order is one at every degree, where $\cE$ falls with orders $\ord{deglaw-sharp-p0-E:lo}$, $\ord{deglaw-sharp-p1-E:lo}$ and $\ord{deglaw-sharp-p2-E:lo}$. (The orders of $\ord[1]{deglaw-sharp-ka2-p0-error:finest}$ and
+$\ord[1]{deglaw-sharp-ka4-p0-error:finest}$ for constant cells on the sharp sphere at $k_Sa=2$ and $4$ are of grids on which the first-order
 error still leads; \S\ref{sec:jump} follows the overtaking.)
 
 \paragraph{The choice at equal unknowns.} Since the constant does not depend on the degree, the question

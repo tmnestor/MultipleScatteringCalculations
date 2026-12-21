@@ -2,6 +2,7 @@
 
 \usepackage{longtable}
 \input{../shared/preamble}
+\input{../shared/convergence_orders}
 \usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
 \fancyhead[L]{\small\itshape Polynomial Cubes at a Welded Interface}
 \fancyhead[R]{\small\itshape Nestor (2026)}
@@ -263,11 +264,11 @@ accurate enough.
 shell $qh$ & contribution & order & contribution & order \\
 \midrule
 $10$--$20$   & $5.8\times10^{-3}$  &        & $1.2\times10^{-6}$  &        \\
-$20$--$40$   & $1.4\times10^{-3}$  & $2.02$ & $7.7\times10^{-8}$  & $4.00$ \\
-$40$--$80$   & $3.3\times10^{-4}$  & $2.13$ & $4.3\times10^{-9}$  & $4.17$ \\
-$80$--$160$  & $8.5\times10^{-5}$  & $1.95$ & $2.8\times10^{-10}$ & $3.90$ \\
-$160$--$320$ & $2.1\times10^{-5}$  & $2.01$ & $1.8\times10^{-11}$ & $4.01$ \\
-$320$--$640$ & $5.3\times10^{-6}$  & $2.00$ & $1.1\times10^{-12}$ & $4.00$ \\
+$20$--$40$   & $1.4\times10^{-3}$  & $\ord{interface-shells-full:10-20}$ & $7.7\times10^{-8}$  & $\ord{interface-shells-static:10-20}$ \\
+$40$--$80$   & $3.3\times10^{-4}$  & $\ord{interface-shells-full:20-40}$ & $4.3\times10^{-9}$  & $\ord{interface-shells-static:20-40}$ \\
+$80$--$160$  & $8.5\times10^{-5}$  & $\ord{interface-shells-full:40-80}$ & $2.8\times10^{-10}$ & $\ord{interface-shells-static:40-80}$ \\
+$160$--$320$ & $2.1\times10^{-5}$  & $\ord{interface-shells-full:80-160}$ & $1.8\times10^{-11}$ & $\ord{interface-shells-static:80-160}$ \\
+$320$--$640$ & $5.3\times10^{-6}$  & $\ord{interface-shells-full:160-320}$ & $1.1\times10^{-12}$ & $\ord{interface-shells-static:160-320}$ \\
 \bottomrule
 \end{tabular}
 \caption{The plane-wave integral of the reflected block of a cell touching the interface, coupled to its own
@@ -714,9 +715,9 @@ at $\omega h/\beta=1$ it leaves $3\times10^{-7}$ at $Qh=10$ and $6\times10^{-11}
 subtraction alone leaves $3\times10^{-5}$ and $1\times10^{-7}$.
 The transmitted coupling behaves in the same way. For a source cell touching the interface and the field
 cell its mirror image in B, so that the two touch across the interface, the shells of
-$\mathbf Y-\mathbf Y_0$ fall with local orders $3.90$ to $4.17$ and those of
-$\mathbf Y-\mathbf Y_0-\omega^2\mathbf Y_1$ (with $\mathbf Y_1$ built from $\mathbf G^{T}_1$) with orders $5.86$
-to $6.24$; truncated at $Qh=10$ the remainder leaves $2.2\times10^{-10}$ of the block at $\omega h/\beta=1/6$, and
+$\mathbf Y-\mathbf Y_0$ fall, at the two frequencies, with local orders \ordrange{interface-T-static} and those of
+$\mathbf Y-\mathbf Y_0-\omega^2\mathbf Y_1$ (with $\mathbf Y_1$ built from $\mathbf G^{T}_1$) with orders
+\ordrange{interface-T-omega2}; truncated at $Qh=10$ the remainder leaves $2.2\times10^{-10}$ of the block at $\omega h/\beta=1/6$, and
 truncated at $Qh=40$ it leaves $4.3\times10^{-11}$ at $\omega h/\beta=1$.
 
 The lower cutoff also settles the precision of the mode sums. Below $Qh=10$ the cancellation between the P and
@@ -846,10 +847,10 @@ below $Q_0$, whose P and SV terms cancel at that frequency.}
 shell $qh$ & contr. & order & contr. & order & contr. & order & contr. & order \\
 \midrule
 $10$--$20$   & $1.2\times10^{-6}$  &        & $3.5\times10^{-10}$ &        & $3.0\times10^{-5}$  &        & $3.1\times10^{-7}$  &        \\
-$20$--$40$   & $7.7\times10^{-8}$  & $4.00$ & $5.5\times10^{-12}$ & $6.00$ & $1.8\times10^{-6}$  & $4.01$ & $4.7\times10^{-9}$  & $6.01$ \\
-$40$--$80$   & $4.3\times10^{-9}$  & $4.17$ & $7.2\times10^{-14}$ & $6.25$ & $1.0\times10^{-7}$  & $4.18$ & $6.2\times10^{-11}$ & $6.25$ \\
-$80$--$160$  & $2.8\times10^{-10}$ & $3.90$ & $1.2\times10^{-15}$ & $5.87$ & $6.8\times10^{-9}$  & $3.90$ & $1.1\times10^{-12}$ & $5.87$ \\
-$160$--$320$ & $1.8\times10^{-11}$ & $4.01$ & $1.9\times10^{-17}$ & $6.03$ & $4.2\times10^{-10}$ & $4.01$ & $1.6\times10^{-14}$ & $6.02$ \\
+$20$--$40$   & $7.7\times10^{-8}$  & $\ord{interface-R-w10-static:10-20}$ & $5.5\times10^{-12}$ & $\ord{interface-R-w10-omega2:10-20}$ & $1.8\times10^{-6}$  & $\ord{interface-R-w60-static:10-20}$ & $4.7\times10^{-9}$  & $\ord{interface-R-w60-omega2:10-20}$ \\
+$40$--$80$   & $4.3\times10^{-9}$  & $\ord{interface-R-w10-static:20-40}$ & $7.2\times10^{-14}$ & $\ord{interface-R-w10-omega2:20-40}$ & $1.0\times10^{-7}$  & $\ord{interface-R-w60-static:20-40}$ & $6.2\times10^{-11}$ & $\ord{interface-R-w60-omega2:20-40}$ \\
+$80$--$160$  & $2.8\times10^{-10}$ & $\ord{interface-R-w10-static:40-80}$ & $1.2\times10^{-15}$ & $\ord{interface-R-w10-omega2:40-80}$ & $6.8\times10^{-9}$  & $\ord{interface-R-w60-static:40-80}$ & $1.1\times10^{-12}$ & $\ord{interface-R-w60-omega2:40-80}$ \\
+$160$--$320$ & $1.8\times10^{-11}$ & $\ord{interface-R-w10-static:80-160}$ & $1.9\times10^{-17}$ & $\ord{interface-R-w10-omega2:80-160}$ & $4.2\times10^{-10}$ & $\ord{interface-R-w60-static:80-160}$ & $1.6\times10^{-14}$ & $\ord{interface-R-w60-omega2:80-160}$ \\
 \bottomrule
 \end{tabular}
 \caption{The block of Table~\ref{tab:subtraction} with the static image subtracted, and with the static
@@ -1763,7 +1764,9 @@ the checks of Table~\ref{tab:verification}, \path{scripts/gate_march_modes.py} a
 \path{Mathematica/InterfaceOmega2.wl} and \path{scripts/derive_interface_omega2.py}; and the convergence
 studies of Tables~\ref{tab:subtraction} and~\ref{tab:omega2},
 \path{scripts/measure_interface_static_subtraction.py} and
-\path{scripts/measure_interface_omega2_subtraction.py}; the split at many frequencies,
+\path{scripts/measure_interface_omega2_subtraction.py}, whose local orders are computed from the stored
+shell contributions by \path{scripts/compute_convergence_orders.py} and read from its record
+(\path{scripts/compute_convergence_orders.json}); the split at many frequencies,
 \path{cubic_scattering/interface_spectral.py}, checked by \path{scripts/gate_interface_spectral.py}.\par}
 
 \section*{Acknowledgments}

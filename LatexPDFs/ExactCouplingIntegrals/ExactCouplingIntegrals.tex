@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 
 \input{../shared/preamble}
+\input{../shared/convergence_orders}
 \fancyhead[L]{\small\itshape The Coupling Integrals of Polynomial Cubes}
 \fancyhead[R]{\small\itshape Nestor (2026)}
 
@@ -59,8 +60,8 @@ computed once for every model). Because the coefficients are exact, the response
 cell model can be expanded in powers of the frequency, each power by one solve with the static operator.
 For a graded sphere modelled by Legendre cells of degree two, every coefficient of the far field from
 $(ka)^2$ to $(ka)^7$ is accurate to $8\times10^{-8}$ to $2\times10^{-7}$ at $12$ cells across, with apparent
-orders of $6.2$ to $7.5$ in the cell size. Cells of degree one converge at fourth order, the apparent orders
-reaching $3.96$ to $4.00$ at $20$ cells across, and at $12$ cells are $43$ to $8100$ times less accurate.
+orders of \ordrange[1]{sphereseries-p2-finest} in the cell size. Cells of degree one converge at fourth order, the apparent orders
+reaching \ordrange{sphereseries-p1-finest} at $20$ cells across, and at $12$ cells are $43$ to $8100$ times less accurate.
 Both reproduce the exact zero of the $(ka)^3$ coefficient to round-off. Summed at each frequency of a
 sweep, the same coefficients give the $\tau$--$p$ section of the sphere on a plane at $1.5$ radii from its
 centre, evanescent waves included, with no far-field approximation: the largest difference from the exact
@@ -1027,9 +1028,9 @@ $16$ & $2776$ & $1.4\times10^{-6}$ & $0$ & $2.1\times10^{-6}$ & $1.4\times10^{-6
 $18$ & $3888$ & $8.7\times10^{-7}$ & $0$ & $1.3\times10^{-6}$ & $8.8\times10^{-7}$ & $3.2\times10^{-4}$ & $1.3\times10^{-6}$ \\
 $20$ & $5256$ & $5.7\times10^{-7}$ & $0$ & $8.6\times10^{-7}$ & $5.8\times10^{-7}$ & $2.1\times10^{-4}$ & $8.6\times10^{-7}$ \\
 \midrule
-order $6\to8$   & & $3.70$ & & $3.60$ & $3.70$ & $4.04$ & $2.67$ \\
-order $12\to14$ & & $3.92$ & & $3.90$ & $3.93$ & $4.01$ & $3.81$ \\
-order $18\to20$ & & $3.96$ & & $3.97$ & $3.96$ & $4.00$ & $3.97$ \\
+order $6\to8$   & & $\ord{sphereseries-p1-ka2:6-8}$ & & $\ord{sphereseries-p1-ka4:6-8}$ & $\ord{sphereseries-p1-ka5:6-8}$ & $\ord{sphereseries-p1-ka6:6-8}$ & $\ord{sphereseries-p1-ka7:6-8}$ \\
+order $12\to14$ & & $\ord{sphereseries-p1-ka2:12-14}$ & & $\ord{sphereseries-p1-ka4:12-14}$ & $\ord{sphereseries-p1-ka5:12-14}$ & $\ord{sphereseries-p1-ka6:12-14}$ & $\ord{sphereseries-p1-ka7:12-14}$ \\
+order $18\to20$ & & $\ord{sphereseries-p1-ka2:18-20}$ & & $\ord{sphereseries-p1-ka4:18-20}$ & $\ord{sphereseries-p1-ka5:18-20}$ & $\ord{sphereseries-p1-ka6:18-20}$ & $\ord{sphereseries-p1-ka7:18-20}$ \\
 size & & $1$ & $0$ & $8.8\times10^{-2}$ & $1.9\times10^{-3}$ & $4.0\times10^{-3}$ & $3.9\times10^{-4}$ \\
 \bottomrule
 \end{tabular}
@@ -1042,17 +1043,17 @@ leading one.}
 \end{table}
 
 \paragraph{What the powers show.} With the degree-one cell every coefficient converges at fourth order
-(Table~\ref{tab:sphereseries}): between $18$ and $20$ cells across the apparent orders are $3.96$ to $4.00$,
+(Table~\ref{tab:sphereseries}): between $18$ and $20$ cells across the apparent orders are \ordrange{sphereseries-p1-finest},
 and the cell model reproduces the exact zero of the $(ka)^3$ coefficient to round-off. The orders approach
-four from below, and not at the same pace: the $(ka)^6$ coefficient is at $4.0$ from $6$ cells on, while that
-of $(ka)^7$ starts at $2.7$ and reaches $3.97$ only on the finest grids. The $(ka)^6$ coefficient carries the
+four from below, and not at the same pace: the $(ka)^6$ coefficient is at \ordrange[1]{sphereseries-p1-ka6:6-20} from $6$ cells on, while that
+of $(ka)^7$ starts at $\ord[1]{sphereseries-p1-ka7:6-8}$ and reaches $\ord{sphereseries-p1-ka7:18-20}$ only on the finest grids. The $(ka)^6$ coefficient carries the
 largest relative error, $1.4\times10^{-1}$ on $4$ cells and $2\times10^{-4}$ on $20$, but it is small, four
 thousandths of the leading term, so in a solve at one frequency it is hidden in the total. A solve at one
 frequency sees only the sum; here each power is measured on its own.
 
 \paragraph{Cells of degree two.} With field and contrast of degree two in each cell, every coefficient is
 an order of magnitude or more smaller on every grid, and the apparent orders run above four
-(Table~\ref{tab:sphereseriesquad}): between $10$ and $12$ cells across they are $6.2$ to $7.5$, not yet settled
+(Table~\ref{tab:sphereseriesquad}): between $10$ and $12$ cells across they are \ordrange[1]{sphereseries-p2-finest}, not yet settled
 at the order $\min(2p+2,2r+2)=6$ expected of a cell of degree two \citep{NestorError2026}, which finer grids
 would show. At $12$ cells the degree-two cell is $43$ to $54$ times more accurate than the
 degree-one cell for every coefficient but $(ka)^6$, and $8100$ times for that one. It is also the better
@@ -1074,8 +1075,8 @@ $8$  & $408$  & $7.9\times10^{-7}$ & $0$ & $1.4\times10^{-6}$ & $8.1\times10^{-7
 $10$ & $768$  & $2.4\times10^{-7}$ & $0$ & $4.3\times10^{-7}$ & $2.9\times10^{-7}$ & $7.7\times10^{-7}$ & $5.2\times10^{-7}$ \\
 $12$ & $1280$ & $7.9\times10^{-8}$ & $0$ & $1.2\times10^{-7}$ & $8.3\times10^{-8}$ & $2.0\times10^{-7}$ & $1.4\times10^{-7}$ \\
 \midrule
-order $6\to8$   & & $5.26$ & & $3.82$ & $5.15$ & $7.33$ & $3.72$ \\
-order $10\to12$ & & $6.16$ & & $6.86$ & $6.82$ & $7.50$ & $7.07$ \\
+order $6\to8$   & & $\ord{sphereseries-p2-ka2:6-8}$ & & $\ord{sphereseries-p2-ka4:6-8}$ & $\ord{sphereseries-p2-ka5:6-8}$ & $\ord{sphereseries-p2-ka6:6-8}$ & $\ord{sphereseries-p2-ka7:6-8}$ \\
+order $10\to12$ & & $\ord{sphereseries-p2-ka2:10-12}$ & & $\ord{sphereseries-p2-ka4:10-12}$ & $\ord{sphereseries-p2-ka5:10-12}$ & $\ord{sphereseries-p2-ka6:10-12}$ & $\ord{sphereseries-p2-ka7:10-12}$ \\
 \bottomrule
 \end{tabular}
 \caption{As Table~\ref{tab:sphereseries}, for the cell model of Legendre cells of degree two (field and
@@ -1362,7 +1363,11 @@ closed forms, \path{Mathematica/CubeMomentCornerQuadrature.wl}; the distant bloc
 sweep, \path{scripts/measure_frequency_sweep_cost.py}; and the graded sphere power by power,
 \path{scripts/measure_graded_sphere_legendre_series.py}, with the exact series
 \path{Mathematica/GradedSphere_LowFrequency.wl} and the outputs of the runs reported in
-\path{scratch/legendre_sphere_series/}; the diagram of the sphere, \path{scripts/plot_graded_sphere_diagram.py}; and the $\tau$--$p$ section,
+\path{scratch/legendre_sphere_series/}; the errors of Tables~\ref{tab:sphereseries}
+and~\ref{tab:sphereseriesquad} are stored at full precision in
+\path{scripts/measure_graded_sphere_legendre_series.json}, and the apparent orders are computed from them by
+\path{scripts/compute_convergence_orders.py} and read from its record
+(\path{scripts/compute_convergence_orders.json}); the diagram of the sphere, \path{scripts/plot_graded_sphere_diagram.py}; and the $\tau$--$p$ section,
 \path{scripts/taup_graded_sphere.py} and \path{scripts/plot_taup_paper.py}, with the closed-form moments
 \path{cubic_scattering/graded_voxel/farfield.py} and the exact plane-wave spectrum
 \path{scripts/gate_sphere_plane_wave_spectrum.py} and the outputs in \path{scratch/taup/}.\par}

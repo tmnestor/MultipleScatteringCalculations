@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 
 \input{../shared/preamble}
+\input{../shared/convergence_orders}
 \fancyhead[L]{\small\itshape The Error of Polynomial Voxels}
 \fancyhead[R]{\small\itshape Nestor (2026), draft}
 
@@ -690,14 +691,21 @@ The later sections change one item each: the incident wave to SV or SH and its a
 \paragraph{Second order.} For a layer $D=2$\,m with the contrast
 $\Delta\lambda=2$\,GPa, $\Delta\mu=1$\,GPa, $\Delta\rho=100$\,kg\,m$^{-3}$ in a background
 $\alpha=5000$, $\beta=3000$\,m\,s$^{-1}$, $\rho=2500$\,kg\,m$^{-3}$, illuminated by a P plane force,
-the reflected displacement of the chain converges to the continuous layer's at order $2.000$ for
-$n=4\to16$ at $\omega=60$, $300$ and $600$\,rad\,s$^{-1}$, with the collocation
-\eqref{eq:collocation} and with the package $T$-matrix alike (\nb{ContinuumLimit\_Chain.wl}). The
+the reflected displacement of the chain converges to the continuous layer's, for
+$n=4\to16$ at $\omega=60$, $300$ and $600$\,rad\,s$^{-1}$, at order $\ord[3]{chain-collocation-w60:4-16}$, $\ord[3]{chain-collocation-w300:4-16}$ and $\ord[3]{chain-collocation-w600:4-16}$
+with the collocation \eqref{eq:collocation} and at $\ord[3]{chain-package-w60:4-16}$, $\ord[3]{chain-package-w300:4-16}$ and $\ord[3]{chain-package-w600:4-16}$
+with the package $T$-matrix (\nb{ContinuumLimit\_Chain.wl}, \nb{ContinuumLimit\_ErrorSequences.wl}). The
 error depends on $k_Sh$ alone. Throughout, an order quoted for a pair of grids is the apparent order
 $\ln(e_1/e_2)/\ln(n_2/n_1)$ between them, with $e$ the relative error against the exact solution
 and $n$ the refinement; the orders in the legend of Fig.~\ref{fig:convergence} are least-squares
 slopes of $\ln e$ against $\ln n$ over the grids marked as fitted, with their standard errors. The
 two agree where a sequence is asymptotic and differ where it is not, which the apparent orders show.
+No order given to a decimal place in this paper is transcribed: each is computed from the stored errors
+of its test by \path{scripts/compute_convergence_orders.py}, which records it beside those errors in
+\path{scripts/compute_convergence_orders.json}, and the text reads it from that record. The two
+estimates, the bias that the next term of the error leaves in each, and the cases in which neither
+measures the order of a scheme are set out in a separate note
+(\path{LatexPDFs/ConvergenceOrders/ConvergenceOrders.pdf}).
 
 \paragraph{The leading error in closed form.} In Eq.~\eqref{eq:collocation} the kernel is
 integrated exactly; the only approximation is the internal field's variation across a voxel. At
@@ -922,7 +930,7 @@ $\phi_0$ recovers a second-order scheme; keeping $\phi_0$ and $\phi_1$ converges
 both reflection and transmission (\nb{ContinuumLimit\_FourthOrder.wl}; Table~\ref{tab:fourth1d}).
 \begin{table}[htbp]
 \centering
-\caption{Relative error of the scattered displacement of the layer, reflection / transmission, at $\omega=300$\,rad\,s$^{-1}$, against the number of voxel planes $n$: collocation, the mean-only voxel and the first-moment voxel of Eq.~\eqref{eq:galerkin}. The order is $4.00$ at $\omega=60$ and $600$\,rad\,s$^{-1}$ too.}\label{tab:fourth1d}
+\caption{Relative error of the scattered displacement of the layer, reflection / transmission, at $\omega=300$\,rad\,s$^{-1}$, against the number of voxel planes $n$: collocation, the mean-only voxel and the first-moment voxel of Eq.~\eqref{eq:galerkin}. The order is the apparent order from $n=4$ to $16$; for the first-moment voxel it is $\ord{layer-first-w60-R:4-16}$ / $\ord{layer-first-w60-T:4-16}$ at $\omega=60$ and $\ord{layer-first-w600-R:4-16}$ / $\ord{layer-first-w600-T:4-16}$ at $600$\,rad\,s$^{-1}$.}\label{tab:fourth1d}
 \begin{tabular}{@{}rccc@{}}
 \toprule
 $n$ & collocation & mean only & mean and first moment \\
@@ -933,7 +941,7 @@ $4$  & $1.1\times10^{-4}$ / $8.3\times10^{-5}$ & $7.5\times10^{-5}$ / $1.1\times
        $1.1\times10^{-9}$ / $1.1\times10^{-9}$ \\
 $16$ & $7.0\times10^{-6}$ / $5.2\times10^{-6}$ & $4.7\times10^{-6}$ / $6.9\times10^{-6}$ &
        $4.2\times10^{-12}$ / $4.2\times10^{-12}$ \\
-order & $2$ / $2$ & $2$ / $2$ & $4$ / $4$ \\
+order & $\ord{layer-collocation-w300-R:4-16}$ / $\ord{layer-collocation-w300-T:4-16}$ & $\ord{layer-mean-w300-R:4-16}$ / $\ord{layer-mean-w300-T:4-16}$ & $\ord{layer-first-w300-R:4-16}$ / $\ord{layer-first-w300-T:4-16}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -947,7 +955,7 @@ construction: the moments and the same-cell double integrals of $P_b(s/h)$ again
 again closed-form, and for $p\le1$ the general-degree solver reproduces the chain above exactly. The
 second-moment voxel ($p=2$) converges at sixth order and the third-moment voxel ($p=3$) at eighth, in
 reflection and transmission (Table~\ref{tab:layerhigher}; \nb{ContinuumLimit\_SecondMoment.wl}); the
-second-moment voxel's order is $6.00$ at $\omega=60$, $300$ and $600$\,rad\,s$^{-1}$. The errors fall to
+second-moment voxel's order in reflection, from $n=2$ to $8$, is $\ord{layer-second-w60-R:2-8}$, $\ord{layer-second-w300-R:2-8}$ and $\ord{layer-second-w600-R:2-8}$ at $\omega=60$, $300$ and $600$\,rad\,s$^{-1}$. The errors fall to
 $10^{-22}$, so they are computed in 40-digit arithmetic.
 \begin{table}[htbp]
 \centering
@@ -967,7 +975,7 @@ $4$ & $1.1\times10^{-9}$ / $1.1\times10^{-9}$ & $6.9\times10^{-15}$ / $1.0\times
       $2.4\times10^{-20}$ / $2.4\times10^{-20}$ \\
 $8$ & $6.7\times10^{-11}$ / $6.7\times10^{-11}$ & $1.1\times10^{-16}$ / $1.6\times10^{-16}$ &
       $9.2\times10^{-23}$ / $9.2\times10^{-23}$ \\
-order & $4$ / $4$ & $6$ / $6$ & $8$ / $8$ \\
+order & $\ord{layer-first-w300-R:2-8}$ / $\ord{layer-first-w300-T:2-8}$ & $\ord{layer-second-w300-R:2-8}$ / $\ord{layer-second-w300-T:2-8}$ & $\ord{layer-third-w300-R:2-8}$ / $\ord{layer-third-w300-T:2-8}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1100,20 +1108,20 @@ $4$.
 The errors are in Table~\ref{tab:hetero} and Fig.~\ref{fig:convergence}(c).
 \begin{table}[htbp]
 \centering
-\caption{Relative error against the exact stratified layer, for $m$ planes of voxels per model layer (\S\ref{sec:hetero}). At normal incidence the order is measured from $m=4$ to $16$, where it is also $2.00$ for collocation and $4.00$ in transmission; at $20^\circ$ it is measured from $m=2$ to $4$.}\label{tab:hetero}
+\caption{Relative error against the exact stratified layer, for $m$ planes of voxels per model layer (\S\ref{sec:hetero}). At normal incidence the order is the apparent order from $m=4$ to $16$; over the same grids collocation has $\ord{stratified-P-collocation-R:4-16}$ (P) and $\ord{stratified-S-collocation-R:4-16}$ (S), and in transmission the mean-only voxel has $\ord{stratified-P-mean-T:4-16}$ and $\ord{stratified-S-mean-T:4-16}$ and the first-moment voxel $\ord{stratified-P-first-T:4-16}$ and $\ord{stratified-S-first-T:4-16}$; at $20^\circ$ it is the apparent order from $m=2$ to $4$.}\label{tab:hetero}
 \small
 \begin{tabular}{@{}llcccc@{}}
 \toprule
  & & $m=1$ & $m=2$ & $m=4$ & order \\
 \midrule
-P, normal, $R$ & mean only & $1.9\times10^{-3}$ & $4.7\times10^{-4}$ & $1.2\times10^{-4}$ & $2.00$ \\
- & first moment & $8.5\times10^{-7}$ & $5.3\times10^{-8}$ & $3.3\times10^{-9}$ & $4.00$ \\
-S, normal, $R$ & mean only & $5.3\times10^{-3}$ & $1.3\times10^{-3}$ & $3.3\times10^{-4}$ & $2.00$ \\
- & first moment & $6.2\times10^{-6}$ & $3.9\times10^{-7}$ & $2.4\times10^{-8}$ & $4.00$ \\
-P, $20^\circ$, $R_{PP}$ & mean only & $1.4\times10^{-3}$ & $3.6\times10^{-4}$ & $9.0\times10^{-5}$ & $2.00$ \\
- & first moments & $3.3\times10^{-7}$ & $2.1\times10^{-8}$ & $1.3\times10^{-9}$ & $4.00$ \\
-P, $20^\circ$, $R_{PS}$ & mean only & $2.8\times10^{-3}$ & $6.9\times10^{-4}$ & $1.7\times10^{-4}$ & $2.00$ \\
- & first moments & $1.4\times10^{-6}$ & $8.8\times10^{-8}$ & $5.5\times10^{-9}$ & $4.00$ \\
+P, normal, $R$ & mean only & $1.9\times10^{-3}$ & $4.7\times10^{-4}$ & $1.2\times10^{-4}$ & $\ord{stratified-P-mean-R:4-16}$ \\
+ & first moment & $8.5\times10^{-7}$ & $5.3\times10^{-8}$ & $3.3\times10^{-9}$ & $\ord{stratified-P-first-R:4-16}$ \\
+S, normal, $R$ & mean only & $5.3\times10^{-3}$ & $1.3\times10^{-3}$ & $3.3\times10^{-4}$ & $\ord{stratified-S-mean-R:4-16}$ \\
+ & first moment & $6.2\times10^{-6}$ & $3.9\times10^{-7}$ & $2.4\times10^{-8}$ & $\ord{stratified-S-first-R:4-16}$ \\
+P, $20^\circ$, $R_{PP}$ & mean only & $1.4\times10^{-3}$ & $3.6\times10^{-4}$ & $9.0\times10^{-5}$ & $\ord{stratified-oblique-mean-PP:2-4}$ \\
+ & first moments & $3.3\times10^{-7}$ & $2.1\times10^{-8}$ & $1.3\times10^{-9}$ & $\ord{stratified-oblique-first-PP:2-4}$ \\
+P, $20^\circ$, $R_{PS}$ & mean only & $2.8\times10^{-3}$ & $6.9\times10^{-4}$ & $1.7\times10^{-4}$ & $\ord{stratified-oblique-mean-PS:2-4}$ \\
+ & first moments & $1.4\times10^{-6}$ & $8.8\times10^{-8}$ & $5.5\times10^{-9}$ & $\ord{stratified-oblique-first-PS:2-4}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1259,8 +1267,8 @@ with $\rho_I$ the reflection coefficient of the interface: the whole-space term 
 that is smooth and carries no local term. The incident field is the field of the source in the
 background, and the exact answer is the reflection of the whole stack less that of the background.
 With the interface $3$\,m below the layer, and again with the lowest voxel against it, the scheme
-converges at order $2.00$, $4.00$ and $6.0$ for $p=0$, $1$ and $2$ on the uniform layer, and at
-$1.98$, $3.98$ and $5.98$ on the smooth profile with $r=p$. The first-order term is predicted to
+converges on the uniform layer at order \ordrange{stratbg-uniform-p0} and \ordrange{stratbg-uniform-p1} for $p=0$ and $1$ (from $n=8$ to $16$) and at \ordrange{stratbg-uniform-p2} for $p=2$ (from $n=2$ to $4$, beyond which its error is at round-off), and at
+\ordrange{stratbg-smooth-p0}, \ordrange{stratbg-smooth-p1} and \ordrange{stratbg-smooth-p2} on the smooth profile with $r=p$ (from $n=8$ to $16$). The first-order term is predicted to
 round-off ($5\times10^{-16}$): it is the sum over four paths, the incident wave travelling down or up
 and the scattered wave leaving up or down, of the exact first-order term of each path times the factor
 $\sum_{a\le p}(2a+1)\,j_a(k_{\mathrm{in}}h)\,j_a(k_{\mathrm{out}}h)/j_0\bigl((k_{\mathrm{in}}-k_{\mathrm{out}})h\bigr)$
@@ -1403,9 +1411,9 @@ reciprocity, and by an independent implementation that agrees to $2\times10^{-11
 (\nb{TakeuchiSaito.wl}, \nb{ContinuumLimit\_GradedSphere.wl}, \path{scripts/crosscheck_graded_sphere.py}).
 Each voxel carries the mean of the contrast over its cell. Table~\ref{tab:spheregraded} shows the
 error falling at second order from $n_{\mathrm{sub}}=6$ to $24$ at both frequencies
-(\path{scripts/pilot_graded_voxel_sphere.py}): the apparent order between successive grids is $2.02$
-to $2.06$ at $k_Sa=0.5$ and $2.00$ at $k_Sa=1$, and the least-squares orders of
-Fig.~\ref{fig:convergence}(d) are $2.045\pm0.004$ and $1.994\pm0.004$. With $24$ voxels across the
+(\path{scripts/pilot_graded_voxel_sphere.py}): the apparent order between successive grids from $6$ to $24$ is $\ord{sphere-mean-ka0.5:lo:6-24}$
+to $\ord{sphere-mean-ka0.5:hi:6-24}$ at $k_Sa=0.5$ and $\ord{sphere-mean-ka1:lo:6-24}$ to $\ord{sphere-mean-ka1:hi:6-24}$ at $k_Sa=1$ (\ordrange{sphere-mean-ka1:8-24} from $8$), and the least-squares orders of
+Fig.~\ref{fig:convergence}(d) are $\ord[3]{sphere-mean-ka0.5:fit}\pm\ordse{sphere-mean-ka0.5:fit}$ and $\ord[3]{sphere-mean-ka1:fit}\pm\ordse{sphere-mean-ka1:fit}$. With $24$ voxels across the
 error is $1.8\times10^{-4}$ and $8.3\times10^{-4}$. At $n_{\mathrm{sub}}=4$ a voxel is as wide as
 the graded shell and the order is not yet asymptotic. This is the order the layer predicts for the
 mean-only voxel, and the first test of that prediction on a body with genuine three-dimensional
@@ -1417,15 +1425,13 @@ applied to this body, with the uniform-strain closure exact at every frequency a
 centres lie inside the sphere kept, carries two: its own internal-field error and the error of sampling the
 profile, both $O(h^2)$ and of opposite signs. At $k_Sa=0.5$ its error falls from $1.0\times10^{-1}$ at
 $n_{\mathrm{sub}}=4$ to $2.8\times10^{-3}$, $1.6\times10^{-3}$, $1.8\times10^{-4}$, $3.5\times10^{-5}$,
-$1.3\times10^{-5}$ and $7.5\times10^{-6}$ at $6$, $8$, $12$, $16$, $24$ and $32$, apparent orders $8.8$,
-$2.0$, $5.4$, $5.7$, $2.4$ and $2.0$; at $k_Sa=1$ the apparent orders from $6$ to $32$ are $0.7$, $5.1$,
-$5.4$, $2.6$ and $2.1$. The two terms cancel over a range of grids, and only beyond it does the order
+$1.3\times10^{-5}$ and $7.5\times10^{-6}$ at $6$, $8$, $12$, $16$, $24$ and $32$, apparent orders $\ord[1]{sphere-collocation-ka0.5:4-6}$, $\ord[1]{sphere-collocation-ka0.5:6-8}$, $\ord[1]{sphere-collocation-ka0.5:8-12}$, $\ord[1]{sphere-collocation-ka0.5:12-16}$, $\ord[1]{sphere-collocation-ka0.5:16-24}$ and $\ord[1]{sphere-collocation-ka0.5:24-32}$; at $k_Sa=1$ the apparent orders from $6$ to $32$ are $\ord[1]{sphere-collocation-ka1:6-8}$, $\ord[1]{sphere-collocation-ka1:8-12}$, $\ord[1]{sphere-collocation-ka1:12-16}$, $\ord[1]{sphere-collocation-ka1:16-24}$ and $\ord[1]{sphere-collocation-ka1:24-32}$. The two terms cancel over a range of grids, and only beyond it does the order
 settle at two. From $6$ cells across the error is below the mean-only voxel's, by a factor that reaches
 $14$ at $24$ across ($k_Sa=0.5$), but on coarser grids its apparent order is not that of any single term.
 The same collocation voxel with the cell mean of the contrast, and every overlapping cell kept, carries
 the internal-field error alone: $1.6\times10^{-3}$, $8.7\times10^{-4}$, $3.9\times10^{-4}$,
 $2.3\times10^{-4}$, $1.0\times10^{-4}$ and $5.8\times10^{-5}$ from $6$ to $32$ at $k_Sa=0.5$, order
-$1.96\pm0.01$ fitted from $6$, and $2.009\pm0.004$ at $k_Sa=1$, below the mean-only voxel's error by $1.5$
+$\ord[3]{sphere-collocation-mean-ka0.5:fit}\pm\ordse{sphere-collocation-mean-ka0.5:fit}$ fitted from $6$, and $\ord[3]{sphere-collocation-mean-ka1:fit}\pm\ordse{sphere-collocation-mean-ka1:fit}$ at $k_Sa=1$, below the mean-only voxel's error by $1.5$
 to $1.9$ times on every grid (\path{scripts/measure_equal_degree_sphere.py}). The two voxels then differ
 only by their constants, as in the layer (Table~\ref{tab:ratio}), and in the far field of a sphere the
 collocation voxel's is the smaller (\S\ref{sec:gain}). The cell mean, with every overlapping cell kept,
@@ -1435,14 +1441,14 @@ within $13\%$ of the mean-only voxel's.
 
 The first-moment voxel of \S\ref{sec:fourth}, extended to three dimensions with a contrast linear in
 each cell, converges at fourth order on this same sphere (Appendix~\ref{app:solver}): its apparent orders
-are $4.01$ and $4.13$ where the discretisation error is isolated at weak contrast, and at the full
+from $6$ to $8$ cells across are $\ord{sphere-first-weak-ka0.5:6-8}$ and $\ord{sphere-first-weak-ka1:6-8}$ where the discretisation error is isolated at weak contrast, and at the full
 contrast its error with $16$ voxels across is $4.9\times10^{-6}$ and $5.9\times10^{-6}$, $82$ and
 $317$ times below the mean-only voxel's on the same grid.
 
 \paragraph{The near field, an impedance march, and a sharp sphere.} Three further tests are in
 Appendix~\ref{app:sphere}. Read at finite distance, down to a quarter of a radius from the surface, the
-graded sphere converges at the orders of the far field, second for the mean-only voxel and $3.8$ to
-$3.95$ for the first-moment voxel, while the asymptotic readout would be in error there by $48\%$ to
+graded sphere converges at the orders of the far field, $\ord{spherenear-mean:lo}$ to $\ord{spherenear-mean:hi}$ for the mean-only voxel and $\ord{spherenear-first:lo}$ to $\ord{spherenear-first:hi}$
+for the first-moment voxel, while the asymptotic readout would be in error there by $48\%$ to
 $85\%$ (Table~\ref{tab:spherenear}). Against the impedance march of \citet{Haines2004}, which needs
 far fewer unknowns, the first-moment voxel reaches the march's accuracy with six voxels across and
 continues at close to fourth order below it, where the march is limited by the scattering between
@@ -1503,7 +1509,7 @@ within $13\%$, which is why they once looked alike (\S\ref{sec:sphere}). Samplin
 centre instead makes the collocation cell more accurate still, $8$ times at $k_Sa=0.5$ and $41$ times at
 $1$ on both spheres. The error of sampling a smooth profile at the centre is second order, as the cell's
 own error is, and on these bodies the two have opposite signs and largely cancel; the cell's apparent order
-between grids then ranges from $0.7$ to $5.7$ before it settles at two. At equal degree, then, the
+between grids, from $6$ cells across the graded sphere, then ranges from $\ord[1]{sphere-collocation-6to32:lo}$ to $\ord[1]{sphere-collocation-6to32:hi}$ before it settles at two. At equal degree, then, the
 Galerkin voxel is not the more accurate, and nothing below claims that a Galerkin cell is more accurate
 than a point-matching cell of the same size and degree.
 
@@ -1521,8 +1527,8 @@ number of unknowns a cell at each order, $2(p+1)$ for the Galerkin voxel (the di
 strain, $p+1$ Legendre moments each) and $q+1$ for the hierarchy, so the comparison isolates the error
 constant. The Galerkin voxel needs $1.26$ to $1.47$ times fewer cells (Table~\ref{tab:gainlayer};
 \nb{ContinuumLimit\_EqualAccuracy.wl}), and the ratio is the same at every target an order's two
-ladders share, to two digits. Both schemes reach their predicted orders, $2.000$, $4.000$, $6.000$ and
-$8.000$.
+ladders share, to two digits. Between its two finest grids the Galerkin voxel has orders $\ord[3]{eqacc-galerkin-order2:finest}$, $\ord[3]{eqacc-galerkin-order4:finest}$, $\ord[3]{eqacc-galerkin-order6:finest}$ and
+$\ord[3]{eqacc-galerkin-order8:finest}$, and the hierarchy $\ord[3]{eqacc-hierarchy-order2:finest}$, $\ord[3]{eqacc-hierarchy-order4:finest}$, $\ord[3]{eqacc-hierarchy-order6:finest}$ and $\ord[3]{eqacc-hierarchy-order8:finest}$.
 \begin{table}[htbp]
 \centering
 \caption{The layer at equal order: cells needed by the Galerkin voxel of degree $p$ and by the gradient
@@ -3068,25 +3074,25 @@ the logarithm of the cells across, between the two finest grids.
 \centering
 \caption{The law at each degree, on uniform grids. \emph{Constant}: the error beyond first order divided
 by the relative projection error $\cE$ of the medium at that degree, smallest and largest over the
-grids. \emph{Order}: the slope of the solved error against the cell size between the two finest
-grids.}\label{tab:degreelaw}
+grids. \emph{Order}: the apparent order of the solved error between the two finest
+grids whose error is above $10^{-7}$.}\label{tab:degreelaw}
 \small
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
  & & \multicolumn{3}{c}{constant, rest$/\cE$} & \multicolumn{3}{c}{order of the error} \\
 body & $k_Sa$ & degree $0$ & degree $1$ & degree $2$ & $0$ & $1$ & $2$ \\
 \midrule
-graded shell & $0.5$ & $0.0149$--$0.0169$ & $0.0146$--$0.0155$ & $0.0143$--$0.0154$ & $1.98$ & $3.89$ & $5.43$ \\
- & $2$ & $0.0302$--$0.0317$ & $0.0267$--$0.0291$ & $0.0258$--$0.0269$ & $2.00$ & $3.89$ & $5.43$ \\
- & $4$ & $0.0565$--$0.0862$ & $0.1170$--$0.1230$ & $0.1063$--$0.1202$ & $2.00$ & $3.90$ & $5.54$ \\
+graded shell & $0.5$ & $0.0149$--$0.0169$ & $0.0146$--$0.0155$ & $0.0143$--$0.0154$ & $\ord{deglaw-shell-ka0.5-p0-error:finest}$ & $\ord{deglaw-shell-ka0.5-p1-error:finest}$ & $\ord{deglaw-shell-ka0.5-p2-error:finest}$ \\
+ & $2$ & $0.0302$--$0.0317$ & $0.0267$--$0.0291$ & $0.0258$--$0.0269$ & $\ord{deglaw-shell-ka2-p0-error:finest}$ & $\ord{deglaw-shell-ka2-p1-error:finest}$ & $\ord{deglaw-shell-ka2-p2-error:finest}$ \\
+ & $4$ & $0.0565$--$0.0862$ & $0.1170$--$0.1230$ & $0.1063$--$0.1202$ & $\ord{deglaw-shell-ka4-p0-error:finest}$ & $\ord{deglaw-shell-ka4-p1-error:finest}$ & $\ord{deglaw-shell-ka4-p2-error:finest}$ \\
 \midrule
-halo & $0.5$ & $0.0048$--$0.0055$ & $0.0047$--$0.0050$ & $0.0041$--$0.0050$ & $1.95$ & $3.85$ & $4.60$ \\
- & $2$ & $0.0078$--$0.0082$ & $0.0053$--$0.0076$ & $0.0051$--$0.0157$ & $2.00$ & $3.86$ & $5.32$ \\
- & $4$ & $0.0269$--$0.0317$ & $0.0306$--$0.0348$ & $0.0245$--$0.0350$ & $2.00$ & $3.96$ & $5.37$ \\
+halo & $0.5$ & $0.0048$--$0.0055$ & $0.0047$--$0.0050$ & $0.0041$--$0.0050$ & $\ord{deglaw-halo-ka0.5-p0-error:finest}$ & $\ord{deglaw-halo-ka0.5-p1-error:finest}$ & $\ord{deglaw-halo-ka0.5-p2-error:finest}$ \\
+ & $2$ & $0.0078$--$0.0082$ & $0.0053$--$0.0076$ & $0.0051$--$0.0157$ & $\ord{deglaw-halo-ka2-p0-error:finest}$ & $\ord{deglaw-halo-ka2-p1-error:finest}$ & $\ord{deglaw-halo-ka2-p2-error:finest}$ \\
+ & $4$ & $0.0269$--$0.0317$ & $0.0306$--$0.0348$ & $0.0245$--$0.0350$ & $\ord{deglaw-halo-ka4-p0-error:finest}$ & $\ord{deglaw-halo-ka4-p1-error:finest}$ & $\ord{deglaw-halo-ka4-p2-error:finest}$ \\
 \midrule
-sharp sphere & $0.5$ & $0.0163$--$0.0165$ & $0.0160$--$0.0161$ & $0.0160$--$0.0162$ & $0.99$ & $1.01$ & $1.01$ \\
- & $2$ & $0.0338$--$0.0369$ & $0.0329$--$0.0345$ & $0.0328$--$0.0340$ & $1.71$ & $1.01$ & $1.01$ \\
- & $4$ & $0.0880$--$0.0979$ & $0.0927$--$0.1138$ & $0.0927$--$0.1035$ & $1.79$ & $1.01$ & $1.01$ \\
+sharp sphere & $0.5$ & $0.0163$--$0.0165$ & $0.0160$--$0.0161$ & $0.0160$--$0.0162$ & $\ord{deglaw-sharp-ka0.5-p0-error:finest}$ & $\ord{deglaw-sharp-ka0.5-p1-error:finest}$ & $\ord{deglaw-sharp-ka0.5-p2-error:finest}$ \\
+ & $2$ & $0.0338$--$0.0369$ & $0.0329$--$0.0345$ & $0.0328$--$0.0340$ & $\ord{deglaw-sharp-ka2-p0-error:finest}$ & $\ord{deglaw-sharp-ka2-p1-error:finest}$ & $\ord{deglaw-sharp-ka2-p2-error:finest}$ \\
+ & $4$ & $0.0880$--$0.0979$ & $0.0927$--$0.1138$ & $0.0927$--$0.1035$ & $\ord{deglaw-sharp-ka4-p0-error:finest}$ & $\ord{deglaw-sharp-ka4-p1-error:finest}$ & $\ord{deglaw-sharp-ka4-p2-error:finest}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -3108,10 +3114,9 @@ $0.106$ to $0.123$; these are the grids on which a constant cell does not yet re
 first-order error is as large as the rest, so their difference is poorly determined. On the halo at
 $k_Sa=2$ the degree-two range is widened to $0.0157$ by the single finest grid, whose error of
 $1.8\times10^{-7}$ is at the floor of the reference. Secondly, the orders are those of the projection
-error: $2$, $3.9$ and $5.4$ on the smooth bodies, where $\cE$ itself falls with fitted orders $1.96$ to $1.99$,
-$3.85$ to $3.88$ and $5.43$ to $5.53$ against the asymptotic $2r+2=2$, $4$, $6$; and one on the sharp
-sphere at every degree, where $\cE$ falls with orders $0.99$, $1.00$ and $1.01$. (The orders of $1.7$ and
-$1.8$ for constant cells on the sharp sphere at $k_Sa=2$ and $4$ are of grids on which the first-order
+error. On the smooth bodies the solved error falls with orders $\ord{deglaw-smooth-p0-error:lo}$ to $\ord{deglaw-smooth-p0-error:hi}$, $\ord{deglaw-smooth-p1-error:lo}$ to $\ord{deglaw-smooth-p1-error:hi}$ and $\ord{deglaw-smooth-p2-error:lo}$ to $\ord{deglaw-smooth-p2-error:hi}$ at degrees $0$, $1$ and $2$ (the lowest of the last is the halo at $k_Sa=0.5$, whose finest error, $1.5\times10^{-7}$, is at the floor of the reference), where $\cE$ itself, between its two finest grids, falls with orders $\ord{deglaw-smooth-p0-E:lo}$ to $\ord{deglaw-smooth-p0-E:hi}$, $\ord{deglaw-smooth-p1-E:lo}$ to $\ord{deglaw-smooth-p1-E:hi}$ and $\ord{deglaw-smooth-p2-E:lo}$ to $\ord{deglaw-smooth-p2-E:hi}$ against the asymptotic $2r+2=2$, $4$, $6$. On the sharp
+sphere the order is one at every degree, where $\cE$ falls with orders $\ord{deglaw-sharp-p0-E:lo}$, $\ord{deglaw-sharp-p1-E:lo}$ and $\ord{deglaw-sharp-p2-E:lo}$. (The orders of $\ord[1]{deglaw-sharp-ka2-p0-error:finest}$ and
+$\ord[1]{deglaw-sharp-ka4-p0-error:finest}$ for constant cells on the sharp sphere at $k_Sa=2$ and $4$ are of grids on which the first-order
 error still leads; \S\ref{sec:jump} followed the overtaking.)
 
 \paragraph{The choice at equal unknowns.} Since the constant is nearly the same at every degree, the question
@@ -3777,12 +3782,12 @@ the same collocation voxel with the cell mean of the contrast, dotted, which rec
 \label{fig:convergence}
 \par\smallskip{\footnotesize\textit{Alt text:} Four log--log panels of relative error against refinement,
 each showing data points and fitted straight lines with the fitted order in the legend. (a) Uniform layer
-at normal incidence, 1 to 32 voxel planes: the collocation and mean-only lines have order 2.000, the
-first-moment line order 4.000, falling from about $3\times10^{-7}$ to $2\times10^{-13}$; the second-moment
-line has order 6.000 and the third-moment line order 8.000, over 1 to 8 planes, reaching about $10^{-22}$. (b) Uniform layer at 20 degrees,
-1 to 8 planes: P-to-S and SV-to-S lines, order 2.00 for the mean-only voxel and 4.00 for the
-first-moment voxel. (c) Stratified layer, 1 to 16 planes per model layer: P and S reflection, order 2.000
-for collocation and mean-only, 4.000 for first moment. (d) Smoothly graded sphere, 4 to 32 voxels across,
+at normal incidence, 1 to 32 voxel planes: the collocation and mean-only lines have order $\ord[3]{layer-collocation-w300-R:fit}$ and $\ord[3]{layer-mean-w300-R:fit}$, the
+first-moment line order $\ord[3]{layer-first-w300-R:fit}$, falling from about $3\times10^{-7}$ to $2\times10^{-13}$; the second-moment
+line has order $\ord[3]{layer-second-w300-R:fit}$ and the third-moment line order $\ord[3]{layer-third-w300-R:fit}$, over 1 to 8 planes, reaching about $10^{-22}$. (b) Uniform layer at 20 degrees,
+1 to 8 planes: P-to-S and SV-to-S lines, orders $\ord{layer-oblique-mean:fit}$ and $\ord{layer-sv-mean:fit}$ for the mean-only voxel and $\ord{layer-oblique-first:fit}$ and $\ord{layer-sv-first:fit}$ for the
+first-moment voxel. (c) Stratified layer, 1 to 16 planes per model layer: P and S reflection, orders $\ord[3]{stratified-P-collocation-R:fit}$ and $\ord[3]{stratified-S-collocation-R:fit}$
+for collocation, $\ord[3]{stratified-P-mean-R:fit}$ and $\ord[3]{stratified-S-mean-R:fit}$ for mean-only, $\ord[3]{stratified-P-first-R:fit}$ and $\ord[3]{stratified-S-first-R:fit}$ for first moment. (d) Smoothly graded sphere, 4 to 32 voxels across,
 with the legend above the data: two straight falling lines of order 2 for the mean-only voxel, for
 $k_Sa=0.5$ and $1$, from about $8\times10^{-3}$ and $3\times10^{-2}$ at 4 voxels to $2\times10^{-4}$
 and $8\times10^{-4}$ at 24; two dotted lines of order 2 for the cell-mean collocation voxel, parallel to
@@ -4267,7 +4272,7 @@ converge without Ewald splitting, to three digits at $|p|,|q|\le8$. Against the 
 wave incident at $20^\circ$ and $40^\circ$ (\nb{ContinuumLimit\_Oblique.wl}; Table~\ref{tab:oblique}).
 \begin{table}[htbp]
 \centering
-\caption{Relative error of the reflected P ($R_{PP}$) and converted S ($R_{PS}$) waves for a P wave incident at $20^\circ$, with the mean-only and first-moment voxels of Eq.~\eqref{eq:bloch}. At $40^\circ$ the orders are again $2$ and $4$.}\label{tab:oblique}
+\caption{Relative error of the reflected P ($R_{PP}$) and converted S ($R_{PS}$) waves for a P wave incident at $20^\circ$, with the mean-only and first-moment voxels of Eq.~\eqref{eq:bloch}. The order is the apparent order from $n=2$ to $8$; at $40^\circ$ it is \ordrange{oblique-P-40-mean} and \ordrange{oblique-P-40-first}.}\label{tab:oblique}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rcccc@{}}
 \toprule
@@ -4276,8 +4281,8 @@ $n$ & $R_{PP}$ & $R_{PS}$ & $R_{PP}$ & $R_{PS}$ \\
 \midrule
 $1$ & $9.3\times10^{-4}$ & $1.7\times10^{-3}$ & $7.2\times10^{-8}$ & $4.1\times10^{-7}$ \\
 $2$ & $2.3\times10^{-4}$ & $4.2\times10^{-4}$ & $4.5\times10^{-9}$ & $2.5\times10^{-8}$ \\
-$8$ & $1.5\times10^{-5}$ & $2.7\times10^{-5}$ & $1.7\times10^{-11}$ & $9.9\times10^{-11}$ \\
-order & $2$ & $2$ & $4$ & $4$ \\
+$8$ & $1.4\times10^{-5}$ & $2.6\times10^{-5}$ & $1.7\times10^{-11}$ & $9.9\times10^{-11}$ \\
+order & $\ord{oblique-P-20-mean-RPP:2-8}$ & $\ord{oblique-P-20-mean-RPS:2-8}$ & $\ord{oblique-P-20-first-RPP:2-8}$ & $\ord{oblique-P-20-first-RPS:2-8}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -4289,8 +4294,8 @@ Eq.~\eqref{eq:galerkin} to all printed digits.
 
 \paragraph{Incident S.} Nothing in the construction is specific to P. For a normally incident S wave
 the layer is the one-dimensional problem of Eq.~\eqref{eq:galerkin} with $M_P\to\mu$, $k_P\to k_S$ and
-$\Delta M\to\Delta\mu$; the collocation and mean-only schemes converge at order $2.00$ and the
-first-moment voxel at $4.00$, in reflection and transmission, and the full $9\times9$ construction
+$\Delta M\to\Delta\mu$; the collocation and mean-only schemes converge, from $n=4$ to $16$, at order \ordrange{normalS-second} and the
+first-moment voxel at \ordrange{normalS-first}, in reflection and transmission, and the full $9\times9$ construction
 with an incident SH wave reproduces that one-dimensional result to all printed digits. At oblique
 incidence, against the exact layer (\nb{ContinuumLimit\_IncidentS.wl}), the orders are those of
 Table~\ref{tab:incS}.
@@ -4302,9 +4307,9 @@ Table~\ref{tab:incS}.
 \toprule
  & mean only & mean and first moments \\
 \midrule
-SV at $20^\circ$: $R_{SS}$ / $R_{SP}$ & $2.00$ / $2.00$ & $4.00$ / $3.99$ \\
-SV at $30^\circ$: $R_{SS}$ / $R_{SP}$ & $1.98$ / $2.00$ & $3.97$ / $4.00$ \\
-SH at $20^\circ$ and $40^\circ$: $R_{SH}$ & $2.00$ & $4.00$ \\
+SV at $20^\circ$: $R_{SS}$ / $R_{SP}$ & $\ord{oblique-SV-20-mean-RSS:2-8}$ / $\ord{oblique-SV-20-mean-RSP:2-8}$ & $\ord{oblique-SV-20-first-RSS:2-8}$ / $\ord{oblique-SV-20-first-RSP:2-8}$ \\
+SV at $30^\circ$: $R_{SS}$ / $R_{SP}$ & $\ord{oblique-SV-30-mean-RSS:2-8}$ / $\ord{oblique-SV-30-mean-RSP:2-8}$ & $\ord{oblique-SV-30-first-RSS:2-8}$ / $\ord{oblique-SV-30-first-RSP:2-8}$ \\
+SH at $20^\circ$ / $40^\circ$: $R_{SH}$ & $\ord{oblique-SH-20-mean:2-8}$ / $\ord{oblique-SH-40-mean:2-8}$ & $\ord{oblique-SH-20-first:2-8}$ / $\ord{oblique-SH-40-first:2-8}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -4335,11 +4340,11 @@ the same computation.}\label{tab:deg2}
  & \multicolumn{3}{c}{error, $p=2$} & order & orders \\
 incident wave & $n=1$ & $n=2$ & $n=4$ & $p=2$ & $p=0$ / $p=1$ \\
 \midrule
-P, normal: $R_{PP}$ & $3.4\times10^{-5}$ & $4.6\times10^{-7}$ & $7.0\times10^{-9}$ & $6.05$ & $2.04$ / $4.05$ \\
-P at $20^\circ$: $R_{PP}$ & $7.3\times10^{-6}$ & $1.0\times10^{-7}$ & $1.5\times10^{-9}$ & $6.04$ & $2.04$ / $4.06$ \\
-SV at $20^\circ$: $R_{SS}$ & $2.2\times10^{-4}$ & $2.3\times10^{-6}$ & $3.4\times10^{-8}$ & $6.11$ & $2.10$ / $4.14$ \\
-SH at $20^\circ$: $R_{SH}$ & $2.3\times10^{-4}$ & $2.5\times10^{-6}$ & $3.6\times10^{-8}$ & $6.11$ & $2.10$ / $4.14$ \\
-SH at $40^\circ$: $R_{SH}$ & $3.0\times10^{-4}$ & $3.6\times10^{-6}$ & $5.2\times10^{-8}$ & $6.09$ & $2.12$ / $4.05$ \\
+P, normal: $R_{PP}$ & $3.4\times10^{-5}$ & $4.6\times10^{-7}$ & $7.0\times10^{-9}$ & $\ord{obldeg-P0-p2:2-4}$ & $\ord{obldeg-P0-p0:2-4}$ / $\ord{obldeg-P0-p1:2-4}$ \\
+P at $20^\circ$: $R_{PP}$ & $7.3\times10^{-6}$ & $1.0\times10^{-7}$ & $1.5\times10^{-9}$ & $\ord{obldeg-P20-p2:2-4}$ & $\ord{obldeg-P20-p0:2-4}$ / $\ord{obldeg-P20-p1:2-4}$ \\
+SV at $20^\circ$: $R_{SS}$ & $2.2\times10^{-4}$ & $2.3\times10^{-6}$ & $3.4\times10^{-8}$ & $\ord{obldeg-SV20-p2:2-4}$ & $\ord{obldeg-SV20-p0:2-4}$ / $\ord{obldeg-SV20-p1:2-4}$ \\
+SH at $20^\circ$: $R_{SH}$ & $2.3\times10^{-4}$ & $2.5\times10^{-6}$ & $3.6\times10^{-8}$ & $\ord{obldeg-SH20-p2:2-4}$ & $\ord{obldeg-SH20-p0:2-4}$ / $\ord{obldeg-SH20-p1:2-4}$ \\
+SH at $40^\circ$: $R_{SH}$ & $3.0\times10^{-4}$ & $3.6\times10^{-6}$ & $5.2\times10^{-8}$ & $\ord{obldeg-SH40-p2:2-4}$ & $\ord{obldeg-SH40-p0:2-4}$ / $\ord{obldeg-SH40-p1:2-4}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -4355,9 +4360,9 @@ The one-dimensional scheme of any degree is also implemented twice. The second i
 (\path{scripts/crosscheck_second_moment_voxel.py}) evaluates every integral by Gauss quadrature, split
 at the receiver within a voxel, and the exact layer from its own interface system, in double
 precision. Its errors agree with the 40-digit ones within its round-off floor ($3\times10^{-14}$ in
-reflection, $1.6\times10^{-13}$ in transmission); at $\omega=1200$\,rad\,s$^{-1}$ it measures orders
-$4.02$ / $3.99$ and $6.02$ / $6.00$; for one plane as the layer thins its differences from the exact
-layer fall as $D^{3.00}$, $D^{5.00}$ and $D^{7.00}$ for $p=0$, $1$ and $2$; and it rederives $c_p$ for
+reflection, $1.6\times10^{-13}$ in transmission); at $\omega=1200$\,rad\,s$^{-1}$ it measures orders, from $n=1$ to $4$,
+$\ord{crosscheck-p1-R:1-4}$ / $\ord{crosscheck-p1-T:1-4}$ and $\ord{crosscheck-p2-R:1-4}$ / $\ord{crosscheck-p2-T:1-4}$; for one plane as the layer thins by a factor of four its differences from the exact
+layer fall as $D^{\ord{crosscheck-thin-p0:1-4}}$, $D^{\ord{crosscheck-thin-p1:1-4}}$ and $D^{\ord{crosscheck-thin-p2:1-4}}$ for $p=0$, $1$ and $2$; and it rederives $c_p$ for
 $p\le5$. Figure~\ref{fig:convergence}(a,b) shows the convergence, with the orders fitted to it.
 
 \FloatBarrier
@@ -4459,21 +4464,21 @@ over the last halving ($n=2\to4$), for field degrees $p=0$, $1$ and $2$.}\label{
 background & wave & $p=0$ & $p=1$ & $p=2$ \\
 \midrule
 two half-spaces, interface $3$\,m below
- & P  & $6.1\times10^{-3}$ ($2.03$) & $2.7\times10^{-6}$ ($4.02$) & $2.3\times10^{-9}$ ($6.04$) \\
- & SV & $1.5\times10^{-2}$ ($2.11$) & $2.6\times10^{-5}$ ($4.13$) & $3.7\times10^{-8}$ ($6.09$) \\
- & SH & $1.6\times10^{-2}$ ($2.11$) & $2.7\times10^{-5}$ ($4.13$) & $4.1\times10^{-8}$ ($6.09$) \\
+ & P  & $6.1\times10^{-3}$ ($\ord{stratobl-halfgap-P-p0:2-4}$) & $2.7\times10^{-6}$ ($\ord{stratobl-halfgap-P-p1:2-4}$) & $2.3\times10^{-9}$ ($\ord{stratobl-halfgap-P-p2:2-4}$) \\
+ & SV & $1.5\times10^{-2}$ ($\ord{stratobl-halfgap-SV-p0:2-4}$) & $2.6\times10^{-5}$ ($\ord{stratobl-halfgap-SV-p1:2-4}$) & $3.7\times10^{-8}$ ($\ord{stratobl-halfgap-SV-p2:2-4}$) \\
+ & SH & $1.6\times10^{-2}$ ($\ord{stratobl-halfgap-SH-p0:2-4}$) & $2.7\times10^{-5}$ ($\ord{stratobl-halfgap-SH-p1:2-4}$) & $4.1\times10^{-8}$ ($\ord{stratobl-halfgap-SH-p2:2-4}$) \\
 two half-spaces, interface against the voxels
- & P  & $5.1\times10^{-3}$ ($2.04$) & $3.8\times10^{-6}$ ($4.04$) & $2.1\times10^{-9}$ ($6.00$) \\
- & SV & $1.6\times10^{-2}$ ($2.10$) & $2.5\times10^{-5}$ ($4.14$) & $3.3\times10^{-8}$ ($6.11$) \\
- & SH & $1.7\times10^{-2}$ ($2.10$) & $2.4\times10^{-5}$ ($4.15$) & $3.4\times10^{-8}$ ($6.11$) \\
+ & P  & $5.1\times10^{-3}$ ($\ord{stratobl-halfagainst-P-p0:2-4}$) & $3.8\times10^{-6}$ ($\ord{stratobl-halfagainst-P-p1:2-4}$) & $2.1\times10^{-9}$ ($\ord{stratobl-halfagainst-P-p2:2-4}$) \\
+ & SV & $1.6\times10^{-2}$ ($\ord{stratobl-halfagainst-SV-p0:2-4}$) & $2.5\times10^{-5}$ ($\ord{stratobl-halfagainst-SV-p1:2-4}$) & $3.3\times10^{-8}$ ($\ord{stratobl-halfagainst-SV-p2:2-4}$) \\
+ & SH & $1.7\times10^{-2}$ ($\ord{stratobl-halfagainst-SH-p0:2-4}$) & $2.4\times10^{-5}$ ($\ord{stratobl-halfagainst-SH-p1:2-4}$) & $3.4\times10^{-8}$ ($\ord{stratobl-halfagainst-SH-p2:2-4}$) \\
 three layers, interfaces $3$\,m away
- & P  & $6.3\times10^{-3}$ ($2.03$) & $8.7\times10^{-7}$ ($4.04$) & $2.4\times10^{-9}$ ($6.06$) \\
- & SV & $1.0\times10^{-2}$ ($2.10$) & $5.8\times10^{-6}$ ($4.08$) & $5.2\times10^{-8}$ ($6.11$) \\
- & SH & $1.3\times10^{-2}$ ($2.10$) & $3.0\times10^{-6}$ ($3.95$) & $9.3\times10^{-8}$ ($6.10$) \\
+ & P  & $6.3\times10^{-3}$ ($\ord{stratobl-layergap-P-p0:2-4}$) & $8.7\times10^{-7}$ ($\ord{stratobl-layergap-P-p1:2-4}$) & $2.4\times10^{-9}$ ($\ord{stratobl-layergap-P-p2:2-4}$) \\
+ & SV & $1.0\times10^{-2}$ ($\ord{stratobl-layergap-SV-p0:2-4}$) & $5.8\times10^{-6}$ ($\ord{stratobl-layergap-SV-p1:2-4}$) & $5.2\times10^{-8}$ ($\ord{stratobl-layergap-SV-p2:2-4}$) \\
+ & SH & $1.3\times10^{-2}$ ($\ord{stratobl-layergap-SH-p0:2-4}$) & $3.0\times10^{-6}$ ($\ord{stratobl-layergap-SH-p1:2-4}$) & $9.3\times10^{-8}$ ($\ord{stratobl-layergap-SH-p2:2-4}$) \\
 three layers, interfaces against the voxels
- & P  & $4.8\times10^{-3}$ ($2.04$) & $2.4\times10^{-6}$ ($4.04$) & $4.1\times10^{-9}$ ($6.03$) \\
- & SV & $8.5\times10^{-3}$ ($2.09$) & $7.1\times10^{-6}$ ($4.01$) & $5.0\times10^{-8}$ ($6.09$) \\
- & SH & $1.4\times10^{-2}$ ($2.10$) & $5.8\times10^{-6}$ ($3.92$) & $8.5\times10^{-8}$ ($6.12$) \\
+ & P  & $4.8\times10^{-3}$ ($\ord{stratobl-layeragainst-P-p0:2-4}$) & $2.4\times10^{-6}$ ($\ord{stratobl-layeragainst-P-p1:2-4}$) & $4.1\times10^{-9}$ ($\ord{stratobl-layeragainst-P-p2:2-4}$) \\
+ & SV & $8.5\times10^{-3}$ ($\ord{stratobl-layeragainst-SV-p0:2-4}$) & $7.1\times10^{-6}$ ($\ord{stratobl-layeragainst-SV-p1:2-4}$) & $5.0\times10^{-8}$ ($\ord{stratobl-layeragainst-SV-p2:2-4}$) \\
+ & SH & $1.4\times10^{-2}$ ($\ord{stratobl-layeragainst-SH-p0:2-4}$) & $5.8\times10^{-6}$ ($\ord{stratobl-layeragainst-SH-p1:2-4}$) & $8.5\times10^{-8}$ ($\ord{stratobl-layeragainst-SH-p2:2-4}$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -4601,7 +4606,7 @@ $6$  & $1.4\times10^{-2}$ & $5.2\times10^{-3}$ & $1.9\times10^{-3}$ & $1.2\times
 $8$  & $8.0\times10^{-3}$ & $2.9\times10^{-3}$ & $1.1\times10^{-3}$ & $4.7\times10^{-4}$ & $1.4\times10^{-4}$ & $7.3\times10^{-5}$ \\
 $12$ & $3.5\times10^{-3}$ & $1.2\times10^{-3}$ & $4.7\times10^{-4}$ & $7.8\times10^{-5}$ & $3.1\times10^{-5}$ & $1.7\times10^{-5}$ \\
 $16$ & $2.0\times10^{-3}$ & $6.7\times10^{-4}$ & $2.6\times10^{-4}$ & $2.5\times10^{-5}$ & $1.0\times10^{-5}$ & $5.7\times10^{-6}$ \\
-order, $12\to16$ & $2.03$ & $2.06$ & $2.02$ & $3.95$ & $3.85$ & $3.77$ \\
+order, $12\to16$ & $\ord{spherenear-ka0.5-mean-1.25a:12-16}$ & $\ord{spherenear-ka0.5-mean-2a:12-16}$ & $\ord{spherenear-ka0.5-mean-10a:12-16}$ & $\ord{spherenear-ka0.5-first-1.25a:12-16}$ & $\ord{spherenear-ka0.5-first-2a:12-16}$ & $\ord{spherenear-ka0.5-first-10a:12-16}$ \\
 \midrule
 \multicolumn{7}{@{}l}{$k_Sa=1.0$} \\
 $4$  & $4.8\times10^{-2}$ & $3.5\times10^{-2}$ & $3.3\times10^{-2}$ & $9.9\times10^{-3}$ & $1.3\times10^{-3}$ & $6.0\times10^{-4}$ \\
@@ -4609,12 +4614,12 @@ $6$  & $2.0\times10^{-2}$ & $1.4\times10^{-2}$ & $1.4\times10^{-2}$ & $9.3\times
 $8$  & $1.2\times10^{-2}$ & $8.1\times10^{-3}$ & $7.8\times10^{-3}$ & $3.5\times10^{-4}$ & $1.1\times10^{-4}$ & $7.4\times10^{-5}$ \\
 $12$ & $5.2\times10^{-3}$ & $3.6\times10^{-3}$ & $3.5\times10^{-3}$ & $6.0\times10^{-5}$ & $2.5\times10^{-5}$ & $1.7\times10^{-5}$ \\
 $16$ & $2.9\times10^{-3}$ & $2.0\times10^{-3}$ & $1.9\times10^{-3}$ & $1.9\times10^{-5}$ & $8.3\times10^{-6}$ & $5.7\times10^{-6}$ \\
-order, $12\to16$ & $2.01$ & $2.01$ & $2.00$ & $3.95$ & $3.84$ & $3.78$ \\
+order, $12\to16$ & $\ord{spherenear-ka1-mean-1.25a:12-16}$ & $\ord{spherenear-ka1-mean-2a:12-16}$ & $\ord{spherenear-ka1-mean-10a:12-16}$ & $\ord{spherenear-ka1-first-1.25a:12-16}$ & $\ord{spherenear-ka1-first-2a:12-16}$ & $\ord{spherenear-ka1-first-10a:12-16}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 The orders of the far field hold in the near field: second for the mean-only voxel at every distance
-and both frequencies, and $3.8$ to $3.95$ for the first-moment voxel, still rising towards four as in
+and both frequencies, and $\ord{spherenear-first:lo}$ to $\ord{spherenear-first:hi}$ for the first-moment voxel, still rising towards four as in
 the far field at this contrast. A quarter of a radius from the surface, with $16$ voxels across, the
 first-moment voxel's error is $2.5\times10^{-5}$ and $1.9\times10^{-5}$, $78$ and $153$ times below the
 mean-only voxel's. The error grows towards the body, by a factor of $1.5$ to $7$ between $10a$ and $1.25a$,
@@ -4640,12 +4645,12 @@ successive grids. Nine unknowns per cell, every cell overlapping the sphere kept
 $n_{\mathrm{sub}}$ & unknowns & error & order & error & order \\
 \midrule
 $4$  & $576$    & $7.70\times10^{-3}$ &        & $3.24\times10^{-2}$ &        \\
-$6$  & $1\,872$  & $3.04\times10^{-3}$ & $2.30$ & $1.32\times10^{-2}$ & $2.22$ \\
-$8$  & $3\,672$  & $1.68\times10^{-3}$ & $2.05$ & $7.52\times10^{-3}$ & $1.95$ \\
-$12$ & $11\,520$ & $7.30\times10^{-4}$ & $2.06$ & $3.34\times10^{-3}$ & $2.00$ \\
-$16$ & $24\,984$ & $4.06\times10^{-4}$ & $2.04$ & $1.88\times10^{-3}$ & $2.00$ \\
-$20$ & $47\,304$ & $2.58\times10^{-4}$ & $2.03$ & $1.20\times10^{-3}$ & $2.00$ \\
-$24$ & $79\,344$ & $1.79\times10^{-4}$ & $2.02$ & $8.34\times10^{-4}$ & $2.00$ \\
+$6$  & $1\,872$  & $3.04\times10^{-3}$ & $\ord{sphere-mean-ka0.5:4-6}$ & $1.32\times10^{-2}$ & $\ord{sphere-mean-ka1:4-6}$ \\
+$8$  & $3\,672$  & $1.68\times10^{-3}$ & $\ord{sphere-mean-ka0.5:6-8}$ & $7.52\times10^{-3}$ & $\ord{sphere-mean-ka1:6-8}$ \\
+$12$ & $11\,520$ & $7.30\times10^{-4}$ & $\ord{sphere-mean-ka0.5:8-12}$ & $3.34\times10^{-3}$ & $\ord{sphere-mean-ka1:8-12}$ \\
+$16$ & $24\,984$ & $4.06\times10^{-4}$ & $\ord{sphere-mean-ka0.5:12-16}$ & $1.88\times10^{-3}$ & $\ord{sphere-mean-ka1:12-16}$ \\
+$20$ & $47\,304$ & $2.58\times10^{-4}$ & $\ord{sphere-mean-ka0.5:16-20}$ & $1.20\times10^{-3}$ & $\ord{sphere-mean-ka1:16-20}$ \\
+$24$ & $79\,344$ & $1.79\times10^{-4}$ & $\ord{sphere-mean-ka0.5:20-24}$ & $8.34\times10^{-4}$ & $\ord{sphere-mean-ka1:20-24}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -4817,11 +4822,11 @@ contrast, so that no Born approximation enters the reference: the relative error
 scheme's first-order term, in which the field is the incident one carried across each cell. With $4$, $6$
 and $8$ voxels across, $2304$ to $14688$ unknowns, the error is $7.5\times10^{-5}$, $5.0\times10^{-6}$ and
 $1.6\times10^{-6}$ at $k_Sa=0.5$, and $2.3\times10^{-4}$, $9.1\times10^{-5}$ and $2.8\times10^{-5}$ at
-$k_Sa=1$. The apparent orders between $6$ and $8$ voxels are $4.01$ and $4.13$; between $4$ and $6$ they
-are not yet asymptotic, a voxel at $n=4$ being as wide as the graded shell
+$k_Sa=1$. The apparent orders between $6$ and $8$ voxels are $\ord{sphere-first-weak-ka0.5:6-8}$ and $\ord{sphere-first-weak-ka1:6-8}$; between $4$ and $6$ they
+($\ord{sphere-first-weak-ka0.5:4-6}$ and $\ord{sphere-first-weak-ka1:4-6}$) are not yet asymptotic, a voxel at $n=4$ being as wide as the graded shell
 (\path{scripts/pilot_graded_voxel_sphere.py --weak}). At the full contrast the fast solve is carried to
 $16$ voxels across, where the error is $4.9\times10^{-6}$ at $k_Sa=0.5$ and $5.9\times10^{-6}$ at
-$k_Sa=1$, and the apparent order approaches four at a rate set by the number of voxels across the graded
+$k_Sa=1$, and the apparent order, $\ord{sphere-first-ka0.5:12-16}$ and $\ord{sphere-first-ka1:12-16}$ from $12$ to $16$ across, approaches four at a rate set by the number of voxels across the graded
 shell.
 
 \paragraph{A matrix-free product for cells of several sizes.} On an octree the cells differ in size and
@@ -5270,7 +5275,9 @@ degree \path{scripts/crosscheck_second_moment_voxel.py}, and of the graded cell
 \path{scripts/measure_layer_bases.py}, in a stratified background by
 \path{scripts/measure_layer_stratified_background.py},
 \path{scripts/measure_oblique_stratified_background.py} and \path{scripts/measure_oblique_two_term.py}, and the voxel of degree $2$ at oblique incidence by
-\path{scripts/measure_oblique_degree.py}; the convergence figure is drawn by
+\path{scripts/measure_oblique_degree.py}; every order of convergence is computed by
+\path{scripts/compute_convergence_orders.py} from the error sequences named in
+\path{scripts/convergence_orders.yml}; the convergence figure is drawn by
 \path{scripts/plot_convergence_orders.py}; the near field of the sphere is measured by
 \path{scripts/measure_graded_sphere_near_field.py}; the comparison at equal accuracy is
 \path{scripts/compare_point_galerkin.py} (its runs in \path{scripts/data/point_vs_galerkin.jsonl}), with
@@ -5295,16 +5302,16 @@ Averaged coupling between planes $=$ continuum$\times\sinc$ & $2.8\times10^{-16}
 Tiling identity, Eq.~\eqref{eq:tiling} & 21/21 components to $4\times10^{-9}$ \\
 Exact kernel, Eq.~\eqref{eq:exactkernel} & replaces a $9.4\times10^{-4}$ static error \\
 Self term cancels, Eq.~\eqref{eq:collocation} & $4\times10^{-16}$ \\
-Second-order convergence & order $2.000$, three frequencies \\
+Second-order convergence & orders $\ord[3]{chain-collocation-w60:4-16}$, $\ord[3]{chain-collocation-w300:4-16}$, $\ord[3]{chain-collocation-w600:4-16}$ at three frequencies \\
 Closed-form error, Eq.~\eqref{eq:errorR} & $n=1$--$16$, to $10^{-4}$ of the error \\
-First-moment voxel, Eq.~\eqref{eq:galerkin} & order $4.00$, three frequencies \\
+First-moment voxel, Eq.~\eqref{eq:galerkin} & orders $\ord{layer-first-w60-R:4-16}$, $\ord{layer-first-w300-R:4-16}$, $\ord{layer-first-w600-R:4-16}$ at three frequencies \\
 First-moment voxel, oblique, Eq.~\eqref{eq:bloch} & order $4$, P and S, $20^\circ$ and $40^\circ$ \\
 Incident SV and SH, all schemes & orders $2$ and $4$; constants with $k_S$ to $4\times10^{-4}$ \\
 First-moment error $-(kd)^4/720$, Eq.~\eqref{eq:ratio} & $n=1$--$8$, to $10^{-4}$ of the error \\
-Voxel of degree $p$: order $2p+2$ & $6.00$ ($p=2$, three frequencies), $8.00$ ($p=3$) \\
+Voxel of degree $p$: order $2p+2$ & $\ord{layer-second-w60-R:2-8}$, $\ord{layer-second-w300-R:2-8}$, $\ord{layer-second-w600-R:2-8}$ ($p=2$, three frequencies), $\ord{layer-third-w300-R:2-8}$ ($p=3$) \\
 Constant $c_p$, Eq.~\eqref{eq:cp} & symbolic, $p=0$--$5$, twice; chain to $4\times10^{-7}$ \\
-One plane of degree $p$ $=$ thin-layer series to $D^{2p+2}$ & exact series, $p=0$--$3$, two layers; $D^{3.00}$, $D^{5.00}$, $D^{7.00}$ \\
-Independent implementation, any degree & within round-off; orders $4.02$, $6.02$ \\
+One plane of degree $p$ $=$ thin-layer series to $D^{2p+2}$ & exact series, $p=0$--$3$, two layers; $D^{\ord{crosscheck-thin-p0:1-4}}$, $D^{\ord{crosscheck-thin-p1:1-4}}$, $D^{\ord{crosscheck-thin-p2:1-4}}$ \\
+Independent implementation, any degree & within round-off; orders $\ord{crosscheck-p1-R:1-4}$, $\ord{crosscheck-p2-R:1-4}$ \\
 Independent implementation of Eq.~\eqref{eq:bloch} & $1.1\times10^{-15}$, 40 cases: P, SV, SH, stratified \\
 Random stratified layer, \S\ref{sec:hetero} & orders $2$ and $4$, P and S, normal and $20^\circ$ \\
 Stratified reference against Kennett's recursion & $10^{-14}$ \\
@@ -5316,8 +5323,8 @@ First-order term at $20^\circ$, Eq.~\eqref{eq:wavefactor} & $36$-pair prediction
 Projection-error law at $20^\circ$, Table~\ref{tab:obliquelaw} & $p=0,1,2$: to $6\%$ at $k_SD=0.2$, $0.6\%$ at $0.067$; graded reference by impedance march and by propagator, $10^{-12}$ \\
 The error of $T_2$ is the single site's & same-cell part $0.998$ to $1.013$ of the law; between cells $\le0.002$ \\
 Degree $2$ at oblique incidence, Table~\ref{tab:deg2} & order $6$, P, SV and SH, against Kennett's recursion \\
-Smoothly graded sphere, \S\ref{sec:sphere} & exact solution by two routes, $2\times10^{-11}$; orders $2.04$ and $1.99$, $n_{\mathrm{sub}}=6$ to $24$ \\
-Near field of the sphere, Table~\ref{tab:spherenear} & orders $2.0$ and $3.8$ to $3.95$ at $1.25$, $2$ and $10$ radii, two frequencies \\
+Smoothly graded sphere, \S\ref{sec:sphere} & exact solution by two routes, $2\times10^{-11}$; orders $\ord{sphere-mean-ka0.5:fit}$ and $\ord{sphere-mean-ka1:fit}$, $n_{\mathrm{sub}}=6$ to $24$ \\
+Near field of the sphere, Table~\ref{tab:spherenear} & orders $\ord{spherenear-mean:lo}$ to $\ord{spherenear-mean:hi}$ and $\ord{spherenear-first:lo}$ to $\ord{spherenear-first:hi}$ at $1.25$, $2$ and $10$ radii, two frequencies \\
 Voxels against the impedance march, Table~\ref{tab:march} & same planes, one frequency; march's floor in transmission traced to its array \\
 \bottomrule
 \end{tabular}
