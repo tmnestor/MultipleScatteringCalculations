@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{../shared/preamble}
+\input{../shared/convergence_orders}
+\fancyhead[L]{\small\itshape Measuring an Order of Convergence}
+\fancyhead[R]{\small\itshape Nestor (2026), note}
+
+\newcommand{\po}{\hat{p}}
+
+\title{\bfseries Measuring an Order of Convergence\\[4pt]
+\large The Estimates behind Every Order Quoted for the Polynomial Voxels,\\
+what Each Assumes, and where Each Fails}
+\author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
+\date{Note, 20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The papers on polynomial voxels rest on measured orders of convergence: the error of a scheme against an
+exact solution, on a sequence of grids, and the power of the cell size with which it falls. This note sets
+out how such an order is obtained from the errors. Two estimates are used, the apparent order between two
+grids, $\ln(e_1/e_2)/\ln(n_2/n_1)$, and the least-squares slope of $\ln e$ against $\ln n$ over several.
+We derive each from the expansion of the error in the cell size, give the bias that the next term of the
+expansion leaves in it and the rate at which that bias falls, relate the two estimates to each other, and
+say what the standard error of the fitted slope does and does not mean. We then give the four ways in
+which an apparent order ceases to measure the order of the scheme (a floor under the error, two terms of
+opposite sign, errors known to too few figures, a grid coarser than the body's structure), each with the
+formula that shows it and a rule that follows from it. Every number in the examples is computed from the
+stored errors by the procedure of the last section and is read into this note from its record; none is
+typed in.
+\end{abstract}
+
+\section{What is measured}
+
+A scheme is solved on grids of increasing refinement $n$: the number of voxel planes in a layer, or of
+cells across a sphere. The cell size is $h=L/n$ for a body of size $L$. On each grid the result is compared
+with the exact solution of the same problem, and the error $e(n)>0$ is the size of the difference relative
+to the size of the exact result (the papers say which quantity and which norm for each test). The scheme
+is \emph{of order $p$} if
+\begin{equation}\label{eq:power}
+  e(n)\;\to\;C\,n^{-p}\qquad(n\to\infty),
+\end{equation}
+with a constant $C>0$ that does not depend on $n$; equivalently $e\to C'h^{p}$ with $C'=C/L^{p}$, so the
+order in $n$ and the order in $h$ are the same number. The theory of the papers predicts $p$ (a voxel that
+carries the field to Legendre degree $p_{\mathrm{v}}$ is predicted to have $p=2p_{\mathrm{v}}+2$); the
+measurement of this note asks the errors for $p$ without using the prediction.
+
+The estimates below need the exact solution. That is what distinguishes these tests from a grid-refinement
+study of a problem whose solution is unknown, for which three grids are needed and the order is taken from
+differences of the computed solutions (\S\ref{sec:three}).
+
+\section{The apparent order between two grids}\label{sec:two}
+
+\paragraph{Derivation.} Suppose first that Eq.~\eqref{eq:power} holds exactly, $e(n)=Cn^{-p}$. Its
+logarithm is a straight line in $\ln n$,
+\begin{equation}\label{eq:line}
+  \ln e=\ln C-p\,\ln n ,
+\end{equation}
+with two unknowns, $C$ and $p$. Two grids $n_1<n_2$ with errors $e_1$ and $e_2$ give two equations;
+subtracting them removes $C$,
+\begin{equation}
+  \ln e_1-\ln e_2=-p\,(\ln n_1-\ln n_2)=p\,\ln\frac{n_2}{n_1},
+\end{equation}
+and so
+\begin{equation}\label{eq:apparent}
+  \boxed{\;\po(n_1,n_2)=\frac{\ln(e_1/e_2)}{\ln(n_2/n_1)}\;}
+\end{equation}
+This is the \emph{apparent order} between the two grids. It is the slope of the chord that joins the two
+points on a plot of $\ln e$ against $\ln n$, with the sign reversed. For a halving of the cell,
+$n_2=2n_1$, it is $\log_2(e_1/e_2)$: a second-order scheme divides its error by $4$, a fourth-order scheme
+by $16$, a sixth-order scheme by $64$. The constant $C$ may be anything: an apparent order says nothing of
+how large the error is, only of how fast it falls.
+
+\paragraph{The bias, and how fast it falls.} No scheme obeys Eq.~\eqref{eq:power} exactly on a finite
+grid. The error has an expansion in the cell size, of which Eq.~\eqref{eq:power} is the first term:
+\begin{equation}\label{eq:expansion}
+  e(n)=C\,n^{-p}\bigl(1+a\,n^{-q}+\dots\bigr),\qquad q>0,
+\end{equation}
+where $a$ is the size of the next term relative to the first and $q$ is the number of orders by which it
+falls faster. Putting Eq.~\eqref{eq:expansion} into Eq.~\eqref{eq:apparent} gives, with no approximation,
+\begin{equation}\label{eq:biasexact}
+  \po(n_1,n_2)=p+\frac{\ln\bigl(1+a\,n_1^{-q}+\dots\bigr)-\ln\bigl(1+a\,n_2^{-q}+\dots\bigr)}{\ln(n_2/n_1)},
+\end{equation}
+and, once $a\,n_1^{-q}$ is small, with $r=n_2/n_1$ the ratio of the two grids,
+\begin{equation}\label{eq:bias}
+  \po(n_1,n_2)-p\;\simeq\;a\,n_1^{-q}\,\frac{1-r^{-q}}{\ln r}.
+\end{equation}
+Three things follow.
+\begin{enumerate}
+\item The apparent order is not $p$ on any pair of grids; it tends to $p$, and it does so at the rate of
+the \emph{next} term, as $n_1^{-q}$. For the voxel schemes on a layer the expansion runs in even powers of
+the cell size, so $q=2$: each halving of the cell should divide the departure of the apparent order from
+$p$ by four.
+\item The sign of the bias is the sign of $a$. A sequence of apparent orders that approaches a limit from
+one side, by steps that shrink at a steady rate, is in its asymptotic range, and the limit is the order.
+A sequence that wanders is not, whatever its mean.
+\item An apparent order is a statement about two grids, and it should be quoted with them.
+\end{enumerate}
+
+\paragraph{Example: a uniform layer.} For the mean-only voxel on the uniform layer at normal incidence,
+with $n=1$, $2$, $4$, $8$, $16$ and $32$ planes, the apparent orders between neighbouring grids are
+\begin{equation*}
+  \ord[4]{layer-mean-w300-R:1-2},\quad \ord[4]{layer-mean-w300-R:2-4},\quad
+  \ord[4]{layer-mean-w300-R:4-8},\quad \ord[4]{layer-mean-w300-R:8-16},\quad
+  \ord[4]{layer-mean-w300-R:16-32},
+\end{equation*}
+and for the first-moment voxel
+\begin{equation*}
+  \ord[4]{layer-first-w300-R:1-2},\quad \ord[4]{layer-first-w300-R:2-4},\quad
+  \ord[4]{layer-first-w300-R:4-8},\quad \ord[4]{layer-first-w300-R:8-16},\quad
+  \ord[4]{layer-first-w300-R:16-32}.
+\end{equation*}
+The departures from $2$ and from $4$ fall by a factor of about four at each halving until they are below
+the last figure printed, as Eq.~\eqref{eq:bias} requires for $q=2$. These are orders measured to four
+figures, and the measurement itself shows that they are asymptotic.
+
+\paragraph{The local order.} As the two grids approach each other, $r\to1$, the apparent order becomes the
+slope of the curve itself,
+\begin{equation}\label{eq:local}
+  p_{\mathrm{loc}}(n)=-\frac{\dd\ln e}{\dd\ln n}=p+a\,q\,n^{-q}+\dots
+\end{equation}
+The apparent order between two grids is the mean of the local order between them, in $\ln n$:
+$\po(n_1,n_2)=\int_{\ln n_1}^{\ln n_2}p_{\mathrm{loc}}\,\dd\ln n\,/\ln(n_2/n_1)$. The local order is used in
+\S\ref{sec:fail}, where it makes each failure a one-line formula.
+
+\paragraph{Apparent orders over a chain of grids.} For three grids $n_1<n_2<n_3$,
+$\ln(e_1/e_3)=\ln(e_1/e_2)+\ln(e_2/e_3)$, so
+\begin{equation}\label{eq:chain}
+  \po(n_1,n_3)=\frac{\ln(n_2/n_1)\,\po(n_1,n_2)+\ln(n_3/n_2)\,\po(n_2,n_3)}{\ln(n_3/n_1)} :
+\end{equation}
+the apparent order across a span is the mean of those between the neighbouring grids inside it, each
+weighted by the logarithm of its ratio. Two consequences are used in the papers. The order `from $n=4$
+to $16$' is the plain mean of the orders of the two halvings $4\to8$ and $8\to16$. And the order across
+any span lies between the smallest and the largest of the neighbouring orders within it, so quoting that
+smallest and largest (`$\ord{sphere-mean-ka0.5:lo:6-24}$ to $\ord{sphere-mean-ka0.5:hi:6-24}$ between
+successive grids') bounds every pair that could have been chosen from those grids.
+
+\section{The least-squares order}\label{sec:fit}
+
+\paragraph{Definition.} With $m\ge2$ grids, write $x_i=\ln n_i$ and $y_i=\ln e_i$. The straight line
+$y=c-p\,x$ of Eq.~\eqref{eq:line} that minimises $\sum_i(y_i-c+p\,x_i)^2$ has
+\begin{equation}\label{eq:ls}
+  \po_{\mathrm{LS}}=-\frac{S_{xy}}{S_{xx}},\qquad
+  S_{xy}=\sum_i(x_i-\bar x)(y_i-\bar y),\quad S_{xx}=\sum_i(x_i-\bar x)^2,
+\end{equation}
+with $\bar x$ and $\bar y$ the means. For $m=2$ it is the apparent order of Eq.~\eqref{eq:apparent}.
+
+\paragraph{It is a mean of the apparent orders.} Because $\sum_{i<j}(x_j-x_i)(y_j-y_i)=m\,S_{xy}$ and
+$\sum_{i<j}(x_j-x_i)^2=m\,S_{xx}$,
+\begin{equation}\label{eq:lsmean}
+  \po_{\mathrm{LS}}=\sum_{i<j}w_{ij}\;\po(n_i,n_j),\qquad
+  w_{ij}=\frac{\bigl[\ln(n_j/n_i)\bigr]^2}{\sum_{k<l}\bigl[\ln(n_l/n_k)\bigr]^2},\qquad\sum_{i<j}w_{ij}=1 :
+\end{equation}
+the fitted order is the mean of the apparent orders of \emph{all} pairs of the fitted grids, weighted by
+the square of the logarithm of each pair's ratio. It therefore lies between the smallest and largest
+apparent order, it gives the most weight to the pairs that are furthest apart, and it adds no information
+that the apparent orders do not hold. What it adds is a single number for a sequence, and a measure of
+how well a single number describes it.
+
+\paragraph{The standard error, and what it means.} The standard error of the slope of a straight-line fit
+is
+\begin{equation}\label{eq:se}
+  s=\sqrt{\frac{1}{m-2}\,\frac{\sum_i\bigl(y_i-\hat c+\po_{\mathrm{LS}}\,x_i\bigr)^2}{S_{xx}}},
+\end{equation}
+with $\hat c$ the fitted intercept; it needs $m\ge3$. In statistics it estimates the scatter of the slope
+when the $y_i$ carry independent random errors. Here they do not: the errors of a deterministic scheme are
+reproducible to the last digit, and the residuals of the fit are the terms of
+Eq.~\eqref{eq:expansion} beyond the first, which are systematic. So $s$ is not a confidence interval.
+It is a measure of how far the sequence departs from a pure power law over the fitted grids, in units of
+the order:
+\begin{itemize}
+\item $s$ small and $\po_{\mathrm{LS}}$ at the predicted order: the grids are asymptotic and the
+prediction holds.
+\item $s$ small and $\po_{\mathrm{LS}}$ away from the prediction: the scheme has another order.
+\item $s$ large: the sequence is not a power law on these grids, and no single order should be quoted
+for it. The apparent orders show which grids are at fault.
+\end{itemize}
+
+\paragraph{Which grids are fitted.} The fit is taken over the grids that the apparent orders show to be
+asymptotic, and the paper states which. A coarse grid on which the body is not yet resolved is plotted but
+not fitted. Leaving a grid out is a decision about the data and must be made on a stated ground (in the
+example below, the cell at $n=4$ is as wide as the graded shell), never to move the fitted order.
+
+\paragraph{Example: a graded sphere.} For the mean-only voxel on the smoothly graded sphere at
+$k_Sa=0.5$, with $4$, $6$, $8$, $12$, $16$, $20$ and $24$ voxels across, the apparent orders between
+neighbouring grids are
+\begin{equation*}
+  \ord{sphere-mean-ka0.5:4-6},\quad \ord{sphere-mean-ka0.5:6-8},\quad \ord{sphere-mean-ka0.5:8-12},\quad
+  \ord{sphere-mean-ka0.5:12-16},\quad \ord{sphere-mean-ka0.5:16-20},\quad \ord{sphere-mean-ka0.5:20-24}.
+\end{equation*}
+The first, which uses the grid of four, stands apart. From six voxels across the orders lie between
+$\ord{sphere-mean-ka0.5:lo:6-24}$ and $\ord{sphere-mean-ka0.5:hi:6-24}$ and, from $8\to12$ on, fall
+steadily towards two. The least-squares order over the grids from $6$ to $24$ is
+$\ord[3]{sphere-mean-ka0.5:fit}\pm\ordse{sphere-mean-ka0.5:fit}$. It is above two by more than ten times
+its standard error, and that is not a contradiction: the fit averages apparent orders that are all above
+two and still falling (Eq.~\ref{eq:lsmean}), so it reports the mean order over those grids, and
+Eq.~\eqref{eq:bias} says that the limit is approached from above. The statement the data support is
+`second order, approached from above, within $0.02$ of it between $20$ and $24$ across', and the
+apparent orders are what show it.
+
+\section{Where an apparent order fails}\label{sec:fail}
+
+Each of the four cases below changes the error away from Eq.~\eqref{eq:expansion}. In each the local order
+of Eq.~\eqref{eq:local} has a closed form.
+
+\subsection{A floor under the error}\label{sec:floor}
+
+The exact solution is itself computed, to some accuracy, and the scheme's result carries round-off. Let the
+observed error be the scheme's error plus a floor $\delta>0$ that does not fall with the grid,
+$e_{\mathrm{obs}}=C\,n^{-p}+\delta$. Then
+\begin{equation}\label{eq:floor}
+  p_{\mathrm{loc}}=p\;\frac{C\,n^{-p}}{C\,n^{-p}+\delta} :
+\end{equation}
+the local order is the true order times the fraction of the observed error that is the scheme's. It falls
+to zero as the error reaches the floor. \emph{Rule:} to measure an order to one part in a hundred, the
+floor must be below one hundredth of the smallest error used. This is why the errors of the layer at
+degrees two and three, which reach $10^{-22}$, are computed in $40$-digit arithmetic, and why a grid whose
+error is within a few figures of the accuracy of its reference is left out of an order.
+
+\subsection{Two terms of opposite sign}\label{sec:cancel}
+
+Let the signed error be the difference of two terms, $E(n)=A\,n^{-p}-B\,n^{-p-q}$ with $A,B>0$, and
+$e=\lvert E\rvert$. It vanishes on the (in general fictitious) grid $n_*=(B/A)^{1/q}$, and with
+$u=(n_*/n)^{q}$
+\begin{equation}\label{eq:cancel}
+  p_{\mathrm{loc}}=p-\frac{q\,u}{1-u}.
+\end{equation}
+On grids coarser than $n_*$ ($u>1$) the local order is \emph{above} $p+q$, and without bound as
+$n\to n_*$: the error falls faster than either term, because it is falling towards a zero. Just beyond
+$n_*$ ($u<1$ and near one) it is large and negative: the error rises with refinement. Only for $n\gg n_*$
+does it settle at $p$. The same happens when the two terms have the same order and nearly equal constants,
+so that what is left over a range of grids is their next terms. An apparent order taken across such a
+range is the order of nothing; a high one is a sign of cancellation, not of a good scheme.
+
+\paragraph{Example.} The collocation voxel on the same sphere, with each cell given the profile's value at
+its centre, carries two errors of second order and opposite sign (the paper identifies them). Its apparent
+orders between neighbouring grids, from $4$ to $32$ across, are
+\begin{equation*}
+  \ord[1]{sphere-collocation-ka0.5:4-6},\quad \ord[1]{sphere-collocation-ka0.5:6-8},\quad
+  \ord[1]{sphere-collocation-ka0.5:8-12},\quad \ord[1]{sphere-collocation-ka0.5:12-16},\quad
+  \ord[1]{sphere-collocation-ka0.5:16-24},\quad \ord[1]{sphere-collocation-ka0.5:24-32}.
+\end{equation*}
+They are the signature of Eq.~\eqref{eq:cancel}, and no line is fitted to this sequence. \emph{Rule:} a
+sequence whose apparent orders do not approach a limit monotonically is reported pair by pair and is given
+no fitted order.
+
+\subsection{Errors known to too few figures}\label{sec:figures}
+
+If $e_1$ and $e_2$ are known only to relative accuracies $\epsilon_1$ and $\epsilon_2$, then from
+Eq.~\eqref{eq:apparent}
+\begin{equation}\label{eq:sensitivity}
+  \lvert\delta\po\rvert\le\frac{\lvert\epsilon_1\rvert+\lvert\epsilon_2\rvert}{\ln(n_2/n_1)} .
+\end{equation}
+The logarithm of the ratio of the grids divides the uncertainty, and for neighbouring grids it is small:
+$\ln2=0.69$ for a halving, $\ln(4/3)=0.29$ from $6$ to $8$ cells across, $\ln(6/5)=0.18$ from $20$ to
+$24$. An error printed to two significant figures is uncertain by up to one part in twenty
+($1.0\times10^{-4}$ stands for anything from $0.95$ to $1.05$), so an order recomputed from two printed
+errors can be wrong by $0.1/0.69=0.14$ for a halving and by $0.35$ from $6$ to $8$. \emph{Rule:} an order
+is computed from the errors as the computation stored them, in full precision, and never from a table
+rounded for print. The same formula covers any scatter in the constant $C$ from grid to grid, such as
+that of a staircased boundary whose shape changes with $n$: a scatter of one per cent in $C$ moves the
+apparent order between $6$ and $8$ by up to $0.07$.
+
+\subsection{A grid coarser than the structure of the body}\label{sec:coarse}
+
+Eq.~\eqref{eq:expansion} is an expansion in $h$ over the shortest length on which the medium or the field
+varies, $\ell$, and it describes the error only for $h\ll\ell$. On a grid with $h\gtrsim\ell$ the scheme
+has not begun to resolve that structure and its error there has no relation to $p$. \emph{Rule:} the
+coarsest grid in an order is one on which the cell is smaller than the structure, and the paper says what
+the structure is (a graded shell of a given width, a wavelength).
+
+\section{When the exact solution is not known}\label{sec:three}
+
+For completeness. If only the computed results $f_1$, $f_2$, $f_3$ on three grids of constant ratio
+$r=n_2/n_1=n_3/n_2$ are available, and $f_k=f+c\,n_k^{-p}$ with $f$ unknown, then $f_1-f_2$ and $f_2-f_3$
+are in the ratio $r^{p}$ and
+\begin{equation}\label{eq:three}
+  \po=\frac{1}{\ln r}\,\ln\frac{f_1-f_2}{f_2-f_3},
+\end{equation}
+after which $f$ follows by Richardson's extrapolation \citep{Richardson1911,Roache1994}. This estimate
+uses three grids for one order, assumes that the convergence is monotonic, and has the bias of
+\S\ref{sec:two} from two pairs at once; a comparison with an exact solution has none of these costs, which
+is why every test in the papers is built on a problem whose solution is known \citep{Oberkampf2010}.
+Eq.~\eqref{eq:three} is not used in the papers.
+
+\section{Other refinement variables}\label{sec:other}
+
+\paragraph{Unknowns.} In three dimensions a uniform grid of $n$ cells across has $N\propto n^{3}$ unknowns
+at a fixed degree, so $e\propto N^{-p/3}$: the order against the number of unknowns is a third of the
+order against the cells across. The same holds against the number of cells of a non-uniform grid, where
+there is no single $h$. An order is therefore always quoted with its variable.
+
+\paragraph{The degree.} Raising the degree at a fixed cell size is not described by Eq.~\eqref{eq:power}.
+If the scheme of degree $p_{\mathrm{v}}$ has the leading error $c_{p_{\mathrm{v}}}(kh)^{2p_{\mathrm{v}}+2}$
+on a smooth medium, then from one degree to the next the error is multiplied by
+$(c_{p_{\mathrm{v}}+1}/c_{p_{\mathrm{v}}})(kh)^{2}$: it falls geometrically in the degree, at a rate set by
+the cell size against the wavelength, and there is no algebraic order to measure. The measure is that
+ratio, quoted with the cell size at which it was taken.
+
+\section{The procedure, and the record}\label{sec:record}
+
+Every order in the papers is produced by one calculation, and the papers read its output.
+\begin{enumerate}
+\item Each test writes its errors, in full precision, to a data file beside the script or notebook that
+computed them.
+\item A registry (\path{scripts/convergence_orders.yml}) names each sequence: its data file, where the
+refinements and the errors are in it, which pairs of grids are wanted beyond the neighbouring ones, and
+which grids are fitted.
+\item One script (\path{scripts/compute_convergence_orders.py}, with the estimates of this note in
+\path{cubic_scattering/convergence.py}) computes, for every sequence, the apparent order between each grid
+and the next (Eq.~\ref{eq:apparent}), between each named pair, between the two finest grids whose error is
+above a stated floor (\S\ref{sec:floor}), the smallest and largest over each named
+span, and the least-squares order with its standard error (Eqs~\ref{eq:ls} and \ref{eq:se}). It refuses a
+sequence with an error that is zero or negative.
+\item It writes the record (\path{scripts/compute_convergence_orders.json}), which holds the errors beside
+the orders computed from them and a digest of each data file, and a file of definitions that the papers
+read. A paper obtains an order by naming its sequence and grids; a name with no record stops the
+compilation. Run with \texttt{--check}, the script writes nothing and fails if a data file has changed
+since its orders were computed.
+\end{enumerate}
+A reader who doubts an order can therefore find the errors it came from, and recompute it by
+Eq.~\eqref{eq:apparent} on a pocket calculator.
+
+\begin{thebibliography}{9}
+\bibitem[Oberkampf and Roy(2010)]{Oberkampf2010}
+W.~L. Oberkampf and C.~J. Roy.
+\newblock \emph{Verification and Validation in Scientific Computing}.
+\newblock Cambridge University Press, Cambridge, 2010.
+
+\bibitem[Richardson(1911)]{Richardson1911}
+L.~F. Richardson.
+\newblock The approximate arithmetical solution by finite differences of physical problems involving
+  differential equations, with an application to the stresses in a masonry dam.
+\newblock \emph{Philosophical Transactions of the Royal Society of London A}, 210:\penalty0 307--357, 1911.
+
+\bibitem[Roache(1994)]{Roache1994}
+P.~J. Roache.
+\newblock Perspective: a method for uniform reporting of grid refinement studies.
+\newblock \emph{Journal of Fluids Engineering}, 116:\penalty0 405--413, 1994.
+\end{thebibliography}
+
+\end{document}
