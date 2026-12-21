@@ -82,15 +82,15 @@ def _multinomial_terms(n: int):
 def _poly_box(p: int, q: int, r: int, a: int, b: int, c: int, n: int) -> sp.Expr:
     """int_0^a int_0^b int_0^c x^p y^q z^r (x^2 + y^2 + z^2)^(n/2), n even >= 0."""
     tot = sp.Integer(0)
-    for i, j, l, mult in _multinomial_terms(n):
+    for i, j, k, mult in _multinomial_terms(n):
         tot += (
             mult
             * sp.Integer(a) ** (p + 2 * i + 1)
             / (p + 2 * i + 1)
             * sp.Integer(b) ** (q + 2 * j + 1)
             / (q + 2 * j + 1)
-            * sp.Integer(c) ** (r + 2 * l + 1)
-            / (r + 2 * l + 1)
+            * sp.Integer(c) ** (r + 2 * k + 1)
+            / (r + 2 * k + 1)
         )
     return tot
 
@@ -99,14 +99,14 @@ def _poly_box(p: int, q: int, r: int, a: int, b: int, c: int, n: int) -> sp.Expr
 def _poly_face(q: int, r: int, a: int, b: int, c: int, n: int) -> sp.Expr:
     """int_0^b int_0^c y^q z^r (a^2 + y^2 + z^2)^(n/2), n even >= 0 (the face x = a)."""
     tot = sp.Integer(0)
-    for i, j, l, mult in _multinomial_terms(n):
+    for i, j, k, mult in _multinomial_terms(n):
         tot += (
             mult
             * sp.Integer(a) ** (2 * i)
             * sp.Integer(b) ** (q + 2 * j + 1)
             / (q + 2 * j + 1)
-            * sp.Integer(c) ** (r + 2 * l + 1)
-            / (r + 2 * l + 1)
+            * sp.Integer(c) ** (r + 2 * k + 1)
+            / (r + 2 * k + 1)
         )
     return tot
 
@@ -515,7 +515,7 @@ def main() -> int:
         },
     }
     stored.write_text(json.dumps(record, indent=1) + "\n")
-    with open(OUT / "series_blocks.pkl", "wb") as fh:
+    with (OUT / "series_blocks.pkl").open("wb") as fh:
         pickle.dump({"n_max": n_max, "blocks": blocks, "constants": consts}, fh)
 
     # 5. the reduced blocks on the irreducible representations of O_h

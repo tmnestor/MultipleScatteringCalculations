@@ -84,8 +84,13 @@ def _strip(expr):
 
 def _static_frame_symbolic():
     """The static 9 x 9 image in the frame of k = (q, 0), e^{q(z+zp)} removed, as sympy (rows u, eps)."""
-    drec = lambda e, j: [sp.diff(e, z), sp.I * q_ * e, sp.Integer(0)][j]
-    dsrc = lambda e, l: [-sp.diff(e, zp), sp.I * q_ * e, sp.Integer(0)][l]
+
+    def drec(e, j):
+        return [sp.diff(e, z), sp.I * q_ * e, sp.Integer(0)][j]
+
+    def dsrc(e, j):
+        return [-sp.diff(e, zp), sp.I * q_ * e, sp.Integer(0)][j]
+
     out = sp.zeros(9, 9)
     for i in range(3):
         for k in range(3):
@@ -299,7 +304,7 @@ def contribution(nodes, wts, pool):
     """(dynamic, static) integrals over the given radial nodes: (1/4 pi^2) int q dq dphi L Y."""
     kern = pool.map(frames, list(nodes))
     dyn, stat = np.zeros((9, 9), complex), np.zeros((9, 9), complex)
-    for qh, w, (d, s) in zip(nodes, wts, kern):
+    for qh, w, (d, s) in zip(nodes, wts, kern, strict=True):
         f = w * (qh / H) / H / (4 * np.pi**2)  # q dq with q = qh / H, dq = d(qh) / H
         dyn += f * azimuthal(qh, d)
         stat += f * azimuthal(qh, s)
@@ -336,7 +341,7 @@ def main() -> None:
             / H
             / (4 * np.pi**2)
             * azimuthal(qh, k[0] - k[1], n_phi=int(8 * np.ceil(qh) + 128))
-            for qh, wi, k in zip(n, w, kern2)
+            for qh, wi, k in zip(n, w, kern2, strict=True)
         )
         ref = shells[4][0] - shells[4][1]
         print(
