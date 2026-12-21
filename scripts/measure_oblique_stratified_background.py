@@ -34,6 +34,7 @@ Run:  conda run -n seismic python -u scripts/measure_oblique_stratified_backgrou
 Seismic units (km, km/s, g/cm^3, GPa); e^{-i omega t}; z down.
 """
 
+import json
 import sys
 import time
 from pathlib import Path
@@ -246,15 +247,52 @@ def main() -> int:
     t0 = time.perf_counter()
     gap = 0.003
     cases = (
-        ("two half-spaces, interface 3 m below the layer", 0.0, D_LAYER + gap, LAYER, BELOW),
-        ("two half-spaces, interface against the lowest voxel", 0.0, D_LAYER, LAYER, BELOW),
-        ("three-layer background, interfaces 3 m above and below", -gap, D_LAYER + gap, ABOVE, BELOW),
-        ("three-layer background, interfaces against the voxels", 0.0, D_LAYER, ABOVE, BELOW),
+        (
+            "two half-spaces, interface 3 m below the layer",
+            "two_half_spaces_gap",
+            0.0,
+            D_LAYER + gap,
+            LAYER,
+            BELOW,
+        ),
+        (
+            "two half-spaces, interface against the lowest voxel",
+            "two_half_spaces_against",
+            0.0,
+            D_LAYER,
+            LAYER,
+            BELOW,
+        ),
+        (
+            "three-layer background, interfaces 3 m above and below",
+            "three_layer_gap",
+            -gap,
+            D_LAYER + gap,
+            ABOVE,
+            BELOW,
+        ),
+        (
+            "three-layer background, interfaces against the voxels",
+            "three_layer_against",
+            0.0,
+            D_LAYER,
+            ABOVE,
+            BELOW,
+        ),
     )
+    record: dict = {
+        "script": Path(__file__).name,
+        "omega": omega,
+        "theta_degrees": theta,
+        "ns": list(NS),
+        "note": "backgrounds.<background>.<incident>.p<p> = {n, error}; error = |got - change| / |change|",
+        "backgrounds": {},
+    }
     print(f"omega = {omega}, incidence {theta} degrees in the upper half-space; planes n = {NS}")
     oks = []
-    for name, z_a, z_b, above, below in cases:
+    for name, bg_key, z_a, z_b, above, below in cases:
         print(f"\n{name}")
+        bg_rec = record["backgrounds"][bg_key] = {"z_a": z_a, "z_b": z_b}
         for incident in ("P", "SV", "SH"):
             k_inc = omega / (above.alpha if incident == "P" else above.beta)
             kx = k_inc * np.sin(np.deg2rad(theta))
@@ -273,6 +311,7 @@ def main() -> int:
                 f"  incident {incident:2s}: background reflection, modes against Kennett {bg_err:.1e} "
                 f"{'PASS' if ok_bg else 'FAIL'}; |change due to the layer| = {abs(change):.3e}"
             )
+            bg_rec[incident] = {}
             for p in (0, 1, 2):
                 errs = []
                 for n in NS:
@@ -280,6 +319,7 @@ def main() -> int:
                         omega, kx, n, BASES[p], 2, incident, z_a, z_b, above, below
                     ).solve_change()
                     errs.append(abs(got - change) / abs(change))
+                bg_rec[incident][f"p{p}"] = {"n": list(NS), "error": [float(e) for e in errs]}
                 orders = [np.log2(errs[i] / errs[i + 1]) for i in range(len(NS) - 1)]
                 ok = abs(orders[-1] - (2 * p + 2)) < 0.4
                 oks.append(ok)
@@ -293,6 +333,9 @@ def main() -> int:
                     flush=True,
                 )
     print(f"\n{sum(oks)}/{len(oks)} checks passed")
+    out = Path(__file__).with_suffix(".json")
+    out.write_text(json.dumps(record, indent=1) + "\n")
+    print(f"errors written to {out}")
     return 0 if all(oks) else 1
 
 

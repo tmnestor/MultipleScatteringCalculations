@@ -353,6 +353,19 @@ def main() -> None:
         o2 = f"{np.log2(prev[1] / r):6.2f}" if prev else " " * 6
         print(f"{a:>4}-{b:<5} {t:10.2e} {o1} {r:18.2e} {o2}")
         prev = (t, r)
+    edges = [float(a) for a in CUTS[:-1]]
+    record = {
+        "script": Path(__file__).name,
+        "note": "<kernel> = {n, error}: n the lower edge q h of each shell, error the largest entry of the "
+        "shell's contribution over the largest entry of the block; reflected is the dynamic reflected kernel, "
+        "less_static the same less its static part",
+        "omega_h_over_beta": OMEGA * H / A.beta,
+        "reflected": {"n": edges, "error": [float(np.abs(d).max() / scale) for d, _ in shells]},
+        "less_static": {"n": edges, "error": [float(np.abs(d - s).max() / scale) for d, s in shells]},
+    }
+    out = Path(__file__).with_suffix(".json")
+    out.write_text(json.dumps(record, indent=1) + "\n")
+    print(f"written {out}")
 
 
 if __name__ == "__main__":

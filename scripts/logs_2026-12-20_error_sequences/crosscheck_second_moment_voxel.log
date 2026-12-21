@@ -1,0 +1,44 @@
+==== crosscheck_second_moment_voxel :: Legendre Galerkin voxels of degree p, independently ====
+  [1] the closed-form Born error, by sympy (reflection (-1)^p c_p (kd)^(2p+2), transmission -c_p (kd)^(2p+2)):
+      p = 0: c_p = 1/12  ok
+      p = 1: c_p = 1/720  ok
+      p = 2: c_p = 1/100800  ok
+      p = 3: c_p = 1/25401600  ok
+      p = 4: c_p = 1/10059033600  ok
+      p = 5: c_p = 1/5753767219200  ok
+      PASS
+  [2] errors against the exact layer, omega = 300: Python (notebook 14), {R, T}
+      p = 0, n =  1:  1.204e-03 (1.204e-03)   1.766e-03 (1.766e-03)
+      p = 0, n =  2:  3.008e-04 (3.008e-04)   4.414e-04 (4.414e-04)
+      p = 0, n =  4:  7.518e-05 (7.518e-05)   1.103e-04 (1.103e-04)
+      p = 0, n =  8:  1.879e-05 (1.879e-05)   2.759e-05 (2.759e-05)
+      p = 1, n =  1:  2.757e-07 (2.757e-07)   2.753e-07 (2.753e-07)
+      p = 1, n =  2:  1.721e-08 (1.721e-08)   1.722e-08 (1.722e-08)
+      p = 1, n =  4:  1.075e-09 (1.075e-09)   1.076e-09 (1.076e-09)
+      p = 1, n =  8:  6.718e-11 (6.718e-11)   6.722e-11 (6.728e-11)
+      p = 2, n =  1:  2.842e-11 (2.842e-11)   4.158e-11 (4.164e-11)
+      p = 2, n =  2:  4.458e-13 (4.434e-13)   6.073e-13 (6.506e-13)
+      p = 2, n =  4:  3.357e-14 (6.926e-15)   1.545e-13 (1.017e-14)
+      p = 2, n =  8:  3.252e-14 (1.082e-16)   1.579e-13 (1.588e-16)
+      p = 3, n =  1:  3.252e-14 (1.548e-15)   1.579e-13 (1.546e-15)
+      p = 3, n =  2:  3.252e-14 (6.039e-18)   1.579e-13 (6.043e-18)
+      p = 3, n =  4:  3.269e-14 (2.358e-20)   1.582e-13 (2.361e-20)
+      p = 3, n =  8:  3.252e-14 (9.210e-23)   1.581e-13 (9.223e-23)
+      round-off floor 3.3e-14 (R), 1.6e-13 (T); every error agrees within 3 x floor (18 of them resolved above 100 x floor): PASS
+  [3] Born order (contrast x 0.001), omega = 1200: disc/exact - 1, measured (closed form)
+      p = 1, n = 1:  R -7.5880e-05 (-7.3728e-05)   T -7.3241e-05 (-7.3728e-05)
+      p = 1, n = 2:  R -4.6408e-06 (-4.6080e-06)   T -4.6003e-06 (-4.6080e-06)
+      p = 2, n = 1:  R 1.2520e-07 (1.2134e-07)   T -1.2073e-07 (-1.2134e-07)
+      p = 2, n = 2:  R 1.9120e-09 (1.8959e-09)   T -1.9116e-09 (-1.8959e-09)
+      worst relative difference 3.18e-02 (the next term in k d): PASS
+  [4] orders at the full contrast, omega = 1200, n = 1, 2, 4:
+      p = 1: errors [7.25223965e-05 4.43592006e-06 2.75767437e-07] (R)  order R 4.019, T 3.991
+      p = 2: errors [1.19604741e-07 1.82670319e-09 2.83799829e-11] (R)  order R 6.021, T 6.000
+      fourth and sixth order: PASS
+  [5] one plane of voxels as the layer thins, omega = 1200, D = (1.0, 0.5, 0.25) m: |R_plane - R_exact|
+      p = 0: [1.91955298e-15 2.40689976e-16 3.01096094e-17]  power of D [2.996 2.999] (expect 3)
+      p = 1: [1.75968241e-18 5.50826405e-20 1.72205723e-21]  power of D [4.998 4.999] (expect 5)
+      p = 2: [7.25669774e-22 5.67945900e-24 4.45208399e-26]  power of D [6.997 6.995] (expect 7)
+      the first difference is at D^(2p+3): PASS
+errors written to /Users/tod/Desktop/MultipleScatteringCalculations/scripts/crosscheck_second_moment_voxel.json
+==== crosscheck_second_moment_voxel: ALL 6 CHECKS PASS ====

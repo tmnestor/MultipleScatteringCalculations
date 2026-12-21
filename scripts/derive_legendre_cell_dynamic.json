@@ -1,0 +1,82 @@
+{
+ "script": "derive_legendre_cell_dynamic.py",
+ "note": "series_to_n<n_max>.<quantity> = {kh, n, error}: kh = k_S h, n = 1 / kh (so that an order in n is the power of k_S h); self_block is the exact series against the package's full series, t36 is T36 from the exact series against T36 by quadrature, each relative to the largest entry",
+ "series_to_n4": {
+  "self_block": {
+   "kh": [
+    0.02,
+    0.05,
+    0.1,
+    0.2
+   ],
+   "n": [
+    50.0,
+    20.0,
+    10.0,
+    5.0
+   ],
+   "error": [
+    1.8785807064704207e-10,
+    1.8348486643853754e-08,
+    5.874914494362375e-07,
+    1.884334111470119e-05
+   ]
+  },
+  "t36": {
+   "kh": [
+    0.05,
+    0.1,
+    0.2
+   ],
+   "n": [
+    20.0,
+    10.0,
+    5.0
+   ],
+   "error": [
+    5.934285854726017e-10,
+    1.8980127191706008e-08,
+    6.061485913830678e-07
+   ]
+  }
+ },
+ "series_to_n6": {
+  "self_block": {
+   "kh": [
+    0.02,
+    0.05,
+    0.1,
+    0.2
+   ],
+   "n": [
+    50.0,
+    20.0,
+    10.0,
+    5.0
+   ],
+   "error": [
+    1.0768038377691718e-14,
+    6.573785410518027e-12,
+    8.420717609800903e-10,
+    1.0810718897850299e-07
+   ]
+  },
+  "t36": {
+   "kh": [
+    0.05,
+    0.1,
+    0.2
+   ],
+   "n": [
+    20.0,
+    10.0,
+    5.0
+   ],
+   "error": [
+    2.1260987894167404e-13,
+    2.7204685531164983e-11,
+    3.477472961150292e-09
+   ]
+  }
+ }
+}

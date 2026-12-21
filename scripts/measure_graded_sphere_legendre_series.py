@@ -30,6 +30,7 @@ Run:  python -u scripts/measure_graded_sphere_legendre_series.py [--p=1] [--r=1]
 
 import functools
 import itertools
+import json
 import math
 import multiprocessing
 import os
@@ -397,6 +398,43 @@ def check(n_sub: int, p: int, r: int, J: int, obs) -> None:
               f"S {np.abs(ss - us).max() / scale:.1e}", flush=True)  # fmt: skip
 
 
+RECORD = Path(__file__).with_suffix(".json")
+
+
+def store(key: str, J: int, n: int, cells: int, rels: dict[int, tuple[float, float]]) -> None:
+    """Add one grid to the record beside the script, merged over runs and sorted by grid.
+
+    Args:
+        key: The scheme, as p<degree>r<contrast degree>.
+        J: The number of powers of k_S kept.
+        n: Cells across the diameter.
+        cells: Cells of the grid.
+        rels: For each power q of ka, the relative error of its coefficient and the size of the exact
+            coefficient relative to the leading one.
+    """
+    record = json.loads(RECORD.read_text()) if RECORD.exists() else {"sequences": {}}
+    record["script"] = Path(__file__).name
+    record["note"] = (
+        "sequences.p<p>r<r>.ka<q> = {J, n, cells, error, size}: error of the coefficient of (ka)^q of the far "
+        "field, worst of P and S over the observation points, relative to the exact coefficient (to the "
+        "leading one where the exact coefficient vanishes); size is the exact coefficient over the leading one"
+    )
+    seq = record["sequences"].setdefault(key, {})
+    for q, (rel, size) in rels.items():
+        rows = seq.setdefault(f"ka{q}", {"n": [], "cells": [], "error": []})
+        merged = dict(zip(rows["n"], zip(rows["cells"], rows["error"], strict=True), strict=True))
+        merged[n] = (cells, rel)
+        grids = sorted(merged)
+        rows.update(
+            J=J,
+            size=size,
+            n=grids,
+            cells=[merged[m][0] for m in grids],
+            error=[merged[m][1] for m in grids],
+        )
+    RECORD.write_text(json.dumps(record, indent=1) + "\n")
+
+
 def main() -> int:
     args = sys.argv[1:]
     opts = {k: int(v) for k, v in (a[2:].split("=") for a in args if a.startswith("--") and "=" in a)}
@@ -416,12 +454,14 @@ def main() -> int:
     for n in ladder:
         sol = solve_series(n, p, r, J, profile_fn)
         vox = far_series(sol, obs, J)
-        row = []
+        row, rels = [], {}
         for q in range(2, J + 2):
             diff = max(np.abs(vox[m][q] - ex[m][q]).max() for m in ("P", "S")) * a**-q
             size = max(np.abs(ex[m][q]).max() for m in ("P", "S")) * a**-q
             rel = diff / size if size > 1e-12 * lead else diff / lead
             row.append(f"(ka)^{q}: {rel:.3e} [{size / lead:.1e}]")
+            rels[q] = (float(rel), float(size / lead))
+        store(f"p{p}r{r}", J, n, len(sol["centres"]), rels)
         tf, tb, tsv = sol["times"]
         print(f"  n {n:2d} cells {len(sol['centres']):5d}: " + "  ".join(row)
               + f"   (far coefficients {tf:.0f} s, blocks {tb:.0f} s, solves {tsv:.0f} s)", flush=True)  # fmt: skip

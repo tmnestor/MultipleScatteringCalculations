@@ -1,0 +1,60 @@
+omega = 3000.0, incidence 20.0 degrees in the upper half-space; planes n = (1, 2, 4)
+
+two half-spaces, interface 3 m below the layer
+  incident P : background reflection, modes against Kennett 1.9e-15 PASS; |change due to the layer| = 3.759e-02
+     p = 0: 1.09e-01  2.50e-02  6.12e-03  orders 2.13 2.03  (predicted 2) PASS  [ 139 s]
+     p = 1: 7.10e-04  4.30e-05  2.66e-06  orders 4.04 4.02  (predicted 4) PASS  [ 284 s]
+     p = 2: 1.15e-05  1.53e-07  2.32e-09  orders 6.24 6.04  (predicted 6) PASS  [ 504 s]
+  incident SV: background reflection, modes against Kennett 4.3e-15 PASS; |change due to the layer| = 2.106e-02
+     p = 0: 3.80e-01  6.62e-02  1.54e-02  orders 2.52 2.11  (predicted 2) PASS  [ 631 s]
+     p = 1: 1.13e-02  4.58e-04  2.61e-05  orders 4.62 4.13  (predicted 4) PASS  [ 772 s]
+     p = 2: 2.25e-04  2.51e-06  3.67e-08  orders 6.49 6.09  (predicted 6) PASS  [ 992 s]
+  incident SH: background reflection, modes against Kennett 4.1e-16 PASS; |change due to the layer| = 3.924e-02
+     p = 0: 3.93e-01  6.85e-02  1.59e-02  orders 2.52 2.11  (predicted 2) PASS  [1118 s]
+     p = 1: 1.16e-02  4.71e-04  2.69e-05  orders 4.63 4.13  (predicted 4) PASS  [1261 s]
+     p = 2: 2.46e-04  2.77e-06  4.07e-08  orders 6.47 6.09  (predicted 6) PASS  [1481 s]
+
+two half-spaces, interface against the lowest voxel
+  incident P : background reflection, modes against Kennett 9.3e-16 PASS; |change due to the layer| = 4.179e-02
+     p = 0: 9.49e-02  2.11e-02  5.14e-03  orders 2.17 2.04  (predicted 2) PASS  [1607 s]
+     p = 1: 1.15e-03  6.31e-05  3.84e-06  orders 4.19 4.04  (predicted 4) PASS  [1749 s]
+     p = 2: 8.59e-06  1.36e-07  2.12e-09  orders 5.98 6.00  (predicted 6) PASS  [1967 s]
+  incident SV: background reflection, modes against Kennett 3.9e-15 PASS; |change due to the layer| = 2.036e-02
+     p = 0: 3.99e-01  7.01e-02  1.63e-02  orders 2.51 2.10  (predicted 2) PASS  [2094 s]
+     p = 1: 1.12e-02  4.43e-04  2.51e-05  orders 4.67 4.14  (predicted 4) PASS  [2235 s]
+     p = 2: 2.14e-04  2.28e-06  3.29e-08  orders 6.55 6.11  (predicted 6) PASS  [2454 s]
+  incident SH: background reflection, modes against Kennett 4.4e-16 PASS; |change due to the layer| = 3.832e-02
+     p = 0: 4.10e-01  7.23e-02  1.68e-02  orders 2.50 2.10  (predicted 2) PASS  [2580 s]
+     p = 1: 1.12e-02  4.33e-04  2.44e-05  orders 4.69 4.15  (predicted 4) PASS  [2721 s]
+     p = 2: 2.22e-04  2.35e-06  3.39e-08  orders 6.56 6.11  (predicted 6) PASS  [2939 s]
+
+three-layer background, interfaces 3 m above and below
+  incident P : background reflection, modes against Kennett 3.9e-15 PASS; |change due to the layer| = 3.399e-02
+     p = 0: 1.13e-01  2.56e-02  6.25e-03  orders 2.15 2.03  (predicted 2) PASS  [3065 s]
+     p = 1: 3.40e-04  1.42e-05  8.68e-07  orders 4.58 4.04  (predicted 4) PASS  [3207 s]
+     p = 2: 1.22e-05  1.63e-07  2.44e-09  orders 6.22 6.06  (predicted 6) PASS  [3424 s]
+  incident SV: background reflection, modes against Kennett 2.1e-15 PASS; |change due to the layer| = 1.259e-02
+     p = 0: 2.35e-01  4.26e-02  9.96e-03  orders 2.47 2.10  (predicted 2) PASS  [3550 s]
+     p = 1: 2.17e-03  9.85e-05  5.84e-06  orders 4.46 4.08  (predicted 4) PASS  [3692 s]
+     p = 2: 3.41e-04  3.62e-06  5.23e-08  orders 6.56 6.11  (predicted 6) PASS  [3910 s]
+  incident SH: background reflection, modes against Kennett 8.1e-16 PASS; |change due to the layer| = 4.002e-02
+     p = 0: 3.09e-01  5.51e-02  1.28e-02  orders 2.49 2.10  (predicted 2) PASS  [4036 s]
+     p = 1: 7.98e-04  4.61e-05  2.98e-06  orders 4.11 3.95  (predicted 4) PASS  [4178 s]
+     p = 2: 5.72e-04  6.39e-06  9.32e-08  orders 6.48 6.10  (predicted 6) PASS  [4397 s]
+
+three-layer background, interfaces against the voxels
+  incident P : background reflection, modes against Kennett 7.8e-16 PASS; |change due to the layer| = 4.338e-02
+     p = 0: 9.01e-02  1.98e-02  4.81e-03  orders 2.18 2.04  (predicted 2) PASS  [4523 s]
+     p = 1: 7.06e-04  3.89e-05  2.37e-06  orders 4.18 4.04  (predicted 4) PASS  [4665 s]
+     p = 2: 1.90e-05  2.70e-07  4.13e-09  orders 6.14 6.03  (predicted 6) PASS  [4884 s]
+  incident SV: background reflection, modes against Kennett 2.5e-15 PASS; |change due to the layer| = 1.937e-02
+     p = 0: 1.97e-01  3.64e-02  8.54e-03  orders 2.44 2.09  (predicted 2) PASS  [5009 s]
+     p = 1: 1.78e-03  1.14e-04  7.06e-06  orders 3.97 4.01  (predicted 4) PASS  [5151 s]
+     p = 2: 2.98e-04  3.38e-06  4.96e-08  orders 6.46 6.09  (predicted 6) PASS  [5368 s]
+  incident SH: background reflection, modes against Kennett 1.2e-15 PASS; |change due to the layer| = 3.938e-02
+     p = 0: 3.27e-01  5.91e-02  1.38e-02  orders 2.47 2.10  (predicted 2) PASS  [5494 s]
+     p = 1: 9.79e-04  8.75e-05  5.80e-06  orders 3.48 3.92  (predicted 4) PASS  [5635 s]
+     p = 2: 5.46e-04  5.87e-06  8.46e-08  orders 6.54 6.12  (predicted 6) PASS  [5853 s]
+
+48/48 checks passed
+errors written to /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_oblique_stratified_background.json

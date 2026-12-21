@@ -1,0 +1,37 @@
+==== ContinuumLimit_Chain :: the discrete layer converging to the continuous one ====
+  layer D = 2 m, P plane force at -12 m, u_z observed at -1 m; error / |scattered u_z|
+  omega = 60 rad/s:
+      n    k_S a      (A) package T     (B) collocation    (A') closure-FL vs (B)
+      1   0.02      0.0000161          0.0000716           1.72e-14
+      2   0.01      4.02e-6          0.0000179           7.73e-15
+      4   0.005      1.01e-6          4.48e-6           6.13e-14
+      8   0.0025      2.52e-7          1.12e-6           1.98e-14
+     16   0.00125      6.29e-8          2.8e-7           3.5e-14
+  omega = 300 rad/s:
+      n    k_S a      (A) package T     (B) collocation    (A') closure-FL vs (B)
+      1   0.1      0.000402          0.00179           1.52e-15
+      2   0.05      0.000101          0.000448           2.59e-15
+      4   0.025      0.0000252          0.000112           8.8e-15
+      8   0.0125      6.29e-6          0.000028           7.54e-15
+     16   0.00625      1.57e-6          6.99e-6           7.97e-15
+  omega = 600 rad/s:
+      n    k_S a      (A) package T     (B) collocation    (A') closure-FL vs (B)
+      1   0.2      0.0016          0.0072           7.87e-15
+      2   0.1      0.000402          0.00179           6.57e-15
+      4   0.05      0.000101          0.000448           1.03e-15
+      8   0.025      0.0000252          0.000112           3.86e-15
+     16   0.0125      6.3e-6          0.000028           7.38e-15
+chain done: omega = {60, 300, 600}, n = {1, 2, 4, 8, 16}
+==== ContinuumLimit_SecondMoment :: voxels that carry Legendre moments up to degree p ====
+  [1] discrete / exact - 1 at Born order, per cell (x = k d):
+      p = 0:  reflection InputForm[x^2/12]    transmission InputForm[-1/12*x^2]
+      p = 1:  reflection InputForm[-1/720*x^4]    transmission InputForm[-1/720*x^4]
+      p = 2:  reflection InputForm[x^6/100800]    transmission InputForm[-1/100800*x^6]
+      p = 3:  reflection InputForm[-1/25401600*x^8]    transmission InputForm[-1/25401600*x^8]
+      p = 4:  reflection InputForm[x^10/10059033600]    transmission InputForm[-1/10059033600*x^10]
+      p = 5:  reflection InputForm[-1/5753767219200*x^12]    transmission InputForm[-1/5753767219200*x^12]
+      c_p = ((p+1)!)^2/((2p+2)!(2p+3)!) = {1/12, 1/720, 1/100800, 1/25401600, 1/10059033600, 1/5753767219200}
+      lower powers vanish, leading term (-1)^p c_p x^(2p+2) in R and -c_p x^(2p+2) in T, p = 0..5: PASS
+  [2] general-degree solver vs notebook 7 (mean-only and first-moment, n = 1, 2, 4): max relative difference 0. -> PASS
+layer done
+wrote ContinuumLimit_error_sequences.json;  G1 reflection at omega = 300, n = 32: 2.6241430392667034711972526`16.*^-13;  chain collocation at omega = 300, n = 16: 6.99492889407726774181377345210361`16.*^-6

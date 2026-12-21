@@ -33,6 +33,7 @@ series_blocks.pkl (A_n and B_n, exact) and self_blocks_irreps.txt (the reduced b
 """
 
 import itertools
+import json
 import multiprocessing
 import pickle
 import sys
@@ -492,6 +493,28 @@ def main() -> int:
         abs(slope - (n_max + 1)) < 0.4,
         f"slope {slope:.2f}",
     )
+    # the two sequences of errors, beside the script: one entry for each truncation of the series, merged over runs
+    stored = Path(__file__).with_suffix(".json")
+    record = json.loads(stored.read_text()) if stored.exists() else {}
+    record["script"] = Path(__file__).name
+    record["note"] = (
+        "series_to_n<n_max>.<quantity> = {kh, n, error}: kh = k_S h, n = 1 / kh (so that an order in n is the "
+        "power of k_S h); self_block is the exact series against the package's full series, t36 is T36 from the "
+        "exact series against T36 by quadrature, each relative to the largest entry"
+    )
+    record[f"series_to_n{n_max}"] = {
+        "self_block": {
+            "kh": [r[0] for r in rows],
+            "n": [1.0 / r[0] for r in rows],
+            "error": [float(r[1]) for r in rows],
+        },
+        "t36": {
+            "kh": [r[0] for r in t_rows],
+            "n": [1.0 / r[0] for r in t_rows],
+            "error": [float(r[1]) for r in t_rows],
+        },
+    }
+    stored.write_text(json.dumps(record, indent=1) + "\n")
     with open(OUT / "series_blocks.pkl", "wb") as fh:
         pickle.dump({"n_max": n_max, "blocks": blocks, "constants": consts}, fh)
 

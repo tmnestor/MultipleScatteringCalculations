@@ -1,0 +1,11 @@
+graded sphere, k_S a = 1.0, weak = False, arms ['g1fft']
+  g1fft  n_sub   4  unknowns   2304  error 6.3424e-04      0.5 s
+  g1fft  n_sub   6  unknowns   7488  error 2.0209e-04      0.7 s
+  g1fft  n_sub   8  unknowns  14688  error 7.5982e-05      0.9 s
+  g1fft  n_sub  12  unknowns  46080  error 1.7565e-05      3.1 s
+  g1fft  n_sub  16  unknowns  99936  error 5.9261e-06      6.8 s
+  g1fft  apparent order 4 -> 6: 2.82
+  g1fft  apparent order 6 -> 8: 3.40
+  g1fft  apparent order 8 -> 12: 3.61
+  g1fft  apparent order 12 -> 16: 3.78
+  wrote /Users/tod/Desktop/MultipleScatteringCalculations/scripts/pilot_graded_voxel_sphere_full.json

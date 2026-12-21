@@ -101,8 +101,28 @@ def main() -> int:
             )
         out["arms"][arm] = rows
     if summary is not None:
+        # this run alone, in the layout the option has always written
         summary.parent.mkdir(parents=True, exist_ok=True)
         summary.write_text(json.dumps(out, indent=2) + "\n")
+    # The record beside the script, from which the papers' orders are computed, merged over runs:
+    # sequences[ka key][arm][distance key] = {"n", "error", ...}, distance in radii.
+    summary = Path(__file__).with_name("measure_graded_sphere_near_field.json")
+    stored = json.loads(summary.read_text()) if summary.exists() else {}
+    stored.setdefault("sequences", {})
+    ka_key = f"ka{ka_s:g}".replace(".", "p")
+    for arm, rows in out["arms"].items():
+        leaf = {}
+        for i, m in enumerate(DISTANCES):
+            leaf[f"r{m:g}".replace(".", "p")] = {
+                "n": [r["n_sub"] for r in rows],
+                "error": [r["error"][i] for r in rows],
+                "asymptotic_readout_error": [r["asymptotic_readout_error"][i] for r in rows],
+                "gauss_4_to_6": [r["gauss_4_to_6"][i] for r in rows],
+            }
+        stored["sequences"].setdefault(ka_key, {})[arm] = leaf
+    summary.parent.mkdir(parents=True, exist_ok=True)
+    summary.write_text(json.dumps(stored, indent=2) + "\n")
+    print(f"  wrote {summary}")
     return 0
 
 

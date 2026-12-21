@@ -28,6 +28,7 @@ Run:  conda run -n seismic python -u scripts/measure_layer_stratified_background
 SI units; e^{-i omega t}; z down.
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -265,6 +266,13 @@ def main() -> int:
     omega = float(sys.argv[1]) if len(sys.argv) > 1 else 300.0
     k = omega / ALPHA
     oks = []
+    record: dict = {
+        "script": Path(__file__).name,
+        "omega": omega,
+        "ns": list(NS),
+        "note": "interfaces.<position>.profiles.<profile>.p<p> = {n, error}; error = |scattered - exact| / |exact|",
+        "interfaces": {},
+    }
     print(
         f"stratified background: interface reflection {reflection_i():+.3f}; omega = {omega}, "
         f"k D = {k * D_LAYER:.3f}"
@@ -272,7 +280,11 @@ def main() -> int:
     for z_i in (5.0, D_LAYER):
         where = "against the layer" if z_i == D_LAYER else f"{z_i - D_LAYER:g} m below the layer"
         print(f"\ninterface at z = {z_i:g} ({where})")
+        pos_key = "against_layer" if z_i == D_LAYER else "below_layer"
+        profiles_rec: dict = {}
+        record["interfaces"][pos_key] = {"z_interface": z_i, "d_layer": D_LAYER, "profiles": profiles_rec}
         for name in ("const", "smooth"):
+            profiles_rec[name] = {}
             profile = cg.PROFILES[name][0]
             ex = exact(omega, name, z_i)
             print(f"  profile '{name}'")
@@ -286,6 +298,7 @@ def main() -> int:
                     else:
                         born = complex(readout @ np.linalg.solve(mass, rhs))
                         extra_vals.append(abs(born - born_predicted(omega, n, p, z_i)) / abs(born))
+                profiles_rec[name][f"p{p}"] = {"n": list(NS), "error": [float(e) for e in errs]}
                 orders = [np.log2(errs[i] / errs[i + 1]) for i in range(len(NS) - 1)]
                 # an order is read only where both errors are clear of round-off
                 usable = [o for e, o in zip(errs[1:], orders, strict=True) if e > 5e-15]
@@ -321,6 +334,9 @@ def main() -> int:
     oks.append(ok4)
     print(f"   the ratio tends to one: {'PASS' if ok4 else 'FAIL'}")
     print(f"\n{sum(oks)}/{len(oks)} checks passed")
+    out = Path(__file__).with_suffix(".json")
+    out.write_text(json.dumps(record, indent=1) + "\n")
+    print(f"errors written to {out}")
     return 0 if all(oks) else 1
 
 

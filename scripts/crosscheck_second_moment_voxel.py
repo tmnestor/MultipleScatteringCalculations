@@ -241,9 +241,23 @@ def main() -> int:
 
     ex6 = exact_scattered(om, CONTRAST)
     print(f"  [4] orders at the full contrast, omega = {om:g}, n = 1, 2, 4:")
+    record: dict = {
+        "script": Path(__file__).name,
+        "omega": om,
+        "note": (
+            "full_contrast.p<p>.{R,T} = {n, error}: |scattered/exact - 1| at the full contrast; "
+            "thin_layer.p<p> = {thickness, n, error}: |R_plane - R_exact| for one plane of voxels, n = 1 / thickness"
+        ),
+        "full_contrast": {},
+        "thin_layer": {},
+    }
     for p, target in ((1, 4), (2, 6)):
         e = np.array([np.abs(discrete_scattered(om, n, p, CONTRAST) / ex6 - 1) for n in (1, 2, 4)])
         order = np.log2(e[0] / e[2]) / 2
+        record["full_contrast"][f"p{p}"] = {
+            "R": {"n": [1, 2, 4], "error": [float(v) for v in e[:, 0]]},
+            "T": {"n": [1, 2, 4], "error": [float(v) for v in e[:, 1]]},
+        }
         print(f"      p = {p}: errors {e[:, 0]} (R)  order R {order[0]:.3f}, T {order[1]:.3f}")
         oks.append(bool(np.all(np.abs(order - target) < 0.1)))
     print(f"      fourth and sixth order: {'PASS' if all(oks[-2:]) else 'FAIL'}")
@@ -261,12 +275,20 @@ def main() -> int:
                 for dl in thick
             ]
         )
+        record["thin_layer"][f"p{p}"] = {
+            "thickness": list(thick),
+            "n": [1.0 / t for t in thick],
+            "error": [float(v) for v in gap],
+        }
         slope = np.log2(gap[:-1] / gap[1:])
         print(f"      p = {p}: {gap}  power of D {slope.round(3)} (expect {2 * p + 3})")
         slopes_ok &= bool(np.all(np.abs(slope - (2 * p + 3)) < 0.15))
     oks.append(slopes_ok)
     print(f"      the first difference is at D^(2p+3): {'PASS' if slopes_ok else 'FAIL'}")
 
+    out = Path(__file__).with_suffix(".json")
+    out.write_text(json.dumps(record, indent=1) + "\n")
+    print(f"errors written to {out}")
     summary = f"ALL {len(oks)} CHECKS PASS" if all(oks) else "CHECKS FAILED"
     print(f"==== crosscheck_second_moment_voxel: {summary} ====")
     return 0 if all(oks) else 1

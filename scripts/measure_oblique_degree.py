@@ -15,6 +15,7 @@ Run:  conda run -n seismic python -u scripts/measure_oblique_degree.py [omega] [
 SI units; e^{-i omega t}; z down.
 """
 
+import json
 import sys
 import time
 from pathlib import Path
@@ -81,13 +82,23 @@ def main() -> int:
     print(f"omega = {omega}: k_P D = {omega / ALPHA * D_LAYER:.2f}, k_S D = {omega / BETA * D_LAYER:.2f}")
     print(f"lattice orders |g| <= {p_max}; planes n = {NS}; error of the same-type reflection coefficient")
     oks = []
+    record: dict = {
+        "script": Path(__file__).name,
+        "omega": omega,
+        "p_max_lattice": p_max,
+        "ns": list(NS),
+        "note": "cases.<incident>_<theta>.p<p> = {n, error}; error of the same-type reflection coefficient",
+        "cases": {},
+    }
     for incident, theta in CASES:
+        case_rec = record["cases"][f"{incident}_{theta:g}"] = {"incident": incident, "theta_degrees": theta}
         ex = exact(incident, theta, omega)
         for p in (0, 1, 2):
             errs = []
             for n in NS:
                 r = scheme(incident, theta, omega, n, p, p_max)
                 errs.append(min(abs(r - ex), abs(r + ex)) / abs(ex))
+            case_rec[f"p{p}"] = {"n": list(NS), "error": [float(e) for e in errs]}
             orders = [np.log2(errs[i] / errs[i + 1]) for i in range(len(NS) - 1)]
             ok = abs(orders[-1] - (2 * p + 2)) < 0.35
             oks.append(ok)
@@ -101,6 +112,9 @@ def main() -> int:
                 flush=True,
             )
     print(f"{sum(oks)}/{len(oks)} orders as predicted")
+    out = Path(__file__).with_suffix(".json")
+    out.write_text(json.dumps(record, indent=1) + "\n")
+    print(f"errors written to {out}")
     return 0 if all(oks) else 1
 
 

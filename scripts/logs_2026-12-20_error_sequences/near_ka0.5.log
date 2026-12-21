@@ -1,0 +1,20 @@
+graded sphere, k_S a = 0.5, observers at (1.25, 2.0, 10.0) radii, arms ['g0', 'g1']
+  g0  n_sub   4  error 3.337e-02  1.188e-02  5.270e-03   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 2.6e-03  9.5e-09  1.1e-14       0.6 s
+  g0  n_sub   6  error 1.369e-02  5.203e-03  1.925e-03   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 3.3e-05  4.7e-11  1.9e-14       0.8 s
+  g0  n_sub   8  error 8.035e-03  2.853e-03  1.078e-03   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 1.9e-06  6.2e-12  1.0e-14       1.5 s
+  g0  n_sub  12  error 3.502e-03  1.217e-03  4.724e-04   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 3.5e-09  2.7e-13  1.5e-14       4.4 s
+  g0  n_sub  16  error 1.955e-03  6.738e-04  2.639e-04   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 1.6e-10  6.1e-14  5.0e-14      10.0 s
+  g0  apparent order 4 -> 6: 2.20  2.04  2.48
+  g0  apparent order 6 -> 8: 1.85  2.09  2.01
+  g0  apparent order 8 -> 12: 2.05  2.10  2.04
+  g0  apparent order 12 -> 16: 2.03  2.06  2.02
+  g1  n_sub   4  error 1.374e-02  1.596e-03  6.293e-04   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 2.1e-03  1.5e-08  9.4e-14       0.3 s
+  g1  n_sub   6  error 1.155e-03  3.774e-04  1.912e-04   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 6.9e-05  9.0e-10  7.9e-15       1.0 s
+  g1  n_sub   8  error 4.723e-04  1.407e-04  7.268e-05   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 3.9e-06  4.8e-11  2.1e-14       1.7 s
+  g1  n_sub  12  error 7.839e-05  3.088e-05  1.683e-05   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 5.8e-09  2.1e-12  1.5e-14       5.0 s
+  g1  n_sub  16  error 2.515e-05  1.019e-05  5.687e-06   asymptotic readout 8.5e-01  7.7e-01  7.0e-01   Gauss 4->6 2.2e-10  2.3e-13  5.4e-14      11.2 s
+  g1  apparent order 4 -> 6: 6.11  3.56  2.94
+  g1  apparent order 6 -> 8: 3.11  3.43  3.36
+  g1  apparent order 8 -> 12: 4.43  3.74  3.61
+  g1  apparent order 12 -> 16: 3.95  3.85  3.77
+  wrote /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_graded_sphere_near_field.json

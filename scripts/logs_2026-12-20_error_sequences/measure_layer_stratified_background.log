@@ -1,0 +1,41 @@
+stratified background: interface reflection -0.186; omega = 300.0, k D = 0.120
+
+interface at z = 5 (3 m below the layer)
+  profile 'const'
+    p = r = 0: error 2.55e-04 6.38e-05 1.59e-05 3.99e-06 | orders 2.00 2.00 2.00 (predicted 2) PASS
+               Born against the four-path prediction 1.1e-16 2.5e-16 2.2e-16 2.5e-16: PASS
+    p = r = 1: error 1.72e-08 1.08e-09 6.72e-11 4.20e-12 | orders 4.00 4.00 4.00 (predicted 4) PASS
+               Born against the four-path prediction 1.1e-16 4.4e-16 5.0e-16 3.1e-16: PASS
+    p = r = 2: error 3.76e-13 5.68e-15 1.64e-16 1.16e-16 | orders 6.05 5.11 0.50 (predicted 6) PASS
+               Born against the four-path prediction 2.5e-16 4.0e-16 2.2e-16 2.5e-16: PASS
+  profile 'smooth'
+    p = r = 0: error 1.27e-03 1.08e-03 2.87e-04 7.27e-05 | orders 0.23 1.92 1.98 (predicted 2) PASS
+               error of T2 / E_p 0.998 1.010 1.010 1.010: PASS
+    p = r = 1: error 1.02e-03 4.20e-05 2.79e-06 1.76e-07 | orders 4.60 3.91 3.98 (predicted 4) PASS
+               error of T2 / E_p 1.014 1.010 1.011 1.011: PASS
+    p = r = 2: error 3.26e-06 7.87e-07 1.25e-08 1.98e-10 | orders 2.05 5.97 5.98 (predicted 6) PASS
+               error of T2 / E_p 0.981 1.022 1.021 1.020: PASS
+
+interface at z = 2 (against the layer)
+  profile 'const'
+    p = r = 0: error 2.51e-04 6.27e-05 1.57e-05 3.92e-06 | orders 2.00 2.00 2.00 (predicted 2) PASS
+               Born against the four-path prediction 1.1e-16 1.5e-16 2.4e-16 2.4e-16: PASS
+    p = r = 1: error 1.72e-08 1.08e-09 6.72e-11 4.20e-12 | orders 4.00 4.00 4.00 (predicted 4) PASS
+               Born against the four-path prediction 2.4e-16 1.5e-16 3.9e-16 1.5e-16: PASS
+    p = r = 2: error 3.70e-13 5.82e-15 2.55e-16 1.14e-16 | orders 5.99 4.51 1.16 (predicted 6) PASS
+               Born against the four-path prediction 2.4e-16 3.1e-16 4.5e-16 3.4e-16: PASS
+  profile 'smooth'
+    p = r = 0: error 1.28e-03 1.09e-03 2.89e-04 7.33e-05 | orders 0.23 1.92 1.98 (predicted 2) PASS
+               error of T2 / E_p 0.991 1.002 1.002 1.002: PASS
+    p = r = 1: error 1.03e-03 4.24e-05 2.81e-06 1.78e-07 | orders 4.60 3.91 3.98 (predicted 4) PASS
+               error of T2 / E_p 1.006 1.002 1.003 1.004: PASS
+    p = r = 2: error 3.28e-06 7.93e-07 1.26e-08 2.00e-10 | orders 2.05 5.97 5.98 (predicted 6) PASS
+               error of T2 / E_p 0.974 1.014 1.013 1.013: PASS
+
+long-wave limit, smooth profile, p = r = 1, n = 8, error of T2 / E_1 - 1:
+   interface at 5, k D = 0.24, 0.12, 0.04, 0.012: +4.10e-02 +1.10e-02 +1.24e-03 +1.12e-04
+   interface at 2, k D = 0.24, 0.12, 0.04, 0.012: +1.36e-02 +3.42e-03 +3.80e-04 +3.42e-05
+   the ratio tends to one: PASS
+
+25/25 checks passed
+errors written to /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_layer_stratified_background.json

@@ -1,0 +1,18 @@
+check: frame kernel at q h = 320, 40 vs 60 digits: 0.0e+00
+  shell 10-20: 84 radial nodes
+  shell 20-40: 156 radial nodes
+  shell 40-80: 312 radial nodes
+  shell 80-160: 612 radial nodes
+  shell 160-320: 1224 radial nodes
+  shell 320-640: 2448 radial nodes
+check: shell 160-320 of the subtracted integrand, finer rules: 5.5e-20 (contribution 1.8e-11)
+
+shell contribution relative to the block (max entry), and local order log2(previous / this):
+       q h      total  order  static subtracted  order
+  10-20      5.80e-03                  1.23e-06       
+  20-40      1.43e-03   2.02           7.66e-08   4.00
+  40-80      3.27e-04   2.13           4.25e-09   4.17
+  80-160     8.48e-05   1.95           2.84e-10   3.90
+ 160-320     2.10e-05   2.01           1.76e-11   4.01
+ 320-640     5.26e-06   2.00           1.10e-12   4.00
+written /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_interface_static_subtraction.json

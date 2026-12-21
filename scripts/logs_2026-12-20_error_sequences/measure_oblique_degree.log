@@ -1,0 +1,19 @@
+omega = 3000.0: k_P D = 1.20, k_S D = 2.00
+lattice orders |g| <= 2; planes n = (1, 2, 4); error of the same-type reflection coefficient
+  P     0 deg  p = 0: 1.39e-01  3.09e-02  7.52e-03  orders 2.17 2.04  (predicted 2) PASS  [   3 s]
+  P     0 deg  p = 1: 3.34e-03  1.81e-04  1.09e-05  orders 4.21 4.05  (predicted 4) PASS  [   7 s]
+  P     0 deg  p = 2: 3.44e-05  4.61e-07  6.95e-09  orders 6.22 6.05  (predicted 6) PASS  [  15 s]
+  P    20 deg  p = 0: 1.05e-01  2.37e-02  5.78e-03  orders 2.15 2.04  (predicted 2) PASS  [ 154 s]
+  P    20 deg  p = 1: 9.00e-04  4.81e-05  2.90e-06  orders 4.22 4.06  (predicted 4) PASS  [ 290 s]
+  P    20 deg  p = 2: 7.30e-06  1.01e-07  1.53e-09  orders 6.17 6.04  (predicted 6) PASS  [ 466 s]
+  SV   20 deg  p = 0: 3.98e-01  6.97e-02  1.62e-02  orders 2.51 2.10  (predicted 2) PASS  [ 591 s]
+  SV   20 deg  p = 1: 1.13e-02  4.49e-04  2.55e-05  orders 4.66 4.14  (predicted 4) PASS  [ 724 s]
+  SV   20 deg  p = 2: 2.18e-04  2.34e-06  3.39e-08  orders 6.54 6.11  (predicted 6) PASS  [ 901 s]
+  SH   20 deg  p = 0: 3.99e-01  7.01e-02  1.63e-02  orders 2.51 2.10  (predicted 2) PASS  [1026 s]
+  SH   20 deg  p = 1: 1.13e-02  4.45e-04  2.52e-05  orders 4.67 4.14  (predicted 4) PASS  [1160 s]
+  SH   20 deg  p = 2: 2.30e-04  2.47e-06  3.57e-08  orders 6.54 6.11  (predicted 6) PASS  [1336 s]
+  SH   40 deg  p = 0: 9.67e-02  1.72e-02  3.97e-03  orders 2.49 2.12  (predicted 2) PASS  [1461 s]
+  SH   40 deg  p = 1: 1.88e-02  9.92e-04  5.98e-05  orders 4.24 4.05  (predicted 4) PASS  [1596 s]
+  SH   40 deg  p = 2: 3.00e-04  3.55e-06  5.20e-08  orders 6.40 6.09  (predicted 6) PASS  [1771 s]
+15/15 orders as predicted
+errors written to /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_oblique_degree.json

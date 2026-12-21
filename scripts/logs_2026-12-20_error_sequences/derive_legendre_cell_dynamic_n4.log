@@ -1,0 +1,29 @@
+PASS  1. 153 exact self-cell moments, m = -1..5, equal the package's  1.4e-15 at (1, (0, 0, 1, 1))
+   constants in K_0..K_4: [1, pi, sqrt(2), sqrt(3), asinh(sqrt(2)/2), log(1 + sqrt(2))]
+   k_S h = 0.02 : exact series to n = 4 against the package series 1.9e-10, against quadrature 1.9e-10 (package series against quadrature 2.0e-16)
+   k_S h = 0.05 : exact series to n = 4 against the package series 1.8e-08, against quadrature 1.8e-08 (package series against quadrature 2.0e-16)
+   k_S h = 0.1  : exact series to n = 4 against the package series 5.9e-07, against quadrature 5.9e-07 (package series against quadrature 2.0e-16)
+   k_S h = 0.2  : exact series to n = 4 against the package series 1.9e-05, against quadrature 1.9e-05 (package series against quadrature 2.0e-16)
+PASS  2a. the truncated exact series differs from the full one at order (k_S h)^5  slope 5.00
+PASS  2b. at k_S h = 0.02 the truncated series is within its truncation of the package series  1.9e-10
+   K_0: 6 constants [1, pi, sqrt(2), sqrt(3), asinh(sqrt(2)/2), log(1 + sqrt(2))]
+   K_1: 1 constants [1]
+   K_2: 6 constants [1, pi, sqrt(2), sqrt(3), asinh(sqrt(2)/2), log(1 + sqrt(2))]
+   K_3: 1 constants [1]
+   K_4: 6 constants [1, pi, sqrt(2), sqrt(3), asinh(sqrt(2)/2), log(1 + sqrt(2))]
+   k_S h = 0.05 : T36 from the exact series against T36 by quadrature 5.9e-10
+   k_S h = 0.1  : T36 from the exact series against T36 by quadrature 1.9e-08
+   k_S h = 0.2  : T36 from the exact series against T36 by quadrature 6.1e-07
+PASS  4. T36 from the series to (k_S h)^4 carries an error of order (k_S h)^5  slope 5.00
+PASS  5a. each irrep's span is invariant under every K_n (exactly)  0
+PASS  5b. static uniform dilatation: 4 pi mu N = -4 pi gamma^2 / 3, i.e. N = -1 / 3 (lambda + 2 mu)  -4*pi*gamma**2/3
+   k_S h = 0.05 : T36 against the irrep blocks of the series, worst over irreps 1.2e-09
+   k_S h = 0.1  : T36 against the irrep blocks of the series, worst over irreps 3.8e-08
+   k_S h = 0.2  : T36 against the irrep blocks of the series, worst over irreps 1.2e-06
+PASS  5c. T36 V = V T_Gamma for every irrep, to the truncation of the series  1.2e-09
+PASS  6. static uniform dilatation of T36 equals Eshelby's sphere result in closed form  1.0e-15
+PASS  7. the displacement column of X vanishes statically; the Schur complement gives every inverse  column 3.9e-13, inverse 4.4e-16
+   mu N_Eg = -0.226773, mu N_T2g = -0.262152, average -0.2480000, sphere -0.2480000
+PASS  8. (2 N_Eg + 3 N_T2g) / 5 equals the sphere's Eshelby shear constant, exactly for every nu  residual 0
+   wrote /Users/tod/Desktop/MultipleScatteringCalculations/LatexPDFs/LegendreCellTMatrix/data/self_blocks_irreps.txt
+10/10 checks passed

@@ -107,9 +107,27 @@ def main() -> int:
             "unknowns": [r[2] for r in rows],
         }
     if summary is not None:
+        # this run alone, in the layout the option has always written
         summary.parent.mkdir(parents=True, exist_ok=True)
         summary.write_text(json.dumps(out, indent=2) + "\n")
         print(f"  wrote {summary}")
+    # The record beside the script, from which the papers' orders are computed: one file per contrast,
+    # merged over runs: sequences[ka key][arm] = {"n", "error", "unknowns"}.
+    summary = Path(__file__).with_name(f"pilot_graded_voxel_sphere_{'weak' if weak else 'full'}.json")
+    stored = json.loads(summary.read_text()) if summary.exists() else {}
+    stored["weak"] = weak
+    stored["contrast_scale"] = scale
+    stored.setdefault("sequences", {})
+    ka_key = f"ka{ka_s:g}".replace(".", "p")
+    for arm, seq in out["arms"].items():
+        stored["sequences"].setdefault(ka_key, {})[arm] = {
+            "n": seq["n_sub"],
+            "error": seq["error"],
+            "unknowns": seq["unknowns"],
+        }
+    summary.parent.mkdir(parents=True, exist_ok=True)
+    summary.write_text(json.dumps(stored, indent=2) + "\n")
+    print(f"  wrote {summary}")
     return 0
 
 
