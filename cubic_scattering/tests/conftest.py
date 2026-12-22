@@ -1,7 +1,7 @@
 """The per-test time budget, and skipping the PyTorch solvers' tests where torch is not installed.
 
-The budget (``time_budget``) fails any test over ``slow_budget_seconds`` that is not marked slow, and
-limits each parallel worker to one thread. torch is imported lazily by the package, so its tests are
+The budget (``time_budget``) fails any test over ``slow_budget_seconds`` that is not marked slow. The
+conftest.py of the repository root limits each parallel worker to one thread. torch is imported lazily by the package, so its tests are
 skipped rather than failing at collection.
 """
 

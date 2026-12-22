@@ -9,20 +9,17 @@ A test (its setup or its body) that takes longer than ``slow_budget_seconds`` (p
 marked ``@pytest.mark.slow`` fails, with the instruction to mark it or make it faster. A slow-marked test
 is never checked: the budget polices the gate, not the full run.
 
-Each xdist worker is limited to one OpenMP / BLAS thread, so that N workers use N cores rather than
-starting N threads each. A test that measures threading sets its own thread count in a subprocess.
+Each xdist worker is limited to one OpenMP / BLAS thread by the conftest.py of the repository root, so that N
+workers use N cores: from here it would be too late, since NumPy is loaded by then.
 
 Load it from a conftest with ``from cubic_scattering.tests.time_budget import *``.
 """
-
-import os
 
 import pytest
 
 __all__ = ["pytest_addoption", "pytest_configure", "pytest_runtest_makereport"]
 
 _KEY = "slow_budget_seconds"
-_THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
 _budget = pytest.StashKey[float]()
 
 
@@ -49,9 +46,6 @@ def pytest_configure(config: pytest.Config) -> None:
             f"  Fix:   add the line above to the [pytest] section of that file."
         ) from None
     config.stash[_budget] = budget
-    if os.environ.get("PYTEST_XDIST_WORKER"):
-        for var in _THREAD_VARS:
-            os.environ[var] = "1"
 
 
 @pytest.hookimpl(wrapper=True)
