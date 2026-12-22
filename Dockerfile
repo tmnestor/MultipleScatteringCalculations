@@ -1,17 +1,18 @@
 # syntax=docker/dockerfile:1
 # The Multiple Scattering project's environment: Python 3.12, the pinned packages of envs/requirements-cloud.txt
 # (the cloud sessions' set, kept in step with envs/seismic.yml), gfortran, the compiled Fortran kernels, and
-# optionally torch.
+# torch (CPU build unless told otherwise).
 #
 #   envs/docker-run.sh                       a shell on this checkout (rebuilds the image first if anything changed)
 #   envs/docker-run.sh python -m pytest cubic_scattering/tests/test_interface_solver.py
 #   envs/docker-run.sh python scripts/gate_interface_gmres.py
 #
 # Each layer is rebuilt only when its inputs change: the system packages with this file, the Python packages with
-# envs/requirements-cloud.txt, the kernels with their Fortran sources.  A mounted checkout's kernels are checked again
-# at start (envs/build_kernels_if_stale.sh), so editing a .f90 needs no image rebuild.
+# envs/requirements-cloud.txt or envs/constraints-cloud.txt, the kernels with their Fortran sources.  A mounted
+# checkout's kernels are checked again at start (envs/build_kernels_if_stale.sh), so editing a .f90 needs no image
+# rebuild.
 #
-# With the PyTorch solvers:  MSC_BUILD_ARGS="--build-arg WITH_TORCH=1" envs/docker-run.sh
+# Without the PyTorch solvers (smaller):  MSC_BUILD_ARGS="--build-arg WITH_TORCH=0" envs/docker-run.sh
 #
 # For AWS (aws/README.md; aws/msc_aws.py push-image builds these):
 #   CPU, arm64 (Graviton):   --platform linux/arm64 --build-arg WITH_TORCH=1
@@ -22,12 +23,16 @@
 #
 # Behind a TLS-intercepting proxy, pass its CA bundle as a build secret (and the proxy as build args):
 #   docker build --secret id=ca,src=/path/to/ca-bundle.crt --build-arg https_proxy=... -t msc .
-FROM ubuntu:24.04
+#
+# The base is fixed by digest (the multi-platform index, so amd64 and arm64 alike), as of 2026-12-22.  To move to a
+# newer one:  docker buildx imagetools inspect ubuntu:24.04   and put its Digest here.  The apt packages below are
+# not pinned: they are whatever Ubuntu 24.04 offers when their layer is built.
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 
-# torch is optional: only the GPU solvers use it (imported lazily; their tests are skipped without it).
-# WITH_TORCH=1 installs it, from the CPU-only index: the PyPI wheel for x86-64 pulls ~4 GB of CUDA libraries, and a
+# Only the GPU solvers use torch (imported lazily; their tests are skipped without it); WITH_TORCH=0 leaves it out.
+# It comes from the CPU-only index: the PyPI wheel for x86-64 pulls ~4 GB of CUDA libraries, and a
 # container on a Mac has no MPS.  The version is envs/seismic.yml's.
-ARG WITH_TORCH=0
+ARG WITH_TORCH=1
 ARG TORCH_VERSION=2.10.0
 ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
 # Set by BuildKit from --platform (amd64, arm64).  PyPI has no Linux arm64 wheel of finufft, so on arm64 pip builds it
@@ -56,11 +61,12 @@ RUN --mount=type=secret,id=ca,mode=0444 \
     && python3.12 -m venv "$VIRTUAL_ENV"
 
 COPY envs/requirements-cloud.txt /tmp/requirements.txt
+COPY envs/constraints-cloud.txt /tmp/constraints.txt
 RUN --mount=type=cache,target=/root/.cache/pip --mount=type=secret,id=ca,mode=0444 \
     if [ -f /run/secrets/ca ]; then export PIP_CERT=/run/secrets/ca; fi \
     && if [ "$TARGETARCH" = arm64 ]; then export CMAKE_ARGS="-DFINUFFT_ARCH_FLAGS=-march=armv8.2-a"; fi \
-    && pip install -r /tmp/requirements.txt \
-    && if [ "$WITH_TORCH" = 1 ]; then pip install "torch==$TORCH_VERSION" --index-url "$TORCH_INDEX_URL"; fi
+    && pip install -r /tmp/requirements.txt -c /tmp/constraints.txt \
+    && if [ "$WITH_TORCH" = 1 ]; then pip install "torch==$TORCH_VERSION" -c /tmp/constraints.txt --index-url "$TORCH_INDEX_URL"; fi
 
 # arm64: torch's wheel carries its own libgfortran.so.5 (torch/lib, versions to GFORTRAN_8), and once torch is
 # imported it is the libgfortran.so.5 in the process, so the kernels below, which need GFORTRAN_10, fail to load.
