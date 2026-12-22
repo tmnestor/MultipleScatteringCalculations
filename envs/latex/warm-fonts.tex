@@ -1,0 +1,19 @@
+% Read by envs/latex/Dockerfile only: typesets in every font of the papers, so that the image holds their caches.
+% The font lines are those of LatexPDFs/shared/fonts.tex; keep the two in step.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage[math-style=ISO, bold-style=ISO, mathbf=sym]{unicode-math}
+\setmainfont{STIX Two Text}[
+  BoldFont           = {STIX Two Text},
+  BoldFeatures       = {RawFeature={axis={wght=700}}},
+  BoldItalicFont     = {STIX Two Text Italic},
+  BoldItalicFeatures = {RawFeature={axis={wght=700}}},
+]
+\setmathfont{STIX Two Math}
+\renewcommand{\boldsymbol}[1]{\symbf{#1}}
+\begin{document}
+Regular \textbf{bold} \textit{italic} \textbf{\textit{bold italic}} \textsf{sans} \texttt{mono}
+{\small small \footnotesize footnote \large large \Large larger \LARGE largest}
+\[ \int_0^\infty e^{-\alpha x}\,\boldsymbol{\Gamma}\cdot\mathbf{T}\,\mathrm{d}x = \sum_{n} \sqrt{\mathcal{G}_n} \]
+\end{document}

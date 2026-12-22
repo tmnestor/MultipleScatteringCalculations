@@ -2,7 +2,8 @@
 
 Every paper, report and note of the project, with its status and what it established. Dates are the last
 change to the source. Each document builds in its own folder with `lualatex`, `bibtex`, `lualatex`,
-`lualatex`.
+`lualatex`, or from the root of the checkout with `envs/latex-run.sh LatexPDFs/<Paper>/<Paper>.tex`, which does
+the same in a Docker image with a fixed TeX Live and fonts (`envs/latex/Dockerfile`).
 
 Statuses:
 

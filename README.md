@@ -61,6 +61,9 @@ wolframscript -file Mathematica/<name>.wl
 
 # LaTeX: the article needs lualatex (fontspec); run twice, with bibtex where a .bib is used
 cd LatexPDFs/<Paper> && lualatex <Paper>.tex   # e.g. PolynomialVoxelError
+
+# The same in Docker, with the pinned TeX Live and fonts of envs/latex/Dockerfile; runs bibtex and repeats as needed
+envs/latex-run.sh LatexPDFs/<Paper>/<Paper>.tex
 ```
 
 ## Conventions
