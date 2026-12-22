@@ -10,8 +10,8 @@ independent, so distributing them over processes is the one change that turns 8
 idle cores into ~7x, with no restructuring of the physics and no risk to the
 numerics.
 
-BLAS OVERSUBSCRIPTION.  Each worker pins its own BLAS to a single thread.
-Without that, N workers each spawning 8 BLAS threads thrash a 10-core machine.
+BLAS OVERSUBSCRIPTION.  Each worker's BLAS has a single thread, from the environment
+it starts with (a BLAS reads it only when it is loaded).  Without that, N workers each spawning 8 BLAS threads thrash a 10-core machine.
 The solve does not benefit from BLAS threading anyway (measured above), so this
 costs nothing.
 
@@ -42,7 +42,8 @@ production sizes.  Below roughly 0.5 s per solve, pass ``n_workers=1``.  No
 automatic fallback is applied: silently choosing a different execution path
 would contradict this project's fail-fast stance, so the choice stays explicit.
 
-CALLING THIS FROM A SCRIPT -- READ THIS.  macOS starts processes by *spawn*, so
+CALLING THIS FROM A SCRIPT -- READ THIS.  Processes are started by *spawn*, on every
+system (forking a process whose BLAS runs threads can deadlock), so
 each worker re-imports the calling module.  A script that calls
 ``sweep_frequencies`` at module level will therefore re-run its own top-level
 code once per worker.  The symptom is your output appearing N times and the run
@@ -56,6 +57,8 @@ only bare scripts.  ``n_workers=1`` runs in-process and sidesteps it entirely,
 which is also the setting to use when a traceback or a debugger is needed.
 """
 
+import contextlib
+import multiprocessing
 import os
 from concurrent.futures import ProcessPoolExecutor
 
@@ -71,26 +74,35 @@ from cubic_scattering.slab_scattering import (
 
 __all__ = ["sweep_frequencies"]
 
+_BLAS_THREAD_VARS = (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+)
 
-def _pin_blas_to_one_thread() -> None:
-    """Stop each worker from spawning a full BLAS thread pool.
 
-    Used ONLY as a ``ProcessPoolExecutor`` initializer, so it runs in worker
-    processes and never in the caller's.  An earlier version called this from
-    the solve itself, which meant ``n_workers=1`` -- the in-process path --
-    silently pinned the CALLER's BLAS to one thread for the rest of its life.
-    The symptom was the project's test suite slowing from 11 to 21 minutes once
-    a single serial sweep had run.  Mutating global interpreter state as a side
-    effect of a numerical call is not acceptable; keep this in the workers.
+@contextlib.contextmanager
+def _one_blas_thread():
+    """Workers started meanwhile inherit one BLAS / OpenMP thread each.
+
+    Set in the parent's environment while the workers start, since a spawned worker
+    loads NumPy (and its BLAS) before any initializer runs.  The caller's own BLAS,
+    already loaded, is unaffected, and its environment is put back: an earlier version
+    left it changed, and the test suite slowed from 11 to 21 minutes once a single
+    serial sweep had run.
     """
-    for var in (
-        "OMP_NUM_THREADS",
-        "OPENBLAS_NUM_THREADS",
-        "MKL_NUM_THREADS",
-        "VECLIB_MAXIMUM_THREADS",
-        "NUMEXPR_NUM_THREADS",
-    ):
-        os.environ[var] = "1"
+    old = {k: os.environ.get(k) for k in _BLAS_THREAD_VARS}
+    os.environ.update(dict.fromkeys(_BLAS_THREAD_VARS, "1"))
+    try:
+        yield
+    finally:
+        for k, v in old.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 
 
 def _solve_one(args: tuple) -> SlabResult:
@@ -199,7 +211,9 @@ def sweep_frequencies(
 
     workers = n_workers if n_workers is not None else _default_workers()
     workers = max(1, min(workers, len(payload)))
-    with ProcessPoolExecutor(max_workers=workers, initializer=_pin_blas_to_one_thread) as pool:
+    # spawn: forking a process whose BLAS runs threads can deadlock
+    ctx = multiprocessing.get_context("spawn")
+    with _one_blas_thread(), ProcessPoolExecutor(max_workers=workers, mp_context=ctx) as pool:
         return list(pool.map(_solve_one, payload))
 
 
