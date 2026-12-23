@@ -102,7 +102,7 @@ REF = ReferenceMedium(5.0, 3.0, 2.5)
 PLANES = (8, 9)
 
 
-def _model_reference(model) -> ReferenceMedium:
+def _model_reference(model) -> ReferenceMedium[complex]:
     """The model's own COMPLEX medium at the first plane.
 
     Attenuation is not optional here. The stack has a free surface above it, and

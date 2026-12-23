@@ -108,7 +108,7 @@ def exact_propagator_9x9(
     y: float,
     z: float,
     omega: complex,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
 ) -> NDArray:
     """Exact 9x9 propagator [[G, C], [H, S]] via Kupradze + derivatives.
 

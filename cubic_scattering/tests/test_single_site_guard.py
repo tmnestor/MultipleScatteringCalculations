@@ -147,11 +147,18 @@ def test_a_bad_setting_is_refused_with_its_remedy(
 
 def test_an_attenuating_medium_keeps_its_complex_speeds() -> None:
     """The self term is cached by medium; complex (attenuating) speeds must not be cast to real on the way."""
-    # the fields are annotated as real, but an attenuating medium's speeds are complex by design
-    lossy = ReferenceMedium(alpha=5000.0 * (1 - 0.01j), beta=3000.0 * (1 - 0.02j), rho=2500.0)  # type: ignore[arg-type]
+    lossy = ReferenceMedium(alpha=5000.0 * (1 - 0.01j), beta=3000.0 * (1 - 0.02j), rho=2500.0)
     omega, a = 300.0, 0.5
     got = _sub_cell_tmatrix_9x9(exact_cube_tmatrix(omega, a, lossy, CONTRAST), omega, a)
     want = exact_point_tmatrix_9x9(omega, 2 * a, CONTRAST, self_block_9x9(omega, lossy, 2 * a))
     lossless = _sub_cell_tmatrix_9x9(exact_cube_tmatrix(omega, a, REF, CONTRAST), omega, a)
     assert np.max(np.abs(got - want)) <= 1e-13 * np.max(np.abs(want))
     assert np.max(np.abs(got - lossless)) > 1e-6 * np.max(np.abs(lossless))
+
+
+def test_the_moduli_follow_the_type_of_the_speeds() -> None:
+    """Real speeds give real moduli; an attenuating medium's moduli are complex, not cut to their real part."""
+    assert isinstance(REF.lam, float) and isinstance(REF.mu, float)
+    lossy = ReferenceMedium[complex](alpha=5000.0 * (1 - 0.01j), beta=3000.0 * (1 - 0.02j), rho=2500.0)
+    assert lossy.mu == pytest.approx(REF.mu * (1 - 0.02j) ** 2, rel=1e-14)
+    assert lossy.lam + 2 * lossy.mu == pytest.approx(2500.0 * 5000.0**2 * (1 - 0.01j) ** 2, rel=1e-14)

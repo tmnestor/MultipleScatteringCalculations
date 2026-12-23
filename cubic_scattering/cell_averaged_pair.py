@@ -381,7 +381,9 @@ def _receiver_average(
     return acc
 
 
-def _assemble(d_diff: list[NDArray], d_s: list[NDArray], omega: complex, ref: ReferenceMedium) -> NDArray:
+def _assemble(
+    d_diff: list[NDArray], d_s: list[NDArray], omega: complex, ref: ReferenceMedium[complex]
+) -> NDArray:
     """Assemble the 9x9 [[G, C], [H, S]] from the tensors of D = g_S - g_P and of g_S.
 
     Args:

@@ -77,7 +77,7 @@ def _model(contrast: bool, n_lay: int = 16, q: float = 2.0):
     )
 
 
-def _ref(model) -> ReferenceMedium:
+def _ref(model) -> ReferenceMedium[complex]:
     s_p, s_s = model.complex_slowness_p(), model.complex_slowness_s()
     j = max(PLANES[0], 1)
     return ReferenceMedium(1.0 / s_p[j], 1.0 / s_s[j], model.rho[j])

@@ -126,7 +126,9 @@ def cube_integral_tensors(
     return out
 
 
-def self_block_9x9(omega: complex, ref: ReferenceMedium, d: float, n_face: int = N_FACE) -> NDArray:
+def self_block_9x9(
+    omega: complex, ref: ReferenceMedium[complex], d: float, n_face: int = N_FACE
+) -> NDArray:
     """S_self: the 9x9 point propagator integrated over the cube of side ``d`` about the source, exactly.
 
     Args:
@@ -142,7 +144,7 @@ def self_block_9x9(omega: complex, ref: ReferenceMedium, d: float, n_face: int =
 
 
 def offset_block_9x9(
-    s_vec: NDArray, omega: complex, ref: ReferenceMedium, d: float, n_face: int = N_FACE
+    s_vec: NDArray, omega: complex, ref: ReferenceMedium[complex], d: float, n_face: int = N_FACE
 ) -> NDArray:
     """The 9x9 point propagator integrated over the cube of side ``d`` centred at ``s_vec`` from the source.
 
@@ -220,7 +222,7 @@ def _unit_cube_moments() -> list[list[NDArray]]:
     return out
 
 
-def self_block_9x9_series(omega: complex, ref: ReferenceMedium, d: float) -> NDArray:
+def self_block_9x9_series(omega: complex, ref: ReferenceMedium[complex], d: float) -> NDArray:
     """S_self as the series in k h with the coefficients of ``_unit_cube_moments``: a short sum a frequency.
 
     g_c = (1/4 pi) sum_t (i k_c)^t r^(t-1) / t! and D = g_S - g_P, whose t = 0 term cancels; the integral
@@ -314,7 +316,7 @@ _SELF_BLOCKS: dict[tuple[complex, float, complex, complex, complex], NDArray] = 
 _SELF_BLOCKS_MAX = 100_000
 
 
-def _cached_self_block(omega: complex, d: float, ref: ReferenceMedium) -> NDArray:
+def _cached_self_block(omega: complex, d: float, ref: ReferenceMedium[complex]) -> NDArray:
     """S_self for one frequency, cell size and medium; it does not depend on the contrast. Read-only. The
     series in k h within SERIES_REACH, the face rule beyond."""
     key = (complex(omega), float(d), complex(ref.alpha), complex(ref.beta), complex(ref.rho))
@@ -331,7 +333,7 @@ def _cached_self_block(omega: complex, d: float, ref: ReferenceMedium) -> NDArra
 
 
 def exact_cube_tmatrix(
-    omega: complex, a: float, ref: ReferenceMedium, contrast: MaterialContrast
+    omega: complex, a: float, ref: ReferenceMedium[complex], contrast: MaterialContrast
 ) -> CubeTMatrixResult:
     """The uniform-strain closure with the exact self term, as a CubeTMatrixResult's effective contrasts.
 

@@ -327,7 +327,7 @@ def build_vertical_stack_layered(grid: SweepGrid, background: LayeredBackground,
     return out
 
 
-def build_vertical_stack(grid: SweepGrid, ref: ReferenceMedium, omega: complex) -> NDArray:
+def build_vertical_stack(grid: SweepGrid, ref: ReferenceMedium[complex], omega: complex) -> NDArray:
     """Whole-space plane-to-plane kernels -- the HOMOGENEOUS-LIMIT case.
 
     For a stratified background use ``build_vertical_stack_layered``. This
@@ -432,7 +432,7 @@ class G0Cache:
 
 def build_g0_cache(
     grid: SweepGrid,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
     omega: complex,
     *,
     background: LayeredBackground | None = None,
@@ -898,6 +898,7 @@ def build_g0_cache_3d(
     """
     from .pair_propagators import layered_stack_table, plane_reference_medium, same_depth_table
 
+    media: list[ReferenceMedium[complex]]
     if model is None or plane_ifaces is None:
         media = [ref] * grid.n_z
     else:

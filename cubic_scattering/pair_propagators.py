@@ -119,7 +119,7 @@ def separation_index(d: int, n: int) -> int:
     return d + n - 1
 
 
-def plane_reference_medium(model: object, plane_iface: int) -> ReferenceMedium:
+def plane_reference_medium(model: object, plane_iface: int) -> ReferenceMedium[complex]:
     """The attenuated medium AT a depth plane: the whole-space kernel the layered tables subtract.
 
     The single definition shared by ``layered_stack_table``,
@@ -161,7 +161,7 @@ def same_depth_table(
     n_y: int,
     pitch: float,
     omega: complex,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
 ) -> NDArray:
     """Closed-form whole-space propagator at every same-depth separation.
 
@@ -243,7 +243,7 @@ def layered_stack_table(
     n_y: int,
     pitch: float,
     omega: complex,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
     *,
     model: object | None = None,
     plane_ifaces: tuple[int, ...] | None = None,
@@ -404,7 +404,7 @@ def layered_incident_field(
     n_y: int,
     pitch: float,
     omega: complex,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
     *,
     source_xy: tuple[int, int],
     source_vec: NDArray,

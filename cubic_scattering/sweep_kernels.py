@@ -152,7 +152,7 @@ def lateral_split_9x9(
     kz_arr: NDArray,
     pitch: float,
     omega: complex,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
     *,
     direction: str = "right",
 ) -> LateralSplit:
@@ -271,7 +271,9 @@ def lateral_split_9x9(
     )
 
 
-def same_depth_kernel_9x9(kx_arr: NDArray, ky: float, omega: complex, ref: ReferenceMedium) -> NDArray:
+def same_depth_kernel_9x9(
+    kx_arr: NDArray, ky: float, omega: complex, ref: ReferenceMedium[complex]
+) -> NDArray:
     """Whole-space 9x9 at EQUAL depth, as the limit from ABOVE (dz -> 0-).
 
     Used only to be SUBTRACTED. On its own this kernel is not integrable over
@@ -348,7 +350,7 @@ def vertical_kernel_9x9(
     ky: float,
     dz: float,
     omega: complex,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
     cell_half_width: float | None = None,
 ) -> NDArray:
     """Whole-space 9x9 plane-to-plane kernel, k_z integral done by residue.

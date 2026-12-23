@@ -284,7 +284,7 @@ def greens_from_difference(
     d_diff: list[NDArray],
     d_s: list[NDArray],
     omega: complex,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
 ) -> tuple[NDArray, NDArray, NDArray]:
     """Assemble (G, Gd, Gdd) from the tensors of D = g_S - g_P and of g_S.
 

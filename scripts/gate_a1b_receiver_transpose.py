@@ -103,7 +103,7 @@ def crust_model(q: float = 2.0):
     )
 
 
-def local_ref(model, iface: int) -> ReferenceMedium:
+def local_ref(model, iface: int) -> ReferenceMedium[complex]:
     """The medium at a plane (layer max(iface, 1)), with its complex slowness."""
     s_p, s_s = model.complex_slowness_p(), model.complex_slowness_s()
     j = max(iface, 1)

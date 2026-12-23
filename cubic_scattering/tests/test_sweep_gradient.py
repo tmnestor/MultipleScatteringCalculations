@@ -302,7 +302,7 @@ def _stratified_model(slab: bool):
     )
 
 
-def _plane_ref(model, iface: int) -> ReferenceMedium:
+def _plane_ref(model, iface: int) -> ReferenceMedium[complex]:
     s_p, s_s = model.complex_slowness_p(), model.complex_slowness_s()
     j = max(iface, 1)
     return ReferenceMedium(1.0 / s_p[j], 1.0 / s_s[j], model.rho[j])

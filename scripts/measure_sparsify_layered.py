@@ -119,7 +119,7 @@ def layer_model():
     )
 
 
-def plane_media(model) -> list[ReferenceMedium]:
+def plane_media(model) -> list[ReferenceMedium[complex]]:
     """Each plane's own (complex, attenuated) medium -- what layered_stack_table subtracts."""
     s_p, s_s = model.complex_slowness_p(), model.complex_slowness_s()
     return [ReferenceMedium(1.0 / s_p[j], 1.0 / s_s[j], model.rho[j]) for j in PLANES]

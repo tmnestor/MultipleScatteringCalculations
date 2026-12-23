@@ -108,7 +108,7 @@ class GradientResult:
 
 def whole_space_receiver_map(
     grid: SweepGrid,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
     omega: complex,
     *,
     receiver_x: NDArray,

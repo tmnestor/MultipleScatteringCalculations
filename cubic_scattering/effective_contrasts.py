@@ -24,9 +24,11 @@ All computation is pure NumPy (no SymPy dependency).
 
 from dataclasses import dataclass
 from math import factorial
+from typing import Generic
 
 import numpy as np
 from numpy.typing import NDArray
+from typing_extensions import TypeVar
 
 from cubic_scattering._c4_closed_forms import c4_kappa, c4_mu, c4_rho
 
@@ -39,22 +41,30 @@ N_GAUSS = 32  # kept for backward-compatible function signatures
 # Data classes
 # ================================================================
 
+#: The type of a medium's wave speeds: real unless stated, complex for an attenuating medium
+Speed = TypeVar("Speed", float, complex, covariant=True, default=float)
+
 
 @dataclass
-class ReferenceMedium:
-    """Isotropic elastic reference medium."""
+class ReferenceMedium(Generic[Speed]):
+    """Isotropic elastic reference medium.
 
-    alpha: float  # P-wave velocity (m/s)
-    beta: float  # S-wave velocity (m/s)
+    The speeds are real unless the annotation says otherwise: a function annotated ``ReferenceMedium`` needs
+    real speeds, and one annotated ``ReferenceMedium[complex]`` also takes an attenuating medium, whose
+    speeds are complex.
+    """
+
+    alpha: Speed  # P-wave velocity (m/s)
+    beta: Speed  # S-wave velocity (m/s)
     rho: float  # density (kg/m^3)
 
     @property
-    def lam(self) -> float:
+    def lam(self) -> Speed:
         """Lamé parameter λ = ρ(α² - 2β²)."""
         return self.rho * (self.alpha**2 - 2 * self.beta**2)
 
     @property
-    def mu(self) -> float:
+    def mu(self) -> Speed:
         """Shear modulus μ = ρβ²."""
         return self.rho * self.beta**2
 

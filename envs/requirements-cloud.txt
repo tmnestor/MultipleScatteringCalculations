@@ -11,6 +11,7 @@ pyyaml>=6.0  # the container has Debian's 6.0.1, which pip cannot replace
 tqdm==4.67.3
 rich==14.3.3
 typer==0.24.1
+typing-extensions>=4.15.0  # type variables with a default (standard library from Python 3.13)
 pytest==9.0.2
 pytest-testmon==2.2.0
 pytest-xdist==3.8.0
