@@ -16,5 +16,13 @@ image=${MSC_IMAGE:-msc}
 docker build -q ${MSC_BUILD_ARGS:-} -t "$image" "$root" >/dev/null
 tty=()
 [ -t 0 ] && [ -t 1 ] && tty=(-it)
-exec docker run --rm "${tty[@]}" -v "$root":/work -v msc-cache:/root/.cache/cubic_scattering \
+# This machine's global git ignore file, read-only: the release scrub reads it (scripts/assemble_paper_repo.py), and git
+# in the container then ignores what git here ignores.
+ignore=()
+excludes=$(git config --type=path --get core.excludesFile || true)
+if [ -n "$excludes" ] && [ -f "$excludes" ]; then
+    ignore=(-v "$excludes":/root/.gitignore_global:ro -e GIT_CONFIG_COUNT=1
+        -e GIT_CONFIG_KEY_0=core.excludesFile -e GIT_CONFIG_VALUE_0=/root/.gitignore_global)
+fi
+exec docker run --rm "${tty[@]}" ${ignore[@]+"${ignore[@]}"} -v "$root":/work -v msc-cache:/root/.cache/cubic_scattering \
     "$image" "$@"

@@ -26,15 +26,19 @@ iniconfig==2.3.1
 jinja2==3.1.6
 jmespath==1.1.0
 kiwisolver==1.5.1
+librt==0.8.1
 markdown-it-py==4.4.0
 markupsafe==3.0.3
 matplotlib==3.10.8
 mdurl==0.1.2
 meson==1.12.1
 mpmath==1.3.0
+mypy==1.19.1
+mypy-extensions==1.1.0
 networkx==3.7
 numpy==2.4.2
 packaging==26.4
+pathspec==1.0.4
 pillow==13.0.0
 pluggy==1.7.0
 pygments==2.21.0
@@ -54,6 +58,7 @@ six==1.17.0
 sympy==1.14.0
 tqdm==4.67.3
 typer==0.24.1
+types-pyyaml==6.0.12.20250915
 typing-extensions==4.16.0
 urllib3==2.8.1
 
