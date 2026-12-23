@@ -42,6 +42,7 @@ def _dense(centres, hs, p, r):
     return _assemble_octree(OMEGA, REF, CONTRAST, centres, hs, _profile, K_HAT, K_HAT, "P", p, r, None)
 
 
+@pytest.mark.slow  # 9.5 and 9.7 s with one BLAS thread, as a parallel worker now has; over 10 s under load
 @pytest.mark.parametrize(("p", "r"), [(0, 0), (1, 1)])
 def test_the_product_is_the_dense_matrix_on_a_tree_of_three_sizes(p, r):
     centres, hs = _three_sizes()
@@ -59,6 +60,7 @@ def test_the_product_is_the_dense_matrix_on_a_tree_of_three_sizes(p, r):
     assert op.products[0] == 1
 
 
+@pytest.mark.slow  # 11.7 s with one BLAS thread, as a parallel worker now has
 def test_the_solve_and_the_series_are_the_dense_ones():
     centres, hs = _three_sizes()
     dense = solve_graded_octree(OMEGA, REF, CONTRAST, centres, hs, _profile, K_HAT, K_HAT, "P", p=0, r=0)
