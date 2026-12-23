@@ -863,7 +863,7 @@ class G0Cache3D:
 
 def build_g0_cache_3d(
     grid: SweepGrid3D,
-    ref: ReferenceMedium,
+    ref: ReferenceMedium[complex],
     omega: complex,
     *,
     model: object | None = None,

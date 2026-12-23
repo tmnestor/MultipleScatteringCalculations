@@ -133,7 +133,7 @@ def p_tilde(model, src: int, rcv: int) -> np.ndarray:
     return LC.corrected_layered_9x9(model, OM, np.array([EPS]), np.array([0.0]), src, rcv)[0]
 
 
-def ws(dz: int, d: float, ref_c: ReferenceMedium) -> np.ndarray:
+def ws(dz: int, d: float, ref_c: ReferenceMedium[complex]) -> np.ndarray:
     e = np.array([EPS])
     if dz == 0:
         return same_depth_kernel_9x9(e, 0.0, OM, ref_c)[:, :, 0]

@@ -125,7 +125,7 @@ def plane_media(model) -> list[ReferenceMedium[complex]]:
     return [ReferenceMedium(1.0 / s_p[j], 1.0 / s_s[j], model.rho[j]) for j in PLANES]
 
 
-def plane_caches(model, media: list[ReferenceMedium]) -> list[G0Cache3D]:
+def plane_caches(model, media: list[ReferenceMedium[complex]]) -> list[G0Cache3D]:
     """One cache per plane: the shared layered table, that plane's own same-depth table."""
     grid = SweepGrid3D(n_z=N, n_x=W, n_y=W, pitch=PITCH)
     lay = layered_stack_table(
@@ -157,7 +157,7 @@ def apply_layered(src: NDArray, caches: list[G0Cache3D]) -> NDArray:
     return out
 
 
-def whole_space_caches(medium: ReferenceMedium) -> list[G0Cache3D]:
+def whole_space_caches(medium: ReferenceMedium[complex]) -> list[G0Cache3D]:
     """CONTROL kernel: whole space of one medium for every plane (no layering)."""
     from cubic_scattering.directional_sweeps import build_g0_cache_3d
 
