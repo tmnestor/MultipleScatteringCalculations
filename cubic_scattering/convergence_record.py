@@ -25,6 +25,7 @@ import fnmatch
 import hashlib
 import itertools
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any
@@ -35,11 +36,12 @@ from cubic_scattering.convergence import apparent_order, least_squares_order, su
 
 TEXT_KEYS = ("description", "produced_by", "source", "n", "error")
 SEQUENCE_KEYS = (*TEXT_KEYS, "pairs", "fit", "spans", "finest_above", "expand")
-TOP_KEYS = ("tex_output", "decimals", "sequences", "groups")
+TOP_KEYS = ("tex_output", "decimals", "record_rtol", "sequences", "groups")
 
 EXAMPLE = """\
 tex_output: LatexPDFs/shared/convergence_orders.tex
 decimals: [1, 2, 3]
+record_rtol: 1.0e-14
 sequences:
   layer-{scheme}:
     description: Uniform layer, P at normal incidence, {scheme}, reflection
@@ -214,7 +216,7 @@ def load_registry(registry: Path) -> dict[str, Any]:
     config = yaml.safe_load(registry.read_text())
     if not isinstance(config, dict):
         raise _fail(
-            "The registry is not a mapping.", registry, "(top level)", "write the four top-level keys"
+            "The registry is not a mapping.", registry, "(top level)", "write the five top-level keys"
         )
     for key in TOP_KEYS:
         if key not in config:
@@ -231,6 +233,10 @@ def load_registry(registry: Path) -> dict[str, Any]:
     ):
         what = "'decimals' must be a list of whole numbers from 0 to 6."
         raise _fail(what, registry, "decimals", "e.g. [1, 2, 3]")
+    rtol = config["record_rtol"]
+    if type(rtol) is not float or not 0.0 <= rtol <= 1e-10:
+        what = "'record_rtol' must be a number from 0.0 to 1.0e-10, with a decimal point."
+        raise _fail(what, registry, "record_rtol", "write 'record_rtol: 1.0e-14' at the top level")
     if not isinstance(config["sequences"], dict) or not config["sequences"]:
         what = "'sequences' must be a mapping with at least one sequence."
         raise _fail(what, registry, "sequences", "add one")
@@ -533,3 +539,33 @@ def render_tex(record: dict[str, Any], decimals: list[int]) -> str:
 def render_json(record: dict[str, Any]) -> str:
     """The record as the text of its JSON file."""
     return json.dumps(record, indent=1) + "\n"
+
+
+def same_record(stored: Any, computed: Any, rtol: float) -> bool:
+    """Whether two records agree: floating-point numbers to ``rtol``, everything else exactly.
+
+    The last digit of an order depends on the processor, so the record written on one machine and the one
+    computed on another differ by a rounding error. Names, the order of the keys, whole numbers and the
+    checksums of the data files must be equal, so a change of data is always found.
+
+    Args:
+        stored: The record read from its JSON file, or a part of it.
+        computed: The record computed now, passed through JSON, or the same part of it.
+        rtol: The relative difference allowed between two floating-point numbers; there is no absolute one.
+
+    Returns:
+        True if they agree.
+    """
+    if type(stored) is not type(computed):
+        return False
+    if isinstance(stored, dict):
+        return list(stored) == list(computed) and all(
+            same_record(stored[key], computed[key], rtol) for key in stored
+        )
+    if isinstance(stored, list):
+        return len(stored) == len(computed) and all(
+            same_record(a, b, rtol) for a, b in zip(stored, computed, strict=True)
+        )
+    if isinstance(stored, float):
+        return math.isclose(stored, computed, rel_tol=rtol, abs_tol=0.0)
+    return stored == computed

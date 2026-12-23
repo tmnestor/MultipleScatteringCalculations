@@ -27,6 +27,9 @@
 
 tex_output: LatexPDFs/shared/convergence_orders.tex
 decimals: [1, 2, 3, 4]
+# --check: the relative difference allowed between a stored number and the one computed now. The last digit
+# depends on the processor (2e-16 between the Mac and an Intel machine).
+record_rtol: 1.0e-14
 
 sequences:
   # ---- Uniform layer, the chain of the full 9x9 system (Error paper, sec:convergence) ----

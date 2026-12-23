@@ -2151,7 +2151,8 @@ class TestPhysicalPitch:
         ]
         for R, om, n, fro in pinned_fro_complex:
             P = inter_voxel_propagator_9x9(R, ALPHA, BETA, RHO, om, n_orders=n, d=1.0)
-            assert np.linalg.norm(P) == fro, (
+            # a sum of 81 squares: its last digit depends on the processor (1 ulp on an Intel machine)
+            assert np.isclose(np.linalg.norm(P), fro, rtol=1e-15, atol=0.0), (
                 f"complex Frobenius norm changed at d=1 for R={R}, om={om}, n={n}"
             )
 

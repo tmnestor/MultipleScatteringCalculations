@@ -42,10 +42,11 @@ def test_there_are_35_source_monomials_and_the_first_twenty_are_unchanged():
 def test_quadratic_grams_match_quadrature():
     xi, w = _gauss_cell()
     q = contrast_values(xi)
-    np.testing.assert_allclose(gram_test(H, 10), H**3 * (q * w) @ q.T, rtol=1e-13, atol=1e-14)
+    # atol: the exact zeros, which the quadrature gives to rounding, beside entries of 15.6 (1.4e-14 on Intel)
+    np.testing.assert_allclose(gram_test(H, 10), H**3 * (q * w) @ q.T, rtol=1e-13, atol=1e-13)
     np.testing.assert_allclose(gram_test(H, 10)[:4, :4], gram_test(H), rtol=1e-15)
     ms = monomials(source_exponents(35), xi)
-    np.testing.assert_allclose(gram_test_source(H, 35, 10), H**3 * (q * w) @ ms.T, rtol=1e-13, atol=1e-14)
+    np.testing.assert_allclose(gram_test_source(H, 35, 10), H**3 * (q * w) @ ms.T, rtol=1e-13, atol=1e-13)
 
 
 def test_product_table_reproduces_field_times_contrast():

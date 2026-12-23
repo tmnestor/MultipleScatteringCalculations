@@ -15,6 +15,7 @@ from cubic_scattering.convergence_record import (
     load_registry,
     render_tex,
     resolve,
+    same_record,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,7 +34,7 @@ SEQUENCE = """\
     expand: {}
 """
 TAIL = "groups: {}\n"
-HEAD = "tex_output: orders.tex\ndecimals: [2, 3]\nsequences:\n"
+HEAD = "tex_output: orders.tex\ndecimals: [2, 3]\nrecord_rtol: 1.0e-14\nsequences:\n"
 
 
 def write_case(tmp_path: Path, registry_text: str = HEAD + SEQUENCE + TAIL, order: float = 4.0) -> Path:
@@ -185,6 +186,8 @@ def test_the_tex_defines_each_order_at_each_number_of_decimals(tmp_path):
             "list of numbers",
         ),
         ("decimals: [2, 3]\n", "", "decimals", "The key 'decimals' is missing"),
+        ("record_rtol: 1.0e-14\n", "", "record_rtol", "The key 'record_rtol' is missing"),
+        ("record_rtol: 1.0e-14", "record_rtol: 0.01", "record_rtol", "'record_rtol' must be a number"),
         ("groups: {}\n", "", "groups", "The key 'groups' is missing"),
         (
             "groups: {}\n",
@@ -279,6 +282,36 @@ def test_the_one_row_selector_needs_exactly_one_row():
         resolve(rows, "[?k=x].v")
     with pytest.raises(KeyError, match="0 items have 'k=z'"):
         resolve(rows, "[?k=z].v")
+
+
+def test_the_record_check_allows_a_last_digit_and_finds_any_real_change(tmp_path):
+    """A rounding difference passes; a changed number, checksum, type, key or length does not."""
+    record = json.loads(json.dumps(build_record(write_case(tmp_path), tmp_path)))
+    rtol = load_registry(tmp_path / "orders.yml")["record_rtol"]
+    order = record["sequences"]["demo"]["successive"][0]["order"]
+
+    def changed(value, *keys):
+        other = json.loads(json.dumps(record))
+        part = other
+        for key in keys[:-1]:
+            part = part[key]
+        part[keys[-1]] = value
+        return other
+
+    where = ("sequences", "demo", "successive", 0, "order")
+    assert same_record(record, record, 0.0)
+    last_digit = changed(float(np.nextafter(order, np.inf)), *where)
+    assert same_record(record, last_digit, rtol)
+    assert not same_record(record, last_digit, 0.0)
+    for other in (
+        changed(order * (1 + 1e-13), *where),
+        changed(int(order), *where),
+        changed(None, *where),
+        changed("0" * 64, "sequences", "demo", "source_sha256"),
+        changed(record["sequences"]["demo"]["n"][:-1], "sequences", "demo", "n"),
+        changed(record["sequences"]["demo"], "sequences", "another"),
+    ):
+        assert not same_record(record, other, rtol)
 
 
 def test_the_stored_record_and_definitions_are_what_the_stored_errors_give():

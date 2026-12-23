@@ -14,12 +14,13 @@ files and computes, for every sequence,
 It writes the record, with the errors beside the orders, to ``scripts/compute_convergence_orders.json``, and
 the TeX definitions the papers read (``\\ord{sequence:4-16}``, ``\\ord{sequence:fit}``) to the file the
 registry names. With ``--check`` it writes nothing and fails if either file differs from what the stored
-errors now give, which is how a data file changed without its orders being recomputed is caught.
+errors now give (the record's numbers by more than the registry's ``record_rtol``), which is how a data file changed without its orders being recomputed is caught.
 
 Run:  conda run -n du python scripts/compute_convergence_orders.py [--check] [--show SEQUENCE]
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -32,6 +33,7 @@ from cubic_scattering.convergence_record import (  # noqa: E402
     load_registry,
     render_json,
     render_tex,
+    same_record,
 )
 
 REGISTRY = Path(__file__).with_name("convergence_orders.yml")
@@ -60,6 +62,19 @@ def show(name: str, seq: dict) -> None:
         fit = seq["fit"]
         se = "" if fit["standard_error"] is None else f" +/- {fit['standard_error']:.1e}"
         print(f"  least squares over n = {[f'{v:g}' for v in fit['n']]}: {fit['order']:.4f}{se}")
+
+
+def is_current(path: Path, text: str, rtol: float) -> bool:
+    """Whether a stored file is what would be written now, the record's numbers to a relative ``rtol``."""
+    if not path.is_file():
+        return False
+    if path != RECORD:
+        return path.read_text() == text
+    try:
+        stored = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return False
+    return same_record(stored, json.loads(text), rtol)
 
 
 def main() -> int:
@@ -93,7 +108,8 @@ def main() -> int:
             show(key, seq)
 
     if args.check:
-        stale = [path for path, text in outputs.items() if not path.is_file() or path.read_text() != text]
+        rtol = config["record_rtol"]
+        stale = [path for path, text in outputs.items() if not is_current(path, text, rtol)]
         for path in stale:
             print(f"stale: {path.relative_to(ROOT)} is not what the stored errors give", file=sys.stderr)
         if stale:
