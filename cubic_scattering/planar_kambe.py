@@ -28,8 +28,6 @@ Nothing here is newly derived; the Ewald halves and their corrections are
 ``planar_ewald``'s, ported from the validated Mathematica.
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable
 
 import numpy as np

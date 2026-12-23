@@ -32,8 +32,6 @@ derived twice (Mathematica, and sympy in born2_kernel.py, agreeing to
 Run:  conda run -n seismic python scripts/gate_born2_array_coupling.py
 """
 
-from __future__ import annotations
-
 import sys
 from pathlib import Path
 

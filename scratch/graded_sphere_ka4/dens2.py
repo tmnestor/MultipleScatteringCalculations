@@ -28,15 +28,22 @@ gs, gfft, lowf, hier = fs.gs, fs.gfft, fs.lowf, fs.hier
 
 def exact_f2():
     a = gs.RADIUS
-    s = lambda r: float(gs.smoothstep(np.array([r]))[0])
     br = [gs.CORE]
-    m = lambda r: quad(
-        lambda t: s(t) * t * t, 0, r, points=[p for p in br if p < r], epsabs=0, epsrel=1e-13
-    )[0]
-    tail = lambda r: quad(
-        lambda t: s(t) * t, r, a, points=[p for p in br if p > r], epsabs=0, epsrel=1e-13
-    )[0]
-    phi = lambda r: 4 * math.pi * (m(r) / r + tail(r))
+
+    def s(r):
+        return float(gs.smoothstep(np.array([r]))[0])
+
+    def m(r):
+        inner = [p for p in br if p < r]
+        return quad(lambda t: s(t) * t * t, 0, r, points=inner, epsabs=0, epsrel=1e-13)[0]
+
+    def tail(r):
+        outer = [p for p in br if p > r]
+        return quad(lambda t: s(t) * t, r, a, points=outer, epsabs=0, epsrel=1e-13)[0]
+
+    def phi(r):
+        return 4 * math.pi * (m(r) / r + tail(r))
+
     e = quad(
         lambda r: 4 * math.pi * r * r * s(r) * phi(r), 0, a, points=br, epsabs=0, epsrel=1e-12, limit=200
     )[0]

@@ -33,7 +33,10 @@ for p in range(2, min(8, ref["P"].shape[0])):
     orders = []
     for i in range(len(d) - 1):
         n0, n1, n2 = ns[i : i + 3]
-        f = lambda r: (n0**-r - n1**-r) / (n1**-r - n2**-r) - d[i] / d[i + 1]
+
+        def f(r, n0=n0, n1=n1, n2=n2, ratio=d[i] / d[i + 1]):
+            return (n0**-r - n1**-r) / (n1**-r - n2**-r) - ratio
+
         lo, hi = 0.1, 12.0
         if f(lo) * f(hi) > 0:
             orders.append(float("nan"))

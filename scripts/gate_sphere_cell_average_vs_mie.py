@@ -90,8 +90,6 @@ shape error -- see the sphere-packing record for that separation.
 Run:  conda run -n seismic python scripts/gate_sphere_cell_average_vs_mie.py
 """
 
-from __future__ import annotations
-
 import sys
 import time
 from pathlib import Path

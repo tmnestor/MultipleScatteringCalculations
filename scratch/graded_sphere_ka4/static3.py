@@ -66,7 +66,10 @@ if __name__ == "__main__":
         if len(prev) >= 2:
             (n0, v0), (n1, v1) = prev[-2], prev[-1]
             d0, d1 = np.abs(v1 - v0).max(), np.abs(v - v1).max()
-            f = lambda r: (n0**-r - n1**-r) / (n1**-r - n**-r) - d0 / d1
+
+            def f(r, n0=n0, n1=n1, n=n, ratio=d0 / d1):
+                return (n0**-r - n1**-r) / (n1**-r - n**-r) - ratio
+
             lo, hi = 0.1, 12.0
             if f(lo) * f(hi) < 0:
                 for _ in range(80):

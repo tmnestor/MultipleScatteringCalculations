@@ -51,8 +51,6 @@ plateaus at about 5e-7 however many nodes it is given.
 Run:  conda run -n seismic python scripts/gate_sphere_plane_wave_spectrum.py
 """
 
-from __future__ import annotations
-
 import sys
 from pathlib import Path
 

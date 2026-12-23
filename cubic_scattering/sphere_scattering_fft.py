@@ -16,16 +16,11 @@ Algorithm (mirrors FFTLaxFoldy.wl):
     6. Extract composite T-matrix from exciting field
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable
-from typing import TYPE_CHECKING
 
 import numpy as np
+from numpy.typing import NDArray
 from scipy.sparse.linalg import LinearOperator, gmres
-
-if TYPE_CHECKING:
-    from numpy.typing import NDArray
 
 from .cell_averaged_pair import averaged_pair_blocks_9x9
 from .effective_contrasts import (

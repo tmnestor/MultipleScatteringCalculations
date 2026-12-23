@@ -21,20 +21,16 @@ where kzP = sqrt(kP^2 - kx^2 - ky^2), kzS = sqrt(kS^2 - kx^2 - ky^2),
 kP = (kx,ky,kzP), kS = (kx,ky,kzS), Im(kz) >= 0.
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable
 from time import time
-from typing import TYPE_CHECKING, Annotated
+from typing import Annotated
 
 import numpy as np
 import typer
+from numpy.typing import NDArray
 from scipy.special import jv
 
 from .horizontal_greens import exact_greens, exact_propagator_9x9
-
-if TYPE_CHECKING:
-    from numpy.typing import NDArray
 
 
 # ═══════════════════════════════════════════════════════════════

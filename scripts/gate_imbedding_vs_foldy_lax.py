@@ -46,8 +46,6 @@ Run:
 The last two write what ``plot_angle_resolved.py`` and ``plot_imbedding_vs_voxel.py`` draw.
 """
 
-from __future__ import annotations
-
 import sys
 import time
 from pathlib import Path

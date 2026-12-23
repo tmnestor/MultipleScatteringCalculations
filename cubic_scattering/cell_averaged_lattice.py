@@ -62,8 +62,6 @@ identity does not apply directly.
 Conventions inherited: (z, x, y) ordering, time e^{-i w t}, outgoing h^(1).
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable
 
 import numpy as np

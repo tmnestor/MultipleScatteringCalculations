@@ -45,8 +45,6 @@ THE CHECKS:
 Run:  conda run -n seismic python scripts/gate_layer_kkr_energy_balance.py
 """
 
-from __future__ import annotations
-
 import json
 import sys
 from pathlib import Path

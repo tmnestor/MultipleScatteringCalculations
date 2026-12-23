@@ -24,8 +24,6 @@ which reproduces the dynamic table (-delta; -delta'; kap^2 delta - delta'').
 Run:  conda run -n seismic python scripts/born2_static_kernel.py
 """
 
-from __future__ import annotations
-
 import functools
 import sys
 from collections.abc import Callable

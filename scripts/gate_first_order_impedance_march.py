@@ -55,8 +55,6 @@ are reused so the two routes can be compared directly.
 Run:  conda run -n seismic python scripts/gate_first_order_impedance_march.py
 """
 
-from __future__ import annotations
-
 import sys
 from collections.abc import Callable
 from pathlib import Path

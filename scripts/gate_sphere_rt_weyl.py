@@ -55,8 +55,6 @@ the write-up's "what is not established" says so.
 Run:  conda run -n seismic python scripts/gate_sphere_rt_weyl.py
 """
 
-from __future__ import annotations
-
 import sys
 from pathlib import Path
 

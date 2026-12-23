@@ -17,8 +17,6 @@ part (i/(2 kap)) (i kap s)^n e^{i kap |zeta|}, s = sign(zeta), and the contact p
 Run:  conda run -n seismic python scripts/born2_kernel.py   (checks against the Mathematica dump)
 """
 
-from __future__ import annotations
-
 import functools
 import json
 import sys

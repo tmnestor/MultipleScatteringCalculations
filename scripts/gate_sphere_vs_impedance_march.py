@@ -42,8 +42,6 @@ what the lateral refinement ladder is for.  It is not hidden here.
 Run:  conda run -n seismic python scripts/gate_sphere_vs_impedance_march.py
 """
 
-from __future__ import annotations
-
 import sys
 from collections.abc import Callable
 from pathlib import Path

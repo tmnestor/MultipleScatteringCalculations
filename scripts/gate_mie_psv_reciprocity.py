@@ -49,8 +49,6 @@ If either control passed, the check would not be discriminating.
 Run:  conda run -n seismic python scripts/gate_mie_psv_reciprocity.py
 """
 
-from __future__ import annotations
-
 import sys
 from pathlib import Path
 

@@ -29,8 +29,6 @@ THE CHECKS, in order of how much each assumes:
 Run:  conda run -n seismic python scripts/gate_layer_kkr_sphere_array.py
 """
 
-from __future__ import annotations
-
 import functools
 import sys
 from pathlib import Path

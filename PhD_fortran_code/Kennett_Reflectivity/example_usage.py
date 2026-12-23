@@ -26,7 +26,7 @@ pkg = importlib.util.module_from_spec(spec)
 sys.modules["Kennett_Reflectivity"] = pkg
 spec.loader.exec_module(pkg)
 
-from Kennett_Reflectivity import (
+from Kennett_Reflectivity import (  # noqa: E402
     LayerModel,
     complex_slowness,
     compute_seismogram,

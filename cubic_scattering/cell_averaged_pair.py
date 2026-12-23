@@ -58,8 +58,6 @@ Conventions inherited: (z, x, y) ordering, time ``e^{-i omega t}``, outgoing
 ``h^(1)``.
 """
 
-from __future__ import annotations
-
 from collections.abc import Callable
 from dataclasses import dataclass
 from functools import lru_cache

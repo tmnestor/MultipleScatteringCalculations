@@ -64,8 +64,6 @@ identity and not a comparison of two conventions.
 Run:  conda run -n seismic python scripts/gate_first_order_lateral_impedance.py
 """
 
-from __future__ import annotations
-
 import sys
 import time
 from collections.abc import Callable

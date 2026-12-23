@@ -15,16 +15,14 @@ Run from the IntegralEquationScattering directory:
 
 from __future__ import annotations
 
-import os
+import importlib.util
 import sys
+from pathlib import Path
 
 import numpy as np
 
 # Add parent directory to path for package import
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-import importlib.util
-from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 # Import via importlib since directory name contains a dot
 spec = importlib.util.spec_from_file_location(
@@ -35,7 +33,7 @@ pkg = importlib.util.module_from_spec(spec)
 sys.modules["FFTProp"] = pkg
 spec.loader.exec_module(pkg)
 
-from FFTProp import (
+from FFTProp import (  # noqa: E402
     GridConfig,
     build_spectral_arrays,
     compute_wavefield,

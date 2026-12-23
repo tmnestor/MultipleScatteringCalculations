@@ -75,8 +75,6 @@ Lateral index ordering is x-slowest: ``idx = ix * N_y + iy``, so that
 Run:  conda run -n seismic python scripts/gate_first_order_lateral_impedance_3d.py
 """
 
-from __future__ import annotations
-
 import sys
 import time
 from collections.abc import Callable

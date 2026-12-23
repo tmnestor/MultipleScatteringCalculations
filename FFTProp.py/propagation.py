@@ -39,8 +39,6 @@ Note on right/left sweep stride:
     odd-indexed wavenumbers. This is preserved as array slicing [::2].
 """
 
-from __future__ import annotations
-
 import logging
 
 import numpy as np

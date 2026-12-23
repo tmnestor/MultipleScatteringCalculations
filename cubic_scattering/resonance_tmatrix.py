@@ -122,8 +122,6 @@ Waterman, P.C. (1969). Phys. Rev. D, 3, 825. (T-matrix / null-field
     method)
 """
 
-from __future__ import annotations
-
 import warnings
 from collections.abc import Callable
 from dataclasses import dataclass

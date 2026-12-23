@@ -265,7 +265,7 @@ def compute_gather(
     if n_workers > 1:
         with mp.Pool(n_workers) as pool:
             for i_batch, batch_results in enumerate(pool.imap_unordered(worker_fn, batches)):
-                for jp, contrib in batch_results:
+                for _jp, contrib in batch_results:
                     U += contrib
                 if (i_batch + 1) % max(1, len(batches) // 10) == 0:
                     pct = 100.0 * (i_batch + 1) / len(batches)
@@ -273,7 +273,7 @@ def compute_gather(
     else:
         for i_batch, batch in enumerate(batches):
             batch_results = worker_fn(batch)
-            for jp, contrib in batch_results:
+            for _jp, contrib in batch_results:
                 U += contrib
             if (i_batch + 1) % max(1, len(batches) // 10) == 0:
                 pct = 100.0 * (i_batch + 1) / len(batches)

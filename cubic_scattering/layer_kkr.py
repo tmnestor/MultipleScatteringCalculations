@@ -35,8 +35,6 @@ Every identity used here is checked numerically in
 evaluation, and the damped lattice against the plain direct sum.
 """
 
-from __future__ import annotations
-
 from math import factorial
 from typing import Literal
 
