@@ -115,7 +115,7 @@ for j, alpha in FAMS:
                 flush=True,
             )
     pyr = ii._corner_pyramids(f, d, BOX, ws, valid, 40, g)
-    for mono, pv in zip(valid, pyr):
+    for mono, pv in zip(valid, pyr, strict=True):
         if (j, alpha, mono) not in MINE:
             continue
         ref = reference(j, alpha, mono)

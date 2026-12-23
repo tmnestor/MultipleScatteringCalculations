@@ -27,8 +27,13 @@ lamA, muA, lamB, muB = sp.symbols("lamA muA lamB muB", positive=True)
 
 def stresses(u, lam, mu):
     ux, uy, uz = u["x"], u["y"], u["z"]  # frame: e^{i q x}, no y dependence
-    dx = lambda f: sp.I * q * f
-    dz = lambda f: sp.diff(f, z)
+
+    def dx(f):
+        return sp.I * q * f
+
+    def dz(f):
+        return sp.diff(f, z)
+
     szz = (lam + 2 * mu) * dz(uz) + lam * dx(ux)
     sxz = mu * (dz(ux) + dx(uz))
     syz = mu * dz(uy)
@@ -74,7 +79,7 @@ def traction(u, lam, mu):
 
 def combo(sols, sh, cs):
     out = {"x": 0, "y": 0, "z": 0}
-    for c, u in zip(cs, sols + [sh]):
+    for c, u in zip(cs, sols + [sh], strict=True):
         for k in out:
             out[k] += c * u[k]
     return out

@@ -24,7 +24,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from plot_taup_graded_sphere import ALPHA, BETA, INK, INK2, MUTED
+from plot_taup_graded_sphere import ALPHA, BETA, INK, INK2, MUTED  # noqa: E402
 
 GREY = LinearSegmentedColormap.from_list("seismic_grey", ["#ffffff", "#7f7f7f", "#000000"])
 CELLS = "#8c8c8c"

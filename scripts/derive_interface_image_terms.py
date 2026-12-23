@@ -191,7 +191,7 @@ def qpoly(f):
         return f
     else:
         P = sp.Poly(sp.expand(sp.simplify(f / X * q) * q ** (N_SHIFT - 1)), q)
-    return {m[0] - N_SHIFT: co for m, co in zip(P.monoms(), P.coeffs())}
+    return {m[0] - N_SHIFT: co for m, co in zip(P.monoms(), P.coeffs(), strict=True)}
 
 
 # a term: dict key (j, ax, ay, az) -> coefficient (poly in z, zp, materials)

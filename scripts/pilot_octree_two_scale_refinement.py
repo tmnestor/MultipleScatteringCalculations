@@ -291,7 +291,7 @@ def two_scale_shares(fin, coarse: Tree, x_h, omega, p, r, dirs):
     parent = np.concatenate([np.where(~refine)[0], np.repeat(np.where(refine)[0], 8)])
     na, nf = fin.na, fin.nf
     pmat = []
-    for c, h, par in zip(fc, fh, parent, strict=True):
+    for c, _h, par in zip(fc, fh, parent, strict=True):
         if refine[par]:
             s = tuple(round(float(v), 12) for v in (c - coarse.c[par]) / coarse.h[par])
             pmat.append(field_reexpansion(nf, 0.5, s)[:na, :na])

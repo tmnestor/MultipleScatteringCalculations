@@ -1116,8 +1116,8 @@ def coupling_blocks_far_lattice(
         ]
     )  # (n_test, n_source, 3): each (a, c)'s exponent pair on each axis
     # the pieces on [-2, 0] and [0, 2], polynomials in sigma (n_der = 0 has no delta parts)
-    lower = [cast(Callable[[NDArray], NDArray], _axis_parts(et, es, 0, h)[0][3]) for et, es in pairs]
-    upper = [cast(Callable[[NDArray], NDArray], _axis_parts(et, es, 0, h)[1][3]) for et, es in pairs]
+    lower = [cast("Callable[[NDArray], NDArray]", _axis_parts(et, es, 0, h)[0][3]) for et, es in pairs]
+    upper = [cast("Callable[[NDArray], NDArray]", _axis_parts(et, es, 0, h)[1][3]) for et, es in pairs]
     k_s_h = abs(omega) / ref.beta * h
     compiled = point_kernel_backend() == "fortran"
     if compiled:

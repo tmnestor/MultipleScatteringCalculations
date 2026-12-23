@@ -49,7 +49,7 @@ def _cten(lam: sp.Expr, mu: sp.Expr) -> list:
     return [
         [
             [
-                [lam * d[i][j] * d[k][l] + mu * (d[i][k] * d[j][l] + d[i][l] * d[j][k]) for l in range(3)]
+                [lam * d[i][j] * d[k][m] + mu * (d[i][k] * d[j][m] + d[i][m] * d[j][k]) for m in range(3)]
                 for k in range(3)
             ]
             for j in range(3)

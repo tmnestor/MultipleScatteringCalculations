@@ -88,7 +88,7 @@ def _kelvin_gamma_function():
         for i in range(3)
     ]
     f = [
-        [[[-sp.diff(g[i][k], xs[j], xs[l]) for l in range(3)] for k in range(3)] for j in range(3)]
+        [[[-sp.diff(g[i][k], xs[j], xs[n]) for n in range(3)] for k in range(3)] for j in range(3)]
         for i in range(3)
     ]
     fun = sp.lambdify(xs, f, "numpy")

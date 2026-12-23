@@ -22,7 +22,7 @@ from matplotlib.patches import Circle, Rectangle
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from plot_taup_graded_sphere import INK, INK2, MUTED
+from plot_taup_graded_sphere import INK, INK2, MUTED  # noqa: E402
 
 A, CORE, ZC, N = 1.0, 0.1, 1.5, 8  # radius, core radius, depth of the centre, cells across (in radii)
 RAMP = LinearSegmentedColormap.from_list("contrast", ["#ffffff", "#cfcfcf", "#8c8c8c", "#4a4a4a"])

@@ -109,7 +109,7 @@ def _vertical_alg(poly, zc, s, a_max) -> dict:
 
 
 def alg_harmonics(order: int, kind: str, rec, src) -> dict:
-    """{(l, e): {p: (9 harmonics, 81)}}: Y_alg's coefficient of q^p, in the form of ``isp._static_frames``."""
+    """{(ell, e): {p: (9 harmonics, 81)}}: Y_alg's coefficient of q^p, in the form of ``isp._static_frames``."""
     Cf, m0 = isp.frame_laurent(kind, order, isp._key(A), isp._key(B))
     s = 1 if kind == "R" else -1
     exps_f = isp.SOURCE_EXPONENTS_QUARTIC[:N_TEST]
@@ -117,7 +117,7 @@ def alg_harmonics(order: int, kind: str, rec, src) -> dict:
     pf, ps = isp._vertical_polys(exps_f, True), isp._vertical_polys(exps_s, False)
     zr, zs = rec[0] * H, src[0] * H
     out = {}
-    for l, polyl in pf.items():
+    for ell, polyl in pf.items():
         vr = _vertical_alg(polyl, zr, s, Cf.shape[2] - 1)
         for e, polye in ps.items():
             vs = _vertical_alg(polye, zs, 1, Cf.shape[3] - 1)
@@ -128,7 +128,7 @@ def alg_harmonics(order: int, kind: str, rec, src) -> dict:
                         p = m0 + m + pr + pq
                         g = np.einsum("ijab,a,b->ij", Cf[:, :, :, :, m], ar, bq)
                         acc[p] = acc.get(p, 0) + g
-            out[l, e] = {p: isp._rotate_harmonics((g @ isp._M_INV)[None])[0] for p, g in acc.items()}
+            out[ell, e] = {p: isp._rotate_harmonics((g @ isp._M_INV)[None])[0] for p, g in acc.items()}
     return out
 
 
@@ -160,9 +160,10 @@ def _compose(c: np.ndarray, delta: float) -> np.ndarray:
 def _m_laurent(p: int, nu: int) -> tuple:
     """M(p + eps, nu) = 2^(p+1+eps) Gamma((nu+p+2+eps)/2) / Gamma((nu-p-eps)/2) as (m_-1, m_0, m_1) in eps."""
     with mp.workdps(40):
-        f = lambda e: (
-            mp.mpf(2) ** (p + 1 + e) * mp.gamma((nu + p + 2 + e) / 2) * mp.rgamma((nu - p - e) / 2)
-        )
+
+        def f(e):
+            return mp.mpf(2) ** (p + 1 + e) * mp.gamma((nu + p + 2 + e) / 2) * mp.rgamma((nu - p - e) / 2)
+
         if nu + p + 2 <= 0 and (nu + p + 2) % 2 == 0:  # pole of the numerator
             g = mp.taylor(lambda e: e * f(e) if e != 0 else mp.limit(lambda t: t * f(t), 0), 0, 2)
             return float(g[0]), float(g[1]), float(g[2])
@@ -220,7 +221,10 @@ def lateral_fp(p: int, n: int, ea: tuple, ec: tuple, delta: tuple) -> complex:
     pref = 1j**n * (-1.0) ** (nu if n < 0 else 0) / (2 * np.pi)
     pieces_x = [_compose(c, float(delta[0])) for c in _weight(ea[1], ec[1])]
     pieces_y = [_compose(c, float(delta[1])) for c in _weight(ea[2], ec[2])]
-    ends = lambda dl: [(dl - 2, dl), (dl, dl + 2)]
+
+    def ends(dl):
+        return [(dl - 2, dl), (dl, dl + 2)]
+
     bsum = np.zeros(3, dtype=complex)
     for (x0, x1), cx in zip(ends(delta[0]), pieces_x, strict=True):
         for (y0, y1), cy in zip(ends(delta[1]), pieces_y, strict=True):
@@ -261,9 +265,9 @@ def fp_alg_plane(order, kind, rec, src) -> np.ndarray:
     exps_s = isp.SOURCE_EXPONENTS_QUARTIC[:N_SOURCE]
     delta = (rec[1] - src[1], rec[2] - src[2])
     out = np.zeros((N_TEST, N_SOURCE, 81), dtype=complex)
-    for (l, e), coeffs in alg_harmonics(order, kind, rec, src).items():
+    for (ell, e), coeffs in alg_harmonics(order, kind, rec, src).items():
         for a, ea in enumerate(exps_f):
-            if ea[0] != l:
+            if ea[0] != ell:
                 continue
             for c, ec in enumerate(exps_s):
                 if ec[0] != e:
@@ -333,7 +337,10 @@ def lateral_head(p: int, n: int, ea: tuple, ec: tuple, delta: tuple, qs: float, 
     pref = 1j**n * (-1.0) ** (nu if n < 0 else 0) / (2 * np.pi)
     pieces_x = [_compose(c, float(delta[0])) for c in _weight(ea[1], ec[1])]
     pieces_y = [_compose(c, float(delta[1])) for c in _weight(ea[2], ec[2])]
-    ends = lambda dl: [(dl - 2, dl), (dl, dl + 2)]
+
+    def ends(dl):
+        return [(dl - 2, dl), (dl, dl + 2)]
+
     total = 0.0
     for k in range(kmax + 1):
         # J_nu(x) = sum_k (-1)^k (x/2)^(nu+2k) / (k! (nu+k)!), x = q h |u|
@@ -365,9 +372,9 @@ def fp_alg_head(order, kind, rec, src, qsh: float) -> np.ndarray:
     exps_s = isp.SOURCE_EXPONENTS_QUARTIC[:N_SOURCE]
     delta = (rec[1] - src[1], rec[2] - src[2])
     out = np.zeros((N_TEST, N_SOURCE, 81), dtype=complex)
-    for (l, e), coeffs in alg_harmonics(order, kind, rec, src).items():
+    for (ell, e), coeffs in alg_harmonics(order, kind, rec, src).items():
         for a, ea in enumerate(exps_f):
-            if ea[0] != l:
+            if ea[0] != ell:
                 continue
             for c, ec in enumerate(exps_s):
                 if ec[0] != e:

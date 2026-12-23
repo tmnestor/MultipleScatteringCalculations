@@ -79,7 +79,10 @@ def in_rho(e: sp.Expr) -> sp.Expr:
 
 def fp_from_integral(j: int, rv: mp.mpf, zv: mp.mpf) -> mp.mpf:
     """(1/2 pi) FP int_0^oo q^-j e^{-q zeta} J0(q rho) dq from the integral, 40 digits."""
-    f = lambda q: mp.exp(-q * zv) * mp.besselj(0, q * rv)
+
+    def f(q):
+        return mp.exp(-q * zv) * mp.besselj(0, q * rv)
+
     c = mp.taylor(f, 0, 120)
     head = sum(c[k] / (k - j + 1) for k in range(121) if k != j - 1)
     tail = mp.quad(lambda q: f(q) / q**j, [1, 10, mp.inf])

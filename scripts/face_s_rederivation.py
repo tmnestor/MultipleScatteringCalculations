@@ -338,8 +338,8 @@ def dyadic_contact_table(ng: int = 12) -> np.ndarray:
     xg, wg = leggauss(ng)
 
     def gauss_box(lo, hi):
-        xs = [0.5 * (h + l) + 0.5 * (h - l) * xg for l, h in zip(lo, hi, strict=True)]
-        ws = [0.5 * (h - l) * wg for l, h in zip(lo, hi, strict=True)]
+        xs = [0.5 * (h + lw) + 0.5 * (h - lw) * xg for lw, h in zip(lo, hi, strict=True)]
+        ws = [0.5 * (h - lw) * wg for lw, h in zip(lo, hi, strict=True)]
         W1, W2, W3 = np.meshgrid(xs[0], xs[1], xs[2], indexing="ij")
         WT = ws[0][:, None, None] * ws[1][None, :, None] * ws[2][None, None, :]
         pts = np.stack([W1, W2, W3], axis=-1).reshape(-1, 3)

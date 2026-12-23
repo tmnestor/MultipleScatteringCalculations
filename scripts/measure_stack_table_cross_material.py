@@ -158,7 +158,7 @@ def run(slab: bool, rules: tuple[float, ...]) -> None:
     print(f"    built kr_max = {rules[0]:>4.0f}/pitch, dk halved              in {sec:7.1f} s")
 
     pairs = [(lz, mz) for lz in range(len(PLANES)) for mz in range(len(PLANES))]
-    head = " ".join(f"{f'{PLANES[m]}->{PLANES[l]}':>10}" for l, m in pairs)
+    head = " ".join(f"{f'{PLANES[m]}->{PLANES[j]}':>10}" for j, m in pairs)
 
     def kind(lz: int, mz: int) -> str:
         if lz == mz:
@@ -166,18 +166,18 @@ def run(slab: bool, rules: tuple[float, ...]) -> None:
         cross = medium_label(slab, PLANES[lz]) != medium_label(slab, PLANES[mz])
         return "CROSS" if cross else "same"
 
-    kinds = " ".join(f"{kind(l, m):>10}" for l, m in pairs)
+    kinds = " ".join(f"{kind(j, m):>10}" for j, m in pairs)
     print(f"    {'rule':>18} {head}")
     print(f"    {'':>18} {kinds}")
     for kr in rules[:-1]:
         err = block_errors(tabs[kr], ref_tab)
         print(
             f"    {f'{kr:.0f}/pitch vs {rules[-1]:.0f}':>18} "
-            + " ".join(f"{err[l, m]:10.2e}" for l, m in pairs)
+            + " ".join(f"{err[j, m]:10.2e}" for j, m in pairs)
         )
     err = block_errors(tabs[rules[0]], fine_dk)
     print(
-        f"    {f'{rules[0]:.0f}/pitch: dk vs dk/2':>18} " + " ".join(f"{err[l, m]:10.2e}" for l, m in pairs)
+        f"    {f'{rules[0]:.0f}/pitch: dk vs dk/2':>18} " + " ".join(f"{err[j, m]:10.2e}" for j, m in pairs)
     )
 
 

@@ -39,23 +39,23 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-import measure_ball_gradient_hierarchy as hier
-import measure_graded_sphere_gradient_hierarchy as gs
-from crosscheck_graded_sphere import graded_mie_result
-from gate_sphere_plane_wave_spectrum import kz_of, mode_amplitudes
+import measure_ball_gradient_hierarchy as hier  # noqa: E402
+import measure_graded_sphere_gradient_hierarchy as gs  # noqa: E402
+from crosscheck_graded_sphere import graded_mie_result  # noqa: E402
+from gate_sphere_plane_wave_spectrum import kz_of, mode_amplitudes  # noqa: E402
 
-from cubic_scattering.graded_voxel import blocks as gb
-from cubic_scattering.graded_voxel.farfield import (
+from cubic_scattering.graded_voxel import blocks as gb  # noqa: E402
+from cubic_scattering.graded_voxel.farfield import (  # noqa: E402
     cell_source_coefficients,
     source_moments,
 )
-from cubic_scattering.graded_voxel.fft import (
+from cubic_scattering.graded_voxel.fft import (  # noqa: E402
     _transform,
     signed_permutations,
     solve_graded_sphere_fft,
 )
-from cubic_scattering.graded_voxel.solver import field_sizes
-from cubic_scattering.sphere_scattering import _voigt_to_tensor
+from cubic_scattering.graded_voxel.solver import field_sizes  # noqa: E402
+from cubic_scattering.sphere_scattering import _voigt_to_tensor  # noqa: E402
 
 REF, CONTRAST = hier.REF, hier.CONTRAST
 OUT = ROOT / "scratch" / "taup"

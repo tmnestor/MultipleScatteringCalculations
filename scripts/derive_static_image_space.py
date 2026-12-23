@@ -48,7 +48,7 @@ X = sp.exp(q * (z + zp))
 def qpoly(f):  # f = X * sum_n p_n q^(n-1)  ->  {n-1: p_n}
     g = sp.expand(sp.simplify(f / X * q))
     P = sp.Poly(g, q)
-    return {mon[0] - 1: coef for mon, coef in zip(P.monoms(), P.coeffs())}
+    return {mon[0] - 1: coef for mon, coef in zip(P.monoms(), P.coeffs(), strict=True)}
 
 
 rx, ry, zeta = sp.symbols("rho_x rho_y zeta", real=True)
@@ -96,7 +96,7 @@ for zz, zzp, px, py in [
     nphi = 256
     phis = 2 * np.pi * np.arange(nphi) / nphi
     tot = np.zeros((3, 3), complex)
-    for qq, ww in zip(qs, wq):
+    for qq, ww in zip(qs, wq, strict=True):
         F = np.array(fs(qq, zz, zzp), complex)
         for ph in phis:
             cc, ss = np.cos(ph), np.sin(ph)

@@ -52,7 +52,7 @@ def _mode_moments(n: int) -> tuple:
     out = []
     for k in range(n):
         co = sp.Poly(sp.chebyshevt(k, 2 * t - 1), t).all_coeffs()[::-1]
-        pw = sum(sp.Rational(c) / (l - 1) for l, c in enumerate(co) if l != 1)
+        pw = sum(sp.Rational(c) / (j - 1) for j, c in enumerate(co) if j != 1)
         lg = sp.Rational(co[1]) if len(co) > 1 else sp.Integer(0)
         out.append((float(pw), float(lg)))
     return tuple(out)

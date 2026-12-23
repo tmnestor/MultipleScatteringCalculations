@@ -29,7 +29,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from gate_sphere_cell_average_vs_mie import CONTRAST, REF  # noqa: E402
 from pilot_graded_sphere_vs_exact import RADIUS  # noqa: E402
 
-from cubic_scattering.graded_voxel.basis import CONTRAST_BASIS, CONTRAST_NORMS, contrast_values  # noqa: E402
+from cubic_scattering.graded_voxel.basis import (  # noqa: E402
+    CONTRAST_BASIS,
+    CONTRAST_NORMS,
+    contrast_values,
+)
 from cubic_scattering.graded_voxel.octree import uniform_leaves  # noqa: E402
 
 OUT = Path(__file__).with_suffix(".json")

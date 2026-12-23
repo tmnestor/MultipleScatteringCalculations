@@ -68,11 +68,11 @@ def _timed(name_of, fn):
 def _instrument() -> None:
     if getattr(isp, "_profiled", False):
         return
-    isp.image_block = _timed(lambda a, k: "K1" if k.get("order", 0) == 1 else "K0", isp.image_block)
-    isp._static_integral = _timed(lambda a, k: "Y0<Q0", isp._static_integral)
-    isp.fp_low_integral = _timed(lambda a, k: "FP Y1", isp.fp_low_integral)
-    isp.window_parts = _timed(lambda a, k: "window", isp.window_parts)
-    isp.lateral_harmonics = _timed(lambda a, k: "lateral", isp.lateral_harmonics)
+    isp.image_block = _timed(lambda _a, k: "K1" if k.get("order", 0) == 1 else "K0", isp.image_block)
+    isp._static_integral = _timed(lambda _a, _k: "Y0<Q0", isp._static_integral)
+    isp.fp_low_integral = _timed(lambda _a, _k: "FP Y1", isp.fp_low_integral)
+    isp.window_parts = _timed(lambda _a, _k: "window", isp.window_parts)
+    isp.lateral_harmonics = _timed(lambda _a, _k: "lateral", isp.lateral_harmonics)
     isp._profiled = True
 
 

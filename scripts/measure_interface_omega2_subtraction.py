@@ -107,7 +107,7 @@ def _sign():
 
 def _polys(G):
     """G = X P: P as a 3 x 3 matrix of rational functions of q, polynomial in z, zp."""
-    P = G.applyfunc(lambda e: e.replace(sp.exp, lambda a: sp.Integer(1)) if e.has(sp.exp) else e)
+    P = G.applyfunc(lambda e: e.replace(sp.exp, lambda _a: sp.Integer(1)) if e.has(sp.exp) else e)
     for e in G:
         assert {a.args[0] for a in e.atoms(sp.exp)} <= {q_ * (_sign() * z + zp)}, e
     return P.applyfunc(sp.cancel)
@@ -116,10 +116,19 @@ def _polys(G):
 def frame_coefficients(G):
     """The 9 x 9 frame kernel of G as {(a, b): 9 x 9 sympy matrix in q}, the coefficient of z^a zp^b X."""
     P = _polys(G)
-    dz = lambda e: _sign() * q_ * e + sp.diff(e, z)
-    dzp = lambda e: q_ * e + sp.diff(e, zp)
-    drec = lambda e, j: [dz(e), sp.I * q_ * e, sp.Integer(0)][j]
-    dsrc = lambda e, l: [-dzp(e), sp.I * q_ * e, sp.Integer(0)][l]
+
+    def dz(e):
+        return _sign() * q_ * e + sp.diff(e, z)
+
+    def dzp(e):
+        return q_ * e + sp.diff(e, zp)
+
+    def drec(e, j):
+        return [dz(e), sp.I * q_ * e, sp.Integer(0)][j]
+
+    def dsrc(e, j):
+        return [-dzp(e), sp.I * q_ * e, sp.Integer(0)][j]
+
     out = sp.zeros(9, 9)
     for i in range(3):
         for k in range(3):
@@ -132,7 +141,9 @@ def frame_coefficients(G):
             out[3 + a, k] = drec(P[p, k], p) if p == r else drec(P[r, k], p) + drec(P[p, k], r)
 
         def term(mm, nn, p=p, r=r):
-            e = lambda j, i: drec(dsrc(P[i, mm], nn), j)
+            def e(j, i):
+                return drec(dsrc(P[i, mm], nn), j)
+
             return e(p, p) if p == r else e(p, r) + e(r, p)
 
         for b, (m, n) in enumerate(st.VP):
@@ -338,7 +349,10 @@ def main() -> None:
     for om in OMEGAS:
         total = lows[om] + sum(s[om] for s in shells)
         scale = np.abs(total).max()
-        rem = lambda s, om=om: s[om] - s["Y0"] - om**2 * s["Y1"]
+
+        def rem(s, om=om):
+            return s[om] - s["Y0"] - om**2 * s["Y1"]
+
         fine = integrate(
             n,
             w,

@@ -209,13 +209,13 @@ def main() -> int:
         b_h = plane_wave_moments(cf, h, k_mag * gs.K_HAT, amp, n_field)[:, :na]
         y_h = op.solve(b_h)
 
-        def prolong(x):
+        def prolong(x, nH=nH, child=child, cmat=cmat):
             out = np.zeros((8 * nH, na, 9), dtype=complex)
             for d in range(8):
                 out[child[d]] = np.einsum("ab,nai->nbi", cmat[d], x)
             return out
 
-        def restrict(rf):  # S^T on dual vectors
+        def restrict(rf, child=child, cmat=cmat):  # S^T on dual vectors
             return sum(np.einsum("ab,nbi->nai", cmat[d], rf[child[d]]) for d in range(8))
 
         m_h = gram_test(h, n_field)[:na, :na]
@@ -238,7 +238,7 @@ def main() -> int:
         #   e2 = L r + S A_H^-1 S^T (r - A_h L r)        (no fine solve; one fine matvec)
         op_H = GridOperator(cH, gH, H, res_h.delta, n, omega, p, r)
 
-        def two_level(rv):
+        def two_level(rv, op=op, op_H=op_H):
             lr = op.local_solve(rv)
             return lr + prolong(op_H.solve(restrict(rv - op.apply(lr))))
 
@@ -264,7 +264,7 @@ def main() -> int:
               f"error of the estimated F_h - F_H {tl:.2e} of it", flush=True)  # fmt: skip
 
         # the share of each coarse cell: its children's error sources plus its own medium-detail radiation
-        def per_parent(cells_fine):
+        def per_parent(cells_fine, child=child):
             return sum(cells_fine[child[d]] for d in range(8))
 
         rad_cells = per_parent(far_cells(cf, gf, h, omega, delta_f, psi_H, p, r, dirs)) - far_cells(

@@ -62,8 +62,12 @@ COMPS = ("x", "y", "z")
 
 
 def stresses(u, lam, mu):
-    dx = lambda f: sp.I * q * f
-    dz = lambda f: sp.diff(f, z)
+    def dx(f):
+        return sp.I * q * f
+
+    def dz(f):
+        return sp.diff(f, z)
+
     return {
         "zz": (lam + 2 * mu) * dz(u["z"]) + lam * dx(u["x"]),
         "xz": mu * (dz(u["x"]) + dx(u["z"])),
@@ -221,7 +225,10 @@ def _modes(qq, om, med, sign):
 def _ut(k, e, med):
     """(u, t) of a plane wave: t = (sigma_zz, sigma_xz, sigma_yz) with eps_ij = i/2 (k_i e_j + k_j e_i)."""
     i = mp.mpc(0, 1)
-    eps = lambda a, b: i / 2 * (k[a] * e[b] + k[b] * e[a])
+
+    def eps(a, b):
+        return i / 2 * (k[a] * e[b] + k[b] * e[a])
+
     tr = eps(0, 0) + eps(1, 1) + eps(2, 2)
     return [
         e[0],

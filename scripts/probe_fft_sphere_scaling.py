@@ -238,7 +238,9 @@ def report(rows: list[dict], predict: list[int]) -> None:
     use = warm if len(warm) >= 2 else rows  # a cold store inflates the kernel's time and memory
     if peak == "peak_host_gb":
         base = max(r.get("baseline_host_gb", 0.0) for r in use)
-        above = lambda r: r["peak_host_gb"] - r.get("baseline_host_gb", 0.0)
+
+        def above(r):
+            return r["peak_host_gb"] - r.get("baseline_host_gb", 0.0)
     else:
         base, above = 0.0, (lambda r: r["peak_device_gb"])
     fits = {
