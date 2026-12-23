@@ -16,6 +16,7 @@ Run:  conda run -n seismic pytest cubic_scattering/tests/test_sphere_cluster.py 
 
 import numpy as np
 import pytest
+from numpy.typing import ArrayLike
 
 from cubic_scattering import layer_kkr as lk
 from cubic_scattering import sphere_cluster as sc
@@ -50,7 +51,7 @@ def _solve_pair(mode: str, khat: np.ndarray, pol: np.ndarray | None = None) -> s
     )
 
 
-def _unit(v: tuple[float, float, float]) -> np.ndarray:
+def _unit(v: ArrayLike) -> np.ndarray:
     a = np.array(v, dtype=float)
     return a / np.linalg.norm(a)
 

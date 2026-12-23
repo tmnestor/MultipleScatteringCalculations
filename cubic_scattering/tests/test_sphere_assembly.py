@@ -21,4 +21,5 @@ def test_solving_the_assembled_system_is_the_solver() -> None:
     res = compute_sphere_foldy_lax(*args, cell_average=True)
     assert system.A_mat.shape == (9 * res.n_cells, 9 * res.n_cells)
     assert np.max(np.abs(solved[:, :9] - res.psi_exc)) <= 1e-12 * np.max(np.abs(res.psi_exc))
+    assert res.psi_pw is not None
     assert np.max(np.abs(solved[:, 9:] - res.psi_pw)) <= 1e-12 * np.max(np.abs(res.psi_pw))

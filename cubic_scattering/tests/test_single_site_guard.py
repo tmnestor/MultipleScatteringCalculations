@@ -147,7 +147,8 @@ def test_a_bad_setting_is_refused_with_its_remedy(
 
 def test_an_attenuating_medium_keeps_its_complex_speeds() -> None:
     """The self term is cached by medium; complex (attenuating) speeds must not be cast to real on the way."""
-    lossy = ReferenceMedium(alpha=5000.0 * (1 - 0.01j), beta=3000.0 * (1 - 0.02j), rho=2500.0)
+    # the fields are annotated as real, but an attenuating medium's speeds are complex by design
+    lossy = ReferenceMedium(alpha=5000.0 * (1 - 0.01j), beta=3000.0 * (1 - 0.02j), rho=2500.0)  # type: ignore[arg-type]
     omega, a = 300.0, 0.5
     got = _sub_cell_tmatrix_9x9(exact_cube_tmatrix(omega, a, lossy, CONTRAST), omega, a)
     want = exact_point_tmatrix_9x9(omega, 2 * a, CONTRAST, self_block_9x9(omega, lossy, 2 * a))
