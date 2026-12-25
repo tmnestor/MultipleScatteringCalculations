@@ -1,0 +1,2179 @@
+{
+  "description": "File dates and cell edit times of Mathematica notebooks",
+  "note": "A file date is the date of last saving; cell times date the edits themselves.",
+  "folders": [
+    {
+      "folder": "~/Documents/WaveTheory-Research/MathematicaSourceCode",
+      "notebooks": [
+        {
+          "notebook": "TotalFieldAdjoint.nb",
+          "file_date": "2001-01-05",
+          "size_kb": 26,
+          "input_cells": 4,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "PSCyclScat.nb",
+          "file_date": "2001-01-05",
+          "size_kb": 24,
+          "input_cells": 4,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "DSPW.nb",
+          "file_date": "2001-01-06",
+          "size_kb": 5,
+          "input_cells": 0,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Ctmat2.new.nb",
+          "file_date": "2001-01-06",
+          "size_kb": 51,
+          "input_cells": 8,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Ctmat2.nb",
+          "file_date": "2001-01-07",
+          "size_kb": 229,
+          "input_cells": 12,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "ODE_Shooting.nb",
+          "file_date": "2001-01-08",
+          "size_kb": 342,
+          "input_cells": 26,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "CT_Iterative.nb",
+          "file_date": "2001-01-09",
+          "size_kb": 268,
+          "input_cells": 34,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "CTmatCartesian.nb",
+          "file_date": "2001-01-09",
+          "size_kb": 16,
+          "input_cells": 8,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "TotalFieldRiccati.nb",
+          "file_date": "2001-01-09",
+          "size_kb": 11,
+          "input_cells": 2,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "BornScat.nb",
+          "file_date": "2001-01-12",
+          "size_kb": 17,
+          "input_cells": 4,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "TotalFieldRiccatiSuperMat.nb",
+          "file_date": "2001-01-12",
+          "size_kb": 333,
+          "input_cells": 70,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "scat.nb",
+          "file_date": "2002-08-03",
+          "size_kb": 13,
+          "input_cells": 28,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "wave1.nb",
+          "file_date": "2002-08-03",
+          "size_kb": 4,
+          "input_cells": 14,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "2D_MS_Tmat.nb",
+          "file_date": "2002-08-04",
+          "size_kb": 150,
+          "input_cells": 28,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "db.nb",
+          "file_date": "2002-08-10",
+          "size_kb": 7,
+          "input_cells": 10,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Anders.Markov.final.nb",
+          "file_date": "2002-11-02",
+          "size_kb": 30,
+          "input_cells": 134,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "R1Monke.final.nb",
+          "file_date": "2002-11-02",
+          "size_kb": 837,
+          "input_cells": 34,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "stew-series.nb",
+          "file_date": "2002-11-02",
+          "size_kb": 85,
+          "input_cells": 51,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Mie Code - Lompado-new.nb",
+          "file_date": "2003-03-28",
+          "size_kb": 132,
+          "input_cells": 294,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "linalg0.nb",
+          "file_date": "2003-04-12",
+          "size_kb": 84,
+          "input_cells": 202,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "linalg1.nb",
+          "file_date": "2003-04-12",
+          "size_kb": 69,
+          "input_cells": 106,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "vectorCalculus.nb",
+          "file_date": "2006-04-12",
+          "size_kb": 5,
+          "input_cells": 10,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "sepODE.nb",
+          "file_date": "2006-04-16",
+          "size_kb": 31,
+          "input_cells": 96,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "ClebschGordan[1].nb",
+          "file_date": "2006-04-22",
+          "size_kb": 943,
+          "input_cells": 9,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "g3104Lab3[1].nb",
+          "file_date": "2006-04-27",
+          "size_kb": 257,
+          "input_cells": 30,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "ScatfieldRiccati3.nb",
+          "file_date": "2006-04-30",
+          "size_kb": 38,
+          "input_cells": 10,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Tanh.nb",
+          "file_date": "2006-05-18",
+          "size_kb": 22,
+          "input_cells": 4,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "ShootingMod[1].nb",
+          "file_date": "2006-05-18",
+          "size_kb": 51,
+          "input_cells": 54,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "FiniteDifferenceMod[1].nb",
+          "file_date": "2006-05-18",
+          "size_kb": 48,
+          "input_cells": 58,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "FrobeniusSeriesMod[1].nb",
+          "file_date": "2006-05-18",
+          "size_kb": 155,
+          "input_cells": 268,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "FiniteDifferencePDEMod[1].nb",
+          "file_date": "2006-05-18",
+          "size_kb": 34,
+          "input_cells": 24,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "PicardIterationMod.nb",
+          "file_date": "2006-05-18",
+          "size_kb": 147,
+          "input_cells": 130,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "AbelTransform.nb",
+          "file_date": "2006-08-20",
+          "size_kb": 190,
+          "input_cells": 210,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Tomography.nb",
+          "file_date": "2007-07-09",
+          "size_kb": 27,
+          "input_cells": 66,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "DalambertianDuality[1].nb",
+          "file_date": "2007-07-09",
+          "size_kb": 7369,
+          "input_cells": 56,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "3D Cartesian Scattering Equations.nb",
+          "file_date": "2007-07-10",
+          "size_kb": 249,
+          "input_cells": 44,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "NISolve.nb",
+          "file_date": "2007-07-11",
+          "size_kb": 1046,
+          "input_cells": 167,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "2.Schroedinger[1].nb",
+          "file_date": "2007-07-21",
+          "size_kb": 288,
+          "input_cells": 126,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "3.Solitons.nb",
+          "file_date": "2007-07-21",
+          "size_kb": 143,
+          "input_cells": 56,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "4.Series.nb",
+          "file_date": "2007-07-21",
+          "size_kb": 135,
+          "input_cells": 60,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "5.BlackBody.nb",
+          "file_date": "2007-07-21",
+          "size_kb": 147,
+          "input_cells": 45,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "1.Chaos.nb",
+          "file_date": "2007-07-21",
+          "size_kb": 1123,
+          "input_cells": 149,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "MultScales[1].nb",
+          "file_date": "2007-07-21",
+          "size_kb": 102,
+          "input_cells": 173,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Homotopy_Polynomial2[1].nb",
+          "file_date": "2007-07-21",
+          "size_kb": 433,
+          "input_cells": 52,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "FourierSeriesMod[1].nb",
+          "file_date": "2007-07-21",
+          "size_kb": 165,
+          "input_cells": 58,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "PaiMethod.nb",
+          "file_date": "2007-08-05",
+          "size_kb": 5298,
+          "input_cells": 6,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Pseudospectral Random Medium.nb",
+          "file_date": "2007-08-05",
+          "size_kb": 18,
+          "input_cells": 2,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "PSCyclScat.new.nb",
+          "file_date": "2007-08-05",
+          "size_kb": 62,
+          "input_cells": 10,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "OptimizationSource[1].nb",
+          "file_date": "2007-09-27",
+          "size_kb": 8951,
+          "input_cells": 40,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Seismogram[1].nb",
+          "file_date": "2007-09-27",
+          "size_kb": 3078,
+          "input_cells": 54,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "CartesianDisplacementStress.nb",
+          "file_date": "2007-10-03",
+          "size_kb": 7,
+          "input_cells": 6,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "HermitePolynomial.nb",
+          "file_date": "2007-10-12",
+          "size_kb": 96,
+          "input_cells": 68,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "GaussianFunction.nb",
+          "file_date": "2007-10-12",
+          "size_kb": 7883,
+          "input_cells": 32,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Wigner-Weyl backup17-10-07.nb",
+          "file_date": "2007-10-17",
+          "size_kb": 59,
+          "input_cells": 12,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Erfi.nb",
+          "file_date": "2007-10-19",
+          "size_kb": 2518,
+          "input_cells": 22,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "WavePacketTransform.nb",
+          "file_date": "2007-10-21",
+          "size_kb": 177,
+          "input_cells": 34,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "MatrixElements.nb",
+          "file_date": "2007-10-22",
+          "size_kb": 92,
+          "input_cells": 18,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "SphericalHarmonicY.nb",
+          "file_date": "2008-01-28",
+          "size_kb": 453,
+          "input_cells": 9,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "MathematicaMusic.nb",
+          "file_date": "2009-07-09",
+          "size_kb": 3009,
+          "input_cells": 24,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "MatchLayers.nb",
+          "file_date": "2011-03-25",
+          "size_kb": 190,
+          "input_cells": 64,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "MyTensorCalculus.nb",
+          "file_date": "2011-03-26",
+          "size_kb": 138,
+          "input_cells": 62,
+          "first_edit": "2011-03-22",
+          "last_edit": "2011-03-26",
+          "edits_by_year": {
+            "2011": 160
+          }
+        },
+        {
+          "notebook": "ListConvolveComparedToFourier.nb",
+          "file_date": "2011-04-02",
+          "size_kb": 11,
+          "input_cells": 8,
+          "first_edit": "2011-04-02",
+          "last_edit": "2011-04-02",
+          "edits_by_year": {
+            "2011": 9
+          }
+        },
+        {
+          "notebook": "2D PW Greens Function (Acoustic Case).nb",
+          "file_date": "2011-04-03",
+          "size_kb": 15,
+          "input_cells": 28,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Fourier.nb",
+          "file_date": "2011-04-03",
+          "size_kb": 153,
+          "input_cells": 61,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "SingularIntegralEvaluation.nb",
+          "file_date": "2011-04-04",
+          "size_kb": 64,
+          "input_cells": 54,
+          "first_edit": "2011-04-04",
+          "last_edit": "2011-04-04",
+          "edits_by_year": {
+            "2011": 3
+          }
+        },
+        {
+          "notebook": "seismogram.nb",
+          "file_date": "2011-04-04",
+          "size_kb": 33,
+          "input_cells": 26,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Wigner-Weyl.nb",
+          "file_date": "2011-04-04",
+          "size_kb": 87,
+          "input_cells": 28,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "AcousticProp.nb",
+          "file_date": "2011-04-06",
+          "size_kb": 11,
+          "input_cells": 2,
+          "first_edit": "2011-04-06",
+          "last_edit": "2011-04-06",
+          "edits_by_year": {
+            "2011": 4
+          }
+        },
+        {
+          "notebook": "2D CARTESIAN Spectral Coupling.nb",
+          "file_date": "2011-04-06",
+          "size_kb": 511,
+          "input_cells": 16,
+          "first_edit": "2011-04-06",
+          "last_edit": "2011-04-06",
+          "edits_by_year": {
+            "2011": 12
+          }
+        },
+        {
+          "notebook": "IterativeMS_cyl_harmonics.nb",
+          "file_date": "2011-04-11",
+          "size_kb": 137,
+          "input_cells": 24,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "FourierDerivativeTest.nb",
+          "file_date": "2011-04-12",
+          "size_kb": 14208,
+          "input_cells": 16,
+          "first_edit": "2011-04-12",
+          "last_edit": "2011-04-12",
+          "edits_by_year": {
+            "2011": 26
+          }
+        },
+        {
+          "notebook": "Untitled-8.nb",
+          "file_date": "2011-04-15",
+          "size_kb": 19,
+          "input_cells": 2,
+          "first_edit": "2011-04-14",
+          "last_edit": "2011-04-14",
+          "edits_by_year": {
+            "2011": 11
+          }
+        },
+        {
+          "notebook": "SurfaceIntTemp.nb",
+          "file_date": "2011-04-17",
+          "size_kb": 73,
+          "input_cells": 2,
+          "first_edit": "2011-04-13",
+          "last_edit": "2011-04-17",
+          "edits_by_year": {
+            "2011": 133
+          }
+        },
+        {
+          "notebook": "zf6.nb",
+          "file_date": "2011-04-19",
+          "size_kb": 6,
+          "input_cells": 8,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "zf8.nb",
+          "file_date": "2011-04-19",
+          "size_kb": 7,
+          "input_cells": 10,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "BoxDE.nb",
+          "file_date": "2011-04-19",
+          "size_kb": 24,
+          "input_cells": 2,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "RANDOM1.nb",
+          "file_date": "2011-04-20",
+          "size_kb": 1,
+          "input_cells": 0,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "DisplacementStressSurfaceIntegrals.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 160,
+          "input_cells": 6,
+          "first_edit": "2011-04-14",
+          "last_edit": "2011-04-22",
+          "edits_by_year": {
+            "2011": 82
+          }
+        },
+        {
+          "notebook": "Homotopy.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 44,
+          "input_cells": 56,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Homotopy_Polynomial.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 78,
+          "input_cells": 84,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Homotopy_Polynomial2.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 375,
+          "input_cells": 52,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "PowerSpectrum.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 23,
+          "input_cells": 26,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "LDE.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 118,
+          "input_cells": 34,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Wavelet1Dv1.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 150,
+          "input_cells": 78,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "RSA-Notebook.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 50,
+          "input_cells": 92,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Euklid.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 1281,
+          "input_cells": 1873,
+          "first_edit": "2009-07-29",
+          "last_edit": "2010-02-01",
+          "edits_by_year": {
+            "2009": 8,
+            "2010": 3616
+          }
+        },
+        {
+          "notebook": "ProgrammingFundamentals.nb",
+          "file_date": "2011-04-23",
+          "size_kb": 202,
+          "input_cells": 340,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "WilsonBasis.nb",
+          "file_date": "2011-04-29",
+          "size_kb": 77,
+          "input_cells": 2,
+          "first_edit": "2011-04-29",
+          "last_edit": "2011-04-29",
+          "edits_by_year": {
+            "2011": 10
+          }
+        },
+        {
+          "notebook": "ScatfieldRiccati2.nb",
+          "file_date": "2011-05-02",
+          "size_kb": 49,
+          "input_cells": 2,
+          "first_edit": "2011-05-02",
+          "last_edit": "2011-05-02",
+          "edits_by_year": {
+            "2011": 18
+          }
+        },
+        {
+          "notebook": "Gabor.nb",
+          "file_date": "2011-05-07",
+          "size_kb": 188,
+          "input_cells": 36,
+          "first_edit": "2011-05-06",
+          "last_edit": "2011-05-07",
+          "edits_by_year": {
+            "2011": 5
+          }
+        },
+        {
+          "notebook": "Tarantola-EpicenterMathematica.nb",
+          "file_date": "2011-05-14",
+          "size_kb": 4422,
+          "input_cells": 56,
+          "first_edit": "2007-08-29",
+          "last_edit": "2007-08-29",
+          "edits_by_year": {
+            "2007": 44
+          }
+        },
+        {
+          "notebook": "Tarantola-EpicenterMathematicaDiffractors.nb",
+          "file_date": "2011-05-14",
+          "size_kb": 2565,
+          "input_cells": 38,
+          "first_edit": "2007-08-29",
+          "last_edit": "2007-08-29",
+          "edits_by_year": {
+            "2007": 62
+          }
+        },
+        {
+          "notebook": "Tarantola-EpicenterVelocityMathematica.nb",
+          "file_date": "2011-05-14",
+          "size_kb": 456,
+          "input_cells": 26,
+          "first_edit": "2007-10-22",
+          "last_edit": "2008-01-29",
+          "edits_by_year": {
+            "2007": 6,
+            "2008": 10
+          }
+        },
+        {
+          "notebook": "Tarantola-MassDisintegration.nb",
+          "file_date": "2011-05-14",
+          "size_kb": 3729,
+          "input_cells": 50,
+          "first_edit": "2008-01-30",
+          "last_edit": "2008-10-20",
+          "edits_by_year": {
+            "2008": 454
+          }
+        },
+        {
+          "notebook": "Tarantola-DalambertianDuality.nb",
+          "file_date": "2011-05-14",
+          "size_kb": 46915,
+          "input_cells": 56,
+          "first_edit": "2008-03-11",
+          "last_edit": "2011-05-14",
+          "edits_by_year": {
+            "2008": 12,
+            "2011": 4
+          }
+        },
+        {
+          "notebook": "Tarantola-1D-SRVM.nb",
+          "file_date": "2011-05-14",
+          "size_kb": 387,
+          "input_cells": 42,
+          "first_edit": "2007-07-20",
+          "last_edit": "2008-02-26",
+          "edits_by_year": {
+            "2007": 60,
+            "2008": 345
+          }
+        },
+        {
+          "notebook": "Tarantola-Tomo_no_blocks.nb",
+          "file_date": "2011-05-14",
+          "size_kb": 626,
+          "input_cells": 19,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "RotationAroundAVector.nb",
+          "file_date": "2011-08-06",
+          "size_kb": 3,
+          "input_cells": 2,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Untitled-1.nb",
+          "file_date": "2013-01-14",
+          "size_kb": 583,
+          "input_cells": 12,
+          "first_edit": "2013-01-14",
+          "last_edit": "2013-01-14",
+          "edits_by_year": {
+            "2013": 62
+          }
+        },
+        {
+          "notebook": "SymmetriesOfA33Inv.nb",
+          "file_date": "2013-01-19",
+          "size_kb": 2472,
+          "input_cells": 95,
+          "first_edit": "2013-01-12",
+          "last_edit": "2013-01-14",
+          "edits_by_year": {
+            "2013": 6101
+          }
+        },
+        {
+          "notebook": "Analemmas-source.nb",
+          "file_date": "2013-01-19",
+          "size_kb": 33,
+          "input_cells": 2,
+          "first_edit": "2006-12-10",
+          "last_edit": "2013-01-19",
+          "edits_by_year": {
+            "2006": 86,
+            "2007": 1,
+            "2013": 1
+          }
+        },
+        {
+          "notebook": "VariationOfTheEquationOfTimeWithThePrecessionOfTheEquinoxes-source.nb",
+          "file_date": "2013-01-22",
+          "size_kb": 145,
+          "input_cells": 40,
+          "first_edit": "2006-05-18",
+          "last_edit": "2008-05-06",
+          "edits_by_year": {
+            "2006": 20,
+            "2008": 413
+          }
+        },
+        {
+          "notebook": "TheEquationOfTimeForASundial-source.nb",
+          "file_date": "2013-01-22",
+          "size_kb": 24,
+          "input_cells": 2,
+          "first_edit": "2006-12-10",
+          "last_edit": "2007-05-06",
+          "edits_by_year": {
+            "2006": 10,
+            "2007": 12
+          }
+        },
+        {
+          "notebook": "EquationOfTimeForSunDial.nb",
+          "file_date": "2013-01-22",
+          "size_kb": 14,
+          "input_cells": 4,
+          "first_edit": "2013-01-22",
+          "last_edit": "2013-01-22",
+          "edits_by_year": {
+            "2013": 3
+          }
+        },
+        {
+          "notebook": "AnomaliesForPlanetaryMotion-author.nb",
+          "file_date": "2013-01-27",
+          "size_kb": 79,
+          "input_cells": 16,
+          "first_edit": "2006-04-06",
+          "last_edit": "2010-11-11",
+          "edits_by_year": {
+            "2006": 26,
+            "2007": 2,
+            "2010": 164
+          }
+        },
+        {
+          "notebook": "MAM1 3pt Circle.nb",
+          "file_date": "2013-02-17",
+          "size_kb": 61,
+          "input_cells": 10,
+          "first_edit": "2013-02-17",
+          "last_edit": "2013-02-17",
+          "edits_by_year": {
+            "2013": 215
+          }
+        },
+        {
+          "notebook": "VariationOfTheEquationOfTimeWithThePrecessionOfTheEquinoxes-author.nb",
+          "file_date": "2013-06-19",
+          "size_kb": 489,
+          "input_cells": 40,
+          "first_edit": "2006-05-18",
+          "last_edit": "2008-05-06",
+          "edits_by_year": {
+            "2006": 28,
+            "2007": 4,
+            "2008": 434
+          }
+        },
+        {
+          "notebook": "126_v22.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 32736,
+          "input_cells": 16,
+          "first_edit": "2013-07-06",
+          "last_edit": "2013-07-06",
+          "edits_by_year": {
+            "2013": 287
+          }
+        },
+        {
+          "notebook": "ScatfieldRiccati.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 33,
+          "input_cells": 16,
+          "first_edit": "2011-05-02",
+          "last_edit": "2011-05-02",
+          "edits_by_year": {
+            "2011": 96
+          }
+        },
+        {
+          "notebook": "tensorial.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 473,
+          "input_cells": 162,
+          "first_edit": "2011-06-16",
+          "last_edit": "2013-07-06",
+          "edits_by_year": {
+            "2011": 1,
+            "2013": 1
+          }
+        },
+        {
+          "notebook": "SpectralCouplingMatrices.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 2776,
+          "input_cells": 9,
+          "first_edit": "2013-07-06",
+          "last_edit": "2013-07-06",
+          "edits_by_year": {
+            "2013": 68
+          }
+        },
+        {
+          "notebook": "SpectralCouplingMatricesCylinder.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 60670,
+          "input_cells": 0,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "Pseudospectral2.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 446,
+          "input_cells": 2,
+          "first_edit": "2013-07-06",
+          "last_edit": "2013-07-06",
+          "edits_by_year": {
+            "2013": 107
+          }
+        },
+        {
+          "notebook": "RANDOM.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 793,
+          "input_cells": 2,
+          "first_edit": "2011-04-04",
+          "last_edit": "2013-07-06",
+          "edits_by_year": {
+            "2011": 8,
+            "2013": 6
+          }
+        },
+        {
+          "notebook": "RecursiveScatCyl.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 35271,
+          "input_cells": 14,
+          "first_edit": "2013-07-06",
+          "last_edit": "2013-07-06",
+          "edits_by_year": {
+            "2013": 103
+          }
+        },
+        {
+          "notebook": "MyAnalemma.nb",
+          "file_date": "2013-07-27",
+          "size_kb": 165,
+          "input_cells": 82,
+          "first_edit": "2013-01-19",
+          "last_edit": "2013-07-27",
+          "edits_by_year": {
+            "2013": 112
+          }
+        },
+        {
+          "notebook": "SunApparentPositionEuropeanJournalOfPhysics.nb",
+          "file_date": "2013-07-28",
+          "size_kb": 5608,
+          "input_cells": 72,
+          "first_edit": "2008-11-27",
+          "last_edit": "2013-07-27",
+          "edits_by_year": {
+            "2008": 2,
+            "2011": 52,
+            "2012": 907,
+            "2013": 24
+          }
+        },
+        {
+          "notebook": "SpectrumNormMatrixConditionNumber.nb",
+          "file_date": "2013-08-03",
+          "size_kb": 2,
+          "input_cells": 2,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        }
+      ]
+    },
+    {
+      "folder": "~/Documents/WaveTheory-Research/MathematicaSourceCode/GreensTensorCalculations",
+      "notebooks": [
+        {
+          "notebook": "TensorAnalysis.nb",
+          "file_date": "2007-07-21",
+          "size_kb": 3515,
+          "input_cells": 163,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "GreenTensor in Spherical Basis.nb",
+          "file_date": "2011-03-22",
+          "size_kb": 226,
+          "input_cells": 14,
+          "first_edit": "2011-03-22",
+          "last_edit": "2011-03-22",
+          "edits_by_year": {
+            "2011": 2
+          }
+        },
+        {
+          "notebook": "NearFieldGreensTensor.nb",
+          "file_date": "2011-07-21",
+          "size_kb": 756,
+          "input_cells": 122,
+          "first_edit": "2011-03-26",
+          "last_edit": "2011-07-21",
+          "edits_by_year": {
+            "2011": 775
+          }
+        },
+        {
+          "notebook": "NearFieldCorrectionsOfTheGreen'sTensor.nb",
+          "file_date": "2011-07-21",
+          "size_kb": 273,
+          "input_cells": 38,
+          "first_edit": "2011-04-24",
+          "last_edit": "2011-07-21",
+          "edits_by_year": {
+            "2011": 120
+          }
+        },
+        {
+          "notebook": "CubeInt.nb",
+          "file_date": "2011-07-25",
+          "size_kb": 392,
+          "input_cells": 100,
+          "first_edit": "2011-03-30",
+          "last_edit": "2011-07-24",
+          "edits_by_year": {
+            "2011": 160
+          }
+        },
+        {
+          "notebook": "QMat.nb",
+          "file_date": "2011-08-02",
+          "size_kb": 1323,
+          "input_cells": 58,
+          "first_edit": "2011-07-15",
+          "last_edit": "2011-08-02",
+          "edits_by_year": {
+            "2011": 390
+          }
+        },
+        {
+          "notebook": "MMat.nb",
+          "file_date": "2011-08-04",
+          "size_kb": 185,
+          "input_cells": 33,
+          "first_edit": "2011-07-14",
+          "last_edit": "2011-08-04",
+          "edits_by_year": {
+            "2011": 125
+          }
+        },
+        {
+          "notebook": "GreensTensorMoments.nb",
+          "file_date": "2011-08-11",
+          "size_kb": 1846,
+          "input_cells": 152,
+          "first_edit": "2011-07-08",
+          "last_edit": "2011-07-30",
+          "edits_by_year": {
+            "2011": 1512
+          }
+        },
+        {
+          "notebook": "PW2H0.nb",
+          "file_date": "2011-08-19",
+          "size_kb": 63,
+          "input_cells": 24,
+          "first_edit": "2011-08-13",
+          "last_edit": "2011-08-19",
+          "edits_by_year": {
+            "2011": 167
+          }
+        },
+        {
+          "notebook": "ElasticEquations.nb",
+          "file_date": "2011-08-31",
+          "size_kb": 18,
+          "input_cells": 4,
+          "first_edit": "2011-04-20",
+          "last_edit": "2011-04-20",
+          "edits_by_year": {
+            "2011": 24
+          }
+        },
+        {
+          "notebook": "CylindricalCubeInt.nb",
+          "file_date": "2011-09-06",
+          "size_kb": 8,
+          "input_cells": 6,
+          "first_edit": "2011-06-27",
+          "last_edit": "2011-09-06",
+          "edits_by_year": {
+            "2011": 12
+          }
+        },
+        {
+          "notebook": "GreensTensor4.nb",
+          "file_date": "2011-10-27",
+          "size_kb": 311,
+          "input_cells": 50,
+          "first_edit": "2011-07-24",
+          "last_edit": "2011-09-07",
+          "edits_by_year": {
+            "2011": 125
+          }
+        },
+        {
+          "notebook": "Vector.nb",
+          "file_date": "2012-07-21",
+          "size_kb": 47,
+          "input_cells": 32,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "GreensTensorMoments2.nb",
+          "file_date": "2012-07-21",
+          "size_kb": 827,
+          "input_cells": 102,
+          "first_edit": "2011-07-10",
+          "last_edit": "2011-07-31",
+          "edits_by_year": {
+            "2011": 441
+          }
+        },
+        {
+          "notebook": "GinSphere.nb",
+          "file_date": "2012-07-21",
+          "size_kb": 95,
+          "input_cells": 6,
+          "first_edit": "2012-07-09",
+          "last_edit": "2012-07-09",
+          "edits_by_year": {
+            "2012": 310
+          }
+        },
+        {
+          "notebook": "A33.nb",
+          "file_date": "2012-10-05",
+          "size_kb": 9978,
+          "input_cells": 25,
+          "first_edit": "2011-08-13",
+          "last_edit": "2012-07-09",
+          "edits_by_year": {
+            "2011": 87,
+            "2012": 198
+          }
+        },
+        {
+          "notebook": "Temp.nb",
+          "file_date": "2013-01-12",
+          "size_kb": 2195,
+          "input_cells": 22,
+          "first_edit": "2013-01-12",
+          "last_edit": "2013-01-12",
+          "edits_by_year": {
+            "2013": 146
+          }
+        },
+        {
+          "notebook": "GreensTensorMoments - Copy Sat 23 July.nb",
+          "file_date": "2013-06-19",
+          "size_kb": 1360,
+          "input_cells": 118,
+          "first_edit": "2011-07-08",
+          "last_edit": "2011-07-23",
+          "edits_by_year": {
+            "2011": 1121
+          }
+        },
+        {
+          "notebook": "TensorProductOnCube.nb",
+          "file_date": "2013-06-23",
+          "size_kb": 1168,
+          "input_cells": 142,
+          "first_edit": "2012-07-21",
+          "last_edit": "2013-06-23",
+          "edits_by_year": {
+            "2012": 44,
+            "2013": 1760
+          }
+        },
+        {
+          "notebook": "CubeSurfaceFluxInt.nb",
+          "file_date": "2013-06-25",
+          "size_kb": 608,
+          "input_cells": 80,
+          "first_edit": "2011-04-13",
+          "last_edit": "2013-06-25",
+          "edits_by_year": {
+            "2011": 446,
+            "2013": 9
+          }
+        },
+        {
+          "notebook": "DisplacementStressVector.nb",
+          "file_date": "2013-06-26",
+          "size_kb": 66,
+          "input_cells": 12,
+          "first_edit": "2013-06-25",
+          "last_edit": "2013-06-25",
+          "edits_by_year": {
+            "2013": 189
+          }
+        },
+        {
+          "notebook": "CubeInt2.nb",
+          "file_date": "2013-06-30",
+          "size_kb": 821,
+          "input_cells": 90,
+          "first_edit": "2011-04-18",
+          "last_edit": "2011-07-04",
+          "edits_by_year": {
+            "2011": 355
+          }
+        },
+        {
+          "notebook": "CartesianTensorMomentsOnSphere.nb",
+          "file_date": "2013-07-02",
+          "size_kb": 265,
+          "input_cells": 22,
+          "first_edit": "2013-06-24",
+          "last_edit": "2013-07-02",
+          "edits_by_year": {
+            "2013": 763
+          }
+        },
+        {
+          "notebook": "Pseudospectral.nb",
+          "file_date": "2013-07-06",
+          "size_kb": 11688,
+          "input_cells": 2,
+          "first_edit": "2013-07-06",
+          "last_edit": "2013-07-06",
+          "edits_by_year": {
+            "2013": 18
+          }
+        },
+        {
+          "notebook": "Pmat.nb",
+          "file_date": "2013-07-19",
+          "size_kb": 1127,
+          "input_cells": 46,
+          "first_edit": "2011-07-16",
+          "last_edit": "2013-07-13",
+          "edits_by_year": {
+            "2011": 255,
+            "2013": 131
+          }
+        },
+        {
+          "notebook": "MomentIntegralsOnACube.nb",
+          "file_date": "2013-07-20",
+          "size_kb": 4114,
+          "input_cells": 45,
+          "first_edit": "2011-07-17",
+          "last_edit": "2013-07-15",
+          "edits_by_year": {
+            "2011": 8,
+            "2013": 380
+          }
+        },
+        {
+          "notebook": "M6.nb",
+          "file_date": "2013-07-20",
+          "size_kb": 783,
+          "input_cells": 19,
+          "first_edit": "2013-07-15",
+          "last_edit": "2013-07-16",
+          "edits_by_year": {
+            "2013": 94
+          }
+        },
+        {
+          "notebook": "A33Static.nb",
+          "file_date": "2013-07-28",
+          "size_kb": 1072,
+          "input_cells": 46,
+          "first_edit": "2011-08-06",
+          "last_edit": "2013-07-21",
+          "edits_by_year": {
+            "2011": 180,
+            "2012": 3,
+            "2013": 299
+          }
+        },
+        {
+          "notebook": "GreensTensorInTetrahedron.nb",
+          "file_date": "2013-07-30",
+          "size_kb": 82,
+          "input_cells": 40,
+          "first_edit": "2013-01-27",
+          "last_edit": "2013-07-29",
+          "edits_by_year": {
+            "2013": 108
+          }
+        },
+        {
+          "notebook": "SphericalCalculations-Basis-PWExpansion_TMatCalculations.nb",
+          "file_date": "2013-08-07",
+          "size_kb": 321,
+          "input_cells": 20,
+          "first_edit": "2011-04-22",
+          "last_edit": "2013-07-02",
+          "edits_by_year": {
+            "2011": 202,
+            "2013": 155
+          }
+        },
+        {
+          "notebook": "KroneckerCalculations.nb",
+          "file_date": "2013-08-10",
+          "size_kb": 15,
+          "input_cells": 12,
+          "first_edit": "2013-08-07",
+          "last_edit": "2013-08-07",
+          "edits_by_year": {
+            "2013": 4
+          }
+        },
+        {
+          "notebook": "CartesianSphericalBasisVectors.nb",
+          "file_date": "2013-08-17",
+          "size_kb": 31,
+          "input_cells": 4,
+          "first_edit": "2013-08-08",
+          "last_edit": "2013-08-16",
+          "edits_by_year": {
+            "2013": 72
+          }
+        },
+        {
+          "notebook": "A33InvVersion2.nb",
+          "file_date": "2014-05-31",
+          "size_kb": 2179,
+          "input_cells": 8,
+          "first_edit": "2011-09-22",
+          "last_edit": "2014-05-31",
+          "edits_by_year": {
+            "2011": 77,
+            "2013": 123,
+            "2014": 4
+          }
+        },
+        {
+          "notebook": "A33InvVersion3.nb",
+          "file_date": "2014-05-31",
+          "size_kb": 369,
+          "input_cells": 2,
+          "first_edit": "2011-09-30",
+          "last_edit": "2014-05-31",
+          "edits_by_year": {
+            "2011": 7,
+            "2013": 30,
+            "2014": 16
+          }
+        },
+        {
+          "notebook": "GreensTensorMoments6.nb",
+          "file_date": "2014-09-13",
+          "size_kb": 2706,
+          "input_cells": 206,
+          "first_edit": "2011-04-09",
+          "last_edit": "2014-09-13",
+          "edits_by_year": {
+            "2011": 760,
+            "2012": 254,
+            "2013": 14,
+            "2014": 1
+          }
+        },
+        {
+          "notebook": "Untitled-2.nb",
+          "file_date": "2014-09-21",
+          "size_kb": 18,
+          "input_cells": 12,
+          "first_edit": "2014-09-14",
+          "last_edit": "2014-09-14",
+          "edits_by_year": {
+            "2014": 16
+          }
+        },
+        {
+          "notebook": "MyFastMultipole.nb",
+          "file_date": "2015-01-13",
+          "size_kb": 236,
+          "input_cells": 10,
+          "first_edit": "2015-01-12",
+          "last_edit": "2015-01-12",
+          "edits_by_year": {
+            "2015": 87
+          }
+        },
+        {
+          "notebook": "QuadTree.nb",
+          "file_date": "2015-01-13",
+          "size_kb": 24,
+          "input_cells": 2,
+          "first_edit": "2015-01-12",
+          "last_edit": "2015-01-12",
+          "edits_by_year": {
+            "2015": 3
+          }
+        },
+        {
+          "notebook": "SommerfeldIntegrals.nb",
+          "file_date": "2015-01-13",
+          "size_kb": 445,
+          "input_cells": 93,
+          "first_edit": "2015-01-09",
+          "last_edit": "2015-01-13",
+          "edits_by_year": {
+            "2015": 580
+          }
+        },
+        {
+          "notebook": "FourierSpaceGreensTensorMomentsOverCube.nb",
+          "file_date": "2015-01-13",
+          "size_kb": 844,
+          "input_cells": 82,
+          "first_edit": "2011-04-05",
+          "last_edit": "2015-01-13",
+          "edits_by_year": {
+            "2011": 34,
+            "2012": 51,
+            "2013": 126,
+            "2015": 77
+          }
+        },
+        {
+          "notebook": "GreensTensorMoments3.nb",
+          "file_date": "2015-01-15",
+          "size_kb": 5582,
+          "input_cells": 136,
+          "first_edit": "2011-04-09",
+          "last_edit": "2015-01-14",
+          "edits_by_year": {
+            "2011": 321,
+            "2012": 55,
+            "2013": 8576,
+            "2015": 1
+          }
+        },
+        {
+          "notebook": "MySommerfeldIntegrals.nb",
+          "file_date": "2016-06-13",
+          "size_kb": 11,
+          "input_cells": 8,
+          "first_edit": "2013-07-06",
+          "last_edit": "2016-06-13",
+          "edits_by_year": {
+            "2013": 42,
+            "2016": 5
+          }
+        },
+        {
+          "notebook": "GreensTensorMoments8.nb",
+          "file_date": "2016-06-13",
+          "size_kb": 17,
+          "input_cells": 2,
+          "first_edit": "2016-06-13",
+          "last_edit": "2016-06-13",
+          "edits_by_year": {
+            "2016": 7
+          }
+        },
+        {
+          "notebook": "GreensTensorMoments5.nb",
+          "file_date": "2016-06-13",
+          "size_kb": 2607,
+          "input_cells": 192,
+          "first_edit": "2011-04-09",
+          "last_edit": "2016-06-13",
+          "edits_by_year": {
+            "2011": 760,
+            "2012": 178,
+            "2016": 23
+          }
+        },
+        {
+          "notebook": "Untitled-1.nb",
+          "file_date": "2016-06-24",
+          "size_kb": 356,
+          "input_cells": 10,
+          "first_edit": "2016-06-23",
+          "last_edit": "2016-06-23",
+          "edits_by_year": {
+            "2016": 48
+          }
+        },
+        {
+          "notebook": "GreensTensorScatteringPaper_Old.nb",
+          "file_date": "2016-06-25",
+          "size_kb": 1888,
+          "input_cells": 144,
+          "first_edit": "2011-07-08",
+          "last_edit": "2016-06-24",
+          "edits_by_year": {
+            "2011": 1334,
+            "2016": 9
+          }
+        },
+        {
+          "notebook": "GDerivatives.nb",
+          "file_date": "2016-06-27",
+          "size_kb": 1774,
+          "input_cells": 58,
+          "first_edit": "2011-04-20",
+          "last_edit": "2012-06-30",
+          "edits_by_year": {
+            "2011": 757,
+            "2012": 1
+          }
+        },
+        {
+          "notebook": "SolidHarmonicDerivativeOperators2.nb",
+          "file_date": "2016-06-27",
+          "size_kb": 107,
+          "input_cells": 28,
+          "first_edit": "2011-04-20",
+          "last_edit": "2016-06-25",
+          "edits_by_year": {
+            "2011": 90,
+            "2015": 9,
+            "2016": 8
+          }
+        },
+        {
+          "notebook": "SolidHarmonicDerivativeOperators.nb",
+          "file_date": "2016-06-29",
+          "size_kb": 196,
+          "input_cells": 72,
+          "first_edit": "2011-04-20",
+          "last_edit": "2016-06-29",
+          "edits_by_year": {
+            "2011": 270,
+            "2013": 71,
+            "2016": 47
+          }
+        },
+        {
+          "notebook": "InvserseOfA33.nb",
+          "file_date": "2016-07-02",
+          "size_kb": 1597,
+          "input_cells": 40,
+          "first_edit": "2013-07-08",
+          "last_edit": "2016-07-02",
+          "edits_by_year": {
+            "2013": 352,
+            "2016": 4
+          }
+        },
+        {
+          "notebook": "DeHoop.nb",
+          "file_date": "2016-07-04",
+          "size_kb": 847,
+          "input_cells": 64,
+          "first_edit": "2015-01-14",
+          "last_edit": "2016-06-30",
+          "edits_by_year": {
+            "2015": 255,
+            "2016": 49
+          }
+        },
+        {
+          "notebook": "DeHoop2.nb",
+          "file_date": "2016-07-04",
+          "size_kb": 193,
+          "input_cells": 25,
+          "first_edit": "2016-06-30",
+          "last_edit": "2016-07-02",
+          "edits_by_year": {
+            "2016": 164
+          }
+        },
+        {
+          "notebook": "MyRecursiveHarmonicDerivatives.nb",
+          "file_date": "2016-07-04",
+          "size_kb": 246,
+          "input_cells": 41,
+          "first_edit": "2016-06-28",
+          "last_edit": "2016-06-29",
+          "edits_by_year": {
+            "2016": 1241
+          }
+        },
+        {
+          "notebook": "AcousticSystem.nb",
+          "file_date": "2016-07-07",
+          "size_kb": 431,
+          "input_cells": 85,
+          "first_edit": "2016-07-03",
+          "last_edit": "2016-07-07",
+          "edits_by_year": {
+            "2016": 370
+          }
+        },
+        {
+          "notebook": "GridExperiments.nb",
+          "file_date": "2016-07-09",
+          "size_kb": 1269,
+          "input_cells": 22,
+          "first_edit": "2016-07-09",
+          "last_edit": "2016-07-09",
+          "edits_by_year": {
+            "2016": 91
+          }
+        },
+        {
+          "notebook": "ArfkenExpansionG0.nb",
+          "file_date": "2016-07-10",
+          "size_kb": 19,
+          "input_cells": 4,
+          "first_edit": "2016-06-25",
+          "last_edit": "2016-07-09",
+          "edits_by_year": {
+            "2016": 135
+          }
+        },
+        {
+          "notebook": "TensorProductsOnSphere.nb",
+          "file_date": "2016-07-10",
+          "size_kb": 1231,
+          "input_cells": 88,
+          "first_edit": "2011-07-24",
+          "last_edit": "2016-07-10",
+          "edits_by_year": {
+            "2011": 13,
+            "2012": 1218,
+            "2013": 2,
+            "2014": 36,
+            "2016": 550
+          }
+        },
+        {
+          "notebook": "Acoustic_Tmatrix_Of_Sphere.nb",
+          "file_date": "2019-10-05",
+          "size_kb": 671,
+          "input_cells": 128,
+          "first_edit": "2016-06-26",
+          "last_edit": "2016-07-10",
+          "edits_by_year": {
+            "2016": 1352
+          }
+        },
+        {
+          "notebook": "GreensTensorScatteringPaper.nb",
+          "file_date": "2019-10-06",
+          "size_kb": 1740,
+          "input_cells": 100,
+          "first_edit": "2011-08-05",
+          "last_edit": "2019-10-06",
+          "edits_by_year": {
+            "2011": 14,
+            "2013": 674,
+            "2014": 2,
+            "2016": 280,
+            "2017": 2,
+            "2019": 274
+          }
+        },
+        {
+          "notebook": "Green3D.nb",
+          "file_date": "2019-10-16",
+          "size_kb": 370,
+          "input_cells": 50,
+          "first_edit": "2011-04-09",
+          "last_edit": "2019-10-13",
+          "edits_by_year": {
+            "2011": 23,
+            "2013": 2,
+            "2015": 2,
+            "2016": 1204,
+            "2019": 6
+          }
+        },
+        {
+          "notebook": "_GreensTensor10.nb",
+          "file_date": "2019-10-16",
+          "size_kb": 426,
+          "input_cells": 52,
+          "first_edit": "2019-10-05",
+          "last_edit": "2019-10-13",
+          "edits_by_year": {
+            "2019": 1700
+          }
+        },
+        {
+          "notebook": "GreensTensorMoments7.nb",
+          "file_date": "2019-10-16",
+          "size_kb": 520,
+          "input_cells": 64,
+          "first_edit": "2013-01-15",
+          "last_edit": "2019-10-05",
+          "edits_by_year": {
+            "2013": 131,
+            "2016": 20,
+            "2019": 3
+          }
+        }
+      ]
+    },
+    {
+      "folder": "~/Documents/WaveTheory-Research/MathematicaSourceCode/SphericalProblems",
+      "notebooks": [
+        {
+          "notebook": "PW_Spherical_Scat.nb",
+          "file_date": "2011-04-03",
+          "size_kb": 39,
+          "input_cells": 8,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "SphericalIntegrationofCube.nb",
+          "file_date": "2011-04-20",
+          "size_kb": 313,
+          "input_cells": 114,
+          "first_edit": "2011-04-13",
+          "last_edit": "2011-04-16",
+          "edits_by_year": {
+            "2011": 465
+          }
+        },
+        {
+          "notebook": "SphericalTMatTemp.nb",
+          "file_date": "2011-04-25",
+          "size_kb": 278,
+          "input_cells": 38,
+          "first_edit": "2011-04-25",
+          "last_edit": "2011-04-25",
+          "edits_by_year": {
+            "2011": 1
+          }
+        },
+        {
+          "notebook": "SphericalBasis.nb",
+          "file_date": "2011-07-20",
+          "size_kb": 62,
+          "input_cells": 30,
+          "first_edit": "2011-04-22",
+          "last_edit": "2011-04-22",
+          "edits_by_year": {
+            "2011": 3
+          }
+        },
+        {
+          "notebook": "SphericalSystem.nb",
+          "file_date": "2011-08-06",
+          "size_kb": 76,
+          "input_cells": 30,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "SphericalSystem.new.nb",
+          "file_date": "2011-08-07",
+          "size_kb": 91,
+          "input_cells": 32,
+          "first_edit": "2011-04-19",
+          "last_edit": "2011-08-07",
+          "edits_by_year": {
+            "2011": 47
+          }
+        },
+        {
+          "notebook": "SphericalHarmonics.nb",
+          "file_date": "2011-08-10",
+          "size_kb": 8911,
+          "input_cells": 4,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "LocalSphericalExpansion.nb",
+          "file_date": "2011-08-29",
+          "size_kb": 113,
+          "input_cells": 12,
+          "first_edit": "2011-04-14",
+          "last_edit": "2011-08-07",
+          "edits_by_year": {
+            "2011": 12
+          }
+        },
+        {
+          "notebook": "SphericalTMatRevisited.nb",
+          "file_date": "2011-08-29",
+          "size_kb": 236,
+          "input_cells": 8,
+          "first_edit": "2011-04-22",
+          "last_edit": "2011-08-29",
+          "edits_by_year": {
+            "2011": 105
+          }
+        },
+        {
+          "notebook": "PW_Spherical_Transform.nb",
+          "file_date": "2011-08-31",
+          "size_kb": 27,
+          "input_cells": 2,
+          "first_edit": "2011-04-03",
+          "last_edit": "2011-08-31",
+          "edits_by_year": {
+            "2011": 15
+          }
+        },
+        {
+          "notebook": "PWToSphericalScalar.nb",
+          "file_date": "2011-09-01",
+          "size_kb": 28,
+          "input_cells": 2,
+          "first_edit": "2011-08-31",
+          "last_edit": "2011-08-31",
+          "edits_by_year": {
+            "2011": 29
+          }
+        },
+        {
+          "notebook": "Untitled-1.nb",
+          "file_date": "2011-09-06",
+          "size_kb": 344,
+          "input_cells": 41,
+          "first_edit": "2011-04-13",
+          "last_edit": "2011-09-06",
+          "edits_by_year": {
+            "2011": 131
+          }
+        },
+        {
+          "notebook": "SphericalTMat.nb",
+          "file_date": "2013-06-26",
+          "size_kb": 189,
+          "input_cells": 36,
+          "first_edit": "2011-04-04",
+          "last_edit": "2013-06-25",
+          "edits_by_year": {
+            "2011": 173,
+            "2013": 71
+          }
+        },
+        {
+          "notebook": "PWToSphericalBasis old.nb",
+          "file_date": "2013-06-26",
+          "size_kb": 376,
+          "input_cells": 75,
+          "first_edit": "2011-09-01",
+          "last_edit": "2013-06-26",
+          "edits_by_year": {
+            "2011": 1,
+            "2013": 49
+          }
+        },
+        {
+          "notebook": "Wittman-Spherical wave operators.nb",
+          "file_date": "2013-06-30",
+          "size_kb": 477,
+          "input_cells": 76,
+          "first_edit": "2011-04-03",
+          "last_edit": "2013-06-29",
+          "edits_by_year": {
+            "2011": 38,
+            "2013": 16
+          }
+        },
+        {
+          "notebook": "SphericalTMat_OLD.nb",
+          "file_date": "2013-06-30",
+          "size_kb": 169,
+          "input_cells": 30,
+          "first_edit": "2011-04-04",
+          "last_edit": "2013-06-29",
+          "edits_by_year": {
+            "2011": 115,
+            "2013": 5
+          }
+        },
+        {
+          "notebook": "BenMenahemSphericalSystem.nb",
+          "file_date": "2013-06-30",
+          "size_kb": 18,
+          "input_cells": 2,
+          "first_edit": "2013-06-29",
+          "last_edit": "2013-06-29",
+          "edits_by_year": {
+            "2013": 5
+          }
+        },
+        {
+          "notebook": "SphericalHarmonicY-WolframDefinitions.nb",
+          "file_date": "2013-08-06",
+          "size_kb": 453,
+          "input_cells": 9,
+          "first_edit": null,
+          "last_edit": null,
+          "edits_by_year": {}
+        },
+        {
+          "notebook": "SphericalTmat3.nb",
+          "file_date": "2015-01-05",
+          "size_kb": 194,
+          "input_cells": 13,
+          "first_edit": "2015-01-03",
+          "last_edit": "2015-01-05",
+          "edits_by_year": {
+            "2015": 89
+          }
+        },
+        {
+          "notebook": "SolidHarmonicDerivativeOperators.nb",
+          "file_date": "2015-01-25",
+          "size_kb": 106,
+          "input_cells": 28,
+          "first_edit": "2011-04-20",
+          "last_edit": "2015-01-16",
+          "edits_by_year": {
+            "2011": 90,
+            "2015": 9
+          }
+        },
+        {
+          "notebook": "SphericalSurfaceFluxInt.nb",
+          "file_date": "2016-06-29",
+          "size_kb": 147,
+          "input_cells": 16,
+          "first_edit": "2011-04-18",
+          "last_edit": "2016-06-29",
+          "edits_by_year": {
+            "2011": 95,
+            "2016": 37
+          }
+        },
+        {
+          "notebook": "Pw2SphericalBasis.nb",
+          "file_date": "2016-07-16",
+          "size_kb": 125,
+          "input_cells": 8,
+          "first_edit": "2011-04-04",
+          "last_edit": "2015-01-10",
+          "edits_by_year": {
+            "2011": 17,
+            "2013": 24,
+            "2015": 402
+          }
+        },
+        {
+          "notebook": "PW2Spherical.nb",
+          "file_date": "2016-07-16",
+          "size_kb": 63,
+          "input_cells": 4,
+          "first_edit": "2011-04-28",
+          "last_edit": "2016-07-16",
+          "edits_by_year": {
+            "2011": 60,
+            "2013": 37,
+            "2015": 276,
+            "2016": 1
+          }
+        },
+        {
+          "notebook": "Pw2SphericalBasisNew.nb",
+          "file_date": "2016-07-16",
+          "size_kb": 99,
+          "input_cells": 6,
+          "first_edit": "2015-01-08",
+          "last_edit": "2015-01-09",
+          "edits_by_year": {
+            "2015": 670
+          }
+        },
+        {
+          "notebook": "SphericalSolution.nb",
+          "file_date": "2016-07-24",
+          "size_kb": 903,
+          "input_cells": 42,
+          "first_edit": "2011-04-22",
+          "last_edit": "2015-01-08",
+          "edits_by_year": {
+            "2011": 199,
+            "2013": 13,
+            "2015": 452
+          }
+        }
+      ]
+    }
+  ]
+}
