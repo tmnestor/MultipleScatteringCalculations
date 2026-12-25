@@ -1,6 +1,7 @@
 # Research review: ideas, contributions, evidence and direction
 
-24 December 2026. A working note, not a paper and not a plan.
+24 December 2026, with Section 17 added on 26 December. A working note, not a paper. Sections 1 to 16 are
+the review; Section 17 is a plan for turning the papers into three.
 
 This note answers three questions about the research programme in this repository, records the evidence
 behind each answer and sets out where the work could go next. It is written to be read on its own: a
@@ -38,6 +39,7 @@ notebook, with dates.
 14. Glossary
 15. References
 16. Appendix: the archive notebooks and their dates
+17. From the record to three papers
 
 ## 1. How statements are marked
 
@@ -736,11 +738,15 @@ These are not directions. Each is a gap between what the repository says and wha
 - **Two records cited by papers are missing.** `scripts/measure_legendre_cell_sweep.json` (the Legendre
   paper's 0.43 ms a frequency) and `scripts/measure_frequency_sweep_cost.json` (the Coupling paper's cost
   comparison) do not exist, though both scripts do.
+- **The Error paper contradicts itself on trees.** Its abstract says an octree saves at most a factor of
+  four in cells; its section on trees says up to four, and up to nine at sixteen times the contrast.
+- **The code cites the Error paper by number.** `cubic_scattering/numerics.yml`, two test files and
+  `LatexPDFs/README.md` name its equations and sections by number, so moving a section breaks them.
 - **The closed-form block inverses of the Legendre cell** are defined only in
   `scripts/derive_legendre_cell_dynamic.py`, not in the package.
 - **The index of documents** still lists `AdaptiveOctree/` among the live papers, dated 24 November,
   while the Error paper's abstract now carries the results on degree against cell size and on trees.
-  Which is current should be confirmed and the index brought into line.
+  Which is current should be confirmed and the index brought into line (Section 17.9).
 - **No packaging and no automatic run of the tests.** There is no `pyproject.toml` and no continuous
   integration, and tests that need `finufft` are skipped silently where it is missing.
 - **The archive has no index.** Section 16 and `scripts/survey_notebook_dates.json` are a start.
@@ -906,3 +912,300 @@ is in the wider folder. The full list of 205 notebooks is in `scripts/survey_not
 | `GreensTensorScatteringPaper_Old.nb` | 8 July 2011 | 24 June 2016 | 1,343 | The paper in notebook form, first version |
 | `GreensTensorScatteringPaper.nb` | 5 August 2011 | 6 October 2019 | 1,246 | The paper in notebook form (674 edits in 2013, 280 in 2016, 274 in 2019) |
 | `_GreensTensor10.nb` | 5 October 2019 | 13 October 2019 | 1,700 | Among the last edits of the archive |
+
+## 17. From the record to three papers
+
+Added 26 December 2026. This section is a plan, and the only part of the note that is one. The structure of
+three papers is agreed. Nothing in it has been carried out, and Section 17.9 lists what is still to be
+decided.
+
+The basis is 'paper' for the claims of Section 17.3, except that the count of 44 of 45 was recounted from
+its stored record; sizes, labels, citations and missing files were checked in the sources. Line and page
+numbers refer to the repository at `de4f9e4` and go stale at the first edit; the labels do not.
+
+### 17.1 The problem
+
+The papers record the development faithfully, and that is the wrong form for an outside reader, who needs
+one claim, the evidence for it and nothing that reads as the history of an argument. The Error paper has
+been growing, not shrinking.
+
+| Error paper | 22 November (`404877b`) | 26 December (`de4f9e4`) |
+|---|---|---|
+| Lines of source | 3,582 | 5,364 |
+| Pages | not recorded | 113 |
+| Words in the abstract (rough count) | 464 | 806 |
+
+Its two-term section alone runs from page 36 to page 66. Budgets below are therefore fixed numbers of
+pages, not fractions of a paper that is still growing.
+
+### 17.2 The three papers
+
+```mermaid
+flowchart LR
+    E["Error paper<br/>113 pages"] --> P1["1. Error paper<br/>The error is known before the solve"]
+    E --> S["Supplementary material"]
+    E --> R["Report: small spheres"]
+    A["Adaptive paper"] --> AR["Archive: record of the trees"]
+    L["Legendre paper<br/>20 pages"] --> P2["2. Integrals paper<br/>The singular integrals are done once"]
+    C["Coupling paper<br/>32 pages"] --> P2
+    I["Interface paper<br/>37 pages"] --> P3["3. Interface paper<br/>held, not relabelled"]
+```
+
+| Paper | The question | The answer | Main text | Appendices |
+|---|---|---|---|---|
+| 1. Error | How large is the error of a grid of polynomial voxels, and can it be known before solving? | Yes. It is two terms, both computed beforehand, and they choose the degree and the cell size | 42 pages | 10 pages |
+| 2. Integrals | Can the singular integrals of touching cells be done exactly, and once for every frequency? | Yes. They are power series in the wavenumber with stored coefficients, accurate to round-off | 34 pages | 4 pages |
+| 3. Interface | What replaces them next to a welded interface? | The static image in closed form, then plane waves | As it is | As it is |
+
+The page counts leave out references and declarations. Forty-two pages is the main-text budget agreed on
+3 October 2026 for the earlier form of the Error paper; the other figures are proposals.
+
+#### Why the layer law and the three-dimensional law are one paper
+
+An earlier plan, of 22 November, made the layer law a paper of its own and left the three-dimensional law
+for later. The evidence since then points the other way.
+
+- **Originality.** Section 7.3 judges the two-term law the most original result of the programme. The
+  order 2p+2 is already proved for the scalar equation (Bannister, Hewett and Gibbs, 2026), and the
+  layer's constants are the first omitted term of a known series.
+- **Use.** A paper on the layer alone would be theory with one sphere as its practical content. The
+  sharp sphere, and the choice between degree and cell size, are what a reader can use.
+- **Readiness.** The three-dimensional law was held back until it had been measured on larger grids, at
+  several frequencies and contrasts and with a second solver. That is done, within the limits of
+  Section 17.3.
+
+The layer keeps an essential part. It is the only place where the discretisation error stands alone, so it
+calibrates the law that the spheres then test.
+
+#### Why the Interface paper is held and not turned into a report
+
+Section 7.3 calls it the most original of the closed-form papers, and the one with the thinnest literature
+beside it. What it lacks is an end-to-end use. It waits for a stratified solver that needs it, and stays a
+paper meanwhile.
+
+### 17.3 What each paper may claim
+
+These are the wordings the evidence supports. A stronger statement needs new work first.
+
+#### Paper 1
+
+| Claim | Limits that must be stated with it |
+|---|---|
+| On a layer of cubes the order is min(2p+2, 2r+2), with leading error (kd)²/12, (kd)⁴/720 and (kd)⁶/100800 for p = 0, 1, 2 | The order itself is known for the scalar equation. What is added is the constants, the elastic case and the rule for matching field and medium |
+| The error of a three-dimensional body is the first-order error plus the nonlinear fraction times the relative projection error of the medium times a derived factor | Derived and measured, not proved. The bodies are radial. To about a tenth while less than a fifth of the response is nonlinear; it overstates the second term by up to 1.6 times at 32 times the standard contrast |
+| The factor is known at any frequency | One body. Constant cells tested to 2%; degree-one cells less tightly at k_S a = 4 |
+| The law names the better degree in 44 of 45 comparisons | It takes one solve of 64 cells to fix the constant, so this use is 'before the fine solve' and not 'with nothing solved'. Most of the 45 are not close calls |
+| At a sharp surface the scheme becomes first order at every degree tried, as the law predicts | **Only for cut cells given the volume fraction of the medium.** In one dimension the harmonic mean of the modulus restores second order (`scripts/measure_cut_cell_1d.json`). Three dimensions is untested |
+| At a surface, degree and cell size are interchangeable | At the standard contrast. At a strong contrast only constant cells keep an admissible medium in a cut cell, because of the Gibbs overshoot |
+| Given the same cell mean of the medium, the Galerkin cell of degree one needs 7.5 to 25 times fewer unknowns than the classical point cell | The gain is cheap order. At equal degree the point cell is 1.6 to 1.9 times the more accurate; with the medium sampled at the centres the gain shrinks to a crossover; against point matching of the same order it is about 1.4 times |
+
+**An inconsistency to fix.** The abstract (line 66) says an octree saves 'at most a factor of four in
+cells'. The section on trees (line 3337) says up to four, and up to nine at sixteen times the contrast.
+
+#### Paper 2
+
+| Claim | Limits that must be stated with it |
+|---|---|
+| The self block of the degree-one cell is exact at every power of the wavenumber, on six constants | A uniform contrast in the cell |
+| The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | Degree one and two |
+| The two-centre series cannot supply them: it diverges at face contact and does not converge at edge contact | It does converge, algebraically, at corner contact |
+| A sweep costs 2.6 to 5.5 times less than quadrature over 256 frequencies, and 9.3 to 19 times less over 1,024 | The blocks alone, without the solve, and without the 3,745 s table computed once for every model. **No output file backs this at present** (Section 17.7, step 1) |
+| The response of a whole model expands in powers of the frequency, one static solve per power | One body, the graded sphere: 8e-8 to 2e-7 at 12 cells across with degree-two cells |
+
+### 17.4 Paper 1: where everything goes
+
+Source: `LatexPDFs/PolynomialVoxelError/PolynomialVoxelError.tex`.
+
+#### 17.4.1 The new contents
+
+| New section | Pages | Made from |
+|---|---|---|
+| 1. Introduction | 3 | Section 1 |
+| 2. Setting: the two bases, the cells and the system | 3 | Sections 2 and 9 |
+| 3. The layer, where the error stands alone | 11 | Sections 3 to 8 |
+| 4. A graded sphere converges at the layer's orders | 3 | Section 10 |
+| 5. The error of a body in two terms | 6 | Sections 12.1 to 12.4 and 12.6 |
+| 6. The second term at any frequency | 3 | Section 12.5 |
+| 7. A sharp surface, and the limit of strong contrast | 4 | Section 12.8 |
+| 8. Degree or cell size, chosen beforehand | 4 | Sections 12.9, 12.10 and 13 |
+| 9. What the Galerkin cell gains over point matching | 2 | Section 11 |
+| 10. Discussion, with what is and is not established | 2 | Sections 15 and 16 |
+| 11. Conclusions | 1 | Section 17 |
+| **Main text** | **42** | |
+
+#### 17.4.2 The move list
+
+'Supplement' means the supplementary file of the journal version. Pages are those the section occupies now.
+
+| Now | Label | Lines | Pages | Goes to | What happens |
+|---|---|---|---|---|---|
+| Abstract | | 30–79 | 1 | Abstract | Rewrite to 250 words: the question, the two terms, the test, the use |
+| 1 Introduction | `sec:intro` | 81–315 | 5 | New 1 | Keep the problem, the two bases, why it is hard, the answer. The coupled-dipole history (232–263) and the elastic counterparts (264–276) become one paragraph each. Error estimation for adaptive cells (277–301) is cut to the scalar analysis and one sentence on trees. 'What makes the experiment exact' (213–231) goes to new 3 |
+| 2 Setting | `sec:setting` | 318–456 | 3 | New 2 | Keep; condense the origin of the kernel (338–399) |
+| 3 Thin-layer expansion | `sec:continuum` | 457–494 | 1 | New 3 | Keep |
+| 4 Specular sums | `sec:point` | 495–554 | 1 | New 3 | Keep whole |
+| 5 Tiling identity | `sec:tiling` | 555–656 | 3 | New 3 | Keep whole |
+| 6 Convergence | `sec:convergence` | 657–907 | 4 | New 3 and supplement | Keep the experiment, second order and the closed-form error (657–726, 900–907). The law for any pair of waves, the first-order reading and the lattice test (727–899) go to the supplement. **The code cites these equations: see 17.4.4** |
+| 7 Legendre moments | `sec:fourth` | 908–1062 | 3 | New 3 | Keep the orders and the constants c_p; one table in place of two |
+| 8 Heterogeneous layer | `sec:hetero` | 1063–1296 | 5 | New 3 | Keep the medium that varies within a cell and which basis sets the error (1152–1255). The stratified model (1063–1151) becomes a paragraph with its table in the supplement. The stratified background (1256–1296) becomes a paragraph |
+| 9 Galerkin cells | `sec:cells3d` | 1299–1329 | 1 | New 2 | Merge |
+| 10 Sphere | `sec:sphere` | 1330–1460 | 3 | New 4 | **Keep whole.** This is the practical demonstration in three dimensions |
+| 11 Galerkin gain | `sec:gain` | 1461–1715 | 5 | New 9 and supplement | Keep the like-for-like comparison (1561–1609) with `tab:equalacc` or its figure, not both. One sentence each for the centre-sampled reading, equal degree and equal order. The rest to the supplement |
+| 12.1 to 12.4 | `sec:born`, `sec:factor`, `sec:rest`, `sec:factor3d` | 1716–2027 | 6 | New 5 | Keep, with `tab:twoterm`. `tab:t2factor` and `tab:t2factorfft` become one |
+| 12.5 Any frequency | `sec:factorfreq` | 2028–2449 | 7 | New 6, appendix and supplement | Keep the origin (2030–2065), the factor (2112–2168), its test with `tab:factorfreq` (2169–2229) and Figure `fig:twotermlaw`. What a cell loses (2066–2111) to an appendix. Density (2230–2265), `tab:twotermfreq` and the degree-one test (2358–2444) to the supplement, one sentence each in the text |
+| 12.6 Nonlinear fraction | `sec:nu` | 2450–2506 | 1 | New 5 | Keep |
+| 12.7 Third and higher terms | `sec:higher` | 2507–2667 | 3 | Supplement | One sentence stays: the third term has a closed-form factor, higher ones are not derived |
+| 12.8 Sharp surface | `sec:jump` | 2668–3045 | 7 | New 7 and supplement | Keep the overtaking on solved grids with `tab:sharpsolved`, the scalar comparison, degree one with `tab:sharpdeg1`, and strong contrast with `tab:strongcontrast`. The Gibbs overshoot becomes a paragraph. `tab:secondenergy`, `tab:sharpcontrast` and the overshoot figures by degree to the supplement |
+| 12.9 Degree or cell size | `sec:degree` | 3046–3238 | 4 | New 8 | Keep, with `tab:degreelaw` and `tab:degreebudget` |
+| 12.10 Trees | `sec:trees` | 3239–3354 | 3 | New 8 and supplement | One paragraph stays: what a tree saves, that it saves no time, that mixed degrees gain only on small trees. The seven findings to the supplement |
+| 13 Matching the bases | `sec:which` | 3355–3375 | under 1 | New 8 | Merge |
+| 14 Small spheres | `sec:spheres` | 3376–3755 | 7 | A new report, `LatexPDFs/reports/SpherePacking/` | A question of its own with a complete answer. One sentence stays in the discussion |
+| 15 Discussion | `sec:discussion` | 3756–3907 | 3 | New 10 | Keep where the error lives and what each basis is for, and Figure `fig:convergence` (moved to new 3). Rewrite the limitations, which mix the state of October with that of December |
+| 16 What is established | `sec:status` | 3908–4020 | 2 | New 10 and supplement | A short table of claims, evidence and limits stays; the full list to the supplement |
+| 17 Conclusions | `sec:summary` | 4021–4166 | 3 | New 11 | Rewrite to one page. The list of scripts at the end goes with Appendix J |
+| A Experiments | `app:experiments` | 4168–4257 | 2 | Appendix (2 pages) | Keep: it is what makes the tests reproducible |
+| B Further tests | `app:legendre` | 4258–4369 | 5 | Supplement | |
+| C Stratified background | `app:strat` | 4370–4571 | 3 | Supplement | |
+| D Near field, march, sharp sphere | `app:sphere` | 4572–4755 | 3 | Supplement | |
+| E Voxel solver | `app:solver` | 4756–4856 | 2 | Appendix (2 pages) | Leave out the product for cells of several sizes (4832–4856), which goes with the trees |
+| F Point cell | `app:pointcell` | 4857–4965 | 3 | Supplement | It supports the gain of new 9. The code cites it: see 17.4.4 |
+| G Scattering series | `app:borndefect` | 4966–5119 | 2 | Appendix (2 pages) | Keep: the derivation of the projection-error law |
+| H Other methods | `app:related` | 5120–5197 | 2 | Supplement | |
+| I Cost | `app:cost` | 5198–5258 | 2 | Supplement | |
+| J Evidence | `app:evidence` | 5259–5336 | 2 | Appendix (1 page) and supplement | A table of result, script and data file for the main text only |
+| Declarations | | 5337–5364 | | Keep | Unchanged |
+
+The appendices of the new paper are then A (2 pages), what a cell loses at a finite frequency (3), E (2),
+G (2) and J (1): 10 pages.
+
+#### 17.4.3 Literature to add
+
+No live paper cites any of these. Each must be read at its source before it is cited; Section 11 marks which
+of them were given from memory.
+
+| Work | Where it belongs |
+|---|---|
+| Kottke, Farjadpour and Johnson (2008); Oskooi, Kottke and Johnson (2009) | New 7: averaging the medium at a cut cell, and how second order is recovered |
+| Kabel, Merkert and Schneider (2015) | New 7: laminate cells in the mechanics of composites |
+| Backus (1962); Moczo and co-authors (2002) | New 7: the same average in seismology |
+| Sloan (1976); Pierce and Giles (2000) or Giles and Süli (2002) | New 1 and 5: why the order of a far field doubles, and errors weighted by an adjoint |
+
+#### 17.4.4 References that will break
+
+- **Numbered equations and sections in the code.** `cubic_scattering/numerics.yml` cites the Error paper's
+  Equations 15, 16 and 19, Sections 6 and 11 and Appendix F, and its configured slab reading is the
+  first-order one (`eq:firstorder`, Equation 20), which moves to the supplement. The tests
+  `test_single_site_guard.py` and `test_slab_convergence.py` and `LatexPDFs/README.md` cite numbers too.
+  Change them to labels, which survive a move.
+- **The adaptive paper** reads nine labels from the Error paper's `.aux` file: `sec:cells3d`, `sec:born`,
+  `sec:rest`, `sec:factorfreq`, `sec:which`, `app:solver`, `eq:proj`, `eq:slope` and `tab:twoterm`. Settle
+  what becomes of it (Section 17.9) before the first cut.
+- **Orders of convergence.** The paper reads 275 of them from the registry (`\ord` and its relatives).
+  They are computed, never typed: each must move with its table. `scripts/convergence_orders.yml` also names
+  the labels they serve.
+- **Paths.** `scripts/plot_error_law_figures.py`, `plot_equal_accuracy.py`, `measure_two_term_fft.py`,
+  `write_graded_sphere_figure_data.py` and the registry write to or read from the paper's `figures` folder.
+  Keep the folder and its name.
+
+### 17.5 Paper 2: where everything goes
+
+Sources: `LegendreCellTMatrix.tex` (959 lines, 20 pages) and `ExactCouplingIntegrals.tex` (1,404 lines, 32
+pages). The Coupling paper's folder is the natural home, because two plotting scripts write to it and it
+holds more of the text.
+
+| New section | Pages | From the Legendre paper | From the Coupling paper |
+|---|---|---|---|
+| Abstract (250 words) | | 501 words now | 529 words now |
+| 1. Introduction | 3 | Section 1 (75–168) | Section 1 (83–179) |
+| 2. The cells, the blocks and the series in the wavenumber | 4 | Sections 2 and 3 (169–355) | Section 2 (180–265) |
+| 3. Why the two-centre expansion cannot be used | 3 | | Section 3 (266–403), kept whole |
+| 4. One cell: six constants and the cube group | 6 | Sections 4 and 5 (356–659) | |
+| 5. Cells that touch: conditioning, and a stable evaluation | 5 | | Sections 4 and 5 (404–617) |
+| 6. Verification | 3 | Section 6 (660–703) | Section 6 (618–723) |
+| 7. Cells that do not touch, and the frequency sweep | 3 | Sweep and range of the series (706–761) | Section 7 (724–935) |
+| 8. A graded sphere, power by power, and its section in time and slowness | 5 | | Section 8 (936–1250) |
+| 9. Discussion | 2 | Rest of Section 7 (762–779) | Section 9 (1251–1347) |
+| **Main text** | **34** | | |
+| Appendix: the cube group and Schur's lemma | 4 | Appendix A (818 onwards) | |
+
+- **The opening.** The introduction must say why double integrals are worth having: the 7.5 to 25 times
+  gain, cited from Paper 1 in one paragraph.
+- **One derivation, not two.** Both papers set out the governing equation, the independent strain and the
+  series of the Green's tensor. Write them once.
+- **Two sweeps, one account.** The single site (0.43 ms against 1.2 s) and the blocks (Table `tab:sweep`)
+  are parts of one cost. State both, and the one-off costs, together.
+- **Provenance.** Keep the Legendre paper's credit to the unpublished notebook of 2011 to 2012 for the
+  split by parity, the Schur complement and the static inverse (lines 490 and 769). The moments ordered by
+  power of the frequency also go back to 2011 (Section 6.2).
+- **Citations.** The Error paper cites the two papers 11 times and the Interface paper 14 times. All become
+  one entry in every bibliography.
+
+### 17.6 What leaves the papers
+
+| Material | Where it goes | Why |
+|---|---|---|
+| Small spheres in place of cubes | A new report | A separate question. The result is that spheres do not beat constant voxels |
+| The tree experiments | The adaptive paper, archived, as their record | The law predicted each outcome and none recommends the tree |
+| The gradient hierarchy in detail | Supplement of Paper 1 | It supports one sentence, the gain of 1.4 times |
+| Readings of the slab's solution | Supplement of Paper 1 | The package uses them, so they must stay findable |
+| Withdrawn and corrected results | `LatexPDFs/README.md`, as now | History |
+
+### 17.7 Order of work
+
+Each step leaves every document building, and is committed on its own.
+
+1. **Store the missing evidence.** `scripts/measure_frequency_sweep_cost.py` and
+   `scripts/measure_legendre_cell_sweep.py` print their results and store nothing. Make each write a JSON
+   beside itself and rerun both. The first must be run with the arguments `6 10 14`: its default leaves out
+   the grid of 14 that the paper's table has. Timings will differ from the printed ones, so replace the
+   numbers in the text with the stored ones.
+2. **Change numbered citations to labels** in the code, the tests and the index (17.4.4).
+3. **Freeze the adaptive paper**, once its place is decided, with its PDF as it stands.
+4. **Move the small spheres** to their report, with their five tables and their scripts named.
+5. **Set up the supplement** of Paper 1 and move the material of 17.4.2 into it unchanged. The main text is not
+   rewritten in this step, so nothing can be lost in it.
+6. **Rewrite Paper 1** to the contents of 17.4.1: sections 5 to 8 first, since they carry the claim, then the
+   layer, then the introduction, conclusions and abstract.
+7. **Read and cite** the works of 17.4.3.
+8. **Merge Paper 2** to the contents of Section 17.5.
+9. **Update the Interface paper's** citations, and nothing else in it.
+10. **Bring the index into line:** titles, dates, statuses and the entry for the adaptive paper, which is
+    still listed as live and dated 24 November.
+
+### 17.8 Checks
+
+Before a step counts as done:
+
+- every document builds with no undefined reference or citation;
+- `python scripts/compute_convergence_orders.py --check` passes;
+- every table and figure that moved has the text that explains it beside it, in the paper or the
+  supplement;
+- every number in an abstract is found in a table or a stored file.
+
+Before either paper goes out:
+
+- the main text is within its budget and the abstract within 250 words;
+- a reader can say after one page what the question is, why it matters and what the answer is;
+- each claim carries the limits of Section 17.3;
+- figures are legible in greyscale;
+- the orders of convergence are still read from the registry.
+
+### 17.9 Decisions still open
+
+1. **What becomes of the adaptive paper.** Proposed: move it to `LatexPDFs/archive/` as the record of the
+   tree experiments, before the Error paper is cut. Its nine cross-references would then be frozen in its
+   PDF. The alternative is to keep it live and repair them.
+2. **Whether to test the laminate average at a cut cell before Paper 1 is written.** Without it the paper
+   can still go out, with first order claimed only for volume fractions. With it the section on sharp
+   surfaces ends in a remedy or in a measured negative. The cheapest first test is a layer of cubes whose
+   faces lie inside the cells (Section 10.2). Whether the cell blocks accept the anisotropic
+   contrast it needs has not been checked.
+3. **Journals.** Proposed: Paper 1 to the Journal of Computational Physics and Paper 2 to Wave Motion,
+   Paper 1 first because Paper 2 cites it for its motive. Both have been considered before; neither choice
+   is confirmed for the papers in this form. Their current limits on length, abstract and supplementary
+   files have not been checked.
+4. **The titles.** Paper 1 can keep its title. Paper 2 needs one that covers the single cell as well as the
+   coupling.
+
+Settled, and not to be reopened by this plan: mixed degrees are not to be built into the matrix-free
+product; a body without radial symmetry is dropped as a task; the sphere stays in Paper 1.
