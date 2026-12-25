@@ -1,0 +1,908 @@
+# Research review: ideas, contributions, evidence and direction
+
+24 December 2026. A working note, not a paper and not a plan.
+
+This note answers three questions about the research programme in this repository, records the evidence
+behind each answer and sets out where the work could go next. It is written to be read on its own: a
+reader who has seen nothing else should be able to find the sources, rerun the checks and take up any of
+the directions.
+
+The three questions:
+
+1. What are the big ideas explored here?
+2. What are the author's research contributions to them?
+3. What are three ways to improve or extend the research?
+
+One correction shapes the whole note. A first reading of the repository tells the story as a thesis of
+1996 followed by papers and code in 2026, with Mathematica as the checking side. That is the wrong way
+round. Most of the original ideas were worked out in Mathematica notebooks: the author's own archive of
+2001 to 2019, which is kept outside this repository, and the repository's notebooks of 2026, most of
+which were derived first and cross-checked in Python afterwards. Section 6 traces each idea to its
+notebook, with dates.
+
+## Contents
+
+1. How statements are marked
+2. The programme in brief
+3. The history: thesis, notebooks, repository
+4. Where everything lives
+5. The big ideas
+6. Provenance: each idea traced to its notebook
+7. The contributions, calibrated against prior art
+8. The evidence
+9. What is not established
+10. Three directions
+11. Literature to add
+12. Smaller items that protect the record
+13. How to rerun the checks
+14. Glossary
+15. References
+16. Appendix: the archive notebooks and their dates
+
+## 1. How statements are marked
+
+A review is only as good as the basis of each statement, so tables carry a column headed 'Basis' with one
+of the five words below, and prose says which applies wherever it matters.
+
+| Basis | Meaning |
+| --- | --- |
+| checked | Rerun, re-derived or read from the primary source during this review |
+| record | Read from a data file stored in the repository, not rerun |
+| paper | Taken from the text of a paper, report or the thesis, not rerun |
+| search | A reference located by a literature search during this review; not read in full unless said |
+| memory | A reference given from memory; to be verified before it is cited anywhere |
+
+Nothing in this note has been through peer review, and the note itself has not been checked by anyone
+but its writer. Section 9 lists what is not established.
+
+## 2. The programme in brief
+
+**The problem.** Elastic waves in an Earth that is layered to a first approximation and laterally
+heterogeneous in detail. The layered part, the *reference medium*, is solved exactly by Kennett's
+reflection and transmission matrices. What is left, the *residual medium* (the departures δρ of the
+density and δc of the stiffness from the reference), scatters the reference field. The displacement u
+then satisfies a volume integral equation of Lippmann–Schwinger type,
+
+```text
+u_i(x) = u0_i(x) + ω² ∫ G_ij(x, x') δρ(x') u_j(x') dx'
+                 −  ∫ ∂'_k G_in(x, x') δc_nklj(x') ∂'_l u_j(x') dx'
+```
+
+where G is the Green's tensor of the reference medium, u0 the field in the reference medium alone and ω
+the angular frequency. This is the form in which the notebooks of 2007 and 2011 write it.
+
+**The discretisation.** The heterogeneous region is divided into a regular lattice of cubic cells
+(*voxels*). Each cell is represented by a *single-site T-matrix*, the map from the field incident on the
+cell to the sources it radiates when it is alone in the reference medium, and the cells are coupled
+through integrals of G. The resulting linear system is the Foldy–Lax system, solved by iteration.
+
+**The three questions the work keeps returning to.**
+
+- How to apply the coupling quickly: plane waves, the fast Fourier transform and sweeps in depth.
+- How to represent one cell: its interaction with itself, in closed form.
+- How accurate the answer is: an error known before the solve.
+
+**The aim is deterministic.** The target is the response of one given Earth model, a layered background
+with lateral heterogeneity, computed to a known accuracy over a band of frequencies. It is not a
+statistical theory of random media.
+
+## 3. The history: thesis, notebooks, repository
+
+The work has three periods, and the notebooks join them.
+
+### 3.1 The thesis (1996)
+
+A PhD thesis of the Australian National University, 1996, which sets out to extend Kennett's
+reflection and transmission matrix method to laterally heterogeneous media. The heterogeneity is
+two-dimensional and the wavefield spreads in three dimensions (a 2½-D model). Its chapters, from its
+table of contents (basis: checked):
+
+| Chapter | Subject | Idea it introduces |
+| --- | --- | --- |
+| 1 | Introduction | Reference model and residual model; the scattered field as a lattice of radiating multipoles |
+| 2 | Representation theory | Reciprocity, the representation theorems, the Lippmann–Schwinger equation |
+| 3 | Representations of the Green's tensor | Splitting in depth (z) and laterally (x); lattice propagators applied by FFT |
+| 4 | Representations of the coupling matrix | Two-centred expansion; an effective point scatterer, with the near-field singularity evaluated and the scattering series summed at a point; the matrix Lippmann–Schwinger equation |
+| 5 | Multiple scattering formulations | The standard splitting and a recursive Riccati algorithm; a splitting based on forward scattering |
+| 6 | Variational iterative methods | Schwinger–Levine approximations, a variational summation formula, GMRES and its preconditioned form |
+| 7 | Surface waves | Elastodynamic Jost solutions; surface waves as residues at poles |
+
+The thesis's programs are in `PhD_fortran_code/` (73 files). Chapter 7 was left unfinished: the thesis
+records that the calculation of the surface-wave pole positions was the obstacle.
+
+### 3.2 The notebook years (2001 to 2019)
+
+After the thesis the work continued in Mathematica, outside any repository and without publication. The
+closing statement of each of the four live papers dates the notebook library from 1992. The dates below
+come from the notebooks themselves (Section 3.4 explains how, and the limits).
+
+| Period | What the notebooks hold | Notebooks | Basis |
+| --- | --- | --- | --- |
+| 1994 | Six notebooks in the pre-1996 format, in a folder named for a wave-propagation research centre; by their names they are course material and they were not read. They show Mathematica in use during the PhD | `CWP Notebooks/*.ma` | checked (dates and names only) |
+| January 2001 | The thesis carried on: a Cartesian T-matrix with P to P, P to S, S to P and S to S blocks on an 8 by 8 lattice of cylinders at a quarter-wavelength spacing; first-order (Born) scattering; the Riccati sweeps for the total field; an adjoint; a GMRES routine | `Ctmat2.nb`, `CTmatCartesian.nb`, `CT_Iterative.nb`, `BornScat.nb`, `TotalFieldRiccati.nb`, `TotalFieldRiccatiSuperMat.nb`, `TotalFieldAdjoint.nb`, `PSCyclScat.nb`, `gmres.m` | checked (two opened; file dates) |
+| 2002 to 2006 | Two-dimensional multiple scattering by T-matrices of cylinders on a 9 by 9 lattice; the Riccati equation for the scattered field | `2D_MS_Tmat.nb` (August 2002), `ScatfieldRiccati3.nb` (April 2006) | checked (one opened; file dates) |
+| 2007 | **The step to three dimensions**: the scattering source term written out in Cartesian components; a pseudospectral random medium | `3D Cartesian Scattering Equations.nb` (10 July 2007), `Pseudospectral Random Medium.nb`, `CartesianDisplacementStress.nb` | checked (one opened; file dates) |
+| March to September 2011 | **The burst in which the cube's integrals were first done.** The near field of the Green's tensor; integrals over the cube; the moments of the Green's tensor, already ordered by power of the frequency; fluxes through the cube's faces; the block system at the cell centre begun. Also a singular volume integral, two-dimensional spectral coupling, an iteration summed by Padé approximants and a Runge–Kutta Riccati march | `NearFieldGreensTensor.nb`, `CubeInt.nb`, `QMat.nb`, `MMat.nb`, `GreensTensorMoments.nb`, `GDerivatives.nb`, `CubeSurfaceFluxInt.nb`, `A33.nb`; `SingularIntegralEvaluation.nb`, `2D CARTESIAN Spectral Coupling.nb`, `IterativeMS_cyl_harmonics.nb`, `ScatfieldRiccati2.nb` | checked (cell edit times; a file date for one) |
+| 2012 to 2013 | The block system completed and its static inverse found; the symmetry pattern of the 27 by 27 inverse (12 to 14 January 2013); moments reduced to faces; tensor products on the cube and on the sphere; the Green's tensor in a tetrahedron | `A33.nb`, `A33Static.nb`, `SymmetriesOfA33Inv.nb`, `MomentIntegralsOnACube.nb`, `Pmat.nb`, `TensorProductOnCube.nb`, `GreensTensorMoments3.nb`, `CartesianTensorMomentsOnSphere.nb`, `GreensTensorInTetrahedron.nb` | checked (cell edit times) |
+| 2014 to 2015 | Later versions of the inverse; the assembled moments; Sommerfeld integrals for layered media; a fast multipole experiment and a quadtree; the cube's moments in the Fourier domain as a power series in the wavenumber times the cell size | `A33InvVersion2.nb`, `A33InvVersion3.nb`, `GreensTensorMoments6.nb`, `SommerfeldIntegrals.nb`, `MyFastMultipole.nb`, `QuadTree.nb`, `FourierSpaceGreensTensorMomentsOverCube.nb` | checked (cell edit times) |
+| 2016 | The static moment in closed form with the 9 by 9 block assembled (13 June 2016); derivative operators on solid harmonics; the acoustic T-matrix of a sphere and the acoustic analogue of the block system; a sphere built of cubes; a scattering paper drafted in notebook form | `GreensTensorMoments8.nb`, `SolidHarmonicDerivativeOperators.nb`, `MyRecursiveHarmonicDerivatives.nb`, `Acoustic_Tmatrix_Of_Sphere.nb`, `AcousticSystem.nb`, `GridExperiments.nb`, `GreensTensorScatteringPaper_Old.nb` | checked (cell edit times) |
+| October 2019 | The paper notebook taken up again, with the 9 by 9 block in closed form | `GreensTensorScatteringPaper.nb`, `Green3D.nb`, `_GreensTensor10.nb`, `GreensTensorMoments7.nb` | checked (cell edit times) |
+
+The Green's tensor archive alone records about 36,200 cell edits: 10,967 in 2011, 2,312 in 2012, 14,271
+in 2013, 75 in 2014, 1,014 in 2015, 5,607 in 2016, 2 in 2017 and 1,983 in 2019 (basis: record,
+`scripts/survey_notebook_dates.json`). The work was done in three bursts, 2011, 2013 and 2016, with a
+return in 2019.
+
+### 3.3 The repository (2026)
+
+The repository begins on 2 March 2026 and holds 1,110 commits to 24 December 2026 (basis: checked). The
+table follows the dates on which its notebook sources were first committed (290 tracked files in
+`Mathematica/`).
+
+| Month | Notebook work first committed | What followed in Python and LaTeX |
+| --- | --- | --- |
+| March | The Rayleigh-regime T-matrix of a cube with the full Green's tensor; Mie comparisons; Eshelby derivations for the sphere and the tetrahedron | The thesis's programs ported; `cubic_scattering/effective_contrasts.py` (7 March, three days before its notebook twin `CubeAnalytic.wl`) |
+| April | Three archive notebooks brought in on 8 April (`A33Static.nb`, `GreensTensorMoments.nb`, `GreensTensorScatteringPaper_Old.nb`); the 27-component Galerkin cube; the propagators between neighbouring voxels, with their master integrals; Mie asymptotics | The cells and propagators implemented in the package |
+| June | Sums over a plane of the lattice (direct, Ewald, Kambe); the thesis's interface reflection and transmission; spherical T-matrices | The periodic slab solver and a first paper on point against Galerkin single sites, since archived |
+| July | One notebook | Reports on the sum within a plane and on a multiscale background (26 July) |
+| September | The nine-component cell from first principles (15 September); the moment engine transcribed from the archive and checked against it (16 September); the first-order wave equation in depth for the displacement and traction (17 September); Mie spherical waves (19 September); second-order Born scattering (25 September); **the continuum-limit series, in which the error law was derived** (27 to 29 September); the radial equations of a graded sphere (29 September); the graded voxel (30 September) | Cross-check scripts from 28 September; `graded_voxel/blocks.py` 29 September; the continuum-limit paper begun 28 September |
+| October | The projection error of the medium (1 October); master integrals (1 October); the wave factor and the three-dimensional factors (2 to 4 October); a forty-digit reference for touching cells (4 October); the low-frequency series of the graded sphere (5 October); **the static image at a welded interface** and its corner moments (10 October), with the terms of order ω² (11 October) and ω⁴ (13 October); equal accuracy (30 October) | The Coupling paper (4 October), the Legendre paper (7 October), the Error paper (9 October), the Interface paper (11 October) |
+| November | None new | The three-dimensional error law measured; the slab solver corrected (11 November); results restated |
+| December | Stored error sequences for the registry of orders (21 December) | Every order in the papers computed from stored errors |
+
+### 3.4 How the notebooks were dated, and the limits
+
+A notebook is plain text. Each cell records the times at which it was changed, in seconds since
+1 January 1900. The earliest and latest of these date the work inside a notebook independently of the
+file's own date. `scripts/survey_notebook_dates.py` reads them without a kernel and writes
+`scripts/survey_notebook_dates.json`: 205 notebooks in three folders, 118 of them with cell times.
+
+Three limits apply.
+
+- **The oldest notebooks record no cell times.** For them the only date is the file's, which is the date
+  it was last saved or copied. The January 2001 dates are therefore upper bounds: the content may be
+  older, and some of it may date from the PhD.
+- **Outlines, not full readings.** The 62 notebooks of the Green's tensor archive and 26 of the wider
+  folder were outlined (dates, headings, the symbols each defines most often); the rest were dated only.
+  Eleven were opened and read in part. No notebook was evaluated.
+- **The archive is unpublished.** It records the history of the ideas. It does not establish priority in
+  the literature, and nothing in this note should be read as a claim that it does.
+
+Three notebooks of the archive folder are downloaded tutorials and not the author's work
+(`TensorAnalysis.nb`, `Vector.nb`, `KroneckerCalculations.nb`). The wider folder holds many more
+downloaded notebooks and textbook material, which is why edit counts are quoted only for the Green's
+tensor archive.
+
+## 4. Where everything lives
+
+| Location | What it holds |
+| --- | --- |
+| `LatexPDFs/` | The papers and reports. `LatexPDFs/README.md` is the index, with the status of each document and a list headed 'Withdrawn or corrected results' that should be read before any older number is relied on |
+| `LatexPDFs/PolynomialVoxelError/` | The Error paper: the error of polynomial voxels |
+| `LatexPDFs/LegendreCellTMatrix/` | The Legendre paper: the single-site T-matrix of a Legendre cell in closed form |
+| `LatexPDFs/ExactCouplingIntegrals/` | The Coupling paper: the coupling integrals of polynomial cubes in closed form |
+| `LatexPDFs/InterfaceCouplingIntegrals/` | The Interface paper: coupling integrals at a welded elastic interface |
+| `LatexPDFs/reports/` | Thirteen technical reports of the stratified-background work |
+| `LatexPDFs/archive/` | Material taken out of papers and kept as a record |
+| `Mathematica/` | The repository's notebooks: about 170 `.wl` scripts, 53 `.nb` notebooks and 60 stored results. The derivation layer |
+| `cubic_scattering/` | The Python package: about 48,100 lines, with about 29,700 lines of tests |
+| `scripts/` | About 320 scripts (about 77,000 lines): `gate_*.py` are pass or fail checks, `measure_*.py` measurements, `crosscheck_*.py` comparisons with the notebooks, `derive_*.py` symbolic derivations in Python. About 260 data files sit beside the scripts that wrote them |
+| `PhD_fortran_code/` | The thesis's programs, and the Kennett reflectivity package in `PhD_fortran_code/Kennett_Reflectivity/` |
+| `docs/` | Working notes, this one among them |
+| `envs/seismic.yml` | The conda environment in which everything is run |
+| `~/Documents/WaveTheory-Research/MathematicaSourceCode/` | The wider notebook folder, 2001 to 2013, outside the repository |
+| `~/Documents/WaveTheory-Research/MathematicaSourceCode/GreensTensorCalculations/` | The Green's tensor archive, 2011 to 2019, outside the repository: 62 notebooks |
+| `~/Documents/WaveTheory-Research/MathematicaSourceCode/SphericalProblems/` | Notebooks on spherical problems, 2011 to 2016: 25 notebooks |
+| `~/Documents/PersonalAdmin/Thesis_Recompiled_2026/` | The thesis: the 1996 original and the edition recompiled in 2026 |
+
+The package also imports `GlobalMatrix` (the Green's function of the stratified reference), which is not
+in this repository.
+
+## 5. The big ideas
+
+Six ideas run through the work. Each is given with where it first appears and what it has become.
+
+**1. Solve the layered Earth exactly and sum only the lateral variation.** The thesis divides the model
+into a reference that Kennett's method solves exactly and a residual that scatters (thesis, chapters 1
+and 2). Everything since keeps this division. It is why the reference Green's tensor is available as up-
+and down-going plane waves, not as a table, and why the Interface paper exists.
+
+**2. Let plane waves carry the coupling.** The Green's tensor is split in depth and laterally, and each
+part becomes a lattice propagator applied by FFT (thesis, chapter 3). Sweeping in depth turns the
+coupling into a Riccati recursion (chapter 5). The thesis reads first-order scattering as one step of a
+Jacobi iteration and the screen approximation as one sweep of a Gauss–Seidel iteration, and uses the
+sweep as a preconditioner. In 2026 the swept quantity was identified as the Dirichlet-to-Neumann map
+(the impedance), which stays usable where mode amplitudes overflow (report
+`FirstOrderContrastOperator`).
+
+**3. Give each cell its interaction with itself in closed form.** The thesis evaluates the near-field
+singularity of an effective point scatterer and sums the scattering series at that point (chapter 4,
+section 4.3). The notebooks of 2011 to 2016 do the same for a cube in three dimensions with the full
+elastic Green's tensor: the moments of the tensor over the cube, a block system for the displacement and
+its first and second gradients at the centre, and a closed-form inverse by the cube's symmetry. The
+Legendre paper of 2026 is the Galerkin form of the same idea, with every power of the frequency exact.
+
+**4. The error of a cell scheme is a projection error, known before the solve.** A cell holds the
+medium in one basis and the field in another, and the error is what those bases cannot represent. On a
+layer of voxels the order is min(2p+2, 2r+2) for a field of degree p and a medium of degree r, with
+constants in closed form. In three dimensions the error of the far field is the sum of two terms, both
+computed without solving. This is the idea of the continuum-limit notebooks of September and October
+2026 and of the Error paper.
+
+**5. Do the singular integrals once, exactly, as a series in the frequency.** A coupling integral
+between cells that touch is singular, but as a power series in the wavenumber its coefficients are
+numbers that depend on neither the frequency, the cell size nor the medium. The 2011 notebooks already
+order the cube's moments by power of the frequency. The Coupling and Interface papers of 2026 evaluate
+the coefficients stably and extend them to a welded interface, so a sweep over frequencies integrates
+nothing.
+
+**6. Exact arbiters, and reversals recorded.** Every scheme is judged against something exact: the layer
+that a slab of cubes is, the Mie sphere, a graded sphere solved through its radial equations, references
+at forty digits and an independent implementation in the other language. When an arbiter overturns a
+result the reversal is written down (`LatexPDFs/README.md`). This is a method more than a result, and
+it is the reason the later numbers can be trusted more than the earlier ones.
+
+## 6. Provenance: each idea traced to its notebook
+
+### 6.1 The path an idea takes
+
+```mermaid
+flowchart LR
+    T["Thesis, 1996<br/>layered reference, lattice propagators,<br/>Riccati sweeps, self term of a point"]
+    A["Archive notebooks, 2001 to 2019<br/>three dimensions, cube moments,<br/>block system, its inverse"]
+    N["Repository notebooks, 2026<br/>moment engine, continuum limit,<br/>interface image"]
+    P["Python package and scripts<br/>cross-checks and measurements"]
+    L["Papers and reports"]
+    T ==> A
+    A ==> N
+    N ==> P
+    N ==> L
+    P ==> L
+    T ==> P
+```
+
+The diagram shows the usual order. An idea is first worked out in a notebook, is transcribed or rederived
+in a repository notebook, is checked by an independent Python implementation and only then is written
+into a paper. The arrow from the thesis to the Python package is the port of the thesis's programs.
+
+### 6.2 Ideas whose first trace is older than the repository
+
+Each row gives the earliest source found, the notebooks that carried the idea on and what it became in
+2026. Dates in brackets are spans of cell edit times unless marked as file dates.
+
+| Idea | Earliest source found | Carried on in | What it became in 2026 |
+| --- | --- | --- | --- |
+| Reference and residual; a lattice of scatterers with T-matrices | Thesis, chapters 1, 2 and 4 | `Ctmat2.nb`, `CTmatCartesian.nb`, `CT_Iterative.nb` (file dates January 2001); `2D_MS_Tmat.nb` (file date August 2002) | The package's Foldy–Lax solvers; `ThesisInterfaceRT.wl` (June) |
+| Sweeps in depth as a Riccati recursion | Thesis, chapter 5 | `TotalFieldRiccati.nb`, `TotalFieldRiccatiSuperMat.nb` (file dates January 2001); `ScatfieldRiccati3.nb` (file date April 2006); `ScatfieldRiccati2.nb` (May 2011, a fourth-order Runge–Kutta march) | `MatrixVectorWaveEquation.wl` (17 September); reports `FirstOrderContrastOperator` and `DirectionalSweepSolver` |
+| Summing the scattering series: variational and Padé summation, GMRES | Thesis, chapter 6 | `gmres.m` (file date January 2001); `IterativeMS_cyl_harmonics.nb` (file date April 2011) | The package's Krylov solvers |
+| The scattering equations in three Cartesian dimensions | `3D Cartesian Scattering Equations.nb` (file date 10 July 2007) | The whole 2011 archive | Every voxel solver |
+| Near-field terms of the Green's tensor | `NearFieldGreensTensor.nb` (March to July 2011) | `NearFieldCorrectionsOfTheGreen'sTensor.nb` (April to July 2011) | `NearField_Verification.nb` (March); `CubeT9FromFirstPrinciples.wl` (15 September); the Error paper's exact single site |
+| Integrals of the Green's tensor over a cube in closed form | `CubeInt.nb` (March to July 2011); `GreensTensorMoments.nb` (8 to 30 July 2011) | `QMat.nb`, `MMat.nb` (July to August 2011); `Pmat.nb` (2011, 2013); `GreensTensorMoments3.nb` (8,576 edits in 2013); `GreensTensorMoments6.nb` (to September 2014); `GreensTensorMoments8.nb` (13 June 2016) | `CubeMomentCore.wl` and the six moment notebooks, checked against the archive by `CubeMomentArchiveCheck.wl` (16 September); the Legendre paper's self block on six constants |
+| The block system at the cell centre for the displacement and its first and second gradients, split by parity and solved by a Schur complement | `A33.nb` (August 2011 to July 2012) | `A33Static.nb` (2011 to 2013); `InvserseOfA33.nb` (2013 to 2016); `AcousticSystem.nb` (July 2016, the acoustic analogue) | `CubeA22Block.wl`, `CubeA33Assemble.wl`, `CubeA33BlockStructure.wl` (September): the nine-component and 27-component cells; the Legendre paper cites the notebook for this structure |
+| The inverse in closed form by the cube's symmetry | `SymmetriesOfA33Inv.nb` (12 to 14 January 2013, 6,101 edits) | `A33InvVersion2.nb`, `A33InvVersion3.nb` (to May 2014) | `CubeT27CommutantBlocks.wl` (September); the reduction on the irreducible representations of the cube group in `scripts/derive_legendre_cell_dynamic.py`; the Legendre paper's blocks of at most four |
+| The moments as a series in the frequency | `QMat.nb`, `MMat.nb`, `GreensTensorMoments.nb` (July 2011), which hold each moment as terms of successive order | `FourierSpaceGreensTensorMomentsOverCube.nb` (2011 to January 2015), a series through the seventh power of the wavenumber times the cell size | `InterVoxelPropagatorDynamic.wl`, `InterVoxelPropagatorOmega6.wl` (April); `CubeA33DynamicSweep.wl` (September); the series of the Legendre and Coupling papers |
+| Volume integrals reduced to the cube's faces by the divergence theorem | `CubeSurfaceFluxInt.nb` (April 2011, taken up June 2013) | `MomentIntegralsOnACube.nb` (2013) | `SurfaceMasterIntegrals.nb` (April); `GradedVoxel_MasterIntegrals.wl` (1 October); the reductions from volume to face to edge in the Legendre and Coupling papers |
+| A sphere built of cubes, judged against the exact sphere | `SphericalProblems/` (2011 to 2016); `Acoustic_Tmatrix_Of_Sphere.nb`, `GridExperiments.nb` (June to July 2016) | None found between 2016 and 2026 | `MieSphericalWaves.wl` (19 September); `TakeuchiSaito.wl` and `ContinuumLimit_GradedSphere.wl` (29 September); the sphere sections of the Error and Coupling papers |
+| Green's functions of layered media by integrals over the lateral wavenumber | `SommerfeldIntegrals.nb` (9 to 13 January 2015) | None found | `StaticInterfaceImage.wl` and the Interface paper |
+| Trees and fast multipole sums | `QuadTree.nb`, `MyFastMultipole.nb` (12 January 2015) | None found | `AdaptiveOctree_*.wl` (October); the Error paper's verdict that an octree saves cells and not time |
+| A laterally varying layer as coupling between plane waves, with reflection and transmission matrices | Thesis, chapters 3 and 5 | `Pseudospectral Random Medium.nb` (file date August 2007); `2D CARTESIAN Spectral Coupling.nb` (April 2011); `SpectralCouplingMatrices.nb`, `Pseudospectral2.nb` (July 2013). Judged by the symbols they define; not opened | The `IntraPlane*` notebooks (June); reports `EwaldIntraPlanePropagator`, `IntraPlaneSpectralSweep` and `StratifiedComposition` |
+
+### 6.3 Ideas first derived in the repository's notebooks of 2026
+
+The error law has no trace in the archive that this review found. It was derived in a numbered series of
+notebooks over three days, each one a step, and only afterwards checked in Python and written up.
+
+The fourth column names a Python check only where this review confirmed that the script exists; elsewhere
+it points to the Error paper's own table of evidence, which lists each result with what supports it.
+
+| Idea | Notebook | First committed | Checked in Python by | Paper |
+| --- | --- | --- | --- | --- |
+| The exact continuous layer as the arbiter | `ContinuumLimit_Reference.wl` (notebook 1) | 27 September | Error paper, table of evidence | Error |
+| The tiling identity: the form factor of a cube vanishes on the reciprocal lattice, so a layer of cubes is the layer | `ContinuumLimit_AveragedSums.wl` (notebook 3) | 27 September | Error paper, table of evidence | Error |
+| The point-matching constants, +(kd)²/8 in reflection and −(kd)²/24 in transmission | `ContinuumLimit_ErrorConstant.wl` (notebook 6) | 28 September | Error paper, table of evidence | Error |
+| A voxel carrying the first moment of the field is of fourth order, with error −(kd)⁴/720 | `ContinuumLimit_FourthOrder.wl`, `ContinuumLimit_FourthOrderError.wl` (notebooks 7 and 10) | 28 September | `scripts/crosscheck_first_moment_voxel.py` (28 September) | Error |
+| The three-dimensional voxel reduces exactly to the one-dimensional scheme on a layer | `ContinuumLimit_Reduction3D.wl` (notebook 8) | 28 September | A second notebook, `GradedVoxel_LayerReduction.wl` (30 September) | Error |
+| Oblique incidence, incident S waves and a stratified layer | `ContinuumLimit_Oblique.wl`, `ContinuumLimit_IncidentS.wl`, `ContinuumLimit_Heterogeneous.wl` (notebooks 9, 12, 13) | 28 September | Error paper, table of evidence | Error |
+| Order 2p+2 at any degree, with the general constant | `ContinuumLimit_SecondMoment.wl` (notebook 14) | 29 September | `scripts/crosscheck_second_moment_voxel.py` (29 September) | Error |
+| The rule min(2p+2, 2r+2) when the medium varies inside a cell | `ContinuumLimit_GradedContrast.wl` (notebook 15) | 29 September | `scripts/crosscheck_graded_contrast.py` | Error |
+| The exact graded sphere | `ContinuumLimit_GradedSphere.wl` (notebook 16), `TakeuchiSaito.wl` | 29 September | `scripts/crosscheck_graded_sphere.py` | Error, Coupling |
+| The error at second order in the contrast is the relative projection error of the medium | `ContinuumLimit_LayerDefect.wl` | 1 October | Error paper, table of evidence | Error |
+| The factor of the second term in three dimensions, and the wave's own part in it | `AdaptiveOctree_WaveFactor.wl` (2 October), `AdaptiveOctree_T2Factor.wl`, `AdaptiveOctree_F3.wl`, `AdaptiveOctree_F3Linear.wl` (4 October) | October | `scripts/measure_t2_law_3d.py`, `scripts/measure_f3_closed_form.py` | Error |
+| A forty-digit reference for cells that touch at a corner or an edge | `GradedVoxel_CornerReference.wl` | 4 October | `cubic_scattering/graded_voxel/blocks.py` | Coupling |
+| The exact low-frequency series of the graded sphere | `GradedSphere_LowFrequency.wl` | 5 October | The series solves of the Coupling paper | Coupling |
+| The static image of a point force at a welded interface, and its corner moments | `StaticInterfaceImage.wl`, `ImageCornerMoments.wl`, `StaticImageSpace.wl`, `StaticInterfaceTransmission.wl` | 10 October | `cubic_scattering/image_moments.py`, `cubic_scattering/interface_image.py` (10 October) | Interface |
+| The terms of order ω² and ω⁴ at the interface | `InterfaceOmega2.wl` (11 October), `InterfaceOmega4.wl` (13 October) | October | The Interface paper's own checks | Interface |
+
+### 6.4 What the notebooks were seen to contain
+
+These are the passages read at first hand. Formulae are from plain-text renderings of the notebooks,
+which can drop brackets and radicals, so each should be confirmed in the front end before it is quoted.
+
+- **`GreensTensorMoments.nb` (July 2011).** The integral of 1/r over a cube of side Δ is given as
+  −½ Δ² (π + 6 ln(2 − √3)), which is Δ² (3 ln(2 + √3) − π/2), about 2.38008 Δ². The constants π and
+  ln(2 + √3) are two of the six on which the Legendre paper's self block is built.
+- **`A33Static.nb` (2011 to 2013), under the heading 'The Basic System'.** Six moments of the Green's
+  tensor about the cell centre are defined (called G, K, N, M, P and Q: the tensor and its first, second
+  and third derivatives integrated against 1, one coordinate or two). Three coupled equations follow, for
+  the displacement, its first gradients and its second gradients at the centre, with blocks named A11,
+  A13, A22, A31 and A33. The first gradients form a block of their own (A22, 9 by 9); the displacement
+  couples only to the second gradients (A33, 27 by 27) and follows from a Schur complement,
+  u = (A11 − A13 A33⁻¹ A31)⁻¹ applied to the incident field and its second gradients.
+- **`SymmetriesOfA33Inv.nb` (12 to 14 January 2013).** The 27 by 27 matrix is written as a pattern of
+  16 distinct symbols occupying 183 of its 729 places: the cube's symmetry leaves 16 numbers to find.
+- **`MomentIntegralsOnACube.nb` (2013).** The integral over the cell of the second derivatives of a
+  power of the distance is turned into an integral over the cell's surface, and the components of the
+  isotropic tensors of rank four and six are sorted by how many indices coincide.
+- **`CubeSurfaceFluxInt.nb` (2011, 2013), under the words 'The Cube Case'.** The strain constant of the
+  cube in closed form, in the Lamé constants, π and √3.
+- **`FourierSpaceGreensTensorMomentsOverCube.nb` (2011 to 2015).** A moment of the cube computed in the
+  wavenumber domain as a power series through the seventh power of the wavenumber times the cell size,
+  with alternate terms real and imaginary: the propagating part of the spectrum, term by term.
+- **`GreensTensorMoments8.nb` (13 June 2016).** The static moment of the second derivatives of the
+  Green's tensor over the cube, in closed form, and the 9 by 9 block assembled from it. Its component
+  with all four indices equal is −[πμ + √3(λ + μ)] / [3πμ(λ + 2μ)].
+- **`GreensTensorScatteringPaper.nb` (edits of 2011, 2013, 2016 and 2019).** The same 9 by 9 block with
+  entries in π and √3; worked through by hand here, its all-equal component agrees with the 2016 value
+  above.
+- **`3D Cartesian Scattering Equations.nb` (file date 10 July 2007).** The source term of the integral
+  equation of Section 2 written out component by component in three Cartesian dimensions.
+- **`Ctmat2.nb` (file date January 2001) and `2D_MS_Tmat.nb` (file date August 2002).** Lattices of
+  cylinders, 8 by 8 and 9 by 9, each with a T-matrix: the 2½-D geometry of the thesis.
+
+### 6.5 How the repository acknowledges the notebooks
+
+- The headers of the September notebooks say that they transcribe the archive: `CubeMomentCore.wl` takes
+  the basic system from `A33.nb`; `CubeA33Assemble.wl` takes its assembly from
+  `GreensTensorMoments6.nb`; `CubeMomentArchiveCheck.wl` checks the new moment engine against that
+  notebook and notes that the archive is not distributed with the repository.
+- The Legendre paper credits an unpublished notebook of 2011 to 2012 for the split by parity, the Schur
+  complement and the closed-form static inverse, found there for the cell with derived strain.
+- The closing statement of each live paper says that the work builds on the thesis's programs and on a
+  library of notebooks developed since 1992.
+- The Error paper names the continuum-limit notebooks as the source of every numerical value in its
+  layer sections. It does not cite the archive.
+- The repository's top-level README calls the Wolfram Language files the symbolic derivations and the
+  high-precision references, and the `crosscheck_*.py` scripts the comparisons against the notebooks.
+
+### 6.6 Where the derivation was not in a notebook
+
+Three places, so that the claim of this section is not overstated.
+
+- The Legendre cell's T-matrix at every power of the frequency was derived in exact arithmetic in Python
+  (`scripts/derive_legendre_cell_dynamic.py`, October 2026). The Legendre paper cites no file of
+  `Mathematica/`. The structure it exploits is the archive's.
+- The stable evaluation of the touching integrals, by a banded relation among Legendre moments, is in
+  Python (`cubic_scattering/graded_voxel/legendre_moments.py`, 4 October 2026). Its master integrals and
+  its forty-digit reference are notebooks.
+- In March 2026 the first Python module for the cube's T-matrix was committed three days before its
+  notebook twin. Both rest on the archive's derivations.
+
+## 7. The contributions, calibrated against prior art
+
+The question is what is the author's own. Each row says what the contribution is, when it was made and
+how it stands against what this review found in the literature. 'Found' means found by this review: a
+search is not a proof of absence.
+
+### 7.1 The thesis (1996)
+
+| Contribution | Standing | Basis |
+| --- | --- | --- |
+| An exactly solved layered reference with the lateral coupling carried by lattice propagators and FFT | The strongest idea of the thesis, and early for elastic waves. Relatives appeared later: integral equations with FFT in a layered host for acoustic waves (Malovichko and co-authors, 2017 and 2018) | paper; search |
+| The screen approximation read as one sweep of a splitting, and used as a preconditioner: 18 iterations against 38 without it at a contrast of 10% | The sweeping preconditioners of Engquist and Ying (2011) and their successors are the later, developed form of the same thought | paper; memory |
+| The self term of an effective point scatterer in closed form | The seed of idea 3 | paper |
+| Summation by a variational formula and by GMRES | Sound, but less new than the thesis took it to be: Krylov methods were already in use for scattering integral equations in other fields | paper; memory |
+| Numerical evidence | Thin: the benchmark has 57,600 unknowns, in the 2½-D setting only. The 2026 edition of the thesis records two defects in the 1996 propagation program (a loop indexed with a stale variable, and free-surface coefficients used before they were set), both corrected in the port | paper |
+
+### 7.2 The notebook years (2001 to 2019)
+
+This is the part a reading of the repository alone misses. None of it was published, so none of it has
+standing in the literature; what it shows is how long the author has held the ideas and how far they had
+gone before 2026.
+
+| Contribution | Dates | Standing | Basis |
+| --- | --- | --- | --- |
+| The scattering equations written out in three Cartesian dimensions | 2007 | The step from the thesis's 2½-D model towards a fully three-dimensional one | checked |
+| The integrals of the elastic Green's tensor over a cube in closed form, on π, √3 and logarithms | 2011 | Integrals of this family are classical (box integrals; Eshelby's problem for a cuboid; the electromagnetic Green's tensor integrated over a cuboid). The elastic tensor and the complete set of moments are the author's working | checked; memory |
+| A self-consistent cell: displacement, first gradients and second gradients at the centre, in one block system that splits by parity | 2011 to 2012 | The origin of the nine-component and 27-component cells of 2026, and of the Legendre paper's structure | checked |
+| The closed-form inverse by symmetry | January 2013 | The origin of the Legendre paper's blocks of at most four | checked |
+| The moments as a series in the frequency | 2011, 2015 | The origin of idea 5 | checked |
+| Volume integrals taken to the faces | 2011, 2013 | The origin of the reductions used in the closed-form papers | checked |
+| A scattering paper drafted in notebook form | 2016, 2019 | Not published | checked |
+
+### 7.3 The repository (2026)
+
+| Contribution | Standing | Basis |
+| --- | --- | --- |
+| **The two-term error law.** The error of the far field is the error of the first-order term plus the nonlinear fraction of the response times the relative projection error of the medium times a factor of order one, all available before the solve | The most original result of the programme. This review found nothing like it for volume integral equations | paper; search |
+| Polynomial Galerkin cells for the elastic volume integral equation, with the rule that field and medium must be matched in degree | New for elastic waves as far as found. Higher-order bases for electromagnetic volume integral equations exist (the papers cite them) | paper; search |
+| The coupling integrals at a welded interface: the static image in closed form, with the next term, of order ω² | The most original of the closed-form papers, and the one with the thinnest literature beside it. Its neighbours are the extraction of static images in layered-media electromagnetics, which the paper does not yet cite | paper; memory |
+| The touching-cell integrals exact and stable to round-off, and the self block on six constants | The integrals are of a classical family. What is new is the elastic tensor, the stable evaluation in a Legendre basis and the use of the coefficients over a sweep of frequencies | paper; search |
+| Negative results, each quantified: first order at a sharp surface at every degree; sweeps in three dimensions do not compress; an octree saves cells and not time; a tree of mixed degree gains only while it is small | Worth as much as the positive results, and rarely published | paper |
+
+Two results are as known theory predicts and should be presented that way.
+
+- **The constants.** For a uniform cell the first-order reflection of a Galerkin cell of half-width h is
+  the partial sum, to degree p, of the series j₀(2kh) = Σ (2l+1)(−1)^l j_l(kh)². Its relative error is
+  the first omitted term, (−1)^p (2p+3) j_{p+1}(kh)² / j₀(2kh), which is (−1)^p c_p (kd)^(2p+2) with
+  c_p = [(p+1)!]² / [(2p+2)! (2p+3)!]: 1/12, 1/720 and 1/100800 (basis: checked, re-derived here).
+- **The gain over point matching.** Given the same cell mean of the medium, the Galerkin cell of degree
+  one needs 7.5 to 25 times fewer unknowns; at equal degree the point cell is the more accurate by 1.6 to
+  1.9 times on a sphere. The gain is cheap order, not accuracy cell for cell, and the Error paper now
+  says so (basis: paper).
+
+Two results are not the author's, and the papers should keep saying so.
+
+- **Order 2p+2 itself** is proved for the scalar equation by Bannister, Hewett and Gibbs (2026), whom the
+  Error paper cites.
+- **The impedance march** with its lateral treatment in the Fourier domain is the construction of
+  Haines, Hulme and Yu (2004), as the report concedes. The treatment of a sphere's cross-section through
+  its area, which keeps fourth order on a sharp sphere, appears to be original.
+
+### 7.4 In one paragraph
+
+The author's own line is continuous: an exactly solved layered reference (1996); a cell whose
+interaction with itself is done in closed form, from a point (1996) to a cube in three dimensions (2011
+to 2016) to a Galerkin cell at every power of the frequency (2026); and, new in 2026, an error law that
+says before the solve what a given cell can deliver. The first two were worked out in notebooks long
+before the repository existed. The third is the result most likely to matter to others.
+
+## 8. The evidence
+
+### 8.1 What this review checked itself
+
+| Check | Result | Record |
+| --- | --- | --- |
+| The checkout against the remote, 24 December 2026 | Up to date | None |
+| The constants of the error law, re-derived analytically (Section 7.3) | 1/12, 1/720, 1/100800 with sign (−1)^p; and the point-matching constants, since sinc(kh)/sinc(2kh) − 1 = (kd)²/8 + ... and sinc(kh) − 1 = −(kd)²/24 + ... | This note |
+| The error law in an independent one-dimensional scalar scheme, written from scratch | Constants and orders reproduced (Section 8.2) | `scripts/crosscheck_error_law_1d.json` |
+| The stored registry of orders (260 error sequences), read for the layer | Fitted orders 2.0000, 4.0000, 6.0003 and 8.0003 for cells of degree 0 to 3; 4.0001 for degree one in a stratified background; 4.0010 for P and 3.9991 for SV at oblique incidence | `scripts/compute_convergence_orders.json` |
+| Stored figures against the papers' text (the sharp-sphere table, the unknown counts 7.5 and 17.6, the contrast sweep, the slab's point-matching law) | All matched | The records beside the measuring scripts |
+| A constant cell cut by a jump in the modulus, in one dimension | The loss of order is the arithmetic mean of the modulus; the harmonic mean restores second order (Section 8.3) | `scripts/measure_cut_cell_1d.json` |
+| The dates of the notebooks | 205 notebooks surveyed, 118 with cell times (Sections 3.2 and 16) | `scripts/survey_notebook_dates.json` |
+| First-commit dates of the 290 tracked files of `Mathematica/` | Section 3.3 | The history of the repository |
+| The openings of eleven archive notebooks | Section 6.4 | This note |
+| Which papers cite which neighbouring literatures | Section 11 | This note |
+
+### 8.2 The independent check of the error law
+
+**The experiment.** A scalar wave in one dimension, u'' + k²(1 + ε(x))u = 0, with ε non-zero on a slab of
+thickness D and a plane wave incident from the left. The integral equation is solved on N equal cells,
+the field held in Legendre polynomials of degree p in each cell and the medium projected onto degree r,
+with Galerkin testing. The reference is the closed-form slab where ε is uniform and a direct integration
+of the differential equation where it varies; the two references agree to 3.2e-15. Here k = 3 and D = 1,
+so the wavenumber times the cell size is kd = 3/N. The scheme shares no code with the package or with
+the notebooks.
+
+**The constants.** At a weak contrast (ε = 1e-5) the relative error of the reflection coefficient is
+divided by (kd)^(2p+2). Each row should approach the closed-form constant as the cells shrink, and does.
+
+| Degree p | Predicted constant | N = 2 | N = 4 | N = 8 | N = 16 | N = 32 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 8.3333e-2 | 1.0762e-1 | 8.8313e-2 | 8.4531e-2 | 8.3637e-2 | 8.3416e-2 |
+| 1 | −1.3889e-3 | −1.8953e-3 | −1.4916e-3 | −1.4133e-3 | −1.3948e-3 | not run |
+| 2 | 9.9206e-6 | 1.3888e-5 | 1.0724e-5 | 1.0115e-5 | not run | not run |
+
+The finest values differ from the constants by 0.10%, 0.43% and 2.0%, and the sign alternates as
+predicted.
+
+**The orders at a contrast of 50%.** The apparent order between successive halvings of the cell, for a
+uniform slab.
+
+| Degree p | Law | Orders, N = 2 to 32 | Error at N = 32 |
+| --- | --- | --- | --- |
+| 0 | 2 | 1.73, 1.92, 1.98, 2.00 | 6.99e-4 |
+| 1 | 4 | 4.18, 4.03, 4.01, 4.00 | 4.73e-7 |
+| 2 | 6 | 6.25, 5.93, 5.98, 5.99 | 1.45e-11 |
+
+**The matching rule.** A medium that varies smoothly inside every cell, for seven pairs of field degree
+p and medium degree r. The order should be the smaller of 2p+2 and 2r+2: raising one degree alone gains
+nothing.
+
+| p | r | Law | Order at the finest pair of grids |
+| --- | --- | --- | --- |
+| 0 | 0 | 2 | 2.00 |
+| 1 | 0 | 2 | 2.00 |
+| 0 | 1 | 2 | 2.00 |
+| 1 | 1 | 4 | 4.00 |
+| 2 | 1 | 4 | 4.00 |
+| 1 | 2 | 4 | 4.01 |
+| 2 | 2 | 6 | 6.00 |
+
+**What it shows and what it does not.** The law holds in a scheme that shares nothing with the author's
+code, so it is a property of the method and not of an implementation. It is a scalar analogue in one
+dimension: it says nothing about elastic waves, about three dimensions or about the second term of the
+law.
+
+### 8.3 The cut-cell experiment
+
+**The question.** On a sharp surface the voxel scheme is of first order at every degree. Is that a
+property of the problem, or of the medium that a cell cut by the surface is given?
+
+**The experiment.** One dimension, (M u')' + ρω²u = 0, with a slab of modulus M₁ and density ρ₁ in a
+background of unit modulus and density. Each cell holds one displacement and one independent strain,
+both constant, with Galerkin testing. The cells are equal and the slab's faces, at 1/3 and 2/3, fall
+inside cells; the grids N = 4, 16, 64, 256 and 1,024 cut their cells in the same proportions, so the
+order between grids is clean. A cut cell is given either the *arithmetic* mean of the modulus by volume,
+which is what projecting the medium onto constants gives, or the *harmonic* mean, which is the laminate
+(Backus) average for a normal along the axis. The density is the arithmetic mean in both. The reference
+is the exact slab, and k = 3.
+
+The table gives the relative error of the reflection coefficient on the coarsest and finest grids and the
+apparent order over the last three intervals.
+
+| Case | Cut cell | Error, N = 4 | Error, N = 1,024 | Orders |
+| --- | --- | --- | --- | --- |
+| Control: faces on cell faces, M₁ = 1.5, ρ₁ = 1.2 | either (identical) | 4.52e-2 | 6.57e-7 | 2.00, 2.00, 2.00 |
+| Faces inside cells, M₁ = 1.5, ρ₁ = 1.2 | arithmetic | 7.89e-2 | 2.27e-4 | 0.62, 0.92, 0.98 |
+| | harmonic | 1.51e-1 | 2.68e-6 | 1.98, 2.00, 2.00 |
+| Modulus only, M₁ = 1.5 | arithmetic | 2.82e-2 | 3.75e-4 | 0.78, 0.95, 0.99 |
+| | harmonic | 1.39e-1 | 2.44e-6 | 1.98, 2.00, 2.00 |
+| Density only, ρ₁ = 1.2 | either (identical) | 1.87e-1 | 3.43e-6 | 1.98, 2.00, 2.00 |
+| Fourfold modulus, M₁ = 4 | arithmetic | 2.85e-1 | 1.20e-3 | 0.99, 1.00, 1.00 |
+| | harmonic | 9.38e-2 | 1.51e-6 | 1.99, 2.00, 2.00 |
+
+A sixth case, with other cut fractions (N = 8, 32, 128 and 512), gives 0.79 and 0.95 for the arithmetic
+mean and 2.01 and 2.00 for the harmonic.
+
+**What it shows.** A jump in the density loses nothing. A jump in the modulus loses a whole order when
+the cut cell holds the arithmetic mean and loses nothing when it holds the harmonic mean, at a contrast
+of 1.5 and of 4 alike. At N = 1,024 the harmonic mean is 85 to 800 times the more accurate.
+
+**Why.** Across a welded surface the traction is continuous and the normal strain jumps. A cell that
+holds one strain and one modulus can reproduce the mean traction only if its modulus is the harmonic
+mean: the compliances add, not the stiffnesses.
+
+**What it does not show.** One dimension has only the normal direction. On a curved surface in three
+dimensions the laminate average is anisotropic (transversely isotropic about the local normal), and
+whether it restores second order there is unverified. Section 10.2 takes this up.
+
+### 8.4 Evidence relied on without rerunning
+
+| Fact | Source | Basis |
+| --- | --- | --- |
+| The largest solves are whole-space spheres: 463,400 cells and 4,170,600 unknowns at k_S a = 1, solved in 50.2 s on a GPU in double precision (0.318 s a product, four iterations to about 2e-10), 37.3 s in single precision and 283 s on CPUs | `scripts/data/fft_sphere_scaling_*.jsonl` | record |
+| The record of the stratified-background solver stops at 5,184 cells (36 across, four planes): 895 s to set up, 183 s to build the operator and 138 s for one product | `scripts/data/interface_matrix_free_scaling.jsonl`, 16 October 2026 | record |
+| Doubling the number of planes from 4 to 8 multiplies the time of one product by 3.6 (12 cells across: 67.0 s to 243 s) and by 3.95 (24 across: 95.2 s to 376 s) | The same file | record |
+| The sharp sphere is of first order, confirmed on grids to 1.33 million unknowns | Error paper, abstract | paper |
+| A full sweep in three dimensions does not scale: 68 GB of accumulators and a 615 GB stack at 16 cells cubed; it was replaced by real-space tables with a transformed reverberation, 36 times cheaper | Report `DirectionalSweepSolver` | paper |
+| The Coupling paper's gains over quadrature, 2.6 to 5.5 times over 256 frequencies and 9.3 to 19 times over 1,024, leave out the universal table (3,745 s, computed once for every model) and the solve at each frequency | Coupling paper | paper |
+| Five entries of withdrawn or corrected results, among them three defects of the slab solver corrected on 11 November 2026 and a Mie arbiter with three sign errors before 20 September 2026 | `LatexPDFs/README.md` | checked (read) |
+| A wrong sign of SciPy's spherical Bessel function at a negative zero made one gate fail from the day it was written; it went unseen because the gate was not rerun | `cubic_scattering/special.py` | checked (read) |
+
+### 8.5 What was not run
+
+The test suite, the gate scripts and the repository's notebooks were not run, and no paper was rebuilt.
+The linter and the type checker were run only on the three scripts this review added.
+
+## 9. What is not established
+
+- **The law is measured and derived, not proved.** Its constants are closed forms and its orders are
+  measured to four figures, but there is no theorem beyond the first-order term.
+- **No comparison with an independent code.** Every arbiter is an exact solution: a layer, a sphere, a
+  graded sphere. No result has been compared with another method on a model that has no exact solution,
+  and that is the kind of model the programme exists for.
+- **The stratified background has been run only small.** 5,184 cells, with the time of a product nearly
+  quadrupling when the planes double.
+- **Sharp surfaces are of first order.** Constant cells hold the surface; cells of degree one or two do
+  not, because the fitted medium overshoots into values no material has.
+- **The gates keep no verdict.** There are 102 gate scripts. One writes its data to a file and one writes
+  a specification; the other hundred print and exit. Nothing runs them automatically, and one failed
+  unseen from the day it was written.
+- **Nothing has appeared in print,** as far as the repository shows. The four papers are in preparation
+  and the archive is unpublished.
+- **The surface waves of the thesis's last chapter** were never finished, and the 2026 work has not
+  taken them up.
+- **Gradients for inversion** exist only in the 2½-D setting (report `AdjointStateGradients`).
+- **The archive was outlined, not read.** The provenance of Section 6 rests on dates, headings, the
+  names of symbols and the openings of eleven notebooks.
+
+## 10. Three directions
+
+Each direction is given with why it matters, what must be true for it to work, what has been tested, a
+first step and what would count as success. None is a recommendation to cut anything.
+
+### 10.1 Run the thesis's own problem in three dimensions, against an independent code
+
+**Why.** The programme was built for a heterogeneous region in a layered Earth. Its exact arbiters are
+whole-space bodies, and its largest solves are whole-space spheres. The stratified solver, which is the
+point of the thesis, has a record that stops at 5,184 cells. Until a layered model is solved at a
+realistic size and compared with another method, the series is strong in theory and untested in the
+setting it was made for. It would also be the first use of the frequency-independent coefficients at
+the scale they were designed for: a sweep over a band of frequencies, turned into seismograms.
+
+**What must be true.**
+
+1. The product with the stratified operator must grow about linearly with the number of planes. It grows
+   nearly quadratically now (Section 8.4). The plane-wave form of the reference suggests a recursion that
+   accumulates the coupling across planes in two passes, which is the thesis's own Riccati idea. Whether
+   that keeps the accuracy of the stored kernels next to an interface, where the Interface paper's closed
+   forms are needed, is unverified. The earlier finding that sweeps do not scale concerned a sweep in all
+   three directions and does not settle this.
+2. An independent code must be able to run the same model. A spectral-element code is the natural
+   choice. This was not tried.
+
+**First step.** Time one product at 4, 8, 16 and 32 planes at a fixed lateral size, and store the
+timings beside the script. This costs minutes and says whether the first premise holds before anything
+is built.
+
+**Then.** A block of lateral heterogeneity in a gradient zone, at about the size of the thesis's
+benchmark carried to three dimensions, over a band of frequencies, against the independent code.
+
+**What would count as success.** The exponent of the product's time against the number of planes falls
+from about 1.9 to near 1; and the two codes agree to within the error that the two-term law predicts
+before the solve. The second is the stronger test, because the law would then have been tested where no
+exact solution exists.
+
+**Risks.** The recursion may lose accuracy at interfaces. Building an independent comparison is real
+work. A time-domain code must be compared through a Fourier transform, with its own error.
+
+### 10.2 Give a cell cut by a surface the laminate (Backus) average
+
+**Why.** First order at a sharp surface is the largest limitation the Error paper reports, and geology
+is full of sharp surfaces. The paper says that a constant cell holds the fraction of its volume inside
+the body, which is the arithmetic mean. For cut cells of degree one or two it notes a remedy that was
+not tried, a fit kept within the range of the two media. Neither is the laminate average.
+
+**What must be true.** That the loss of order comes from the medium given to the cut cells and not from
+the representation of the field. In one dimension this is now shown (Section 8.3). In three dimensions
+the laminate average of two isotropic media is transversely isotropic about the local normal: harmonic
+for the stiffness along the normal, arithmetic along the surface, with the density arithmetic. So a cut
+cell must carry an anisotropic contrast. Whether the cell blocks accept a general contrast was not
+checked.
+
+**What is known elsewhere.** The idea is established in neighbouring methods: for finite differences in
+seismology (Moczo and co-authors, 2002; Muir and co-authors, 1992, on the calculus of Schoenberg and
+Muir, 1989), for electromagnetic grids, where an anisotropic average restores second order (Kottke,
+Farjadpour and Johnson, 2008), and for FFT homogenisation as 'composite voxels' (Kabel, Merkert and
+Schneider, 2015). The Error paper cites none of these. A caution from that last literature: a later
+preprint, located by search and not read, reports that composite voxels improve the accuracy while
+leaving the rate unchanged. The same could happen here.
+
+**First step.** A layer of cubes whose faces lie inside the cells. The physics is that of Section 8.3
+and the code is the three-dimensional one, so the table of Section 8.3 should be reproduced. Then the
+sharp sphere with constant cells against the exact Mie solution, on the grids already stored.
+
+**What would count as success.** The order on the sharp sphere rises from 1 towards 2, and the second
+term of the law, with the projection error redefined for the laminate medium, still predicts the error.
+An improvement in the constant without a change of order would still be worth reporting, as a measured
+answer to the question the paper leaves open.
+
+**Risks.** A curved surface cuts cells obliquely and at corners, where no single normal exists. For
+cells of degree one and above the obstacle is the overshoot of the fit, a different problem, and a
+scheme with cells of high degree inside and constant laminate cells at the surface is untested.
+
+### 10.3 Prove the law for the layer, and cite the neighbours
+
+**Why.** The law is the result most likely to be used by others, and at present it rests on closed-form
+constants and measurements. A proof, even for the layer at normal incidence alone, would change what
+kind of result it is. The same work would connect the papers to literatures they do not cite, whose
+authors are the natural readers and reviewers.
+
+**What must be true.** The law has the shape that duality arguments give for a linear output of a
+Galerkin scheme: the error of the output is an inner product of the approximation error of the field and
+that of an adjoint field, which is why the order doubles to 2p+2 and why a medium that cannot be
+represented caps it at 2r+2. This is a reading, not a proof, and it is unverified. The layer at normal
+incidence is the place to start, because there the three-dimensional scheme reduces exactly to a
+one-dimensional one (notebook 8), the scalar case is proved (Bannister, Hewett and Gibbs, 2026) and the
+constants are known.
+
+**First step.** Write the first-order result as a theorem with its proof: the partial sum of Section
+7.3 is already most of one. Then state the second-order term, the relative projection error, in the
+language of the adjoint-weighted residual and see whether the measured factor follows.
+
+**What would count as success.** A theorem for the layer with the constants c_p, and a section in the
+Error paper that places the law beside superconvergence for integral equations of the second kind and
+adjoint error estimation.
+
+**Risks.** The second term's factor is of order one only for a body small against the wavelength, and a
+proof may hold only in that limit.
+
+### 10.4 Ranked just below
+
+- **The surface waves of chapter 7.** The one part of the thesis that the 2026 work has not touched, and
+  the part of the wavefield that matters most for a layered Earth with a free surface.
+- **Gradients in three dimensions.** The adjoint-state gradients exist in 2½-D; the closed-form
+  coefficients make the three-dimensional version cheap over a sweep of frequencies.
+
+## 11. Literature to add
+
+Searching the text and bibliographies of the live papers for each of the names below returned nothing,
+except where the table says otherwise. Entries marked 'memory' must be verified before they are cited.
+
+| Literature | Works | Bears on | Basis |
+| --- | --- | --- | --- |
+| Effective media of fine layers | Backus (1962); Schoenberg and Muir (1989) | Direction 10.2 | memory |
+| Averaging at material interfaces on grids | Moczo and co-authors (2002); Muir and co-authors (1992) | Direction 10.2 | search |
+| Sub-pixel smoothing in electromagnetics | Kottke, Farjadpour and Johnson (2008); Oskooi, Kottke and Johnson (2009) | Direction 10.2 | search |
+| Composite voxels in FFT homogenisation | Kabel, Merkert and Schneider (2015); Moulinec and Suquet (1998) for the method itself | Direction 10.2; the voxel method's nearest relative in mechanics | search; memory |
+| Superconvergence for integral equations of the second kind | Sloan (1976) and later work | Direction 10.3 | memory |
+| Adjoint error estimation | Pierce and Giles (2000); Giles and Süli (2002) | Direction 10.3 | memory |
+| Integral equations with FFT in a layered host | Malovichko and co-authors (2017, 2018) | Direction 10.1; the thesis's architecture | search |
+| Sweeping and sparsifying preconditioners | Engquist and Ying (2011); Ying (2015); Liu and Ying (2018); Zepeda-Núñez and Zhao (2016) | The thesis's preconditioner; the sweep report cites part of this literature | memory |
+| Box integrals | Bailey, Borwein and Crandall (2006, 2010) | The constants of the Legendre and Coupling papers | search |
+| Static images in layered-media Green's functions | Michalski and Mosig (1997) and the discrete complex image literature | The Interface paper, which cites none of it | memory |
+| The conjugate-gradient FFT method | Zwamborn and van den Berg (1992) | The lineage of FFT volume integral solvers | memory |
+
+Already cited and to be kept: Bannister, Hewett and Gibbs (2026); Yurkin and Smunev (2023); Shekhar and
+co-authors (2023); Kanaun and Levin (2013); Jakobsen (2012); Haines, Hulme and Yu (2004); Brisard,
+Dormieux and Sab (2014).
+
+## 12. Smaller items that protect the record
+
+These are not directions. Each is a gap between what the repository says and what it stores.
+
+- **Gate verdicts.** A gate that writes its verdict beside itself, with the date and the commit, can be
+  listed and found stale. A hundred of the 102 do not.
+- **Two records cited by papers are missing.** `scripts/measure_legendre_cell_sweep.json` (the Legendre
+  paper's 0.43 ms a frequency) and `scripts/measure_frequency_sweep_cost.json` (the Coupling paper's cost
+  comparison) do not exist, though both scripts do.
+- **The closed-form block inverses of the Legendre cell** are defined only in
+  `scripts/derive_legendre_cell_dynamic.py`, not in the package.
+- **The index of documents** still lists `AdaptiveOctree/` among the live papers, dated 24 November,
+  while the Error paper's abstract now carries the results on degree against cell size and on trees.
+  Which is current should be confirmed and the index brought into line.
+- **No packaging and no automatic run of the tests.** There is no `pyproject.toml` and no continuous
+  integration, and tests that need `finufft` are skipped silently where it is missing.
+- **The archive has no index.** Section 16 and `scripts/survey_notebook_dates.json` are a start.
+
+## 13. How to rerun the checks
+
+All commands are run from the root of the checkout, in the `seismic` environment.
+
+```bash
+# The independent check of the error law (Section 8.2): a second or two
+conda run -n seismic python scripts/crosscheck_error_law_1d.py
+
+# The cut-cell experiment (Section 8.3): under ten seconds
+conda run -n seismic python scripts/measure_cut_cell_1d.py
+
+# The dates of the notebooks (Sections 3.2 and 16); the folders are outside the repository
+conda run -n seismic python scripts/survey_notebook_dates.py \
+    ~/Documents/WaveTheory-Research/MathematicaSourceCode \
+    ~/Documents/WaveTheory-Research/MathematicaSourceCode/GreensTensorCalculations \
+    ~/Documents/WaveTheory-Research/MathematicaSourceCode/SphericalProblems
+
+# One notebook of the continuum-limit series
+wolframscript -file Mathematica/ContinuumLimit_ErrorConstant.wl
+```
+
+Each of the three scripts writes a data file of the same name beside itself. The stored orders are read
+from `scripts/compute_convergence_orders.json`. An archive notebook can be read without the front end by
+importing it as plain text in `wolframscript`, with the caution of Section 6.4.
+
+The three scripts, their three data files and this note were added by this review.
+`scripts/survey_notebook_dates.json` lists the names and dates of the notebooks surveyed, which are kept
+outside this repository.
+
+## 14. Glossary
+
+| Term | Meaning |
+| --- | --- |
+| Reference medium | The layered model, solved exactly; the residual medium is what remains |
+| Voxel, cell | One cube of the lattice. Its side is d and its half-width h = d/2 |
+| k, kd | The wavenumber, and the wavenumber times the cell side: 2π divided by the number of cells in a wavelength |
+| Single-site T-matrix | The map from the field incident on a cell to the sources it radiates when alone in the reference medium |
+| Foldy–Lax system | The linear system that couples the cells through the reference Green's tensor |
+| Point matching (collocation) | Imposing the equation at the cell's centre and treating the receiving cell as a point |
+| Galerkin | Testing the equation against the same polynomials that carry the field |
+| Degree p, degree r | The Legendre degree of the field and of the medium in a cell |
+| Order | The power of the cell size with which the error falls |
+| Relative projection error | The fraction of the squared norm of the medium's profile that polynomials of the cells' degree cannot represent |
+| Nonlinear fraction | The share of the response that is beyond first order in the contrast |
+| Tiling identity | The form factor of a cube vanishes on the reciprocal lattice, so a layer of cubes radiates as the layer does |
+| Moment | An integral over the cell of the Green's tensor, or of one of its derivatives, against a polynomial |
+| Laminate (Backus) average | The effective medium of fine layers: harmonic for the stiffness across the layers, arithmetic along them |
+| Welded interface | A surface across which displacement and traction are continuous |
+| Dirichlet-to-Neumann map | The operator taking the displacement on a plane to the traction on it; the impedance |
+| Mie solution | The exact solution for a sphere |
+| 2½-D | A two-dimensional medium with a wavefield that spreads in three dimensions |
+| Gate | A script that passes or fails |
+
+## 15. References
+
+Entries marked 'bib' are in a bibliography of the repository; the others carry the basis on which they
+are given.
+
+- Backus, G. E. (1962). Long-wave elastic anisotropy produced by horizontal layering. *J. Geophys. Res.*
+  67, 4427–4440. (memory)
+- Bailey, D. H., Borwein, J. M. and Crandall, R. E. (2006). Box integrals. *J. Comput. Appl. Math.* 206,
+  196–208; (2010). Advances in the theory of box integrals. *Math. Comp.* 79, 1839–1866. (search)
+- Bannister, J., Hewett, D. P. and Gibbs, A. (2026). Acoustic scattering by fractal inhomogeneities via
+  geometry-conforming Galerkin methods for the Lippmann–Schwinger equation. arXiv:2602.05005. (bib)
+- Brisard, S., Dormieux, L. and Sab, K. (2014). A variational form of the equivalent inclusion method
+  for numerical homogenization. *Int. J. Solids Struct.* 51, 716–728. (bib)
+- Engquist, B. and Ying, L. (2011). Sweeping preconditioner for the Helmholtz equation: hierarchical
+  matrix representation. *Comm. Pure Appl. Math.* 64, 697–735. (memory)
+- Giles, M. B. and Süli, E. (2002). Adjoint methods for PDEs: a posteriori error analysis and
+  postprocessing by duality. *Acta Numerica* 11, 145–236. (memory)
+- Haines, A. J., Hulme, T. and Yu, J. (2004). General elastic wave scattering problems using an impedance
+  operator approach, I. Mathematical development. *Geophys. J. Int.* 159, 643–657. (bib)
+- Jakobsen, M. (2012). T-matrix approach to seismic forward modelling in the acoustic approximation.
+  *Stud. Geophys. Geod.* 56, 1–20. (bib)
+- Kabel, M., Merkert, D. and Schneider, M. (2015). Use of composite voxels in FFT-based homogenization.
+  *Comput. Methods Appl. Mech. Engrg.* 294, 168–188. (search)
+- Kanaun, S. K. and Levin, V. M. (2013). Scattering of elastic waves on a heterogeneous inclusion of
+  arbitrary shape: an efficient numerical method for 3D-problems. *Wave Motion* 50, 687–707. (bib)
+- Kennett, B. L. N. (1983). *Seismic Wave Propagation in Stratified Media*. Cambridge University Press.
+  (memory)
+- Kottke, C., Farjadpour, A. and Johnson, S. G. (2008). Perturbation theory for anisotropic dielectric
+  interfaces, and application to subpixel smoothing of discretized numerical methods. *Phys. Rev. E* 77,
+  036611. (search)
+- Liu, F. and Ying, L. (2018). Sparsify and sweep: an efficient preconditioner for the
+  Lippmann–Schwinger equation. *SIAM J. Sci. Comput.* 40, B379–B404. (memory)
+- Malovichko, M., Khokhlov, N., Yavich, N. and Zhdanov, M. (2017). Approximate solutions of acoustic 3D
+  integral equation and their application to seismic modeling and full-waveform inversion. *J. Comput.
+  Phys.* 346, 318–339; (2018). Acoustic 3D modeling by the method of integral equations. *Comput.
+  Geosci.* 111, 223–234. (search; details to be verified)
+- Michalski, K. A. and Mosig, J. R. (1997). Multilayered media Green's functions in integral equation
+  formulations. *IEEE Trans. Antennas Propag.* 45, 508–519. (memory)
+- Moczo, P., Kristek, J., Vavryčuk, V., Archuleta, R. J. and Halada, L. (2002). 3D heterogeneous
+  staggered-grid finite-difference modeling of seismic motion with volume harmonic and arithmetic
+  averaging of elastic moduli and densities. *Bull. Seismol. Soc. Am.* 92, 3042–3066. (search)
+- Moulinec, H. and Suquet, P. (1998). A numerical method for computing the overall response of nonlinear
+  composites with complex microstructure. *Comput. Methods Appl. Mech. Engrg.* 157, 69–94. (memory)
+- Muir, F., Dellinger, J., Etgen, J. and Nichols, D. (1992). Modeling elastic fields across irregular
+  boundaries. *Geophysics* 57, 1189–1193. (search)
+- Oskooi, A. F., Kottke, C. and Johnson, S. G. (2009). Accurate finite-difference time-domain simulation
+  of anisotropic media by subpixel smoothing. *Opt. Lett.* 34, 2778–2780. (search)
+- Pierce, N. A. and Giles, M. B. (2000). Adjoint recovery of superconvergent functionals from PDE
+  approximations. *SIAM Rev.* 42, 247–264. (memory)
+- Schoenberg, M. and Muir, F. (1989). A calculus for finely layered anisotropic media. *Geophysics* 54,
+  581–589. (memory)
+- Shekhar, U., Jakobsen, M., Iversen, E., Berre, I. and Radu, F. A. (2023). Integral equation method for
+  microseismic wavefield modelling in anisotropic elastic media. arXiv:2301.12836. (bib)
+- Sloan, I. H. (1976). Improvement by iteration for compact operator equations. *Math. Comp.* 30,
+  758–764. (memory)
+- Ying, L. (2015). Sparsifying preconditioner for the Lippmann–Schwinger equation. *Multiscale Model.
+  Simul.* 13, 644–660. (memory)
+- Yurkin, M. A. and Smunev, D. A. (2023). Analytical integration of the Green's tensor in the discrete
+  dipole approximation. Extended abstract. (bib)
+- Zepeda-Núñez, L. and Zhao, H. (2016). Fast alternating bidirectional preconditioner for the 2D
+  high-frequency Lippmann–Schwinger equation. *SIAM J. Sci. Comput.* 38, B866–B888. (memory)
+- Zwamborn, P. and van den Berg, P. M. (1992). The three-dimensional weak form of the conjugate gradient
+  FFT method for solving scattering problems. *IEEE Trans. Microwave Theory Tech.* 40, 1757–1766.
+  (memory)
+
+## 16. Appendix: the archive notebooks and their dates
+
+The notebooks of the Green's tensor archive that Section 6 names, with the span of their cell edit times
+and the number of edits recorded, which is a rough measure of the work in each. `SymmetriesOfA33Inv.nb`
+is in the wider folder. The full list of 205 notebooks is in `scripts/survey_notebook_dates.json`.
+
+| Notebook | First edit | Last edit | Edits | What the outline shows |
+| --- | --- | --- | --- | --- |
+| `NearFieldGreensTensor.nb` | 26 March 2011 | 21 July 2011 | 775 | The near field of the Green's tensor in spherical Hankel functions |
+| `CubeInt.nb` | 30 March 2011 | 24 July 2011 | 160 | A family of integrals over the cube |
+| `CubeSurfaceFluxInt.nb` | 13 April 2011 | 25 June 2013 | 455 | Fluxes through the three pairs of faces |
+| `CubeInt2.nb` | 18 April 2011 | 4 July 2011 | 355 | Cube integrals with spherical Hankel functions |
+| `GDerivatives.nb` | 20 April 2011 | 30 June 2012 | 758 | Derivatives of the Green's tensor |
+| `NearFieldCorrectionsOfTheGreen'sTensor.nb` | 24 April 2011 | 21 July 2011 | 120 | Corrections to the near field |
+| `GreensTensorMoments.nb` | 8 July 2011 | 30 July 2011 | 1,512 | The moments P, Q, M and N, each by order in the frequency |
+| `GreensTensorMoments2.nb` | 10 July 2011 | 31 July 2011 | 441 | Moments of the higher derivatives |
+| `MMat.nb` | 14 July 2011 | 4 August 2011 | 125 | The moment M at orders zero and one |
+| `QMat.nb` | 15 July 2011 | 2 August 2011 | 390 | The moment Q at orders zero, one and two |
+| `Pmat.nb` | 16 July 2011 | 13 July 2013 | 386 | The moment P |
+| `A33.nb` | 13 August 2011 | 9 July 2012 | 285 | The block system and its static inverse |
+| `A33Static.nb` | 6 August 2011 | 21 July 2013 | 482 | 'The Basic System': blocks A11 to A33 and the inverse |
+| `GinSphere.nb` | 9 July 2012 | 9 July 2012 | 310 | The same moment over a sphere |
+| `TensorProductOnCube.nb` | 21 July 2012 | 23 June 2013 | 1,804 | Tensor products over the cube |
+| `SymmetriesOfA33Inv.nb` | 12 January 2013 | 14 January 2013 | 6,101 | The symmetry pattern of the 27 by 27 inverse |
+| `GreensTensorMoments3.nb` | 9 April 2011 | 14 January 2015 | 8,953 | The moments reworked (8,576 of the edits in 2013) |
+| `GreensTensorInTetrahedron.nb` | 27 January 2013 | 29 July 2013 | 108 | The Green's tensor integrated over a tetrahedron |
+| `CartesianTensorMomentsOnSphere.nb` | 24 June 2013 | 2 July 2013 | 763 | Cartesian moments over a sphere |
+| `MomentIntegralsOnACube.nb` | 17 July 2011 | 15 July 2013 | 388 | Moments reduced to the faces; index classes |
+| `InvserseOfA33.nb` | 8 July 2013 | 2 July 2016 | 356 | The inverse of the 27 by 27 block |
+| `A33InvVersion2.nb` | 22 September 2011 | 31 May 2014 | 204 | A second version of the inverse |
+| `A33InvVersion3.nb` | 30 September 2011 | 31 May 2014 | 53 | A third version |
+| `GreensTensorMoments6.nb` | 9 April 2011 | 13 September 2014 | 1,029 | The blocks assembled; the source the 2026 moment engine was checked against |
+| `SommerfeldIntegrals.nb` | 9 January 2015 | 13 January 2015 | 580 | Wavenumber integrals with Bessel functions |
+| `MyFastMultipole.nb` | 12 January 2015 | 12 January 2015 | 87 | A fast multipole experiment |
+| `FourierSpaceGreensTensorMomentsOverCube.nb` | 5 April 2011 | 13 January 2015 | 288 | The cube's moments in the wavenumber domain, as a series |
+| `GreensTensorMoments8.nb` | 13 June 2016 | 13 June 2016 | 7 | The static moment in closed form and the 9 by 9 block |
+| `MyRecursiveHarmonicDerivatives.nb` | 28 June 2016 | 29 June 2016 | 1,241 | Recursions for derivatives of solid harmonics |
+| `Acoustic_Tmatrix_Of_Sphere.nb` | 26 June 2016 | 10 July 2016 | 1,352 | The acoustic T-matrix of a sphere |
+| `AcousticSystem.nb` | 3 July 2016 | 7 July 2016 | 370 | The acoustic analogue of the block system |
+| `GridExperiments.nb` | 9 July 2016 | 9 July 2016 | 91 | A sphere built of cubes |
+| `GreensTensorScatteringPaper_Old.nb` | 8 July 2011 | 24 June 2016 | 1,343 | The paper in notebook form, first version |
+| `GreensTensorScatteringPaper.nb` | 5 August 2011 | 6 October 2019 | 1,246 | The paper in notebook form (674 edits in 2013, 280 in 2016, 274 in 2019) |
+| `_GreensTensor10.nb` | 5 October 2019 | 13 October 2019 | 1,700 | Among the last edits of the archive |
