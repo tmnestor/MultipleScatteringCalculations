@@ -122,7 +122,9 @@ estimated \emph{a posteriori}, from a computed solution that is then refined and
 Galerkin method with discontinuous piecewise polynomials of degree $p$: the solution converges at order
 $\min(p+1,s)$ in the mesh width when it lies in the Sobolev space $H^s$, and a linear functional of it, such as the
 far field, at up to twice that order, $2p+2$, with $s$ limited by the regularity of the refractive index and of the
-boundary of the body. The order $2p+2$ is therefore not new here. Their bounds give orders and not constants, they
+boundary of the body. The order $2p+2$ is therefore not new here. The doubling is a general property of Galerkin
+methods, in which the error of a functional is bounded by the product of the errors of the solution and of its
+adjoint \citep{Pierce2000}. The bounds of \citeauthor{Bannister2026} give orders and not constants, they
 are expressed through the regularity of the solution, and the refractive index is integrated exactly on every
 element. What this paper adds is the size of the error, the elastic case, and the rule that matches the basis of the
 medium to that of the field. We have found no earlier statement of the two-term law
@@ -1143,7 +1145,15 @@ For a constant field the error of a cell therefore depends on the angle of scatt
 right angles to the incident wave, and differs between the P and the S far field. Along one axis, with
 $\bk_{\mathrm{out}}=\pm\bk_{\mathrm{in}}$ of magnitude $k$, Eq.~\eqref{eq:lead} is
 $-(\pm1)^{p+1}c_p(kd)^{2p+2}$ with the constants $c_0=1/12$, $c_1=1/720$ and $c_2=1/100800$ of
-Eq.~\eqref{eq:cp}: the layer's closed-form error is the one-dimensional case of the cell's. Both equations are
+Eq.~\eqref{eq:cp}: the layer's closed-form error is the one-dimensional case of the cell's.
+
+The product of the two wavevectors in Eq.~\eqref{eq:lead} shows where the doubled order comes from. For a linear
+problem solved by a Galerkin method the error of a functional is an inner product of two errors, the solution's and
+the adjoint solution's, the adjoint being the problem whose source is the functional \citep{Pierce2000}. Here the
+functional is the far field in one direction, and its adjoint solution is, by reciprocity, the field of a wave sent
+in from that direction. At first order both solutions are plane waves, each cell misses of each the part of degree
+$p+1$ and above, and the error is the product of what it misses. \citeauthor{Pierce2000} estimate such products from
+computed solutions, to correct the functional; here the product is known in closed form. Both equations are
 derived symbolically, and the solver obeys them to $9\times10^{-7}$ on a homogeneous cube, where the
 uncorrected fields differ by up to $14\%$ (Supplement~\S\ref{sec:twotermdetail}).
 
@@ -1701,11 +1711,30 @@ volume-weighted mean of the modulus in the cut cells, which is what the projecti
 $\ord{cutcell1d-modulus1.5-volume:finest}$; with the harmonic mean it is
 $\ord{cutcell1d-modulus1.5-harmonic:finest}$, and the error on $1024$ cells is $150$ times smaller. At four times
 the modulus the orders are $\ord{cutcell1d-modulus4-volume:finest}$ and
-$\ord{cutcell1d-modulus4-harmonic:finest}$. A jump in the density alone costs nothing. The counterpart in three
-dimensions is the average of a laminate, which is anisotropic about the normal to the surface. It has not been
-tried here, and whether it restores the second order on a curved surface is open. The first order found in this
+$\ord{cutcell1d-modulus4-harmonic:finest}$. A jump in the density alone costs nothing. The first order found in this
 section is that of cut cells given the volume fraction of the medium, or its projection of higher degree, and is
 claimed for no others.
+
+\paragraph{The average of a laminate.} The counterpart in three dimensions of the harmonic mean is the average of a
+laminate, which \citet{Backus1962} derived for a stack of layers thin against the wavelength. The stiffnesses that
+act across the layers are averaged harmonically, the shear modulus within them arithmetically, and the density
+arithmetically, so that the averaged medium is anisotropic about the normal. For a plane interface between two
+isotropic solids it has five elastic coefficients in the axes of the interface, and as many as $21$ non-zero ones in
+those of a grid that the interface crosses obliquely. \citet{Moczo2002} set this out for finite differences in
+seismology, judged it too costly, and used the harmonic means of the bulk and the shear modulus alone.
+
+What such an average does for the order is reported differently in the two subjects that have tested it. In
+electromagnetism the analogue averages the reciprocal of the permittivity for the field across the interface and
+the permittivity for the field along it. \citet{Kottke2008} derive it, for anisotropic media too, by asking that the
+smoothing have no effect at first order; in their two-dimensional test the plain mean converges at first order and
+this average at roughly second. \citet{Oskooi2009} find second order with it in finite differences in two and three
+dimensions, where a jump left alone gives first; at sharp corners the order falls between the two. In the statics of composites \citet{Lendvai2024} give the voxels cut
+by an interface the stiffness of a laminate. For plane interfaces oblique to the grid, with the exact normals and
+volume fractions, the error of the effective stress is about ten times smaller than with each voxel given one of the
+two media, but it still falls as the first power of the voxel size, as their analysis leads them to expect. The gain
+there is in the constant and not in the order. Their discretisation is not the present one, and neither result
+settles the matter for it. The average has not been tried here, and whether it restores the second order at a curved
+surface is open.
 
 \subsection{Strong contrasts}\label{sec:strong}
 
@@ -2108,8 +2137,9 @@ comparable down to a crossover when it samples the medium at its centre \\
 
 \paragraph{What remains.} The bodies tested in three dimensions are spheres in a whole space. Four things lie outside
 the evidence. A strong contrast of speed, and a body softer than its surroundings, have not been tried. No form is
-offered for the second term when most of the response is nonlinear. The average of a laminate, which may restore the
-second order at a surface, has not been tried in three dimensions. And the stratified background, in which the law
+offered for the second term when most of the response is nonlinear. The average of a laminate, which restores the
+second order at a surface in electromagnetism but was found not to in the statics of composites
+(\S\ref{sec:overtaking}), has not been tried here. And the stratified background, in which the law
 holds for a layer of voxels at normal and at oblique incidence (\S\ref{sec:hetero}), has not been tested with a body of
 finite lateral extent, where the image of a voxel in an interface it touches is singular. That last is the setting for
 which the scheme is meant.

@@ -658,7 +658,8 @@ Muir, 1989), for electromagnetic grids, where an anisotropic average restores se
 Farjadpour and Johnson, 2008), and for FFT homogenisation as 'composite voxels' (Kabel, Merkert and
 Schneider, 2015). The Error paper cites none of these. A caution from that last literature: a later
 preprint, located by search and not read, reports that composite voxels improve the accuracy while
-leaving the rate unchanged. The same could happen here.
+leaving the rate unchanged. The same could happen here. (Added on 27 December: the source of that statement,
+Lendvai and Schneider (2024), has now been read and bears it out; see step 7 of 17.7.)
 
 **First step.** A layer of cubes whose faces lie inside the cells. The physics is that of Section 8.3
 and the code is the three-dimensional one, so the table of Section 8.3 should be reproduced. Then the
@@ -1204,7 +1205,15 @@ Each step leaves every document building, and is committed on its own.
    most a factor of four, where the Supplement has up to nine at sixteen times the contrast, and
    `sec:severalsizes` now gives both. The main text ends on page 44 against a budget of 42, the excess being the
    layer's; the paper is at 57 pages with its appendices and the Supplement at 54.
-7. **Read and cite** the works of 17.4.3.
+7. **Read and cite** the works of 17.4.3. Done on 27 December for the Error paper. Read at the source and cited:
+   Backus (1962), Moczo and co-authors (2002), Kottke and co-authors (2008, in its preprint), Oskooi and
+   co-authors (2009), and Pierce and Giles (2000). Not read, so not cited: Kabel and co-authors (2015), which is
+   closed, and Sloan (1976), whose publisher's page could not be opened. In place of the first, Lendvai and
+   Schneider (2024, doi 10.1002/nme.7459) is open and was read. It bears on Direction 10.2: with laminate voxels
+   and exact normals the effective stress is about ten times more accurate at plane interfaces oblique to the
+   grid, but still converges at first order, where in electromagnetism the same kind of average gives second.
+   `sec:overtaking` now reports both. The success hoped for in 10.2, an order rising from 1 towards 2, is
+   therefore less likely than that section supposed. The paper is at 59 pages, and its main text ends on page 45.
 8. **Merge Paper 2** to the contents of Section 17.5.
 9. **Update the Interface paper's** citations, and nothing else in it.
 10. **Bring the index into line:** titles, dates and statuses.
