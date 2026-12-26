@@ -319,6 +319,16 @@ $\ord{crosscheck-p1-R:1-4}$ / $\ord{crosscheck-p1-T:1-4}$ and $\ord{crosscheck-p
 layer fall as $D^{\ord{crosscheck-thin-p0:1-4}}$, $D^{\ord{crosscheck-thin-p1:1-4}}$ and $D^{\ord{crosscheck-thin-p2:1-4}}$ for $p=0$, $1$ and $2$; and it rederives $c_p$ for
 $p\le5$. Figure~\ref{fig:convergence}(a,b) shows the convergence, with the orders fitted to it.
 
+The construction for a contrast that varies within a cell, Eq.~\eqref{eq:gradedcoupling}, is checked in the same
+way. Its closed forms are tested one by one by an independent implementation
+(\path{scripts/crosscheck_graded_contrast.py}): the Legendre moments of the kernel against
+$2h\,\mathrm{i}^nj_n(ch)$ and 30-digit quadrature (to $2\times10^{-16}$), the linearisation
+coefficients against the $3j$ symbols (exactly), and the same-cell double integrals against 30-digit
+quadrature ($1.4\times10^{-16}$). It then assembles the scheme without linearisation, evaluating the
+projected contrast at the quadrature nodes, against its own 30-digit solution of the graded layer; its
+errors agree with those of Table~\ref{tab:graded} to $10^{-3}$, and at $\omega=1200$\,rad\,s$^{-1}$ it
+measures the orders of Eq.~\eqref{eq:graded} again.
+
 \FloatBarrier
 
 \section{The stratified model of the heterogeneous layer}\label{sec:stratmodel}

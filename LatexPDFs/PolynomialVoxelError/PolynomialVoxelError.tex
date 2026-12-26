@@ -200,25 +200,6 @@ numbers \citep{NestorLegendre2026,NestorCoupling2026}; with both exact, the erro
 of the discretisation alone.
 
 
-\paragraph{What makes the experiment exact.} The answer above can be trusted only if nothing but the
-two bases is approximated. Three results, set against the coupled-dipole method described below, secure
-that. (a) \emph{An exact coupling.} The integrated Green tensor and the filtered coupled dipoles
-approximate the field of a cell; for cubes the source-cell average is exact, because the cube's form
-factor vanishes on the reciprocal lattice (the tiling identity, \S\ref{sec:tiling}), and at normal
-incidence the lattice kernel is in closed form with no lattice sum. (b) \emph{No polarisability to
-choose.} The polarisability, a modelling choice in the coupled-dipole method, is here a derived object:
-the integrals of the Green's tensor over the cube, taken as distributions, are in closed form, single
-integrals for the point cell (Supplement~\S\ref{app:pointcell}) and double ones for the Galerkin cells
-\citep{NestorLegendre2026}, and the self term the single site carries is the one the averaged kernel
-omits, so the discrete system is a collocation of the continuum equation (\S\ref{sec:tiling}). (c) \emph{The elastic state.} A voxel
-carries a force (through its density contrast) and a moment (through its stiffness contrast), so its
-state has nine components, displacement and strain, the coupling is a $9\times9$ tensor, and the single
-site's self-interaction is the elastic depolarisation of a cube, the discrete counterpart of the
-inclusion tensor of \citet{Eshelby1957}. Cubes serve all three: they tile space, so a uniform region
-cut into cubes is still that region, and their regular lattice makes the coupling a convolution, solved
-by fast transforms.
-
-
 \paragraph{The coupled-dipole method.} Replacing a heterogeneous body by a lattice of small
 scatterers that interact through the background Green's function is the multiple-scattering
 description of \citet{Foldy1945} and \citet{Lax1951}. In electromagnetics it became a numerical
@@ -290,11 +271,11 @@ integral equations \citep{Fujiwara2000,Chaillat2008}.
 
 
 \paragraph{This paper.} It extends the formulation of \citet{Nestor1996} to cubic voxels and is in two
-parts. Part~I establishes the law on a layer. \S\ref{sec:setting} sets out the discrete medium and
-\S\ref{sec:continuum} the continuous layer it must reproduce; \S\ref{sec:point} shows why the point
-coupling fails, and \S\ref{sec:tiling} why the source-averaged coupling succeeds exactly.
-\S\S\ref{sec:convergence}--\ref{sec:fourth} take up the wavefield basis and \S\ref{sec:hetero} the medium
-basis and its projection error. Part~II carries the law to three dimensions: the Galerkin cells
+parts. Part~I establishes the law on a layer. \S\ref{sec:setting} sets out the discrete medium, and
+\S\ref{sec:layer} does the rest: the coupling is made exact
+(\S\S\ref{sec:continuum}--\ref{sec:tiling}), and the error that is left is measured and put in closed form,
+first for the wavefield basis (\S\S\ref{sec:convergence}--\ref{sec:fourth}) and then for the medium basis
+and its projection error (\S\ref{sec:hetero}). Part~II carries the law to three dimensions: the Galerkin cells
 (\S\ref{sec:cells3d}), the graded sphere (\S\ref{sec:sphere}), what the Galerkin cell gains over point
 matching (\S\ref{sec:gain}), the error in two terms
 (\S\ref{sec:twoterm}) and the second of them at any frequency (\S\ref{sec:factorfreq}), a sharp surface and
@@ -446,7 +427,39 @@ kernels and its stratified propagator, which serve both as the object under test
 validated, as a second implementation.
 
 
-\section{The continuous layer and its thin-layer expansion}\label{sec:continuum}
+\section{The layer, where the error stands alone}\label{sec:layer}
+
+The error of a voxel scheme usually has several sources at once. The cells cut the surface of the body into
+steps, the coupling between cells is approximated, the response of the single cell is a modelling choice, and
+the answer the scheme is compared with has an error of its own. On a layer of cubes every one of these can be
+removed. Cubes tile the layer, so the medium is represented exactly; the exact reflection and transmission are
+known; and the coupling and the single site can be made exact, as this section shows. What is left is the one
+error that belongs to the voxel: the variation of the field, and of the medium, that a cell cannot hold.
+
+The section removes the other errors first and then measures that one. \S\ref{sec:continuum} gives the
+continuous layer, which is the target. \S\ref{sec:point} shows why the most natural coupling misses it, and
+\S\ref{sec:tiling} why the coupling averaged over a cell does not. \S\ref{sec:convergence} describes the
+experiment and finds the error of the simplest voxel, of second order and in closed form;
+\S\ref{sec:fourth} raises the degree of the field, and \S\ref{sec:hetero} lets the medium vary, first between
+the cells and then within them.
+
+\paragraph{What makes the experiment exact.} Three results, set against the coupled-dipole method of
+\S\ref{sec:intro}, secure that nothing but the two bases is approximated. (a) \emph{An exact coupling.} The
+integrated Green tensor and the filtered coupled dipoles approximate the field of a cell; for cubes the
+source-cell average is exact, because the cube's form factor vanishes on the reciprocal lattice, and at normal
+incidence the lattice kernel is in closed form with no lattice sum (\S\ref{sec:tiling}). (b) \emph{No
+polarisability to choose.} The polarisability, a modelling choice in the coupled-dipole method, is here a
+derived object: the integrals of the Green's tensor over the cube, taken as distributions, are in closed form,
+single integrals for the point cell (Supplement~\S\ref{app:pointcell}) and double ones for the Galerkin cells
+\citep{NestorLegendre2026}, and the self term the single site carries is the one the averaged kernel omits, so
+the discrete system is a collocation of the continuum equation. (c) \emph{The elastic state.} A voxel carries a
+force (through its density contrast) and a moment (through its stiffness contrast), so its state has nine
+components, displacement and strain, the coupling is a $9\times9$ tensor, and the single site's
+self-interaction is the elastic depolarisation of a cube, the discrete counterpart of the inclusion tensor of
+\citet{Eshelby1957}. Cubes serve all three: they tile space, so a uniform region cut into cubes is still that
+region, and their regular lattice makes the coupling a convolution, solved by fast transforms.
+
+\subsection{The target: the continuous layer and its thin-layer series}\label{sec:continuum}
 
 At normal incidence a plane force drives a one-dimensional problem per wave type, with modulus $M$
 ($M_P$ for P, $\mu$ for S), wavenumber $k$ and plane Green's function
@@ -479,12 +492,10 @@ acts to $O(D)$ as the jump $\bI+(\bA_1-\bA_0)D$, which reproduces the layer's $O
 coefficients $R_{PP},R_{PS}$ to $10^{-12}$; the series truncated at $O(D^k)$ converges at exactly
 order $k$; and a soft thin layer with shear modulus $\mu_1=D/\eta$ at fixed compliance $\eta$ tends to
 the linear-slip interface as $D\to0$. These expansions are the target a single plane of voxels must
-reproduce order by order. A plane of voxels that carry Legendre moments of their internal field to
-degree $p$ reproduces Eq.~\eqref{eq:thin} term by term through $O(D^{2p+2})$ and first differs at
-$D^{2p+3}$ (\S\ref{sec:fourth}): the mean-only voxel reproduces the equivalent interface and the $D^2$
-term, the first-moment voxel all four terms shown.
+reproduce order by order, and the number of terms it reproduces is a measure of its degree
+(\S\ref{sec:fourth}).
 
-\section{The specular sums of the point Green's tensor}\label{sec:point}
+\subsection{Why the point coupling fails}\label{sec:point}
 
 \paragraph{Why transform the sum.} The specular sum \eqref{eq:specsum} adds, at a receiver, the field
 of every voxel of a plane $m$ planes away. In that form it is a poor object to study. The Green's
@@ -544,7 +555,8 @@ on the normal shears, per unit volume) plus a cubic-symmetric remainder
 (\nb{ContinuumLimit\_StaticLocal.wl}, to $2\times10^{-10}$). The point kernel therefore reproduces
 the continuum only if that remainder is cancelled by the voxel's own self term.
 
-\section{The tiling identity}\label{sec:tiling}
+
+\subsection{Why the cell average succeeds: the tiling identity}\label{sec:tiling}
 
 Replace the point coupling by the \emph{source-cell average}
 $\langle\bG\rangle(\mathbf r)=d^{-3}\int_{\text{cube}}\bG(\mathbf r-\mathbf y)\,\dd\mathbf y$, the
@@ -634,7 +646,7 @@ $\psi=(\bI-\bS_{\text{self}}\bD)e$ into Eq.~\eqref{eq:foldylax},
   \bK_{\text{all}}(i,i)=\bP_0,\quad \bK_{\text{all}}(i,j)=\bS_{\text{avg}}(i-j),
 \end{equation}
 an identity checked on the matrices to $4\times10^{-16}$. Every block of $\bK_{\text{all}}$ is an
-\emph{exact} cell integral of the one-dimensional continuum kernel (Eqs.~\eqref{eq:between},
+\emph{exact} cell integral of the one-dimensional continuum kernel (Eqs.~\eqref{eq:between} and
 \eqref{eq:tiling}), so Eq.~\eqref{eq:collocation} is precisely the collocation of the continuum
 Lippmann--Schwinger equation with a strain piecewise constant over voxels. It does not contain
 $\bS_{\text{self}}$ at all.
@@ -646,7 +658,11 @@ A scheme that uses the package $T$-matrix in place of the closure does carry it,
 the graded sphere of \S\ref{sec:gain}, with $64$ cells across, it makes the error $7$ times larger than
 that of the closure itself at $k_Sa=0.5$ and $11$ times larger at $k_Sa=4$, at the same second order.
 
-\section{Convergence, and the closed-form error}\label{sec:convergence}
+
+\subsection{The experiment, and the second-order error in closed form}\label{sec:convergence}
+
+With the coupling and the single site exact, the difference between the voxels and the continuous layer is the
+error of the voxel's two bases and nothing else. It can now be measured.
 
 \paragraph{The experiment.} Every convergence test of this paper is the same experiment, varied in one
 respect at a time, and it is set out here once.
@@ -676,18 +692,11 @@ and $k_SD=0.04$, $0.2$ and $0.4$. Three frequencies show that an order is not an
 precision, so the symbolic implementation computes them to $40$ digits; the independent numerical
 implementation, in double precision, agrees with it down to its own floor of about $10^{-13}$.
 \end{enumerate}
-The later sections change one item each: the incident wave to SV or SH and its angle
+The later tests change one item each: the incident wave to SV or SH and its angle
 (\S\ref{sec:fourth}), the medium to a stratified or a graded one and the background to a stratified one
 (\S\ref{sec:hetero}), and the body to a sphere (\S\ref{sec:sphere}).
 
-\paragraph{Second order.} For a layer $D=2$\,m with the contrast
-$\Delta\lambda=2$\,GPa, $\Delta\mu=1$\,GPa, $\Delta\rho=100$\,kg\,m$^{-3}$ in a background
-$\alpha=5000$, $\beta=3000$\,m\,s$^{-1}$, $\rho=2500$\,kg\,m$^{-3}$, illuminated by a P plane force,
-the reflected displacement of the chain converges to the continuous layer's, for
-$n=4\to16$ at $\omega=60$, $300$ and $600$\,rad\,s$^{-1}$, at order $\ord[3]{chain-collocation-w60:4-16}$, $\ord[3]{chain-collocation-w300:4-16}$ and $\ord[3]{chain-collocation-w600:4-16}$
-with the collocation \eqref{eq:collocation} and at $\ord[3]{chain-package-w60:4-16}$, $\ord[3]{chain-package-w300:4-16}$ and $\ord[3]{chain-package-w600:4-16}$
-with the package $T$-matrix (\nb{ContinuumLimit\_Chain.wl}, \nb{ContinuumLimit\_ErrorSequences.wl}). The
-error depends on $k_Sh$ alone. Throughout, an order quoted for a pair of grids is the apparent order
+\paragraph{How the orders are computed.} Throughout, an order quoted for a pair of grids is the apparent order
 $\ln(e_1/e_2)/\ln(n_2/n_1)$ between them, with $e$ the relative error against the exact solution
 and $n$ the refinement; the orders in the legend of Fig.~\ref{fig:convergence} are least-squares
 slopes of $\ln e$ against $\ln n$ over the grids marked as fitted, with their standard errors. The
@@ -698,6 +707,16 @@ of its test by \path{scripts/compute_convergence_orders.py}, which records it be
 estimates, the bias that the next term of the error leaves in each, and the cases in which neither
 measures the order of a scheme are set out in a separate note
 (\path{LatexPDFs/ConvergenceOrders/ConvergenceOrders.pdf}).
+
+\paragraph{Second order.} The scheme of Eq.~\eqref{eq:collocation} converges to the continuous layer at second
+order. From $n=4$ to $16$, at $\omega=60$, $300$ and $600$\,rad\,s$^{-1}$, the order in reflection is
+$\ord[3]{chain-collocation-w60:4-16}$, $\ord[3]{chain-collocation-w300:4-16}$ and
+$\ord[3]{chain-collocation-w600:4-16}$, and with the package's cube $T$-matrix in place of the closure it is
+$\ord[3]{chain-package-w60:4-16}$, $\ord[3]{chain-package-w300:4-16}$ and
+$\ord[3]{chain-package-w600:4-16}$ (\nb{ContinuumLimit\_Chain.wl},
+\nb{ContinuumLimit\_ErrorSequences.wl}). The error depends on the product of the
+wavenumber and the cell size alone, to $1.5\%$: over the three frequencies and every grid from $n=1$ to $32$ it is
+$0.124$ to $0.125$ times $(k_Pd)^2$ in reflection and $0.091$ to $0.092$ times in transmission.
 
 \paragraph{The leading error in closed form.} In Eq.~\eqref{eq:collocation} the kernel is
 integrated exactly; the only approximation is the internal field's variation across a voxel. At
@@ -732,9 +751,10 @@ Eq.~\eqref{eq:errorR} is the first moment of the internal field over each voxel,
 through the derivative of the kernel. A fourth-order scheme must carry it: a single site with a
 gradient channel, and a kernel whose cell integrals include the kernel's derivative.
 
-\section{Fourth order and beyond: Legendre moments of the voxel field}\label{sec:fourth}
+\subsection{Higher degree: two orders for every moment}\label{sec:fourth}
 
-Let each voxel carry the mean \emph{and} the first moment of its internal field. On voxel $j$, with
+The missing term suggests the remedy: let each voxel carry the mean \emph{and} the first moment of its
+internal field, and in general its Legendre moments to degree $p$. On voxel $j$, with
 local coordinate $s\in[-h,h]$ and Legendre functions $\phi_b(s)=P_b(s/h)$ ($\phi_0=1$, $\phi_1=s/h$,
 $\phi_2=(3s^2/h^2-1)/2$, \dots), the field is
 $w=\sum_{b}c_{b,j}\,\phi_b$, $w=(u,\varepsilon)$ the displacement and strain of the P channel, and
@@ -752,62 +772,52 @@ with the same functions on every voxel gives
 \end{equation}
 $\bD_1=\operatorname{diag}(\omega^2\Delta\rho,\Delta M)$. Between voxels the double integral is
 separable, a product of Legendre moments of $\mathrm{e}^{\pm \mathrm{i}kz}$; within a voxel it is split at $z'=z$ and
-the local term contributes $-\int_i\phi_a\phi_b\,\dd z/M_P$. Every entry is closed-form. Keeping only
-$\phi_0$ recovers a second-order scheme; keeping $\phi_0$ and $\phi_1$ converges at fourth order in
-both reflection and transmission (\nb{ContinuumLimit\_FourthOrder.wl}; Table~\ref{tab:fourth1d}).
+the local term contributes $-\int_i\phi_a\phi_b\,\dd z/M_P$. Every entry is closed-form. Keeping only $\phi_0$ recovers a second-order scheme. Carrying the
+moments to degree $p$ changes nothing in the construction, since the moments of $P_b(s/h)$ against
+exponentials and the same-cell double integrals are closed-form at every degree, and each moment adds two
+orders: the voxel with the first moment converges at fourth order, the second at sixth and the third at eighth,
+in reflection and transmission alike (Table~\ref{tab:layererrors}; \nb{ContinuumLimit\_FourthOrder.wl},
+\nb{ContinuumLimit\_SecondMoment.wl}). The orders do not depend on the frequency: from $n=4$ to $16$ the
+first-moment voxel has $\ord{layer-first-w60-R:4-16}$ / $\ord{layer-first-w60-T:4-16}$ at $\omega=60$ and
+$\ord{layer-first-w600-R:4-16}$ / $\ord{layer-first-w600-T:4-16}$ at $600$\,rad\,s$^{-1}$, and from $n=2$ to
+$8$ the second-moment voxel has $\ord{layer-second-w60-R:2-8}$, $\ord{layer-second-w300-R:2-8}$ and
+$\ord{layer-second-w600-R:2-8}$ in reflection at $60$, $300$ and $600$\,rad\,s$^{-1}$.
 \begin{table}[htbp]
 \centering
-\caption{Relative error of the scattered displacement of the layer, reflection / transmission, at $\omega=300$\,rad\,s$^{-1}$, against the number of voxel planes $n$: collocation, the mean-only voxel and the first-moment voxel of Eq.~\eqref{eq:galerkin}. The order is the apparent order from $n=4$ to $16$; for the first-moment voxel it is $\ord{layer-first-w60-R:4-16}$ / $\ord{layer-first-w60-T:4-16}$ at $\omega=60$ and $\ord{layer-first-w600-R:4-16}$ / $\ord{layer-first-w600-T:4-16}$ at $600$\,rad\,s$^{-1}$.}\label{tab:fourth1d}
-\begin{tabular}{@{}rccc@{}}
+\caption{Relative error of the scattered displacement of the layer at $\omega=300$\,rad\,s$^{-1}$, against the
+number $n$ of planes of voxels: collocation, and the voxels of Eq.~\eqref{eq:galerkin} whose field carries the
+Legendre moments to degree $p$ ($p=0$ is the mean only). The order is the apparent order from $n=4$ to $16$
+for collocation and $p=0$ and $1$, and from $n=2$ to $8$ for $p=2$ and $3$, which were run to $n=8$.}\label{tab:layererrors}
+\small
+\begin{tabular}{@{}rccccc@{}}
 \toprule
-$n$ & collocation & mean only & mean and first moment \\
+$n$ & collocation & $p=0$ & $p=1$ & $p=2$ & $p=3$ \\
 \midrule
-$1$  & $1.8\times10^{-3}$ / $1.3\times10^{-3}$ & $1.2\times10^{-3}$ / $1.8\times10^{-3}$ &
-       $2.8\times10^{-7}$ / $2.8\times10^{-7}$ \\
-$4$  & $1.1\times10^{-4}$ / $8.3\times10^{-5}$ & $7.5\times10^{-5}$ / $1.1\times10^{-4}$ &
-       $1.1\times10^{-9}$ / $1.1\times10^{-9}$ \\
-$16$ & $7.0\times10^{-6}$ / $5.2\times10^{-6}$ & $4.7\times10^{-6}$ / $6.9\times10^{-6}$ &
-       $4.2\times10^{-12}$ / $4.2\times10^{-12}$ \\
-order & $\ord{layer-collocation-w300-R:4-16}$ / $\ord{layer-collocation-w300-T:4-16}$ & $\ord{layer-mean-w300-R:4-16}$ / $\ord{layer-mean-w300-T:4-16}$ & $\ord{layer-first-w300-R:4-16}$ / $\ord{layer-first-w300-T:4-16}$ \\
+\multicolumn{6}{@{}l}{\emph{reflection}} \\
+$1$ & $1.8\times10^{-3}$ & $1.2\times10^{-3}$ & $2.8\times10^{-7}$ & $2.8\times10^{-11}$ & $1.5\times10^{-15}$ \\
+$2$ & $4.5\times10^{-4}$ & $3.0\times10^{-4}$ & $1.7\times10^{-8}$ & $4.4\times10^{-13}$ & $6.0\times10^{-18}$ \\
+$4$ & $1.1\times10^{-4}$ & $7.5\times10^{-5}$ & $1.1\times10^{-9}$ & $6.9\times10^{-15}$ & $2.4\times10^{-20}$ \\
+$8$ & $2.8\times10^{-5}$ & $1.9\times10^{-5}$ & $6.7\times10^{-11}$ & $1.1\times10^{-16}$ & $9.2\times10^{-23}$ \\
+$16$ & $7.0\times10^{-6}$ & $4.7\times10^{-6}$ & $4.2\times10^{-12}$ &  &  \\
+order & $\ord{layer-collocation-w300-R:4-16}$ & $\ord{layer-mean-w300-R:4-16}$ & $\ord{layer-first-w300-R:4-16}$ & $\ord{layer-second-w300-R:2-8}$ & $\ord{layer-third-w300-R:2-8}$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{transmission}} \\
+$1$ & $1.3\times10^{-3}$ & $1.8\times10^{-3}$ & $2.8\times10^{-7}$ & $4.2\times10^{-11}$ & $1.5\times10^{-15}$ \\
+$2$ & $3.3\times10^{-4}$ & $4.4\times10^{-4}$ & $1.7\times10^{-8}$ & $6.5\times10^{-13}$ & $6.0\times10^{-18}$ \\
+$4$ & $8.3\times10^{-5}$ & $1.1\times10^{-4}$ & $1.1\times10^{-9}$ & $1.0\times10^{-14}$ & $2.4\times10^{-20}$ \\
+$8$ & $2.1\times10^{-5}$ & $2.8\times10^{-5}$ & $6.7\times10^{-11}$ & $1.6\times10^{-16}$ & $9.2\times10^{-23}$ \\
+$16$ & $5.2\times10^{-6}$ & $6.9\times10^{-6}$ & $4.2\times10^{-12}$ &  &  \\
+order & $\ord{layer-collocation-w300-T:4-16}$ & $\ord{layer-mean-w300-T:4-16}$ & $\ord{layer-first-w300-T:4-16}$ & $\ord{layer-second-w300-T:2-8}$ & $\ord{layer-third-w300-T:2-8}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-A single plane of first-moment
-voxels represents the $2$\,m layer $6500$ times more accurately than a single plane of uniform ones.
-The collocation column is the scheme of Eq.~\eqref{eq:collocation} and reproduces the chain of the full
-$9\times9$ system to all printed digits.
+A single plane of first-moment voxels represents the $2$\,m layer $6500$ times more accurately than a single
+plane of collocation voxels. The errors fall to $10^{-22}$, so they are computed in 40-digit arithmetic. The
+collocation column reproduces the chain of the full $9\times9$ system to all printed digits, and for $p\le1$
+the solver for a general degree reproduces the separate solvers written for the mean and the first moment
+exactly.
 
-\paragraph{Higher moments.} Carrying the Legendre moments to degree $p$ changes nothing in the
-construction: the moments and the same-cell double integrals of $P_b(s/h)$ against exponentials are
-again closed-form, and for $p\le1$ the general-degree solver reproduces the chain above exactly. The
-second-moment voxel ($p=2$) converges at sixth order and the third-moment voxel ($p=3$) at eighth, in
-reflection and transmission (Table~\ref{tab:layerhigher}; \nb{ContinuumLimit\_SecondMoment.wl}); the
-second-moment voxel's order in reflection, from $n=2$ to $8$, is $\ord{layer-second-w60-R:2-8}$, $\ord{layer-second-w300-R:2-8}$ and $\ord{layer-second-w600-R:2-8}$ at $\omega=60$, $300$ and $600$\,rad\,s$^{-1}$. The errors fall to
-$10^{-22}$, so they are computed in 40-digit arithmetic.
-\begin{table}[htbp]
-\centering
-\caption{Relative error of the scattered displacement of the layer, reflection / transmission, at
-$\omega=300$\,rad\,s$^{-1}$, for voxels carrying Legendre moments to degree $p$. The order is the mean
-over the halvings $n=2\to4\to8$.}\label{tab:layerhigher}
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}rccc@{}}
-\toprule
-$n$ & first moment ($p=1$) & second moment ($p=2$) & third moment ($p=3$) \\
-\midrule
-$1$ & $2.8\times10^{-7}$ / $2.8\times10^{-7}$ & $2.8\times10^{-11}$ / $4.2\times10^{-11}$ &
-      $1.5\times10^{-15}$ / $1.5\times10^{-15}$ \\
-$2$ & $1.7\times10^{-8}$ / $1.7\times10^{-8}$ & $4.4\times10^{-13}$ / $6.5\times10^{-13}$ &
-      $6.0\times10^{-18}$ / $6.0\times10^{-18}$ \\
-$4$ & $1.1\times10^{-9}$ / $1.1\times10^{-9}$ & $6.9\times10^{-15}$ / $1.0\times10^{-14}$ &
-      $2.4\times10^{-20}$ / $2.4\times10^{-20}$ \\
-$8$ & $6.7\times10^{-11}$ / $6.7\times10^{-11}$ & $1.1\times10^{-16}$ / $1.6\times10^{-16}$ &
-      $9.2\times10^{-23}$ / $9.2\times10^{-23}$ \\
-order & $\ord{layer-first-w300-R:2-8}$ / $\ord{layer-first-w300-T:2-8}$ & $\ord{layer-second-w300-R:2-8}$ / $\ord{layer-second-w300-T:2-8}$ & $\ord{layer-third-w300-R:2-8}$ / $\ord{layer-third-w300-T:2-8}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{The leading error in closed form.} Without scattering, the Galerkin solution is the
+\paragraph{The constant at every degree.} Without scattering, the Galerkin solution is the
 $L^2$ projection $\Pi$ of the incident field onto each voxel's basis, and the kernel is integrated
 over each voxel exactly; at first order in the contrast the error is therefore the kernel's cell
 integral applied to $\Pi w^0-w^0$. The field varies as $\mathrm{e}^{\mathrm{i}ks}$ across a voxel and the kernel toward
@@ -853,12 +863,16 @@ $p$, opposite signs for even $p$. The first-moment voxel's leading error therefo
 the direction in which the field is observed. Eq.~\eqref{eq:cp} is checked symbolically for $p=0$ to
 $5$ (every lower power of $kd$ vanishes) in Mathematica and, independently, in sympy.
 
+For the scalar equation the order $2p+2$ of a linear functional of the solution is known, as a bound
+\citep{Bannister2026}. What the layer adds is the constant, and the elastic case.
+
 \paragraph{One plane of voxels and the thin-layer series.} Refining at fixed thickness is one limit;
 thinning a single plane is the other. For one plane of voxels ($n=1$, $d=D$) the series in $D$ of the
 reflection coefficient, computed exactly at the full contrast, coincides with that of the exact layer,
 Eq.~\eqref{eq:thin}, term by term through $D^{2p+2}$ and first differs at $D^{2p+3}$, for $p=0$ to $3$
 and for a layer both stiffer and softer than its surroundings (\nb{ContinuumLimit\_SecondMoment.wl}).
-Each further Legendre moment adds two terms of the thin-layer series.
+Each further Legendre moment adds two terms of the thin-layer series: the mean-only voxel reproduces the
+equivalent interface and the $D^2$ term, the first-moment voxel all four terms shown in Eq.~\eqref{eq:thin}.
 
 \paragraph{In three dimensions.} The three-dimensional first-moment voxel carries the nine-component
 state with Legendre weights $\{1,\,x/h,\,y/h,\,z/h\}$, 36 unknowns in all, tested with the same
@@ -875,33 +889,71 @@ $F_1(g)=\mathrm{i}\,(gh\cos gh-\sin gh)/(gh)^2$, does not vanish on the reciproc
 incidence the mean's own zeros shift, $\sinc\bigl((2\pi p/d+k_x)h\bigr)=(-1)^p k_xh/p\pi+O(k_x^2h^2)$,
 so the tiling identity holds only to $O(k_\parallel h)$.
 
-\paragraph{Other angles, other waves, and degree two.} The orders and their constants hold beyond
-normal incidence and incident P. At oblique incidence, where the tiling identity holds only to
-$O(k_\parallel h)$ and the gradient channels couple through the evanescent orders, the mean-only and
-first-moment voxels remain second and fourth order in the reflected P and the converted S wave; for
-incident SV and SH waves the orders, and with $k=k_S$ the constants, are those of incident P; and the
-voxel of degree two converges at sixth order for P, SV and SH waves, its error on four planes at normal
-incidence being the $c_2(kd)^6$ of Eq.~\eqref{eq:cp} to $4\%$. Supplement~\S\ref{app:legendre} gives the
-spectral construction, Eq.~\eqref{eq:bloch}, the tests, and the second implementations that check
-them; Figure~\ref{fig:convergence}(a,b) shows the convergence.
+\paragraph{Other angles, other waves, and degree two.} The orders and their constants nevertheless hold beyond
+normal incidence and incident P. At oblique incidence the mean-only and first-moment voxels remain second and
+fourth order in the reflected P and the converted S wave; for incident SV and SH waves the orders, and with
+$k=k_S$ the constants, are those of incident P; and the voxel of degree two converges at sixth order for P, SV
+and SH waves, its error on four planes at normal incidence being the $c_2(kd)^6$ of Eq.~\eqref{eq:cp} to
+$4\%$. Supplement~\S\ref{app:legendre} gives the spectral construction, Eq.~\eqref{eq:bloch}, the tests, and
+the second implementations that check them. Figure~\ref{fig:convergence} collects the convergence of every test,
+with the order fitted to each by least squares (\path{scripts/plot_convergence_orders.py}); its panels (a) and (b)
+are the uniform layer.
 
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_convergence.pdf}
+\caption{Convergence of every test, with least-squares regression lines. Each line fits
+$\log e=c-p\log n$ to the filled points; open points are pre-asymptotic and are not fitted. The legend
+gives the order $p$ and its standard error. The marker, and in colour the hue, marks the scheme, so
+that the figure reads in grey scale: collocation (circles; Eq.~\eqref{eq:collocation}),
+the mean-only voxel (squares) and the voxels carrying Legendre moments to degree $p=1$ (diamonds), $2$
+(triangles) and $3$ (pentagons) (Eqs.~\eqref{eq:galerkin} and \eqref{eq:bloch}). (a)~The uniform layer, P reflection at normal
+incidence ($D=2$\,m, $\omega=300$\,rad\,s$^{-1}$, the contrast of \S\ref{sec:convergence}), fitted from
+$n=4$; the collocation line is dashed and lies on the mean-only line, from which its constant differs
+only by the factor $3/2$ of Table~\ref{tab:ratio}; the second- and third-moment voxels, computed in 40-digit arithmetic, fitted from $n=2$. (b)~The uniform layer at $20^\circ$, fitted from
+$n=2$: the S wave converted from incident P (solid) and reflected from incident SV (dashed).
+(c)~The stratified layer of \S\ref{sec:hetero}, reflection at normal incidence for P (solid) and S
+(dashed), against the number $m$ of voxel planes per model layer, fitted from $m=4$. (d)~The
+smoothly graded sphere of \S\ref{sec:sphere} against its exact solution, for $n_{\mathrm{sub}}$ voxels
+across: the mean-only voxel, fitted from $n_{\mathrm{sub}}=6$ (at $4$ a voxel is as wide as the
+graded shell); the collocation voxel, its single site the uniform-strain closure exact
+(Supplement~\S\ref{app:pointcell}), with the contrast sampled at the cell centre, joined by dashed lines and not
+fitted, since its two $O(h^2)$ errors of opposite sign leave no single order to fit on these grids; and
+the same collocation voxel with the cell mean of the contrast, dotted, which recovers second order.}
+\label{fig:convergence}
+\par\smallskip{\footnotesize\textit{Alt text:} Four log--log panels of relative error against refinement,
+each showing data points and fitted straight lines with the fitted order in the legend. (a) Uniform layer
+at normal incidence, 1 to 32 voxel planes: the collocation and mean-only lines have order $\ord[3]{layer-collocation-w300-R:fit}$ and $\ord[3]{layer-mean-w300-R:fit}$, the
+first-moment line order $\ord[3]{layer-first-w300-R:fit}$, falling from about $3\times10^{-7}$ to $2\times10^{-13}$; the second-moment
+line has order $\ord[3]{layer-second-w300-R:fit}$ and the third-moment line order $\ord[3]{layer-third-w300-R:fit}$, over 1 to 8 planes, reaching about $10^{-22}$. (b) Uniform layer at 20 degrees,
+1 to 8 planes: P-to-S and SV-to-S lines, orders $\ord{layer-oblique-mean:fit}$ and $\ord{layer-sv-mean:fit}$ for the mean-only voxel and $\ord{layer-oblique-first:fit}$ and $\ord{layer-sv-first:fit}$ for the
+first-moment voxel. (c) Stratified layer, 1 to 16 planes per model layer: P and S reflection, orders $\ord[3]{stratified-P-collocation-R:fit}$ and $\ord[3]{stratified-S-collocation-R:fit}$
+for collocation, $\ord[3]{stratified-P-mean-R:fit}$ and $\ord[3]{stratified-S-mean-R:fit}$ for mean-only, $\ord[3]{stratified-P-first-R:fit}$ and $\ord[3]{stratified-S-first-R:fit}$ for first moment. (d) Smoothly graded sphere, 4 to 32 voxels across,
+with the legend above the data: two straight falling lines of order 2 for the mean-only voxel, for
+$k_Sa=0.5$ and $1$, from about $8\times10^{-3}$ and $3\times10^{-2}$ at 4 voxels to $2\times10^{-4}$
+and $8\times10^{-4}$ at 24; two dotted lines of order 2 for the cell-mean collocation voxel, parallel to
+them and a little below, reaching about $6\times10^{-5}$ and $3\times10^{-4}$ at 32; and two dashed
+collocation curves for the centre value, close together, starting near $10^{-1}$ at 4 voxels, dropping
+below the other lines by 6, falling fastest between 8 and 16 and ending near $7\times10^{-6}$ at 32.\par}
+\end{figure}
 
-\FloatBarrier
-\section{A heterogeneous layer}\label{sec:hetero}
+\subsection{A medium that varies: which basis sets the error}\label{sec:hetero}
 
-A heterogeneous medium is not a layer of identical cells. The simplest heterogeneous case with an
-exact answer is a stratified model built from layers of constant properties, with real interfaces
-between them: the form of many layered crustal velocity models. One such model, eight layers of $0.5$\,m with
-each property drawn at random within $\pm15\%$ of the background, was solved with $m$ planes of voxels in each
-layer, so that no voxel straddles an interface, for P and S at normal incidence and for P at $20^\circ$
-(Table~\ref{tab:hetero} and Fig.~\ref{fig:convergence}(c); Supplement~\S\ref{sec:stratmodel}). Every order is
-the one measured for the uniform layer: a basis that is discontinuous from voxel to voxel represents the jump
-of the strain exactly where an interface lies on a voxel boundary, so the interfaces add no error of their
-own. One first-moment voxel per model layer gives a reflection error of $8.5\times10^{-7}$ at normal incidence
-(P); for $10^{-6}$ the mean-only voxel needs about $43$ planes in each, by its second-order law carried from the
-finest grid run.
+So far every cell has been the same. The medium can vary in two ways, between the cells and within them, and
+the two have different consequences.
 
-\paragraph{A medium that varies within a cell.} The stratified model is exact on its own grid: every
+\paragraph{Between the cells.} The simplest heterogeneous medium with an exact answer is a stratified model
+built from layers of constant properties, with real interfaces between them: the form of many layered crustal
+velocity models. One such model, eight layers of $0.5$\,m with each property drawn at random within $\pm15\%$
+of the background, was solved with $m$ planes of voxels in each layer, so that no voxel straddles an interface,
+for P and S at normal incidence and for P at $20^\circ$ (Fig.~\ref{fig:convergence}(c);
+Supplement~\S\ref{sec:stratmodel}, Table~\ref{tab:hetero}). Every order is the one measured for the uniform
+layer: a basis that is discontinuous from voxel to voxel represents the jump of the strain exactly where an
+interface lies on a voxel boundary, so the interfaces add no error of their own. One first-moment voxel per
+model layer gives a reflection error of $8.5\times10^{-7}$ at normal incidence (P); for $10^{-6}$ the mean-only
+voxel needs about $43$ planes in each, by its second-order law carried from the finest grid run.
+
+\paragraph{Within a cell.} The stratified model is exact on its own grid: every
 cell is homogeneous. A smoothly varying medium is not, and sampling it as cells of constant
 properties is an approximation of its own. Let the contrast of cell $j$ be its Legendre projection to
 degree $r$, $\bD(z)=\bD_0\sum_{c\le r}f_c^{(j)}P_c(s/h)$, with the voxel's field of degree $p$ as in
@@ -928,7 +980,7 @@ $O(h^{2r+2})$. To keep order $2p+2$ the contrast must be represented to the degr
 \begin{table}[htbp]
 \centering
 \caption{A contrast that varies within the cells: the field of each voxel to Legendre degree $p$, its
-contrast to degree $r$. Relative reflection error at $n=16$ planes and the order ($n=4\to8\to16$),
+contrast to degree $r$. Relative reflection error at $n=16$ planes and the apparent order from $n=4$ to $16$,
 $\omega=300$\,rad\,s$^{-1}$, for the profiles $1+(2z/D-1)/2$ (linear) and $1+\tfrac12\sin(2\pi z/D)$
 (smooth) times the contrast of \S\ref{sec:convergence}. Predicted: Eq.~\eqref{eq:graded}, and $2p+2$
 for the linear profile once $r\ge1$.}\label{tab:graded}
@@ -938,35 +990,28 @@ for the linear profile once $r\ge1$.}\label{tab:graded}
  & & \multicolumn{2}{c}{linear profile} & \multicolumn{2}{c}{smooth profile} \\
 $p$ & $r$ & error & order & error & order \\
 \midrule
-$0$ & $0$ & $7.7\times10^{-5}$ & $2.00$ & & \\
-$1$ & $0$ & $7.6\times10^{-5}$ & $2.00$ & $5.5\times10^{-5}$ & $1.95$ \\
-$1$ & $1$ & $6.4\times10^{-11}$ & $4.00$ & $1.4\times10^{-7}$ & $3.95$ \\
-$2$ & $1$ & $2.3\times10^{-17}$ & $6.00$ & $1.4\times10^{-7}$ & $3.95$ \\
-$2$ & $2$ & & & $1.6\times10^{-10}$ & $5.98$ \\
+$0$ & $0$ & $7.7\times10^{-5}$ & $\ord{gradedcell-linear-p0r0-R:4-16}$ & & \\
+$1$ & $0$ & $7.6\times10^{-5}$ & $\ord{gradedcell-linear-p1r0-R:4-16}$ & $5.5\times10^{-5}$ & $\ord{gradedcell-smooth-p1r0-R:4-16}$ \\
+$1$ & $1$ & $6.4\times10^{-11}$ & $\ord{gradedcell-linear-p1r1-R:4-16}$ & $1.4\times10^{-7}$ & $\ord{gradedcell-smooth-p1r1-R:4-16}$ \\
+$2$ & $1$ & $2.3\times10^{-17}$ & $\ord{gradedcell-linear-p2r1-R:4-16}$ & $1.4\times10^{-7}$ & $\ord{gradedcell-smooth-p2r1-R:4-16}$ \\
+$2$ & $2$ & & & $1.6\times10^{-10}$ & $\ord{gradedcell-smooth-p2r2-R:4-16}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-The closed forms of the construction are tested one by one by an independent implementation
-(\path{scripts/crosscheck_graded_contrast.py}): the Legendre moments of the kernel against
-$2h\,\mathrm{i}^nj_n(ch)$ and 30-digit quadrature (to $2\times10^{-16}$), the linearisation
-coefficients against the $3j$ symbols (exactly), and the same-cell double integrals against 30-digit
-quadrature ($1.4\times10^{-16}$). It then assembles the scheme without linearisation, evaluating the
-projected contrast at the quadrature nodes, against its own 30-digit solution of the graded layer; its
-errors agree with those of Table~\ref{tab:graded} to $10^{-3}$, and at $\omega=1200$\,rad\,s$^{-1}$ it
-measures the orders of Eq.~\eqref{eq:graded} again.
+An independent implementation, which tests the closed forms one by one and assembles the scheme without the
+expansion of the product, finds the same errors to $10^{-3}$ and the same orders
+(Supplement~\S\ref{app:legendre}).
 
 \paragraph{Which basis sets the error.} Equation~\eqref{eq:graded} gives the order. The size of the
 error, and which of the two bases it belongs to, appear when the scattered field is separated by its
 order in the contrast: the Born term $T_1$, and the second-order term $T_2$ in which the field
-scattered once is scattered again.
-
-Appendix~\ref{app:borndefect} gives both terms for the exact layer in closed form
+scattered once is scattered again. Appendix~\ref{app:borndefect} gives both terms for the exact layer in closed form
 (Eqs.~\eqref{eq:born1}--\eqref{eq:born2closed}) and for the scheme, where the first needs no solve
 (Eq.~\eqref{eq:bornscheme}), and shows how both are read from solutions at four scaled contrasts
 (Eq.~\eqref{eq:isolate}). The terms must be separated: at the full contrast the terms of third and
 higher order are $7\%$ of the second and carry errors of their own.
 
-With $f(z)$ the profile and $\Pi_q$
+\paragraph{The error is the projection error of the medium.} With $f(z)$ the profile and $\Pi_q$
 the $L^2$ projection onto the Legendre polynomials of degree at most $q$ in each cell, define the
 \emph{relative projection error} of the medium at degree $q$,
 \begin{equation}\label{eq:defect}
@@ -1002,7 +1047,7 @@ higher degree than the contrast improves only the Born term. The wavefield basis
 the medium imprints on the field, not only the wave: at these frequencies the wave itself varies little
 across a cell. And the error is known from the medium, before anything is solved: $\mathcal{E}_q$ is a
 property of the profile and the cells. It vanishes when the medium is piecewise constant on the cells,
-which is the stratified model above; there the contrast needs no more than a constant in each cell, and
+which is the stratified model above. There the contrast needs no more than a constant in each cell, and
 the degree of the field alone sets the order.
 
 \paragraph{A stratified background.} Everything above takes the background to be a whole space. The
@@ -2167,47 +2212,6 @@ out in Supplement~\S\ref{sec:trees}.
 \FloatBarrier
 
 \section{Discussion}\label{sec:discussion}
-
-Figure~\ref{fig:convergence} collects the convergence of every test, with the order fitted to each by
-least squares (\path{scripts/plot_convergence_orders.py}).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_convergence.pdf}
-\caption{Convergence of every test, with least-squares regression lines. Each line fits
-$\log e=c-p\log n$ to the filled points; open points are pre-asymptotic and are not fitted. The legend
-gives the order $p$ and its standard error. The marker, and in colour the hue, marks the scheme, so
-that the figure reads in grey scale: collocation (circles; Eq.~\eqref{eq:collocation}),
-the mean-only voxel (squares) and the voxels carrying Legendre moments to degree $p=1$ (diamonds), $2$
-(triangles) and $3$ (pentagons) (Eqs.~\eqref{eq:galerkin} and \eqref{eq:bloch}). (a)~The uniform layer, P reflection at normal
-incidence ($D=2$\,m, $\omega=300$\,rad\,s$^{-1}$, the contrast of \S\ref{sec:convergence}), fitted from
-$n=4$; the collocation line is dashed and lies on the mean-only line, from which its constant differs
-only by the factor $3/2$ of Table~\ref{tab:ratio}; the second- and third-moment voxels, computed in 40-digit arithmetic, fitted from $n=2$. (b)~The uniform layer at $20^\circ$, fitted from
-$n=2$: the S wave converted from incident P (solid) and reflected from incident SV (dashed).
-(c)~The stratified layer of \S\ref{sec:hetero}, reflection at normal incidence for P (solid) and S
-(dashed), against the number $m$ of voxel planes per model layer, fitted from $m=4$. (d)~The
-smoothly graded sphere of \S\ref{sec:sphere} against its exact solution, for $n_{\mathrm{sub}}$ voxels
-across: the mean-only voxel, fitted from $n_{\mathrm{sub}}=6$ (at $4$ a voxel is as wide as the
-graded shell); the collocation voxel, its single site the uniform-strain closure exact
-(Supplement~\S\ref{app:pointcell}), with the contrast sampled at the cell centre, joined by dashed lines and not
-fitted, since its two $O(h^2)$ errors of opposite sign leave no single order to fit on these grids; and
-the same collocation voxel with the cell mean of the contrast, dotted, which recovers second order.}
-\label{fig:convergence}
-\par\smallskip{\footnotesize\textit{Alt text:} Four log--log panels of relative error against refinement,
-each showing data points and fitted straight lines with the fitted order in the legend. (a) Uniform layer
-at normal incidence, 1 to 32 voxel planes: the collocation and mean-only lines have order $\ord[3]{layer-collocation-w300-R:fit}$ and $\ord[3]{layer-mean-w300-R:fit}$, the
-first-moment line order $\ord[3]{layer-first-w300-R:fit}$, falling from about $3\times10^{-7}$ to $2\times10^{-13}$; the second-moment
-line has order $\ord[3]{layer-second-w300-R:fit}$ and the third-moment line order $\ord[3]{layer-third-w300-R:fit}$, over 1 to 8 planes, reaching about $10^{-22}$. (b) Uniform layer at 20 degrees,
-1 to 8 planes: P-to-S and SV-to-S lines, orders $\ord{layer-oblique-mean:fit}$ and $\ord{layer-sv-mean:fit}$ for the mean-only voxel and $\ord{layer-oblique-first:fit}$ and $\ord{layer-sv-first:fit}$ for the
-first-moment voxel. (c) Stratified layer, 1 to 16 planes per model layer: P and S reflection, orders $\ord[3]{stratified-P-collocation-R:fit}$ and $\ord[3]{stratified-S-collocation-R:fit}$
-for collocation, $\ord[3]{stratified-P-mean-R:fit}$ and $\ord[3]{stratified-S-mean-R:fit}$ for mean-only, $\ord[3]{stratified-P-first-R:fit}$ and $\ord[3]{stratified-S-first-R:fit}$ for first moment. (d) Smoothly graded sphere, 4 to 32 voxels across,
-with the legend above the data: two straight falling lines of order 2 for the mean-only voxel, for
-$k_Sa=0.5$ and $1$, from about $8\times10^{-3}$ and $3\times10^{-2}$ at 4 voxels to $2\times10^{-4}$
-and $8\times10^{-4}$ at 24; two dotted lines of order 2 for the cell-mean collocation voxel, parallel to
-them and a little below, reaching about $6\times10^{-5}$ and $3\times10^{-4}$ at 32; and two dashed
-collocation curves for the centre value, close together, starting near $10^{-1}$ at 4 voxels, dropping
-below the other lines by 6, falling fastest between 8 and 16 and ending near $7\times10^{-6}$ at 32.\par}
-\end{figure}
 
 \paragraph{What each basis is for.} A voxel holds two functions, and the results give each basis its
 part. The basis of the wavefield sets how well the voxel carries the field across itself: in a uniform

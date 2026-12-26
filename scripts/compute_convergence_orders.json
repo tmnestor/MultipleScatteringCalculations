@@ -2270,6 +2270,726 @@
    "spans": [],
    "finest": null
   },
+  "gradedcell-linear-p0r0-R": {
+   "description": "Layer, linear profile, field degree 0, contrast degree 0, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.004933681403833353,
+    0.001233048721726837,
+    0.0003082389599928217,
+    7.705828882053627e-05
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 2.0004347491394325
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.0001086778591297
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.000027168876255
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 2.000067923367692
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-linear-p0r0-T": {
+   "description": "Layer, linear profile, field degree 0, contrast degree 0, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.003138481527628656,
+    0.0007850355027064372,
+    0.0001962848000204718,
+    4.907281995327775e-05
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 1.9992369120667597
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.999809443255879
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.999952374252087
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 1.9998809087539833
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-linear-p1r0-R": {
+   "description": "Layer, linear profile, field degree 1, contrast degree 0, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.004886009294395451,
+    0.001221420808662063,
+    0.0003053501078028237,
+    7.633720855804152e-05
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 2.000096279079411
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.0000240692578646
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.0000060172826433
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 2.000015043270254
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-linear-p1r0-T": {
+   "description": "Layer, linear profile, field degree 1, contrast degree 0, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.003590716257147235,
+    0.0008983937661996978,
+    0.0002246431052851712,
+    5.61635677245803e-05
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 1.9988518316825912
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.9997131336136906
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.9999282943743846
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 1.9998207139940376
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-linear-p1r1-R": {
+   "description": "Layer, linear profile, field degree 1, contrast degree 1, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    2.617377189158009e-07,
+    1.63552060727074e-08,
+    1.022147250332644e-09,
+    6.388337306840517e-11
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 4.000300003210777
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.0000749865130105
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 4.000018745734442
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 4.000046866123727
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-linear-p1r1-T": {
+   "description": "Layer, linear profile, field degree 1, contrast degree 1, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    2.811542490435258e-07,
+    1.757209489172691e-08,
+    1.098255213567393e-09,
+    6.864093962862494e-11
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 4.000003749856649
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.00000094208597
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 4.000000235807971
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 4.00000058894697
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-linear-p2r1-R": {
+   "description": "Layer, linear profile, field degree 2, contrast degree 1, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    6.090994926980251e-12,
+    9.516684017085417e-14,
+    1.486962546388898e-15,
+    2.32337143002547e-17
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 6.000075122598613
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 6.00001875565836
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 6.0000046873541555
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 6.000011721506257
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-linear-p2r1-T": {
+   "description": "Layer, linear profile, field degree 2, contrast degree 1, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    3.871694110257261e-12,
+    6.055575836348093e-14,
+    9.464203808243958e-16,
+    1.4788743065821e-17
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 5.998557009239649
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 5.9996392029285985
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 5.999909797620697
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 5.999774500274647
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p1r0-R": {
+   "description": "Layer, smooth profile, field degree 1, contrast degree 0, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.0008108160327615805,
+    0.0008108321080035693,
+    0.0002152611422219132,
+    5.464627024774394e-05
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": -2.8602594257242856e-05
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.9133153034774069
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.9778929788720356
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 1.9456041411747214
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p1r0-T": {
+   "description": "Layer, smooth profile, field degree 1, contrast degree 0, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.004093899111737587,
+    0.004093915260356359,
+    0.001087821473195064,
+    0.0002761990893516385
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": -5.690781730194329e-06
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.9120394309689046
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.977661341418864
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 1.9448503861938844
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p1r1-R": {
+   "description": "Layer, smooth profile, field degree 1, contrast degree 1, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.0008108160327615805,
+    3.332824410226733e-05,
+    2.211901889898753e-06,
+    1.40120959338563e-07
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 4.604557400169017
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.913386010509287
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.9805427196602223
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 3.946964365084755
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p1r1-T": {
+   "description": "Layer, smooth profile, field degree 1, contrast degree 1, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.004093899111737587,
+    0.0001692925903508428,
+    1.121773043741137e-05,
+    7.104379967554479e-07
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 4.595884814236342
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.915666104671678
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.9809282660712872
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 3.9482971853714823
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p2r1-R": {
+   "description": "Layer, smooth profile, field degree 2, contrast degree 1, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.0008108331797475116,
+    3.334841165707872e-05,
+    2.211022829923498e-06,
+    1.400560731989639e-07
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 4.603715171493444
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.914832222399085
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.980637472858105
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 3.9477348476285945
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p2r1-T": {
+   "description": "Layer, smooth profile, field degree 2, contrast degree 1, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.004093916336463372,
+    0.0001690382364202099,
+    1.118887241557816e-05,
+    7.08548227580041e-07
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 4.5980600937480025
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.9172130629610544
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.9810547884726155
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 3.949133925716835
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p2r2-R": {
+   "description": "Layer, smooth profile, field degree 2, contrast degree 2, component 0 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    2.507506965352614e-06,
+    6.257430664436208e-07,
+    9.971625815351646e-09,
+    1.575243055151962e-10
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 2.002611403052583
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 5.971597843168645
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 5.98418239249998
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 5.9778901178343125
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "gradedcell-smooth-p2r2-T": {
+   "description": "Layer, smooth profile, field degree 2, contrast degree 2, component 1 of (R, T)",
+   "produced_by": "Mathematica/ContinuumLimit_GradedContrast.wl",
+   "source": "Mathematica/ContinuumLimit_graded_contrast_data.json",
+   "source_sha256": "66fbd24f8f34882f0b15029222cef37fc992718a274b85b1af06c5aa14d8b097",
+   "n": [
+    2.0,
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    1.408503629864686e-05,
+    3.132715026796868e-06,
+    5.002970727851597e-08,
+    7.906428435563269e-10
+   ],
+   "successive": [
+    {
+     "from": 2.0,
+     "to": 4.0,
+     "order": 2.1686778383234415
+    },
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 5.968484716821984
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 5.983615066585568
+    }
+   ],
+   "pairs": [
+    {
+     "from": 4,
+     "to": 16,
+     "order": 5.976049891703777
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
   "stratified-P-collocation-R": {
    "description": "Stratified layer, normal incidence, normal_P, scheme C, component 0 of (R, T)",
    "produced_by": "Mathematica/ContinuumLimit_Heterogeneous.wl",

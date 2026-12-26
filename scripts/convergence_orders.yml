@@ -107,6 +107,63 @@ sequences:
     finest_above: null
     expand: {scheme: {mean: G0, first: G1}}
 
+  # ---- A contrast that varies within the cells (Error paper, Table tab:graded) ----
+  gradedcell-linear-p0r{r}-{part}:
+    description: Layer, linear profile, field degree 0, contrast degree {r}, component {part} of (R, T)
+    produced_by: Mathematica/ContinuumLimit_GradedContrast.wl
+    source: Mathematica/ContinuumLimit_graded_contrast_data.json
+    n: "n"
+    error: "runs[?profile=linear&p=0&r={r}].errors_R_T[*][{part}]"
+    pairs: [[4, 16]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {r: [0], part: {R: 0, T: 1}}
+  gradedcell-linear-p1r{r}-{part}:
+    description: Layer, linear profile, field degree 1, contrast degree {r}, component {part} of (R, T)
+    produced_by: Mathematica/ContinuumLimit_GradedContrast.wl
+    source: Mathematica/ContinuumLimit_graded_contrast_data.json
+    n: "n"
+    error: "runs[?profile=linear&p=1&r={r}].errors_R_T[*][{part}]"
+    pairs: [[4, 16]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {r: [0, 1], part: {R: 0, T: 1}}
+  gradedcell-linear-p2r{r}-{part}:
+    description: Layer, linear profile, field degree 2, contrast degree {r}, component {part} of (R, T)
+    produced_by: Mathematica/ContinuumLimit_GradedContrast.wl
+    source: Mathematica/ContinuumLimit_graded_contrast_data.json
+    n: "n"
+    error: "runs[?profile=linear&p=2&r={r}].errors_R_T[*][{part}]"
+    pairs: [[4, 16]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {r: [1], part: {R: 0, T: 1}}
+  gradedcell-smooth-p1r{r}-{part}:
+    description: Layer, smooth profile, field degree 1, contrast degree {r}, component {part} of (R, T)
+    produced_by: Mathematica/ContinuumLimit_GradedContrast.wl
+    source: Mathematica/ContinuumLimit_graded_contrast_data.json
+    n: "n"
+    error: "runs[?profile=smooth&p=1&r={r}].errors_R_T[*][{part}]"
+    pairs: [[4, 16]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {r: [0, 1], part: {R: 0, T: 1}}
+  gradedcell-smooth-p2r{r}-{part}:
+    description: Layer, smooth profile, field degree 2, contrast degree {r}, component {part} of (R, T)
+    produced_by: Mathematica/ContinuumLimit_GradedContrast.wl
+    source: Mathematica/ContinuumLimit_graded_contrast_data.json
+    n: "n"
+    error: "runs[?profile=smooth&p=2&r={r}].errors_R_T[*][{part}]"
+    pairs: [[4, 16]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {r: [1, 2], part: {R: 0, T: 1}}
+
   # ---- Random stratified layer, m planes per model layer (Error paper, Table tab:hetero) ----
   stratified-{wave}-{scheme}-{part}:
     description: Stratified layer, normal incidence, {wave}, scheme {scheme}, component {part} of (R, T)

@@ -138,7 +138,7 @@ def main() -> int:
     high = json.loads((MMA / "ContinuumLimit_second_moment_data.json").read_text())
     sph = [json.loads((FIG / f"data_graded_sphere_ka{k}.json").read_text()) for k in ("0.5", "1.0")]
 
-    fig, axes = plt.subplots(2, 2, figsize=(6.6, 6.2), constrained_layout=True)
+    fig, axes = plt.subplots(2, 2, figsize=(6.6, 4.9), constrained_layout=True)
     orders: dict[str, float] = {}
 
     ax = axes[0, 0]
@@ -152,7 +152,7 @@ def main() -> int:
         e = np.array(high["errors_R_T"][sc])[:, 0]
         orders[f"uniform normal {sc}"] = series(ax, high["n"], e, 2, COLOURS[sc], MARKERS[sc], NAMES[sc])
     title = "(a) uniform layer, P at normal incidence"
-    style(ax, "voxel planes $n$", title, [1, 2, 4, 8, 16, 32], "lower right", bottom=1e-33)
+    style(ax, "voxel planes $n$", title, [1, 2, 4, 8, 16, 32], "lower right", bottom=1e-43)
 
     ax = axes[0, 1]
     for key, lab, ls in (("oblique", "P$\\to$S", "-"), ("incidentSV", "SV$\\to$S", "--")):
@@ -161,7 +161,7 @@ def main() -> int:
             lab_sc = f"{lab}, {NAMES[sc]}"
             orders[f"uniform {key} {sc}"] = series(ax, n, e, 2, COLOURS[sc], MARKERS[sc], lab_sc, ls)
     title = "(b) uniform layer, $20^\\circ$ incidence"
-    style(ax, "voxel planes $n$", title, [1, 2, 4, 8], "upper right", 1e1)
+    style(ax, "voxel planes $n$", title, [1, 2, 4, 8], "upper right", 1e3)
 
     ax = axes[1, 0]
     for wave, ls in (("normal_P", "-"), ("normal_S", "--")):
@@ -171,7 +171,7 @@ def main() -> int:
             lab = f"{wave[-1]}, {NAMES[sc]}"
             orders[f"stratified {wave} {sc}"] = series(ax, m, e, 4, COLOURS[sc], MARKERS[sc], lab, ls)
     title = "(c) stratified layer, normal incidence"
-    style(ax, "voxel planes per model layer $m$", title, [1, 2, 4, 8, 16], "upper right", 1e6)
+    style(ax, "voxel planes per model layer $m$", title, [1, 2, 4, 8, 16], "upper right", 1e10)
 
     ax = axes[1, 1]
     # markers differ between the two frequencies as well as between the schemes
@@ -201,7 +201,7 @@ def main() -> int:
             )
     ticks = [4, 6, 8, 12, 16, 24, 32]
     title = "(d) smoothly graded sphere"
-    style(ax, "voxels across the sphere $n_{\\rm sub}$", title, ticks, "upper right", top=3e3, bottom=2e-6)
+    style(ax, "voxels across the sphere $n_{\\rm sub}$", title, ticks, "upper right", top=1e5, bottom=2e-6)
 
     fig.savefig(OUT)
     for k, v in orders.items():

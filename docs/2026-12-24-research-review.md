@@ -1172,18 +1172,25 @@ Each step leaves every document building, and is committed on its own.
    merged.
 6. **Rewrite Paper 1** to the contents of 17.4.1: sections 5 to 8 first, since they carry the claim, then
    the layer, then the introduction, conclusions and abstract. New Sections 5 and 6 were done on 26 December
-   (they are numbered 12 and 13 until the sections before them are rewritten): six pages and three and a
+   (numbered 12 and 13 at the time): six pages and three and a
    half, against budgets of six and three. 'What a cell loses' is now an appendix; the two tables of the
    factor are one, `tab:t2factor`, and the older dense and direct values are in the new Supplement section
    `sec:twotermdetail`. The dense values for degree-one cells were corrected on the way (1.073 to 1.066 and
    1.356 to 1.342): `scripts/measure_t2_law_3d.py` read the exact second-order term at a step of the
-   contrast too small for it. New Sections 7 and 8 were done the same day (14 and 15 for now): four pages
+   contrast too small for it. New Sections 7 and 8 were done the same day (then 14 and 15): four pages
    and under three, against budgets of four each. The claim of first order at a sharp surface is limited to
    cut cells given the volume fraction, or the projection, of the medium; the one-dimensional measurement
    stands beside it, and the laminate average in three dimensions is named as open. 'Matching the bases' is
    now `sec:which` within new Section 8, and what the two sections dropped is in the Supplement,
-   `sec:jumpterm` and the new `sec:degreedetail`. The paper is at 65 pages and the Supplement at 48. The
-   layer is next.
+   `sec:jumpterm` and the new `sec:degreedetail`. New Section 3, the layer, was done the same
+   day: the six old sections are its six subsections and keep their labels. It is about fourteen pages
+   against a budget of eleven, one and a half of them Figure `fig:convergence` and the paragraph on what makes
+   the experiment exact, which moved in from the Discussion and the introduction. The two tables of the errors
+   by degree are one, `tab:layererrors`; the orders of `tab:graded` now come from the registry; and the checks
+   of the graded construction are in Supplement `app:legendre`. With the layer in one section, new Sections 5
+   to 8 are numbered 7 to 10 until the setting
+   and the Galerkin cells are merged and `sec:gain` is moved. The paper is at 65 pages and the Supplement at 47. The setting, the sphere, the gain, the introduction, the discussion, the
+   conclusions and the abstract remain.
 7. **Read and cite** the works of 17.4.3.
 8. **Merge Paper 2** to the contents of Section 17.5.
 9. **Update the Interface paper's** citations, and nothing else in it.
