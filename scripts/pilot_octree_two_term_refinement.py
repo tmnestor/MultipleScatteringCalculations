@@ -15,7 +15,7 @@ THE RULE.  Before any solve each leaf has two indicators (``measure_octree_two_t
            fraction of the response, estimated on a coarse tree that resolves the medium (the
            medium-only rule at a loose tolerance): by default from the scheme's Born series there,
            nu = max|(T2 + T3)/(1 - E)| / max|T1 + (T2 + T3)/(1 - E)| with E the coarse tree's
-           projection error (two products with the matrix, no solve; the octree paper, section 3.5),
+           projection error (two products with the matrix, no solve; Error paper, sec:nu),
            or with --nu=solve from one solve on it, max|u - T1| / max|u| (the earlier estimate);
   wave     the leaf's first-order error: the far field of its projected incident wave
            (``octree.born_octree``) against that of its eight children with quadratic cells,

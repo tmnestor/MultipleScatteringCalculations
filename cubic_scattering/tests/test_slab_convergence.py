@@ -205,10 +205,10 @@ def test_periodic_uniform_slab_closer_to_kennett():
 # in the gate; while it was marked slow it failed unseen for eleven days.
 #
 # THE LAW. With the exact closure and the source-cell average of the propagator the scheme is the
-# collocation of the continuum equation (Error paper, Eq. 15), so at first order in the contrast its
+# collocation of the continuum equation (Error paper, eq:collocation), so at first order in the contrast its
 # reflection is a midpoint rule on the Born integral, whose integrand carries the two-way phase
 # exp(2 i k z): a factor 1 / sinc(2 k h). Read with the SYMMETRIC readout (slab_weyl_amplitudes), the
-# cell average of the wave, a factor sinc(k h), makes it the paper's Eq. 16,
+# cell average of the wave, a factor sinc(k h), makes it the law of the Error paper, eq:errorR,
 #
 #     R_disc / R = sinc(k h) / sinc(2 k h) = 1 + (k_P d)^2 / 8 + ...  = 1 + 0.045 (k_S d)^2 + ...
 #
@@ -227,8 +227,8 @@ def test_periodic_uniform_slab_closer_to_kennett():
 #
 # (in brackets, the error over the law). The symmetric reading's departure from the law is the second
 # order in the contrast: 1e-4 at a hundredth of the contrast, 0.6 to 1.5% at the full one, as on the
-# paper's layer (0.124 against 1/8, Section 6). The first-order reading keeps only that part: 60 to 160
-# times smaller, and 10 to 24 times smaller than the package T-matrix's error (last column:
+# paper's layer (0.124 against 1/8; Error paper, sec:convergence). The first-order reading keeps only that
+# part: 60 to 160 times smaller, and 10 to 24 times smaller than the package T-matrix's error (last column:
 # single_site.lattice: package, the same kernels, read as points since it carries a form factor of its
 # own), which was the more accurate until the law was divided out.
 #
@@ -262,7 +262,7 @@ _FIRST_ORDER_FULL = {0.1: 1.12e-5, 0.2: 6.19e-5, 0.3: 1.82e-4, 0.5: 7.66e-4}
 def _collocation_law(ka: float) -> float:
     """The collocation slab's relative reflection error at first order: sinc(kh) / sinc(2kh) - 1.
 
-    The Error paper's Eq. 16 with k = k_P. ``ka`` is k_S a with a the cube half-width h, so
+    Error paper, eq:errorR, with k = k_P. ``ka`` is k_S a with a the cube half-width h, so
     k_P d = 2 ka beta / alpha. See the note above.
     """
     k_p_d = 2.0 * ka * REF.beta / REF.alpha
@@ -323,7 +323,7 @@ class TestSlabAgainstTheExactLayer:
 
     @pytest.mark.parametrize("ka", _KA_KENNETT)
     def test_symmetric_readout_follows_the_collocation_law(self, ka):
-        """Read symmetrically, the R_PP error is sinc(kh) / sinc(2kh) - 1, the Error paper's Eq. 16.
+        """Read symmetrically, the R_PP error is sinc(kh) / sinc(2kh) - 1 (Error paper, eq:errorR).
 
         At a hundredth of the contrast the error is the law to 0.03% of itself (measured: 0.01% below
         it). At the full contrast it is 0.6 to 1.5% below the law, the second order in the contrast; the
@@ -441,8 +441,8 @@ class TestSlabAgainstTheExactLayer:
 
             sqrt(c_i c_j) / sinc((k_z,i + k_z,j) h) - 1,     c_m = sinc(k_z,m h) sinc(omega p h),
 
-        the midpoint rule on the phase exp(i (k_z,i + k_z,j) z) read through the cell (the Error paper's
-        Eq. 19). Measured 11 November 2026:
+        the midpoint rule on the phase exp(i (k_z,i + k_z,j) z) read through the cell (Error paper,
+        eq:pairsym). Measured 11 November 2026:
 
             entry        law        symmetric, weak    symmetric, full       first order, full
             R_PP         1.091e-2   1.091e-2           1.087e-2 + 1.2e-4 i   1.27e-4

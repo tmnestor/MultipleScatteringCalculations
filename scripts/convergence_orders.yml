@@ -260,7 +260,7 @@ sequences:
     finest_above: null
     expand: {ka: {0.5: ka0p5, 1: ka1}}
 
-  # ---- Uniform layer at oblique incidence and for incident S (Error paper, app:oblique) ----
+  # ---- Uniform layer at oblique incidence and for incident S (Error paper, app:legendre) ----
   # G0 mean-only voxel, G1 first-moment voxel, C collocation; omega = 300 rad/s, lattice sum |p|, |q| <= 8
   oblique-P-{angle}-{scheme}-{part}:
     description: Uniform layer, P incident at {angle}, scheme {scheme}, reflected {part}
@@ -307,7 +307,7 @@ sequences:
     finest_above: null
     expand: {scheme: {collocation: C, mean: G0, first: G1}, part: [R, T]}
 
-  # ---- Layer in a background of two half-spaces, normal incidence (Error paper, sec:stratified) ----
+  # ---- Layer in a background of two half-spaces, normal incidence (Error paper, app:strat) ----
   stratbg-{interface}-{profile}-p{p}:
     description: Layer in two half-spaces, interface {interface}, profile {profile}, degree {p}, r = p
     produced_by: scripts/measure_layer_stratified_background.py
@@ -356,7 +356,7 @@ sequences:
     finest_above: null
     expand: {case: {P0: P_0, P20: P_20, SV20: SV_20, SH20: SH_20, SH40: SH_40}, p: [0, 1, 2]}
 
-  # ---- The independent double-precision implementation (Error paper, app:implementation) ----
+  # ---- The independent double-precision implementation (Error paper, app:legendre) ----
   crosscheck-p{p}-{part}:
     description: Uniform layer, independent implementation, degree {p}, {part}, omega = 1200 rad/s
     produced_by: scripts/crosscheck_second_moment_voxel.py
@@ -472,7 +472,7 @@ groups:
   # Error paper, incident S at normal incidence, reflection and transmission
   normalS-second: ["normalS-collocation-*:4-16", "normalS-mean-*:4-16"]
   normalS-first: ["normalS-first-*:4-16"]
-  # Error paper, sec:stratified: both positions of the interface
+  # Error paper, app:strat: both positions of the interface
   stratbg-uniform-p0: ["stratbg-*-uniform-p0:8-16"]
   stratbg-uniform-p1: ["stratbg-*-uniform-p1:8-16"]
   stratbg-uniform-p2: ["stratbg-*-uniform-p2:2-4"]

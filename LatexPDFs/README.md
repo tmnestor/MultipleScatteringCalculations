@@ -14,19 +14,22 @@ Statuses:
 - **retired**: superseded, never to be edited.
 - **note**: an early working note.
 
+Equations, sections and tables of the live papers are cited by the label they carry in the `.tex` file, such as
+`eq:errorR`, because a number changes when something is moved.
+
 ## Withdrawn or corrected results
 
 Read these before relying on any number from an older document.
 
 - **The exact closure is not the more accurate single site everywhere** (11 November 2026). On the graded
   sphere the exact uniform-strain closure is 7 to 11 times more accurate than the package's cube T-matrix
-  (Error paper, Section 11). In reflection from a coarse uniform slab it is the reverse: with three planes
+  (Error paper, `sec:gain`). In reflection from a coarse uniform slab it is the reverse: with three planes
   of voxels, k_S d = 0.2 to 1.0, the exact closure's R_PP error against the exact layer is about 6 times
   the package T-matrix's (1.8e-3 to 4.6e-2 against 2.7e-4 to 8.1e-3). The exact closure's error there is
-  the paper's collocation law, sinc(kh)/sinc(2kh) - 1 = (k_P d)^2/8 + ... (Eq. 16), met to 0.01% at weak
+  the paper's collocation law, sinc(kh)/sinc(2kh) - 1 = (k_P d)^2/8 + ... (`eq:errorR`), met to 0.01% at weak
   contrast and to 0.6 to 1.5% at the full contrast. The package's form-factor corrections cancel most of
-  that error in reflection and enlarge it in transmission (Error paper, Section 6). Because the law is
-  known it can be divided out of the amplitude (Eq. 20, the slab solver's readout since that date): the
+  that error in reflection and enlarge it in transmission (Error paper, `sec:convergence`). Because the law is
+  known it can be divided out of the amplitude (`eq:firstorder`, the slab solver's readout since that date): the
   closure's error is then 1.1e-5 to 7.7e-4, 11 to 24 times smaller than the package T-matrix's.
 - **Periodic-slab results before 11 November 2026 carry three defects of the slab solver**
   (`cubic_scattering/slab_scattering.py`, `cell_averaged_lattice.py`), all corrected on that date;
@@ -60,8 +63,8 @@ Read these before relying on any number from an older document.
   of the four live papers said the cell of degree one needs 6.6 to 24 times fewer unknowns than the
   classical point cell. That point cell used the package's cube T-matrix, whose far-field form-factor
   corrections make its error 7 to 11 times larger than the uniform-strain closure itself, and sampled the
-  contrast at the cell centres. Measured again with the closure done exactly (Error paper, Section 11 and
-  Appendix F): given the same cell mean of the medium, the Galerkin cell needs 7.5 to 25 times fewer
+  contrast at the cell centres. Measured again with the closure done exactly (Error paper, `sec:gain` and
+  `app:pointcell`): given the same cell mean of the medium, the Galerkin cell needs 7.5 to 25 times fewer
   unknowns, growing as the three-quarters power of the accuracy asked; sampled at the centres, whose error
   on smooth bodies largely cancels the point cell's own, the two need about the same down to a crossover.
   At equal degree the point cell is 1.6 to 1.9 times the more accurate on a sphere.
@@ -78,7 +81,7 @@ Read these before relying on any number from an older document.
 
 | Folder | Title | Date | What it establishes |
 |---|---|---|---|
-| `PolynomialVoxelError/` | The Error of Polynomial Voxels for Elastic Waves | 11 Nov 2026 | Order min(2p+2, 2r+2) on a layer, with closed-form constants; the collocation error for any pair of incident and scattered waves in closed form, and its reciprocal reading (Eqs. 18 and 19, met by a lattice of cubes to one part in a thousand), and the reading that removes it (Eq. 20); in 3-D a two-term error known before the solve; the gain over point matching (7.5 to 25 times fewer unknowns like for like, growing as the three-quarters power of the accuracy asked); the point cell in closed form (Appendix F) |
+| `PolynomialVoxelError/` | The Error of Polynomial Voxels for Elastic Waves | 11 Nov 2026 | Order min(2p+2, 2r+2) on a layer, with closed-form constants; the collocation error for any pair of incident and scattered waves in closed form, and its reciprocal reading (`eq:pairlaw` and `eq:pairsym`, met by a lattice of cubes to one part in a thousand), and the reading that removes it (`eq:firstorder`); in 3-D a two-term error known before the solve; the gain over point matching (7.5 to 25 times fewer unknowns like for like, growing as the three-quarters power of the accuracy asked); the point cell in closed form (`app:pointcell`) |
 | `AdaptiveOctree/` | Degree or Cell Size? Choosing Polynomial Voxels for Elastic Waves by an Error Known before the Solve | 24 Nov 2026 | Recast 24 November 2026 on the balance of degree against cell size (uniform grids of degree 0, 1 and 2), with the octree as its second part. First assembly, 23 November 2026, from the tree material of the Error paper, which still holds the same text until it is cut back to a summary. Both terms of the error of an octree with no solve; a tree grown by them; first order at a surface that cuts the cells; an exact matrix-free product for a tree; what a tree saves on solved errors. Cites the Error paper's equations and tables by number through its `.aux`, so build that paper first |
 | `LegendreCellTMatrix/` | The Single-Site T-Matrix of a Legendre Cell in Closed Form | 31 Oct 2026 | The degree-one Legendre cell's T-matrix, every power of the frequency on six constants |
 | `ExactCouplingIntegrals/` | The Coupling Integrals of Polynomial Cubes in Closed Form | 31 Oct 2026 | Coupling blocks exact and accurate to round-off, touching cells included; frequency-independent coefficients, 7.9 to 16.5 times cheaper than quadrature over 1024 frequencies |
@@ -91,7 +94,7 @@ Read these before relying on any number from an older document.
 | `CartesianMultipoleHierarchyArchive/` | archived | 9 Oct 2026 | The field expanded about the cell centre, closed-form single sites of the elastic cube; superseded by the Legendre expansion. `JCP/` holds the earlier combined paper as submitted |
 | `OctreeRefinementArchive/` | archived | 9 Oct 2026 | The octree material removed from the Error paper: blocks between unequal cells, refinement by the two-term error estimate |
 | `GradedVoxel/` | retired | 15 Oct 2026 | Galerkin cubes with polynomial field and contrast; its results moved into the Error, Legendre and Coupling papers. Never edit |
-| `TMatrixPointVsGalerkin/` | archived | 16 Jun 2026 | Point-source against body-force Galerkin single sites of one cube, judged against the equal-volume Mie sphere and the layer reflectivity, with its evidence harness (`evidence/`). Superseded by the Error paper, Section 11: its verdict (the point model suffices, the Galerkin closure is dominated) compares one cube with a sphere, uses the package cube T-matrix and predates the corrections listed above. Built with biber; the PDF is the record |
+| `TMatrixPointVsGalerkin/` | archived | 16 Jun 2026 | Point-source against body-force Galerkin single sites of one cube, judged against the equal-volume Mie sphere and the layer reflectivity, with its evidence harness (`evidence/`). Superseded by the Error paper, `sec:gain`: its verdict (the point model suffices, the Galerkin closure is dominated) compares one cube with a sphere, uses the package cube T-matrix and predates the corrections listed above. Built with biber; the PDF is the record |
 
 ## `reports/`
 
@@ -118,7 +121,7 @@ Technical reports of the stratified-background programme.
 | Folder | Date | Contents |
 |---|---|---|
 | `basic_equations/` | 7 Mar 2026 | The governing equations and the free-space Green's tensor, extracted from the 1996 thesis |
-| `cubic_tmatrix/` | 10 Mar 2026 | The Rayleigh-regime T-matrix of a cube with the full Green's tensor. For the uniform-strain closure exact at every frequency, see the Error paper, Appendix F |
+| `cubic_tmatrix/` | 10 Mar 2026 | The Rayleigh-regime T-matrix of a cube with the full Green's tensor. For the uniform-strain closure exact at every frequency, see the Error paper, `app:pointcell` |
 | `coupled_foldylax/` | 26 Jul 2026 | The coupled Foldy–Lax T-matrix extended to resonance in density and both moduli |
 | `mode_converted_reflections/` | 12 Jun 2026 | Mode-converted specular reflections and evanescent incidence in the periodic slab solver. Its sphere comparison predates the corrections above |
 | `nearfield_verification/` | 9 Mar 2026 | The elastodynamic near-field Green's tensor, derived and verified |

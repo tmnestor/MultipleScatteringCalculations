@@ -1,6 +1,6 @@
 """Measure: convergence of the plane-wave integral of a reflected block, with and without the static image.
 
-Paper: LatexPDFs/InterfaceCouplingIntegrals, Table 1 ("Where the plane waves fail").
+Paper: LatexPDFs/InterfaceCouplingIntegrals, tab:subtraction ("Where the plane waves fail").
 
 THE BLOCK.  A cell of half-width h touching a welded interface from above (centre at z = -h), field function 1
 and source monomial 1 (p = 0), coupled to itself through the reflection (medium A above, B below):

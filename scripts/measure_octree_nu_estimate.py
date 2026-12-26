@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The nonlinear fraction nu of the octree paper, estimated without a solve, against its exact value.
+"""The nonlinear fraction nu of the Error paper, estimated without a solve, against its exact value.
 
 nu = max |u - T1| / max |u| over the nine scattering angles, u the scattered far field and T1 its Born
 term. The octree paper's refinement rule needs it before the solve; it was estimated from one solve on
@@ -9,11 +9,11 @@ a coarse tree that resolves the medium. Here, on the same coarse tree, from the 
     solve     max |u_coarse - T1| / max |u_coarse|            (the earlier estimate: one dense solve)
     T2        max |T2| / max |T1 + T2|                         (one product)
     T2 / (1 - E)   the same with T2 divided by 1 - E, E the tree's relative projection error: the scheme's
-              second-order term is low by E times a factor of order one (section 3.4 of the paper), and E
+              second-order term is low by E times a factor of order one (Error paper, sec:factor3d), and E
               is known before the solve; the factor is taken as one
     T2 + T3   max |T2 + T3| / max |T1 + T2 + T3|               (two products)
-    (T2 + T3) / (1 - E)   the same, the nonlinear part divided by 1 - E: by the law of section 3.3 the
-              whole nonlinear part, not only T2, is low by about E
+    (T2 + T3) / (1 - E)   the same, the nonlinear part divided by 1 - E: by the law
+              (Error paper, sec:rest) the whole nonlinear part, not only T2, is low by about E
 
 On the exact solutions T2 alone carries nu to 3-4% and T2 + T3 to 0.2% (the three bodies below).
 

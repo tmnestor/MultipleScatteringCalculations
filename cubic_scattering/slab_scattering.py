@@ -1664,8 +1664,8 @@ def slab_weyl_amplitudes(
       symmetric    sqrt(c_i c_j). Collocation radiates from a source uniform over the cell (c_i); its
                    adjoint averages the incident wave over the cell (c_j); the two are transposes and
                    neither is reciprocal, and this is their geometric mean, which is. The amplitude is
-                   the exact one times sqrt(c_i c_j) / sinc((k_i + k_j) h): (k d)^2 / 8, the Error
-                   paper's Eq. 16, and its Eq. 19 in general.
+                   the exact one times sqrt(c_i c_j) / sinc((k_i + k_j) h): (k d)^2 / 8 (Error
+                   paper, eq:errorR, and eq:pairsym in general).
       first_order  sinc((k_i + k_j) h): the factor the midpoint rule lacks, so that the first-order term
                    is integrated exactly over every cube, for any medium uniform within each cube. The
                    error left is of second order in the contrast: on three planes of 2 m cubes at the

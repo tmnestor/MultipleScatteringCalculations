@@ -1,7 +1,7 @@
 """The single site of a lattice cell: chosen once in numerics.yml, and never bypassed.
 
 ``compute_cube_tmatrix`` carries far-field form-factor corrections derived for a lone cube; inside a lattice
-they cost a factor of 7 to 11 in error against the uniform-strain closure (Error paper, Section 11). Every
+they cost a factor of 7 to 11 in error against the uniform-strain closure (Error paper, sec:gain). Every
 solver that couples cells therefore takes its cell T-matrix from ``point_cell_self.lattice_cube_tmatrix``,
 and the direct calls that remain are the lone-cube uses named below. A new direct call fails here until
 it is named, with the reason, or routed through ``lattice_cube_tmatrix``.

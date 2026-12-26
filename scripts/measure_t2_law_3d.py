@@ -3,8 +3,8 @@
 divided by the relative projection error of the medium: the test of the 3-D T2 law.
 
 In the layer the relative error of T2 is the relative projection error E exactly in the long-wave limit
-(Paper 1, Appendix G). In three dimensions the strain-strain kernel is not local, and the argument in
-Fourier space gives, for cells of constant field and contrast (p = r = 0) and a body whose spectrum is
+(Error paper, app:borndefect). In three dimensions the strain-strain kernel is not local, and the argument
+in Fourier space gives, for cells of constant field and contrast (p = r = 0) and a body whose spectrum is
 isotropic (a radial profile),
 
     (T2 - T2_scheme) / (T2 E)  =  2 - m_ax / m_bar ,

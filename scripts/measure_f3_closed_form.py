@@ -2,7 +2,7 @@
 """The closed form of the third-order factor F3 of constant cells, from the body's smooth fields alone.
 
 As the cells shrink, constant cells (p = r = 0) give, to second order in the half-width h (the
-derivation is in the octree paper, section 3.6),
+derivation is in the Error paper, sec:higher),
 
   T3 - T3_scheme = (h^2/3) int [ grad f . grad (w_ab + w_ba)
                     + f sum_i ( d_i u_a : C : d_i u_b - d_i f (d_i u_a : C : G_ib + G_ia : C : d_i u_b) )

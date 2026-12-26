@@ -8,7 +8,7 @@ polynomials, f the profile). So the relative error of each term is predicted, fr
 
     e_n = (int f^n - int (Pi f)^n) / int f^n ,
 
-e_2 being the relative projection error E (Paper 1, Appendix G). Measured here, on the layer of
+e_2 being the relative projection error E (Error paper, app:borndefect). Measured here, on the layer of
 ``measure_layer_bases.py`` (profile 1 + sin(2 pi z / D) / 2): the scheme's T2 and T3 and those of the
 exact layer, from solutions at scaled contrasts +-d and +-2d,
 

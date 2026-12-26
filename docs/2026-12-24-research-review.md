@@ -740,8 +740,8 @@ These are not directions. Each is a gap between what the repository says and wha
   paper's cost comparison) are now stored, and both papers quote them.
 - **The Error paper contradicts itself on trees.** Its abstract says an octree saves at most a factor of
   four in cells; its section on trees says up to four, and up to nine at sixteen times the contrast.
-- **The code cites the Error paper by number.** `cubic_scattering/numerics.yml`, two test files and
-  `LatexPDFs/README.md` name its equations and sections by number, so moving a section breaks them.
+- **The code cited the Error paper by number until 26 December.** It now cites labels, and
+  `cubic_scattering/tests/test_paper_citations.py` refuses a number or a label that does not exist.
 - **The closed-form block inverses of the Legendre cell** are defined only in
   `scripts/derive_legendre_cell_dynamic.py`, not in the package.
 - **The index of documents** still lists `AdaptiveOctree/` among the live papers, dated 24 November,
@@ -1092,11 +1092,10 @@ of them were given from memory.
 
 #### 17.4.4 References that will break
 
-- **Numbered equations and sections in the code.** `cubic_scattering/numerics.yml` cites the Error paper's
-  Equations 15, 16 and 19, Sections 6 and 11 and Appendix F, and its configured slab reading is the
-  first-order one (`eq:firstorder`, Equation 20), which moves to the supplement. The tests
-  `test_single_site_guard.py` and `test_slab_convergence.py` and `LatexPDFs/README.md` cite numbers too.
-  Change them to labels, which survive a move.
+- **Labels cited by the code.** Since 26 December the package, the tests, the scripts and
+  `LatexPDFs/README.md` cite the live papers by label, which survives a move within a paper. A label that
+  leaves the paper fails `test_paper_citations.py`: the slab reading the solver uses, `eq:firstorder`, moves
+  to the supplement, so the test must then read the supplement too.
 - **The adaptive paper** reads nine labels from the Error paper's `.aux` file: `sec:cells3d`, `sec:born`,
   `sec:rest`, `sec:factorfreq`, `sec:which`, `app:solver`, `eq:proj`, `eq:slope` and `tab:twoterm`. Settle
   what becomes of it (Section 17.9) before the first cut.
@@ -1159,7 +1158,7 @@ Each step leaves every document building, and is committed on its own.
    each write a JSON beside themselves, all three were rerun, and both papers quote the stored numbers. Three
    costs in the Coupling paper still have no record: the 998 s of the power basis, the factor of 2.3 saved on
    the table, and the 0.3 ms against 9 ms for one block of cells that do not touch.
-2. **Change numbered citations to labels** in the code, the tests and the index (17.4.4).
+2. **Change numbered citations to labels** in the code, the tests and the index (17.4.4). Done on 26 December.
 3. **Freeze the adaptive paper**, once its place is decided, with its PDF as it stands.
 4. **Move the small spheres** to their report, with their five tables and their scripts named.
 5. **Set up the supplement** of Paper 1 and move the material of 17.4.2 into it unchanged. The main text is not
