@@ -3562,6 +3562,414 @@
    ],
    "finest": null
   },
+  "cutcell1d-both-volume": {
+   "description": "Slab whose faces cut constant cells, case 1 of the stored list, cut cells given the arithmetic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.07888155355583772,
+    0.007474329104086552,
+    0.0031456692605331456,
+    0.0008827841272632255,
+    0.0002268784991558258
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 1.6998359858364886
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 0.624288548381046
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 0.916617198587804
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 0.9800703978590866
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 0.9800703978590866
+   }
+  },
+  "cutcell1d-both-harmonic": {
+   "description": "Slab whose faces cut constant cells, case 1 of the stored list, cut cells given the harmonic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.1512366515700013,
+    0.010607249024172673,
+    0.0006802620817666499,
+    4.278508241602303e-05,
+    2.6782604007674637e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 1.91684268209583
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 1.9814080294416399
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 1.9954554499477781
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 1.9988698636417843
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 1.9988698636417843
+   }
+  },
+  "cutcell1d-modulus1.5-volume": {
+   "description": "Slab whose faces cut constant cells, case 2 of the stored list, cut cells given the arithmetic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.028150903605956366,
+    0.016372930419593392,
+    0.00553649667468606,
+    0.0014781324986297246,
+    0.00037546476212653446
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 0.39093433689458645
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 0.7821336404549866
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 0.9525988872366086
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 0.9885130884955957
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 0.9885130884955957
+   }
+  },
+  "cutcell1d-modulus1.5-harmonic": {
+   "description": "Slab whose faces cut constant cells, case 2 of the stored list, cut cells given the harmonic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.13904190994297316,
+    0.009662037551489814,
+    0.0006190282173708434,
+    3.8927013532261075e-05,
+    2.436658210896371e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 1.923524267439672
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 1.9821251904546675
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 1.9955808014191658
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 1.9988979308742862
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 1.9988979308742862
+   }
+  },
+  "cutcell1d-density-volume": {
+   "description": "Slab whose faces cut constant cells, case 3 of the stored list, cut cells given the arithmetic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.18678499713544025,
+    0.013561822473173382,
+    0.0008706383739853749,
+    5.4745412540773114e-05,
+    3.4266359778473225e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 1.8918778052101817
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 1.9806668225528885
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 1.9956318134095583
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 1.9989366171122638
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 1.9989366171122638
+   }
+  },
+  "cutcell1d-density-harmonic": {
+   "description": "Slab whose faces cut constant cells, case 3 of the stored list, cut cells given the harmonic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.18678499713544025,
+    0.013561822473173382,
+    0.0008706383739853749,
+    5.4745412540773114e-05,
+    3.4266359778473225e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 1.8918778052101817
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 1.9806668225528885
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 1.9956318134095583
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 1.9989366171122638
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 1.9989366171122638
+   }
+  },
+  "cutcell1d-modulus4-volume": {
+   "description": "Slab whose faces cut constant cells, case 4 of the stored list, cut cells given the arithmetic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.2845416369580828,
+    0.07535112455344768,
+    0.019161367472292152,
+    0.004812085942500021,
+    0.0012044068944470669
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 0.9584694146568499
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 0.9877142593674271
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 0.9967331051498698
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 0.9991697685902623
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 0.9991697685902623
+   }
+  },
+  "cutcell1d-modulus4-harmonic": {
+   "description": "Slab whose faces cut constant cells, case 4 of the stored list, cut cells given the harmonic mean of the modulus",
+   "produced_by": "scripts/measure_cut_cell_1d.py",
+   "source": "scripts/measure_cut_cell_1d.json",
+   "source_sha256": "67432eaa35ad9c09f3f72d5c9d7fb64719adbb4dcdd010d50a28662708a61b1a",
+   "n": [
+    4.0,
+    16.0,
+    64.0,
+    256.0,
+    1024.0
+   ],
+   "error": [
+    0.09378824437932703,
+    0.006044387110339038,
+    0.00038383966829655245,
+    2.409667279469387e-05,
+    1.507755317905015e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 16.0,
+     "order": 1.977869569084822
+    },
+    {
+     "from": 16.0,
+     "to": 64.0,
+     "order": 1.9885101695820107
+    },
+    {
+     "from": 64.0,
+     "to": 256.0,
+     "order": 1.9967989771158385
+    },
+    {
+     "from": 256.0,
+     "to": 1024.0,
+     "order": 1.9991798639544995
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 256.0,
+    "to": 1024.0,
+    "order": 1.9991798639544995
+   }
+  },
   "deglaw-shell-ka0.5-p0-error": {
    "description": "Graded shell, k_S a = 0.5, degree 0, uniform grids, the quantity 'error' of each run",
    "produced_by": "scripts/measure_two_term_fft.py",

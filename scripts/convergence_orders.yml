@@ -169,6 +169,20 @@ sequences:
     finest_above: null
     expand: {ka: {0.5: "0.5", 1: "1.0"}}
 
+  # ---- A cell cut by a jump, in one dimension (Error paper, sec:jump) ----
+  # the places in the list of cases: 1 modulus and density, 2 modulus 1.5 times, 3 density alone, 4 modulus 4 times
+  cutcell1d-{jump}-{mean}:
+    description: Slab whose faces cut constant cells, case {jump} of the stored list, cut cells given the {mean} mean of the modulus
+    produced_by: scripts/measure_cut_cell_1d.py
+    source: scripts/measure_cut_cell_1d.json
+    n: "cases[{jump}].cells"
+    error: "cases[{jump}].{mean}.errors"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: 0
+    expand: {jump: {both: 1, modulus1.5: 2, density: 3, modulus4: 4}, mean: {volume: arithmetic, harmonic: harmonic}}
+
   # ---- Three bodies at three frequencies and degrees 0 to 2 (Error paper, Table tab:degreelaw) ----
   # 'error' is the solved far-field error, 'E' the relative projection error of the medium; a grid
   # whose solved error is below 1e-7 is at the floor of the exact reference and is not used

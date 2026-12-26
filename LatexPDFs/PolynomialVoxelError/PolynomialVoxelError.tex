@@ -174,7 +174,7 @@ predicts (\S\ref{sec:sphere}). And the error of a three-dimensional body separat
 known before the solve: the error of the term of first order, in closed form for a cell of uniform
 contrast, and the nonlinear fraction of the response times the relative projection error of the medium,
 times a factor derived in closed form for a body small against the wavelength and, for constant cells,
-at any frequency (\S\S\ref{sec:twoterm}--\ref{sec:which}). The law is then put to use: it decides
+at any frequency (\S\S\ref{sec:twoterm}--\ref{sec:degree}). The law is then put to use: it decides
 between a higher degree and smaller cells before the grids are solved, and it says in advance how
 little an octree of small cells at a surface, or a tree of mixed degree, will save
 (\S\S\ref{sec:jump} and \ref{sec:degree}).
@@ -297,9 +297,9 @@ coupling fails, and \S\ref{sec:tiling} why the source-averaged coupling succeeds
 basis and its projection error. Part~II carries the law to three dimensions: the Galerkin cells
 (\S\ref{sec:cells3d}), the graded sphere (\S\ref{sec:sphere}), what the Galerkin cell gains over point
 matching (\S\ref{sec:gain}), the error in two terms
-(\S\ref{sec:twoterm}) and the second of them at any frequency (\S\ref{sec:factorfreq}), a body with a sharp
-surface (\S\ref{sec:jump}), the choice between degree and cell size (\S\ref{sec:degree}) and the matching of the
-bases (\S\ref{sec:which}). \S\ref{sec:discussion}
+(\S\ref{sec:twoterm}) and the second of them at any frequency (\S\ref{sec:factorfreq}), a sharp surface and
+strong contrasts (\S\ref{sec:jump}), and the choice between degree and cell size, with the matching of the two
+bases (\S\ref{sec:degree}). \S\ref{sec:discussion}
 discusses what the results imply, \S\ref{sec:status} states what is established, and
 \S\ref{sec:summary} concludes. Sections, equations, tables and figures whose numbers begin with an S are in
 the Supplement. Every result is derived symbolically in Mathematica and checked against an
@@ -1818,45 +1818,39 @@ such body.
 
 \FloatBarrier
 
-\section{A body with a sharp surface}\label{sec:jump}
+\section{A sharp surface, and the limit of strong contrast}\label{sec:jump}
 
-Every body so far has a contrast that varies smoothly. The classical uniform sphere, whose contrast
-jumps at its surface, is the body on which the second term of the error matters most, and it is taken
-here beside two smooth ones. The first is the sphere of Table~\ref{tab:twoterm}, called the graded shell
-below. The second, called the halo, has the full contrast inside $0.2a$, falls over $0.2a<r<0.4a$ to a
-tenth of it, keeps a tenth out to $0.8a$ and falls to zero at the surface. The third is the uniform
-sphere with a sharp surface, on which a constant cell cut by the surface holds the contrast times the
-fraction of its volume inside (computed exactly along one axis and by a midpoint rule of $64\times64$
-points across the other two, since a Gauss rule cannot integrate a step). All three are radial, so the
-exact solution is known. They are solved at $k_Sa=0.5$, $2$ and $4$, and the error is that of
-Table~\ref{tab:twoterm}: the largest difference of the far field from the exact one over the nine test
-directions, as a fraction of its peak.
+Every body so far has a contrast that varies smoothly. This section takes the two cases that try the law
+hardest: a contrast that jumps at the surface of the body, and one that is not small. At a jump the second term
+falls only as the first power of the cell size, so it overtakes the first and the scheme loses an order, by an
+amount that the law gives beforehand. As the contrast grows the law holds while less than a fifth of the
+response is nonlinear, and overstates the second term beyond.
 
-\paragraph{The second term on a body with a jump.} The law of \S\ref{sec:rest} holds here as well. The
-scheme's error of second order in the contrast, computed with nothing solved, is a fixed multiple of the
-relative projection error $\cE$ for each body and frequency, to $10\%$ at worst but for one case, the graded
-shell at $k_Sa=4$ (Table~\ref{tab:secondenergy}, Supplement~\S\ref{sec:jumpterm}). What is different about the
-jump is the rate. On a smooth body $\cE$ falls as the square of the cell size for constant cells; on the sharp
-sphere it falls as the first power. The first term is of second order on both. So on a body with a sharp
-boundary the second term must overtake the first as the grid is refined, at any frequency.
+Three bodies are used. The \emph{graded shell} is the sphere of Table~\ref{tab:twoterm}. The \emph{halo} has the
+full contrast inside $0.2a$, falls over $0.2a<r<0.4a$ to a tenth of it, keeps a tenth out to $0.8a$ and falls to
+zero at the surface. The \emph{sharp sphere} is uniform, and a cell that its surface cuts holds the $L^2$
+projection of the cut medium onto its polynomials. In a constant cell that is the contrast times the
+\emph{volume fraction}, the share of the cell that lies inside. What is said below of a sharp surface is said of
+cells filled in this way. All three bodies are radial, so the exact solution is known, and the error is that of
+Table~\ref{tab:twoterm}.
 
-\paragraph{The overtaking, on solved grids.} The last paragraph rests on the second term taken alone,
-with nothing solved. A uniform grid needs no dense solver: the
-matrix-free solver of Appendix~\ref{app:solver} takes the sharp sphere as it takes the graded one, each
-cell holding its volume fraction, and it was run to $64$ cells across, $1.33$ million unknowns
-(\path{scripts/measure_two_term_fft.py} with \texttt{--shape=sharp}; on the grids of $4$ to $12$ across
-its solved errors are those of the dense solver to the four figures printed). Table~\ref{tab:sharpsolved}
-gives the solved error, the first-order error, and what remains when the first-order error is taken from
-the solved one, direction by direction, before the largest is taken.
+\subsection{The second term overtakes the first}\label{sec:overtaking}
+
+On a smooth body $\cE$ falls as the square of the cell size for constant cells. On the sharp sphere it is the
+volume of the cut cells, each weighted by $\phi(1-\phi)$ with $\phi$ its volume fraction, over the volume of the
+sphere, and it falls as the first power. The first term is of second order on both, since the volume fractions keep it so. The
+second term must therefore overtake the first as the grid is refined, at any frequency.
+Table~\ref{tab:sharpsolved} shows it happen, on uniform grids of up to $1.33$ million unknowns
+(\path{scripts/measure_two_term_fft.py}).
 \begin{table}[htbp]
 \centering
-\caption{The sharp uniform sphere on uniform grids of constant cells, solved. \emph{Across} is the
+\caption{The sharp sphere on uniform grids of constant cells, solved. \emph{Across} is the
 number of cells across the diameter and \emph{cells} the number that hold part of the sphere. $\cE$ is
-the relative projection error of the medium (Eq.~\eqref{eq:proj}). \emph{Error} is the largest
+the relative projection error of the medium, Eq.~\eqref{eq:proj}. \emph{Error} is the largest
 difference between the scheme's far field and the exact one over the nine test directions, as a
 fraction of the peak of the exact far field; \emph{first} is the same measure of the first-order error
-$\delta T_1$, which needs no solve; \emph{rest} is that measure of the solved error less $\delta T_1$;
-the last column is the rest divided by $\cE$.}\label{tab:sharpsolved}
+$\delta T_1$, which needs no solve; \emph{rest} is that measure of the solved error less $\delta T_1$,
+taken direction by direction.}\label{tab:sharpsolved}
 \small
 \begin{tabular}{@{}lrrcllll@{}}
 \toprule
@@ -1880,59 +1874,22 @@ $4$   & $8$  & $408$      & $0.1225$ & $7.37\times10^{-2}$ & $7.21\times10^{-2}$
 \end{tabular}
 \end{table}
 
-Read the rows at $k_Sa=2$. Each halving of the cell divides the first-order error by four ($3.19$, $0.807$,
-$0.203$ and $0.0507$, all $\times10^{-2}$), as a second-order term should, and divides the rest by two
-($4.32$, $2.14$, $1.05$ and $0.525$, all $\times10^{-3}$), as $\cE$ is divided. At $8$ across the rest
-is a seventh of the first-order error; at $64$ across it is the larger of the two. The same crossing has
-happened by $64$ across at $k_Sa=4$, and at $k_Sa=0.5$ the two are already equal at $8$ across, so that
-from $32$ to $64$ across the solved error falls by $1.98$: the scheme has become first order. At $k_Sa=2$ and $4$ the same halving
-divides the error by $3.35$ and $3.53$, on the way from four to two. Through all of it the rest divided
-by $\cE$ does not move: $0.0163$ to $0.0165$ over the nine grids from $4$ to $64$ across at $k_Sa=0.5$,
-within $9\%$ at $k_Sa=2$ and within $11\%$ at $4$, where the coarsest grids account for the spread. (The
-rest holds every order beyond the first, which is why $0.0164$ is a twentieth below the $0.0173$ of the
-second term alone in Table~\ref{tab:secondenergy}.) For comparison, the halo, which has no jump, was run
-on the same grids: there the rest stays below a tenth of the first-order error at $k_Sa=2$ and $4$
-on every grid, its ratio to $\cE$ is level ($0.0048$ to $0.0055$ at $k_Sa=0.5$), and from $32$ to $64$
-across the solved error falls by $3.80$, $4.01$ and $3.99$ at the three frequencies. So the loss of an order on the sharp sphere is
-the second term's and no other's, it is predicted in size by a quantity computed from the medium and the
-grid, and volume fractions do not prevent it: they make the first-order term second order and leave the
-projection error of a discontinuous medium on constant cells where it was.
+Read the rows at $k_Sa=2$. Each halving of the cell divides the first term by four, as a second-order term
+should, and the rest by two, as $\cE$ is divided. At $8$ across the rest is a seventh of the first term; at $64$
+it is the larger of the two. At $k_Sa=4$ the same crossing has happened by $64$ across, and at $k_Sa=0.5$ the two
+are already equal at $8$, so that from $32$ to $64$ across the solved error falls by $1.98$: the scheme has become
+first order. Through all of it the rest divided by $\cE$ hardly moves, by $1\%$ at $k_Sa=0.5$ and by $9\%$ and
+$11\%$ at $2$ and $4$ over all the grids solved. On the halo, which has no jump, the solved error still falls by
+$3.80$ to $4.01$ over the last halving at the three frequencies (Supplement~\S\ref{sec:jumpterm}). The lost order is the second term's and no
+other's.
 
-\paragraph{Comparison with the scalar equation.} For the scalar equation the orders at a jump are
-proved. \citet{Bannister2026} take a contrast that is constant in the body and zero outside it,
-for bodies that are attractors of iterated function systems, whose boundary has Hausdorff dimension $d$
-with $n-1\le d<n$ in $n$ dimensions (a square or a cube has $d=n-1$). With piecewise polynomials of
-degree $p$ on a mesh that does not follow the boundary, and the integrals over the cut elements taken
-exactly, they bound the error of the far field by the mesh width to the power
-$\min\bigl(p+1,\tfrac{n-d}{2}+2\bigr)+\tfrac{n-d}{2}$, less an arbitrarily small amount: for $d=n-1$
-just under $3/2$, $5/2$ and $3$ for $p=0$, $p=1$ and $p\ge2$. On a mesh that follows the boundary the
-power is $2\min\bigl(p+1,\tfrac{n-d}{2}+2\bigr)$. The first order measured here at every degree is
-lower than those bounds, and it is not covered by them, for two reasons. In the scalar equation the
-contrast multiplies the field, which is continuous with its gradient across the surface; in the elastic
-equation it multiplies the strain, which jumps there. And a cut cell of the present scheme holds a
-projection of the medium onto its polynomials, not the medium. What the two results share is their
-conclusion: on cells that a surface cuts, raising the degree does not restore the order of the smooth
-case, and a mesh that follows the surface does.
-
-\paragraph{The contrast.} From a tenth of the contrast to the whole of it the third factor of the law, the
-nonlinear fraction $\nu$, grows tenfold on the sharp sphere, and the factor that is left moves by under $3\%$
-(Table~\ref{tab:sharpcontrast}, Supplement~\S\ref{sec:jumpterm}).
-
-\paragraph{Degree-one cells on the sharp sphere.} A cell of degree one cannot follow a jump either. Its
-medium is the projection of the indicator of the sphere onto the polynomials of degree one on the cell,
-which the experiment takes from the exact means of the indicator and of the indicator times each local
-coordinate $\boldsymbol\xi$: with $\phi$ the fraction of the cell inside and
-$\mathbf m=\langle\chi\,\boldsymbol\xi\rangle$, the cell holds $\phi+3\,\mathbf m\cdot\boldsymbol\xi$,
-and what it loses is $\phi-\phi^2-3\lvert\mathbf m\rvert^2$ times its volume, where a constant cell loses
-$\phi-\phi^2$. That is smaller, by a factor of about $0.45$ on these grids, and it falls at the same
-rate, the first power of the cell. So the law predicts for degree-one cells a first-order error of high
-order beside a second term of first order with the constant of the constant cells. The matrix-free
-solver was run with $p=r=1$ on uniform grids of $4$ to $48$ across, $2.3$ million unknowns
-(Table~\ref{tab:sharpdeg1}; \path{scripts/measure_two_term_fft.py} with \texttt{--shape=sharp} and
-$p=1$).
+\paragraph{A higher degree does not restore it.} A cell of degree one cannot follow a jump either. What it loses
+of the cut medium is smaller than what a constant cell loses, by a factor of about $0.45$, and falls at the same
+rate. The law then predicts a first term of fourth order beside a second term of first order, with the constant
+of the constant cells, and Table~\ref{tab:sharpdeg1} bears it out.
 \begin{table}[htbp]
 \centering
-\caption{The sharp uniform sphere on uniform grids of degree-one cells ($p=r=1$), solved; the columns
+\caption{The sharp sphere on uniform grids of degree-one cells ($p=r=1$), solved; the columns
 are those of Table~\ref{tab:sharpsolved}, with $\cE$ the relative projection error at degree one. Each
 cell has four times the unknowns of a constant cell.}\label{tab:sharpdeg1}
 \small
@@ -1957,51 +1914,57 @@ $4$   & $8$  & $0.0568$  & $5.93\times10^{-3}$ & $5.6\times10^{-3}$ & $5.66\time
 \bottomrule
 \end{tabular}
 \end{table}
+At $k_Sa=2$ the first term falls sixteenfold from $8$ to $16$ across, and is by then a fortieth of the error; the
+error itself falls by $2.1$, with $\cE$. The rest divided by $\cE$ is $0.033$ to $0.034$, where constant cells gave
+$0.034$ to $0.035$ on these grids. The degree enters the second term through $\cE$ and through nothing else. On the same grid the
+error at $k_Sa=0.5$ is $0.45$ of that of constant cells, for four times the unknowns, and that ratio will not
+improve with refinement. Degree two is of first order as well (Table~\ref{tab:degreelaw}).
 
-Read the rows at $k_Sa=2$. From $8$ to $16$ across the first-order error falls sixteenfold, from
-$3.5\times10^{-4}$ to $2.2\times10^{-5}$, the fourth order of a degree-one cell, and it is already a
-fortieth of the error at $16$ across. The error itself falls by $2.1$, with $\cE$, and from $16$ across
-on it is the rest to three figures. The rest divided by $\cE$ is $0.0329$ to $0.0336$; for constant
-cells on the same sphere it is $0.0338$ to $0.0353$ on these grids (Table~\ref{tab:sharpsolved}). At
-$k_Sa=0.5$ the two degrees give $0.0160$ to $0.0161$ and $0.0163$ to $0.0164$, and at $k_Sa=4$, on the
-grids of $16$ across and more, $0.093$ to $0.095$ and $0.094$. The factor of the law is the same for the two
-degrees to $3\%$: the degree enters through $\cE$ and through nothing else. (At $k_Sa=0.5$ the first-order error stops
-falling at $2\times10^{-8}$; that is the midpoint rule from which the means over the cut cells were
-taken, and it is four orders below the error.)
+\paragraph{The scalar equation.} For the scalar equation the orders at a jump are proved.
+\citet{Bannister2026} take a contrast that is constant in the body and zero outside it, for bodies whose boundary
+has Hausdorff dimension $d$, $n-1\le d<n$ in $n$ dimensions (a cube has $d=n-1$). With piecewise polynomials of
+degree $p$ on a mesh that does not follow the boundary, and the integrals over the cut elements taken
+exactly, they bound the error of the far field by the mesh width to the power
+$\min\bigl(p+1,\tfrac{n-d}{2}+2\bigr)+\tfrac{n-d}{2}$, less an arbitrarily small amount: for $d=n-1$
+just under $3/2$, $5/2$ and $3$ for $p=0$, $p=1$ and $p\ge2$. The first order measured here is lower, and is not
+covered by those bounds, for two reasons. In the scalar equation the contrast multiplies the field, which is
+continuous with its gradient across the surface; in the elastic equation it multiplies the strain, which jumps
+there. And a cut cell of the present scheme holds a projection of the medium, not the medium. The two results
+share their conclusion: on cells that a surface cuts, raising the degree does not restore the order of the smooth
+case.
 
-Two things follow. On a body with a sharp boundary a cell of higher degree buys no order: the error of
-degree-one cells at $32$ across, $2.26\times10^{-4}$ at $k_Sa=0.5$, is $0.45$ of that of constant cells
-on the same grid, $5.01\times10^{-4}$, for four times the unknowns, and that ratio is the ratio of the
-two projection errors and will not improve with refinement. At equal unknowns the gain at
-$k_Sa=0.5$ is a factor of about $1.4$ ($4.38\times10^{-4}$ on $1.0\times10^5$ unknowns against about
-$6.2\times10^{-4}$ for constant cells by interpolation); at $k_Sa=4$, where the constant cells still
-carry a first-order error that the degree-one cells do not, it is about $3$. And the matched-degree rule of
-\S\ref{sec:which} has a sharper reading here: where the medium jumps within a cell no degree matches
-it, and what remains to be done is to make the cut cells small.
+\paragraph{The loss belongs to the volume fraction.} It need not be a property of the surface. Across a welded
+surface the traction is continuous and the normal strain jumps, so a cell with one strain and one modulus gives
+the right mean traction for waves along the normal only if the compliances are averaged, and not the
+stiffnesses. In one dimension this can be measured (\path{scripts/measure_cut_cell_1d.py}). A slab whose modulus is
+$1.5$ times the background's, with both faces inside constant cells, was solved on $4$ to $1024$ cells. With the
+volume-weighted mean of the modulus in the cut cells, which is what the projection gives, the order between the two finest grids is
+$\ord{cutcell1d-modulus1.5-volume:finest}$; with the harmonic mean it is
+$\ord{cutcell1d-modulus1.5-harmonic:finest}$, and the error on $1024$ cells is $150$ times smaller. At four times
+the modulus the orders are $\ord{cutcell1d-modulus4-volume:finest}$ and
+$\ord{cutcell1d-modulus4-harmonic:finest}$. A jump in the density alone costs nothing. The counterpart in three
+dimensions is the average of a laminate, which is anisotropic about the normal to the surface. It has not been
+tried here, and whether it restores the second order on a curved surface is open. The first order found in this
+section is that of cut cells given the volume fraction of the medium, or its projection of higher degree, and is
+claimed for no others.
 
-\paragraph{Strong contrasts.} Every body so far has the contrast of \S\ref{sec:convergence} or less:
-$11\%$ of the background's $\lambda$, $4\%$ of its shear modulus and $4\%$ of its density, for which the
-nonlinear fraction is a few hundredths. Table~\ref{tab:sharpcontrast} tested the third factor of the law
-only downwards from there, and the media of the crust are not so mild. The whole contrast was therefore
-multiplied by $2$, $4$, $8$, $16$ and $32$ (\texttt{--scale}), the exact solution taken at the same
-multiple, and the graded shell and the sharp sphere solved at $k_Sa=2$ with cells of degree $0$, $1$ and
-$2$ on uniform grids of $8$, $16$ and $24$ across. As media: at $8$ times, the body's $\lambda$ is $91\%$
-above the background's, its shear modulus $36\%$ and its density $32\%$; at $32$ times they are $366\%$,
-$142\%$ and $128\%$. Because the density is multiplied with the moduli, the wave speeds move far less
-than the moduli: at $32$ times the P speed is $16\%$ above the background's and the S speed $3\%$, while
-the P impedance is $2.6$ times the background's. The sweep is therefore one of impedance more than of
-speed, and all its contrasts are positive. Table~\ref{tab:strongcontrast} gives, for each multiple, the
-nonlinear fraction $\nu$ and the factor $F$ of Table~\ref{tab:sharpcontrast}: the solved error less the
-first-order error, divided by $\nu\,\cE$. Where the law's form, which is linear in $\nu$, is exact, $F$
-does not change with the multiple (\path{scripts/analyse_contrast_sweep.py}, from the grids stored by
-\path{scripts/measure_two_term_fft.py}).
+\subsection{Strong contrasts}\label{sec:strong}
+
+The contrast so far, that of \S\ref{sec:convergence}, is $11\%$ of the background's $\lambda$, $4\%$ of its shear
+modulus and $4\%$ of its density. Reduced to a tenth on the sharp sphere, it takes the nonlinear fraction
+with it and leaves the factor $F$ where it was, to $3\%$ (Table~\ref{tab:sharpcontrast}). The media of the crust are not so mild, so the
+whole contrast was also multiplied by $2$ to $32$, and the graded shell and the sharp sphere solved at $k_Sa=2$ with
+cells of degree $0$, $1$ and $2$. Table~\ref{tab:strongcontrast} gives $F$, here the rest divided by $\nu\,\cE$ with
+every order in the contrast included. Where a law linear in $\nu$ is exact, $F$ does not change with the multiple.
+Because the density is multiplied with the moduli, the sweep is one of impedance more than of speed: at $32$ times
+the P impedance is $2.6$ times the background's and the P speed only $16\%$ above it.
 \begin{table}[htbp]
 \centering
 \caption{The two-term law at strong contrasts: $k_Sa=2$, uniform grids of $24$ cells across.
 \emph{Multiple} is the number by which the contrast of \S\ref{sec:convergence} is multiplied, in
 $\lambda$, the shear modulus and the density together; $\Delta\lambda/\lambda$ is the contrast of
 $\lambda$ that results, as a fraction of the background's, and $Z_P$ the P impedance of the body over the
-background's. $\nu$ is the nonlinear fraction of the exact response, as in Table~\ref{tab:sharpcontrast}.
+background's. $\nu$ is the nonlinear fraction of the exact response.
 $F$ is the solved error less the first-order error, divided by $\nu\,\cE$, for cells of degree $p=0$, $1$
 and $2$. \emph{Products} is the number of products with the matrix that the solve took, as the range
 over the degrees. \emph{Refused}: at that degree the medium that a cut cell holds has a negative
@@ -2030,81 +1993,49 @@ sharp uniform sphere       & $1$  & $0.11$ & $1.05$ & $0.0319$ & $1.07$ & $1.04$
 \end{tabular}
 \end{table}
 
-Read the graded shell at degree $0$. From the standard contrast to eight times it the nonlinear fraction
-grows sevenfold, from $0.0265$ to $0.185$, and $F$ moves from $1.14$ to $1.04$. Over the same range it
-moves from $1.03$ to $0.95$ at degree $1$ and from $1.01$ to $1.05$ at degree $2$, and on the sharp
-sphere from $1.07$ to $1.02$ and from $1.04$ to $0.98$. So up to a contrast of $91\%$ in $\lambda$ and a
-third in the shear modulus and the density, where a fifth of the response is nonlinear, the law holds as
-it stands to about a tenth. Beyond that $F$ falls. At $16$ times, with $\nu=0.34$ and $0.40$, it is
-$0.80$ to $0.99$ on the graded shell and $0.86$ on the sharp sphere; at $32$ times, where three quarters
-and more of the response is nonlinear, it is $0.64$ to $0.89$ and $0.64$. The law then overstates the
-second term, by a factor of up to $1.6$: a form that is linear in $\nu$ cannot remain exact as $\nu$
-approaches one, and no closed form is offered here for what replaces it. Two things in the table are
-not explained. The three degrees part company at the strongest contrasts ($0.85$, $0.64$ and $0.89$ at
-$32$ times), where at the standard contrast they agree to $0.13$. And at degree $2$ the factor is still
-rising with the grid there ($0.94$ and $0.99$ on $16$ and $24$ across at $16$ times, $0.78$ and $0.89$ at
-$32$ times), where at degrees $0$ and $1$ the grids of $16$ and $24$ across agree to $0.02$ at every
-multiple.
-
-Two things do not depend on the form of the law. The scheme converges at every contrast that was run:
-at $32$ times the constant cells on the graded shell have errors of $4.95\times10^{-2}$,
-$1.46\times10^{-2}$ and $6.91\times10^{-3}$ on $8$, $16$ and $24$ across, falling by $3.4$ and then by
-$2.1$ where second order gives $4$ and $2.25$, and at $16$
-times the cells of degree $2$ reach $6.1\times10^{-6}$ on $24$ across, against $4.8\times10^{-7}$ at the
-standard contrast. And the cost of the solve is set by the contrast and not by the grid: the number of
-products with the matrix rises from $7$ or $8$ at the standard contrast to between $21$ and $27$ at $32$
-times, and on the three grids it is the same to within one at every multiple but the last of the sharp
-sphere ($25$, $22$ and $27$).
+Up to eight times the contrast, $91\%$ in $\lambda$ and a third in the shear modulus and the density, $\nu$ grows
+sevenfold and $F$ moves by a tenth at most: the law holds while about a fifth of the response is nonlinear. Beyond
+that $F$ falls, to between $0.80$ and $0.99$ at $16$ times and between $0.64$ and $0.89$ at $32$, so the law
+overstates the second term by a factor of up to $1.6$. A form linear in $\nu$ cannot remain exact as $\nu$
+approaches one, and no closed form is offered for what replaces it. The scheme itself converges at every contrast
+that was run, and the number of products with the matrix is set by the contrast and not by the grid. Every contrast
+in the sweep is positive. Neither a body softer than the background nor a strong contrast of speed was tried.
 
 \paragraph{The Gibbs overshoot in a cut cell.} The entries marked \emph{refused} are not failures of the
 solver. A cell of degree one or two holds the fit of the medium by its polynomials in the mean square,
-and a polynomial fitted to a jump overshoots on both sides of it: the Gibbs overshoot. It does not fall as the
+and a polynomial fitted to a jump overshoots on both sides of it. The overshoot does not fall as the
 cells are made smaller, and it is larger at degree two than at degree one. At the standard contrast it does no
-harm. At a strong contrast what the cell holds is no longer a medium: on the sharp sphere the fitted $\lambda$
-is negative at a corner of some cut cell once the contrast exceeds $11.8$ times the standard one for degree one
-and $6.9$ times for degree two, and the implementation refuses such a cell and solves nothing. A constant cell
-holds the fraction of its volume inside the body, which lies between zero and one, and is never refused. With
-the cells as they are, then, a strong contrast across a sharp surface can be held by constant cells only, on
-which the scheme is of first order (Table~\ref{tab:sharpsolved}). Supplement~\S\ref{sec:jumpterm} gives the
-overshoot by degree and grid, and what was not tested.
+harm. On the sharp sphere the fitted $\lambda$ is negative at a corner of some cut cell once the contrast exceeds
+$11.8$ times the standard one for degree one and $6.9$ times for degree two, and the implementation refuses such a
+cell. A constant cell holds the volume fraction, which lies between zero and one, and is never refused. With the
+cells as they are, then, a strong contrast across a sharp surface can be held by constant cells only, and there
+the scheme is of first order. Supplement~\S\ref{sec:jumpterm} gives the overshoot by degree and grid, and what was
+not tested.
 
-\S\ref{sec:degree} asks whether smaller cells or a higher degree is the better use of the unknowns, and
-Supplement~\S\ref{sec:trees} what an octree of small cells at the surface saves.
+\FloatBarrier
 
+\section{Degree or cell size, chosen beforehand}\label{sec:degree}
 
-\section{Degree or cell size, chosen before the solve}\label{sec:degree}
-
-A fixed number of unknowns can be spent in two ways: on more cells, or on more polynomials in each cell.
+A fixed number of unknowns can be spent on more cells, or on more polynomials in each cell.
 A constant cell has $9$ unknowns, a cell of degree one $36$ and a cell of degree two $90$, so for the same
 unknowns a grid of degree-one cells has a quarter of the cells of a constant grid, each $1.6$ times as
-wide, and a grid of degree-two cells a tenth, each $2.15$ times as wide. Which spending gives the smaller
-error is the question of this section, and the law answers it before the fine grids are solved. It is
-asked on uniform grids, where nothing else varies.
+wide, and a grid of degree-two cells a tenth, each $2.15$ times as wide. The law says which spending gives the
+smaller error, before the fine grids are solved. The answer is the degree where the medium is smooth, and either
+where it jumps.
 
-\paragraph{The experiment.} Each of the three bodies of \S\ref{sec:jump} is solved at $k_Sa=0.5$, $2$ and $4$ on uniform
-grids of constant, degree-one and degree-two cells, from $4$ cells across the diameter to $48$ or more
-for degrees $0$ and $1$ and to $32$ for degree $2$ ($1.78$ million unknowns), with the matrix-free
-solver of Appendix~\ref{app:solver} (\path{scripts/measure_two_term_fft.py}; the three degrees
-are compared by \path{scripts/analyse_degree_vs_size.py}, which solves nothing and reads the stored
-grids). On the sharp sphere a cell that the surface cuts holds the exact projection of the cut medium
-onto its polynomials: the fraction of the cell inside for degree $0$, and for degrees $1$ and $2$ the
-means over the cell of the indicator of the sphere times each polynomial, exact along one axis and by a
-$256\times256$ midpoint rule across. For every grid the script records the solved error, the
-first-order error $\delta T_1$, the rest (the error less $\delta T_1$) and the relative projection error
-$\cE$ of the medium at the degree of the cells.
+\subsection{One constant for every degree}\label{sec:oneconstant}
 
-\paragraph{The law at each degree.} Table~\ref{tab:degreelaw} gives two things for each body, frequency
-and degree. The first is the constant of the law of \S\ref{sec:rest}, the rest divided by $\cE$, as its
-smallest and largest value over the grids whose error is above $10^{-7}$ of the peak (below that the
-exact reference is no longer reliable). If the law holds, that ratio is one number for all grids of one
-degree. The second is the order of the solved error in the cell size, the slope of its logarithm against
-the logarithm of the cells across, between the two finest grids.
+The three bodies of \S\ref{sec:jump} were solved at $k_Sa=0.5$, $2$ and $4$ on uniform grids of cells of degree $0$,
+$1$ and $2$, from $4$ cells across to $48$ or more for degrees $0$ and $1$ and to $32$ for degree $2$ ($1.78$ million
+unknowns). Table~\ref{tab:degreelaw} gives two things for each. The \emph{constant} is the rest divided by $\cE$, the
+quantity that the law says is one number for all grids of one degree. The \emph{order} is that of the solved
+error.
 \begin{table}[htbp]
 \centering
 \caption{The law at each degree, on uniform grids. \emph{Constant}: the error beyond first order divided
 by the relative projection error $\cE$ of the medium at that degree, smallest and largest over the
-grids. \emph{Order}: the apparent order of the solved error between the two finest
-grids whose error is above $10^{-7}$.}\label{tab:degreelaw}
+grids whose error is above $10^{-7}$ of the peak, below which the exact reference is not reliable. \emph{Order}: the
+apparent order of the solved error in the cell size between the two finest of those grids.}\label{tab:degreelaw}
 \small
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
@@ -2126,42 +2057,29 @@ sharp sphere & $0.5$ & $0.0163$--$0.0165$ & $0.0160$--$0.0161$ & $0.0160$--$0.01
 \end{tabular}
 \end{table}
 
-Read the first row of the sharp sphere. At $k_Sa=0.5$ the rest is $0.0163$ to $0.0165$ of $\cE$ on every
-grid of constant cells, $0.0160$ to $0.0161$ on every grid of degree-one cells and $0.0160$ to $0.0162$
-on every grid of degree-two cells: one number, to $3\%$, for three degrees and for cells from a quarter
-to a sixty-fourth of the diameter. The error falls as the first power of the cell at all three degrees.
+Read the first row of the sharp sphere. The rest is $0.0160$ to $0.0165$ of $\cE$ on every grid at every degree: one
+number, to $3\%$, for cells from a quarter to a sixty-fourth of the diameter. The constant is thus nearly a property
+of the body and the frequency and not of the cells. That is what the law says, since $\nu$ belongs to the exact
+response and $F$ is of order one at every degree. At $k_Sa=2$ and $4$ the degrees agree to $12\%$ and $29\%$ on the
+sharp sphere, and on the smooth bodies their ranges overlap or nearly do up to $k_Sa=2$. The largest exception is the graded
+shell at $k_Sa=4$, where the constant cells do not yet resolve the wave and give a half to three quarters of the constant of
+the other two. The orders are those of the projection error, whose asymptotic values on a smooth body are
+$2r+2=2$, $4$ and $6$, and on the sharp sphere one at every degree once the second term leads (Supplement~\S\ref{sec:degreedetail}).
 
-Two things follow from the table. First, the constant is nearly a property of the body and the
-frequency and not of the cells. On the sharp sphere the three degrees agree to $3\%$, $12\%$ and $29\%$ at
-the three frequencies (largest over smallest, all degrees and grids together), and on the two smooth
-bodies at $k_Sa=0.5$ and $2$ the three ranges overlap or nearly do. This is what the law
-says, to the accuracy of these ranges: the nonlinear fraction $\nu$ belongs to the exact response and
-not to the cells, and the factor $F$ is of order one at every degree, its closed forms for constant and
-for degree-one cells differing by an eighth at most in the long-wave limit (Eq.~\eqref{eq:Fps}). There are two exceptions, and both are understood. On the
-graded shell at $k_Sa=4$ the constant cells give $0.057$ to $0.086$ where the other two degrees give
-$0.106$ to $0.123$; these are the grids on which a constant cell does not yet resolve the wave, and the
-first-order error is as large as the rest, so their difference is poorly determined. On the halo at
-$k_Sa=2$ the degree-two range is widened to $0.0157$ by the single finest grid, whose error of
-$1.8\times10^{-7}$ is at the floor of the reference. Secondly, the orders are those of the projection
-error. On the smooth bodies the solved error falls with orders $\ord{deglaw-smooth-p0-error:lo}$ to $\ord{deglaw-smooth-p0-error:hi}$, $\ord{deglaw-smooth-p1-error:lo}$ to $\ord{deglaw-smooth-p1-error:hi}$ and $\ord{deglaw-smooth-p2-error:lo}$ to $\ord{deglaw-smooth-p2-error:hi}$ at degrees $0$, $1$ and $2$ (the lowest of the last is the halo at $k_Sa=0.5$, whose finest error, $1.5\times10^{-7}$, is at the floor of the reference), where $\cE$ itself, between its two finest grids, falls with orders $\ord{deglaw-smooth-p0-E:lo}$ to $\ord{deglaw-smooth-p0-E:hi}$, $\ord{deglaw-smooth-p1-E:lo}$ to $\ord{deglaw-smooth-p1-E:hi}$ and $\ord{deglaw-smooth-p2-E:lo}$ to $\ord{deglaw-smooth-p2-E:hi}$ against the asymptotic $2r+2=2$, $4$, $6$. On the sharp
-sphere the order is one at every degree, where $\cE$ falls with orders $\ord{deglaw-sharp-p0-E:lo}$, $\ord{deglaw-sharp-p1-E:lo}$ and $\ord{deglaw-sharp-p2-E:lo}$. (The orders of $\ord[1]{deglaw-sharp-ka2-p0-error:finest}$ and
-$\ord[1]{deglaw-sharp-ka4-p0-error:finest}$ for constant cells on the sharp sphere at $k_Sa=2$ and $4$ are of grids on which the first-order
-error still leads; \S\ref{sec:jump} followed the overtaking.)
+\subsection{The choice at equal unknowns}\label{sec:choice}
 
-\paragraph{The choice at equal unknowns.} Since the constant is nearly the same at every degree, the question
-of this section is, to a good approximation, a question about the medium alone: at equal unknowns, which
-degree leaves the smaller projection error, and which the smaller first-order error? Neither needs a
-solve. Table~\ref{tab:degreebudget} sets the answer so obtained against the solved one, at $300\,000$
-unknowns. The \emph{solved} error of each degree is interpolated in the logarithms between its two
-neighbouring grids (never extrapolated). The \emph{predicted} error is $\delta T_1+C\,\cE$, with
-$\delta T_1$ and $\cE$ computed for the same grids with no solve and $C$ taken from the single coarsest
-grid of that degree, of $4$ cells across ($64$ cells), whose solve takes a second or two.
+If the constant is nearly the same at every degree, the better degree is, to a good approximation, the one that
+leaves the smaller projection error and the smaller first term, and neither needs a solve.
+Table~\ref{tab:degreebudget} sets that prediction against the solved errors at $300\,000$ unknowns. The predicted
+error is $\delta T_1+C\,\cE$, with $\delta T_1$ and $\cE$ computed for the fine grids with no solve, and $C$ taken from
+one solve at that degree on the coarsest grid, of $64$ cells, which takes a second or two.
 \begin{table}[htbp]
 \centering
 \caption{Degree against cell size at $300\,000$ unknowns on uniform grids: about $33\,000$ constant cells,
-$8300$ degree-one cells or $3300$ degree-two cells. \emph{Solved} is the solved error; \emph{pred.}\ is
-the first-order error plus the constant of the coarsest grid ($4$ across) times the projection error,
-which needs none of the fine solves.}\label{tab:degreebudget}
+$8300$ degree-one cells or $3300$ degree-two cells. \emph{Solved} is the solved error, interpolated in the
+logarithms between the two neighbouring grids; \emph{pred.}\ is the first-order error plus the constant of the
+coarsest grid ($4$ across) times the projection error, which needs none of the fine
+solves.}\label{tab:degreebudget}
 \small
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
@@ -2183,90 +2101,62 @@ sharp sphere & $0.5$ & $4.19\times10^{-4}$ & $5.18\times10^{-4}$ & $3.04\times10
 \end{tabular}
 \end{table}
 
-Read the graded shell at $k_Sa=2$. With $300\,000$ unknowns, $33\,000$ constant cells leave an error of
-$1.44\times10^{-3}$ of the peak; $8300$ cells of degree one, each $1.6$ times as wide, leave
-$1.13\times10^{-5}$, which is $128$ times smaller; and $3300$ cells of degree two, each $2.15$ times as
-wide as a constant cell, leave $3.04\times10^{-6}$, smaller again by $3.7$. The predictions are
-$1.56\times10^{-3}$, $1.81\times10^{-5}$ and $3.00\times10^{-6}$: the same ranking, and the same factors
-to within the $60\%$ by which the middle one is high.
+\paragraph{A smooth medium.} Read the graded shell at $k_Sa=2$. Constant cells leave an error of
+$1.44\times10^{-3}$ of the peak; cells of degree one, $1.6$ times as wide, leave $1.13\times10^{-5}$, which is $128$
+times smaller; and cells of degree two leave $3.04\times10^{-6}$, smaller again by $3.7$. The predictions give the
+same ranking, the middle one $60\%$ high. The lead of the higher degree grows with the number of unknowns.
 
-Now the sharp sphere at the same frequency. The same unknowns give $1.77\times10^{-3}$, $6.26\times10^{-4}$
-and $6.00\times10^{-4}$. Degree one is worth a factor of $2.8$ over constant cells, and that factor is
-the first-order error of the constant cells, which a degree-one cell removes; it is $1.4$ at $k_Sa=0.5$,
-where there is little first-order error to remove. Degree two is worth $4\%$ more. At a surface that cuts
-the cells, $\cE$ falls as the first power of the cell whatever the degree, and at equal unknowns the three
-degrees leave nearly the same $\cE$: the polynomials that a cell gains do as much for a jump as the
-smaller cells they displace, and no more.
+\paragraph{A medium that jumps.} On the sharp sphere at the same frequency the errors are $1.77\times10^{-3}$,
+$6.26\times10^{-4}$ and $6.00\times10^{-4}$. Degree one is worth a factor of $2.8$, and that factor is the first term
+of the constant cells, which a degree-one cell removes; it is $1.4$ at $k_Sa=0.5$, where there is little to
+remove. Degree two is worth $4\%$ more. At a cut cell, raising the degree from $0$ to $1$ and halving the cell, which makes
+about four cut cells of one, cost about the same unknowns and reduce the projection error by nearly the same factor, $0.45$ and a half. At a surface
+the degree and the cell size are interchangeable. That holds at the standard contrast; at a strong one only
+constant cells can hold the surface (\S\ref{sec:strong}).
 
-The pattern of the table holds at the other budgets. The script makes the comparison at $10\,000$,
-$30\,000$, $100\,000$, $300\,000$ and a million unknowns for the nine cases, $45$ comparisons in all. On
-the two smooth bodies degree two has the smallest solved error in $29$ of $30$, and its lead over degree
-one grows with the budget, from a factor of $1.1$ to $3$ at $30\,000$ unknowns to $4.7$ to $8.4$ at a
-million; the lead of degree one over constant cells is $2.7$ to $38$ at $30\,000$ and $16$ to $215$ at a
-million (in the four cases whose constant grids reach a million unknowns). The one case in which the lower degree wins is the halo at $k_Sa=0.5$ with $10\,000$ unknowns,
-where a degree-two grid has $111$ cells and its first-order error leads. On the sharp sphere degree two
-is ahead of degree one by $3\%$ to $6\%$ at every budget from $30\,000$ unknowns up.
+\paragraph{How good the prediction is.} The comparison was made at five budgets, from $10\,000$ to a million
+unknowns, for the nine cases. The prediction names the degree with the smallest solved error in $44$ of the $45$.
+Most of these are not close calls, so the count says less than it seems to; what the prediction does is get the
+factors between the degrees, which run from $1.04$ to over $200$, well enough to rank them. As a figure for the
+error itself it is rough, between $0.94$ and $2.3$ times the solved one over all grids and budgets. It adds the
+magnitudes of two terms that partly cancel on constant cells, and it takes its constant from a very coarse grid.
+And since that constant takes one small solve for each degree, the choice is made before the fine solve, and not with
+nothing solved.
 
-\paragraph{How good the prediction is.} It names the degree with the smallest solved error in $44$ of the
-$45$ comparisons. The one miss is the halo at $k_Sa=0.5$ with $30\,000$ unknowns, where the solved errors
-of degrees one and two are $1.18\times10^{-4}$ and $1.07\times10^{-4}$, $10\%$ apart, and the prediction
-puts them $6\%$ apart the other way. Most of the $45$ are not close calls, so the count says less than
-it seems to; what the prediction does is get the factors between the degrees, which run from $1.04$ to
-over $200$, well enough to rank them. As a figure for the error itself it is rough: over all grids and budgets the predicted error is between $0.94$ and
-$2.3$ times the solved one. It errs high for two reasons. It adds the magnitudes of the two terms,
-which on constant cells at $k_Sa=0.5$ partly cancel (the factors of two in the first column of the
-table); and it takes the constant from a grid of four cells across, where it is not yet the constant of
-the fine grids (on the sharp sphere at $k_Sa=4$ with degree-one cells, $0.114$ against $0.093$). A prediction that computes the second
-term for the grid in hand, by one product with its matrix, and adds the two terms as complex amplitudes
-is for the error, and is far closer (Supplement~\S\ref{sec:trees}); this one is for the choice.
+\paragraph{Unknowns are not seconds.} For an error of $10^{-5}$ on the smooth bodies degree two needs
+$0.33$ to $0.62$ of the unknowns of degree one, and about the same time, because its product costs more for each
+unknown (Supplement~\S\ref{sec:degreedetail}). Degree one is the practical choice for moderate accuracy, and degree two
+where memory binds or the accuracy asked is high.
 
-\paragraph{The cost in time.} Unknowns are not seconds. The product on a uniform grid multiplies, at
-each point of the transformed grid, a block whose side is the unknowns of a cell; applied as a full
-block, its cost for a given number of unknowns grows in proportion to the unknowns of a cell, so that a
-degree-two unknown costs $2.5$ times a degree-one unknown and ten times a constant one. Against that, a
-grid of higher degree needs fewer unknowns. For an
-error of $10^{-5}$ of the peak on the graded shell at $k_Sa=2$, degree one needs $329\,000$ unknowns and
-$14.3$ seconds (kernel and solve together, on one desktop machine), and degree two $156\,000$ unknowns
-and $14.5$ seconds; constant cells do not reach that error on any grid solved. Over the six smooth
-cases the times of degrees one and two for $10^{-5}$ are within a third of each other ($8.7$ to $70$
-seconds), degree two needing between $0.33$ and $0.62$ of the unknowns. For $10^{-4}$, constant cells
-are reached only at $k_Sa=0.5$, where they need $168\,000$ to $208\,000$ unknowns and $22$ to $39$
-seconds against $1.4$ to $2.4$ seconds for either higher degree. The times were taken with other runs
-on the machine and are good to a factor of about $1.5$; the unknowns are exact.
-
-\paragraph{What it means.} Three statements, in order of how much rests on each.
-\begin{enumerate}
-\item \emph{Where the medium is smooth, the unknowns belong in the degree.} At equal unknowns a higher
-degree leaves a smaller projection error and a smaller first-order error, by factors that grow with the
-budget, and the solved error follows. In memory the gain from degree one to degree two is a factor of
-two to three in unknowns at an error of $10^{-5}$; in time on these grids it is nothing, so degree one
-is already the practical choice for moderate accuracy and degree two the choice when memory binds or
-the accuracy asked is high.
-\item \emph{Where the medium jumps, the degree buys nothing beyond the first-order error.} The error is
-of first order in the cell at every degree, and at equal unknowns degrees one and two are within $6\%$.
-At a cut cell, raising the degree from $0$ to $1$ and dividing the cell once cost the same unknowns and
-reduce the projection error by nearly the same factor ($0.45$ and a half), so at a surface the degree
-and the cell size are interchangeable: what the surface needs is unknowns, in either form, and a higher
-degree is worth having there only for the first-order error it removes. Small cells at the surface and
-nowhere else are an octree, and Supplement~\S\ref{sec:trees} finds that a tree left free
-to choose the degree of each leaf does not choose a low one at the surface.
-\item \emph{Which of the two a given body needs is known before it is solved.} The constant of the law
-is nearly the same at every degree, so the ranking of the candidate grids is the ranking of
-$\delta T_1+C\,\cE$, in which only $C$ needs a solve, and a solve of $64$ cells.
-\end{enumerate}
-The first two are what the theory of the $h$-$p$ version of the finite element method leads one to
+This division of labour is what the theory of the $h$-$p$ version of the finite element method leads one to
 expect: there, raising the degree where the solution is smooth and refining the mesh geometrically
 towards a singularity gives exponential convergence for problems with piecewise analytic data
-\citep{Guo1986,Babuska1994}. What is particular to the present scheme is where the smoothness is
-measured. For the scalar volume integral equation the two refinements have been analysed \emph{a priori}
-\citep{Bannister2026}, with rates set by the regularity of the solution, as in the finite element
-method. In a finite element method it is the smoothness of the solution, which is not known in
-advance; here the second term of the error is the projection error of the \emph{medium}, which is. What
-the law then says of cells of several sizes, and of a tree that mixes the degrees, is the subject of
-the next paragraph.
+\citep{Guo1986,Babuska1994}, and for the scalar volume integral equation the two refinements have been analysed
+\emph{a priori} \citep{Bannister2026}. In both the rates are set by the smoothness of the solution, which is not
+known in advance. Here the second term is the projection error of the \emph{medium}, which is.
 
-\paragraph{Cells of several sizes.} Small cells at a surface and nowhere else are an octree. Both terms of the
-law can be had for one with nothing solved, so a tree can be grown by the error it will have. Where the wave or
+\subsection{The two bases must be matched}\label{sec:which}
+
+So far the field and the medium have had the same degree in every cell. Raising the field alone can do harm. The
+test body is a sphere whose contrast is a weak halo, falling smoothly from $5\%$ of the central value to zero across
+the whole radius, plus a compact feature between $0.1a$ and $0.3a$, at $k_Sa=1$ (Appendix~\ref{app:experiments}). With
+the contrast held constant in every cell and the field raised to degree one, the error on the uniform grid of $408$
+cells rises from $7.15\times10^{-3}$ to $8.31\times10^{-3}$, at four times the unknowns. The two terms, computed
+without a solve, predict the rise ($1.11\times10^{-2}$ against $1.34\times10^{-2}$). On a smooth medium the first
+term of a cell with a constant contrast is not the wave's alone. It includes the error of holding the contrast
+constant, which a richer field cannot repair and which the wave's error partly cancels when the field is constant.
+This is the rule of \S\ref{sec:hetero} that the two bases must be matched, now with the error predicted
+beforehand.
+
+The exception is a medium that is constant on each cell. A constant contrast is then exact, the second term
+vanishes, and the degree is better spent on the field. That needs cells whose faces follow the interfaces of the
+medium; where an interface falls inside a cell no degree matches it, and for the scalar problem
+\citet{Anderson2026} likewise find that high order is lost at jumps of the medium unless the grid follows them.
+
+\subsection{Cells of several sizes}\label{sec:severalsizes}
+
+Small cells at a surface and nowhere else are an octree. Both terms of the law can be had for one with nothing
+solved, so a tree can be grown by the error it will have. Where the wave or
 a surface leaves it something to save, a tree of $2200$ constant cells needs a third to two thirds of the cells
 of a uniform grid of the same error, and on the sharp sphere at $16\,000$ cells a quarter to a third. It saves
 unknowns and not time: its product costs what the product on the uniform grid of its smallest cells costs. A
@@ -2274,26 +2164,7 @@ tree that mixes cells of degree zero and degree one gains a factor of $1.06$ to 
 $19\,500$ unknowns, and is predicted to gain nothing at $144\,000$. The findings and their cautions are set
 out in Supplement~\S\ref{sec:trees}.
 
-\section{Matching the bases}\label{sec:which}
-
-\paragraph{A smooth medium: the degrees must be matched.} The test body is a sphere of radius $a$ whose
-contrast is a weak halo, falling smoothly from $5\%$ of the central value to zero across the whole radius,
-plus a compact feature in which it falls from the central value to the halo between $0.1a$ and $0.3a$, at
-$k_Sa=1$ (Appendix~\ref{app:experiments}). Hold the contrast constant in every cell and raise the field to
-degree one. The error rises, at four times the unknowns: from $7.15\times10^{-3}$ to $8.31\times10^{-3}$ on
-the uniform grid of $408$ cells. The two terms, computed without a solve, predict it
-($1.11\times10^{-2}$ against $1.34\times10^{-2}$). On a smoothly varying medium the first-order error of a
-cell with a constant contrast is not the wave's: it is the error of holding the contrast constant, which a
-richer field cannot repair, and with a constant field the wave's error partly cancels it. This is the rule
-of \S\ref{sec:hetero} that the two bases must be matched, now with the error predicted before the
-solve.
-
-\paragraph{A medium that is piecewise constant.} Where the medium is constant on each cell, a constant
-contrast is exact, the second term vanishes, and the degree is better spent on the field. That needs cells
-whose faces follow the interfaces of the medium; where an interface falls inside a cell, a richer field is
-worse than a constant one, as on the smooth body, and for the scalar problem \citet{Anderson2026} likewise
-find that high order is lost at jumps of the medium unless the grid follows them.
-
+\FloatBarrier
 
 \section{Discussion}\label{sec:discussion}
 
@@ -2432,7 +2303,7 @@ validated; the closed forms are first order in the contrast, and the departures 
 full contrast are of second order. What is established in the layer is the \emph{order} of convergence
 and its leading constant, not the behaviour at strong contrast, where the single site's own closure may
 limit the accuracy before the lattice coupling does. In three dimensions the two-term law was carried to
-$32$ times the contrast of \S\ref{sec:convergence} on two spheres at one frequency (\S\ref{sec:jump},
+$32$ times the contrast of \S\ref{sec:convergence} on two spheres at one frequency (\S\ref{sec:strong},
 Table~\ref{tab:strongcontrast}): it holds to about a tenth while the nonlinear fraction of the response
 is below a fifth, and overstates the second term by up to $1.6$ beyond. That sweep multiplies one
 contrast, density with moduli, so it is strong in impedance (to $2.6$ times the background's) and weak
@@ -2528,7 +2399,7 @@ since its product runs on the lattice of its smallest cells. A tree that mixes c
 leaves gains a factor of $1.06$ to $1.9$ on trees of up to $19\,500$ unknowns and is predicted to gain
 nothing at $144\,000$, where four fifths of the unknowns are in cells that the surface cuts; the product
 for such a tree was not built, and the law was what decided it. At a strong contrast the choice at a
-sharp surface is not free at all (\S\ref{sec:jump}): the Gibbs overshoot of a polynomial fitted across
+sharp surface is not free at all (\S\ref{sec:strong}): the Gibbs overshoot of a polynomial fitted across
 the surface gives a cut cell of degree one or two a negative $\lambda$ or density once the contrast is
 some seven to twelve times the standard one, at any cell size, and only constant cells can hold the
 surface.
@@ -2567,7 +2438,7 @@ $\beta=3000$\,m\,s$^{-1}$ and $\rho=2500$\,kg\,m$^{-3}$. The contrast is $\Delta
 $\Delta\mu=1$\,GPa and $\Delta\rho=100$\,kg\,m$^{-3}$ times the profile, or the stiffness alone
 ($\Delta\rho=0$) where the long-wave derivations of \S\S\ref{sec:factor3d} and \ref{sec:higher} are
 tested, since the density enters the second and third terms only at higher order in $k_Sa$. In the
-sweep of contrast of \S\ref{sec:jump} the three are multiplied together, by $0.1$ to $32$, and the exact
+sweep of contrast of \S\ref{sec:strong} the three are multiplied together, by $0.1$ to $32$, and the exact
 solution is taken at the same multiple. The
 incident wave is a P wave along axis $1$. The scattered field is observed at nine angles from $0.2$ to
 $\pi-0.2$\,rad in the plane of axes $1$ and $2$, at $5\times10^8$ radii, where the near-field terms

@@ -1177,7 +1177,13 @@ Each step leaves every document building, and is committed on its own.
    factor are one, `tab:t2factor`, and the older dense and direct values are in the new Supplement section
    `sec:twotermdetail`. The dense values for degree-one cells were corrected on the way (1.073 to 1.066 and
    1.356 to 1.342): `scripts/measure_t2_law_3d.py` read the exact second-order term at a step of the
-   contrast too small for it. New Sections 7 and 8 are next.
+   contrast too small for it. New Sections 7 and 8 were done the same day (14 and 15 for now): four pages
+   and under three, against budgets of four each. The claim of first order at a sharp surface is limited to
+   cut cells given the volume fraction, or the projection, of the medium; the one-dimensional measurement
+   stands beside it, and the laminate average in three dimensions is named as open. 'Matching the bases' is
+   now `sec:which` within new Section 8, and what the two sections dropped is in the Supplement,
+   `sec:jumpterm` and the new `sec:degreedetail`. The paper is at 65 pages and the Supplement at 48. The
+   layer is next.
 7. **Read and cite** the works of 17.4.3.
 8. **Merge Paper 2** to the contents of Section 17.5.
 9. **Update the Interface paper's** citations, and nothing else in it.
@@ -1205,11 +1211,12 @@ Before either paper goes out:
 
 1. **What becomes of the adaptive paper.** Decided on 26 December: archived, as the record of the tree
    experiments.
-2. **Whether to test the laminate average at a cut cell before Paper 1 is written.** Without it the paper
-   can still go out, with first order claimed only for volume fractions. With it the section on sharp
-   surfaces ends in a remedy or in a measured negative. The cheapest first test is a layer of cubes whose
-   faces lie inside the cells (Section 10.2). Whether the cell blocks accept the anisotropic
-   contrast it needs has not been checked.
+2. **Whether to test the laminate average at a cut cell before Paper 1 is written.** Decided on 26 December:
+   not first. The paper claims first order only for cut cells given the volume fraction, or the projection,
+   of the medium, and names the laminate average as open. The test stays worth doing, and could only add to
+   the section on sharp surfaces: the cheapest first step is a layer of cubes whose faces lie inside the
+   cells (Section 10.2). Whether the cell blocks accept the anisotropic contrast it needs has not been
+   checked.
 3. **Journals.** Proposed: Paper 1 to the Journal of Computational Physics and Paper 2 to Wave Motion,
    Paper 1 first because Paper 2 cites it for its motive. Both have been considered before; neither choice
    is confirmed for the papers in this form. Their current limits on length, abstract and supplementary
