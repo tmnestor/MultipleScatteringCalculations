@@ -1187,10 +1187,15 @@ Each step leaves every document building, and is committed on its own.
    against a budget of eleven, one and a half of them Figure `fig:convergence` and the paragraph on what makes
    the experiment exact, which moved in from the Discussion and the introduction. The two tables of the errors
    by degree are one, `tab:layererrors`; the orders of `tab:graded` now come from the registry; and the checks
-   of the graded construction are in Supplement `app:legendre`. With the layer in one section, new Sections 5
-   to 8 are numbered 7 to 10 until the setting
-   and the Galerkin cells are merged and `sec:gain` is moved. The paper is at 65 pages and the Supplement at 47. The setting, the sphere, the gain, the introduction, the discussion, the
-   conclusions and the abstract remain.
+   of the graded construction are in Supplement `app:legendre`. New Sections 2, 4 and 9 were done
+   the same day, at about 2.9, 3.6 and 1.8 pages against budgets of three, three and two. The setting takes in
+   the Galerkin cells (`sec:cells3d` is gone) and states the integral equation, `eq:ls`; the derivation of the
+   kernel and its figure are the new Supplement section `sec:kernelorigin`. The graded sphere is kept whole, with
+   the errors of its four voxels in one table, `tab:spherevoxels`, in place of numbers in the text. The gain
+   now follows the choice of degree and keeps its figure; its table and the experiment in full are in Supplement
+   `sec:gaindetail`. The sections now have the numbers of 17.4.1, 2 to 10. The paper is at 63 pages and the
+   Supplement at 50. The introduction, the discussion with the table of claims, the conclusions and the abstract
+   remain.
 7. **Read and cite** the works of 17.4.3.
 8. **Merge Paper 2** to the contents of Section 17.5.
 9. **Update the Interface paper's** citations, and nothing else in it.

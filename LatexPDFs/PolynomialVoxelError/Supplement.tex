@@ -29,6 +29,64 @@ This supplement holds the derivations, tests and records that support the paper 
 argument. Sections, equations, tables and figures whose numbers begin with an S are here; every other number,
 and every appendix with a letter, is the paper's. The notation is the paper's.
 
+\section{Where the kernel comes from}\label{sec:kernelorigin}
+
+\S\ref{sec:setting} states the integral equation. Here is its derivation, which fixes the sign of the moment.
+Write the medium as the background plus the contrast. With
+time dependence $\mathrm{e}^{-\mathrm{i}\omega t}$ the equation of motion is
+$\partial_c\sigma_{bc}+\rho\omega^2u_b=0$, with $\sigma_{bc}=c_{bcde}\,\varepsilon_{de}$ and
+summation over repeated indices. Splitting $\rho=\rho_0+\Delta\rho$ and $c=c^0+\delta c$, with
+$\delta c_{bcde}=\Delta\lambda\,\delta_{bc}\delta_{de}+\Delta\mu\,(\delta_{bd}\delta_{ce}+\delta_{be}\delta_{cd})$
+the contrast stiffness, and moving the contrast terms to the right leaves the background operator on
+the left and the contrast on the right as the body force $f$ of Eq.~\eqref{eq:bodyforce}. With $\bG$ the Green's tensor of the background, the displacement is
+$u=u^0+\int\bG f\,\dd\mathbf y$, and the moment term integrates by parts,
+\begin{equation}\label{eq:byparts}
+  \int G_{ab}(\mathbf x-\mathbf y)\,\frac{\partial m_{bc}}{\partial y_c}\,\dd\mathbf y
+  =-\int\frac{\partial G_{ab}}{\partial y_c}(\mathbf x-\mathbf y)\,m_{bc}\,\dd\mathbf y
+  =+\int\frac{\partial G_{ab}}{\partial x_c}(\mathbf x-\mathbf y)\,m_{bc}\,\dd\mathbf y ,
+\end{equation}
+the boundary term vanishing because $m$ is confined to the scatterers, and the last step holding
+because $\bG$ depends only on the separation. The moment therefore radiates through the
+\emph{receiver} derivative of $\bG$, with a plus sign, when the moment is the contrast stress
+itself. With the moment tensor defined instead through its equivalent body force
+$-\partial_c[M_{bc}\,\delta(\mathbf x-\mathbf y)]$, as in \citet{Aki2002}, the same field reads
+$M_{bc}\,\partial G_{ab}/\partial y_c$, the source derivative, with $M=-m$. The two are one
+convention written two ways; what matters is that the derivative in the kernel and the sign in the
+contrast operator are chosen together. The nine-component kernel follows (Fig.~\ref{fig:kernel}): its force columns are
+$\bG$ and its moment columns the receiver derivatives $\partial_cG_{ab}$, symmetrised over $(b,c)$
+with a factor $\tfrac12$ on the shear components; its displacement rows are those entries and its
+strain rows their receiver derivatives, symmetrised in the same way and doubled on the shear rows to
+give engineering strain. In that convention the contrast operator is the $\bD$ of
+Eq.~\eqref{eq:ls}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_kernel.pdf}
+\caption{Where the kernel comes from. (a) A source cell at $\mathbf y$ acts on the background through
+the body force of Eq.~\eqref{eq:bodyforce}: a force $f$ from its density contrast, and the divergence
+of its contrast stress $m$, the moment, from its stiffness contrast (arrows on the faces). At the
+receiver $\mathbf x$ the state is the displacement $u$ and the strain $\varepsilon$. The moment's
+derivative moves onto $\bG(\mathbf x-\mathbf y)$ by parts, Eq.~\eqref{eq:byparts}, and becomes a
+receiver derivative with a plus sign. (b) The block structure of the $9\times9$ kernel $\bK$ that
+results: the force columns are $\bG$, the moment columns carry one receiver derivative across, the
+strain rows one receiver derivative down, and the strain-from-moment block two.}
+\label{fig:kernel}
+\par\smallskip{\footnotesize\textit{Alt text:} Two panels. On the left, a shaded square cell with a
+dot at its centre marked y; a thick red arrow labelled force rises from the centre, and four blue
+arrows labelled moment point outward from the cell's faces. A long arrow labelled r equals x minus y
+runs from the cell to a red dot marked x at the upper right, from which a red arrow labelled
+displacement leaves and above which a small dashed square deformed into a parallelogram is labelled
+strain. A boxed line below reads: the integral of G times the y-derivative of m equals minus the
+integral of the y-derivative of G times m, equals plus the integral of the x-derivative of G times m.
+On the right, a two-by-two grid of shaded blocks with rows labelled u, three rows, and strain, six
+rows, and columns labelled f, three columns, and m, six columns; the blocks read G, the first
+derivative of G, the first derivative of G, and the second derivative of G; an arrow down the right
+side reads rows: one receiver derivative down, and an arrow along the bottom reads columns: one
+receiver derivative across.\par}
+\end{figure}
+
+\FloatBarrier
+
 \section{The collocation error for any pair of waves}\label{sec:pairlaw}
 
 \S\ref{sec:convergence} gives the leading error of the collocation voxel for one wave at normal incidence. Here
@@ -59,7 +117,7 @@ cube, whatever the cubes' arrangement and their contrasts, therefore,
 with $A$ the first-order amplitude of the pair and $A_{\text{disc}}$ the scheme's: the integral over each
 cube is its centre value times $C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})$, the same factor for every
 cube. (A medium that varies smoothly within the cubes and is sampled at their centres is a different
-case, met on the sphere of \S\ref{sec:gain}: the first-order sum over cubes is then a midpoint rule on a
+case, met on the sphere of \S\ref{sec:sphere}: the first-order sum over cubes is then a midpoint rule on a
 smooth integrand, which carries no factor of this kind.) Equation~\eqref{eq:errorR}
 is its two simplest cases: the wave reflected into itself at normal incidence,
 $\mathbf{k}_{\text{out}}=-\mathbf{k}_{\text{in}}$, gives $\sinc(kh)/\sinc(2kh)$ and the constant $1/8$, and
@@ -677,7 +735,7 @@ source that each voxel carries, the contrast times the field found in it:
      \bK(\mathbf{x}-\mathbf{x}')\,\bD(\mathbf{x}')\,e_j(\mathbf{x}')\,\dd\mathbf{x}',
 \end{equation}
 with $\bK$ the nine-component Green's tensor of \S\ref{sec:setting}, the same one that couples the
-voxels in the solve, $\bD$ the contrast operator of Eq.~\eqref{eq:delta} and $e_j$ the polynomial
+voxels in the solve, $\bD$ the contrast operator of Eq.~\eqref{eq:ls} and $e_j$ the polynomial
 internal state of voxel $j$. Its first three rows are the displacement and its last six the strain.
 Nothing is dropped: the terms in $1/r^2$ and $1/r^3$ are in $\bK$. The integrand's source is a polynomial in each voxel and is integrated
 by a tensor Gauss rule with six nodes a side; the rule's own error is measured by repeating the readout
@@ -753,6 +811,9 @@ $24$ & $79\,344$ & $1.79\times10^{-4}$ & $\ord{sphere-mean-ka0.5:20-24}$ & $8.34
 \end{tabular}
 \end{table}
 
+The collocation voxel with the contrast at the cell centre (Table~\ref{tab:spherevoxels}) has, between the successive
+grids from $4$ to $32$ across at $k_Sa=0.5$, the apparent orders $\ord[1]{sphere-collocation-ka0.5:4-6}$, $\ord[1]{sphere-collocation-ka0.5:6-8}$, $\ord[1]{sphere-collocation-ka0.5:8-12}$, $\ord[1]{sphere-collocation-ka0.5:12-16}$, $\ord[1]{sphere-collocation-ka0.5:16-24}$ and $\ord[1]{sphere-collocation-ka0.5:24-32}$; at $k_Sa=1$ the apparent orders from $6$ to $32$ are $\ord[1]{sphere-collocation-ka1:6-8}$, $\ord[1]{sphere-collocation-ka1:8-12}$, $\ord[1]{sphere-collocation-ka1:12-16}$, $\ord[1]{sphere-collocation-ka1:16-24}$ and $\ord[1]{sphere-collocation-ka1:24-32}$.
+
 \paragraph{The voxels against an impedance march.} A second route to the same body is invariant
 imbedding. The impedance of \S\ref{app:strat}, Eq.~\eqref{eq:riccati}, is marched upwards through the
 depth range of the sphere with the lateral variation of the medium carried inside the march, on a
@@ -823,7 +884,11 @@ extended medium is its natural problem and not a cost. The comparison is at one 
 (\path{scripts/measure_graded_sphere_march.py}, \path{scripts/measure_graded_sphere_planes.py}).
 
 \paragraph{A sphere with a sharp surface.} The homogeneous sphere is the familiar test, and its
-voxelisation changes with every grid. Table~\ref{tab:sphereraw} shows its error for grids of $4$, $6$
+voxelisation changes with every grid. The sphere carries the contrast of \S\ref{sec:convergence} throughout. Its
+voxel is the package's cube $T$-matrix, which
+differs from the collocation closure only through its far-field corrections (\S\ref{sec:tiling}) and
+has the same order, each cell keeping the contrast of its centre, and the far field, whose errors are a hundred
+times larger than the graded sphere's, is observed at $5\times10^4$ radii. Table~\ref{tab:sphereraw} shows its error for grids of $4$, $6$
 and $8$ voxels across: $4.6\%$, then $19\%$, then $4.2\%$ at $k_Sa=0.5$. The error tracks the
 staircase's volume, which is $5\%$, $17\%$ and $4\%$ too large on these grids. Rescaled by the ratio of
 the sphere's volume to the staircase's, it falls below $1\%$ at $k_Sa=0.5$ and to at most
@@ -851,12 +916,78 @@ $8$ & $280$ & $4.2\times10^{-2}$ & $2.3\times10^{-3}$ & $3.5\times10^{-2}$ & $8.
 
 \FloatBarrier
 
-\section{The Galerkin cell against point matching: the other comparisons}\label{sec:gaindetail}
+\section{The Galerkin cell against point matching, in full}\label{sec:gaindetail}
 
 \S\ref{sec:gain} compares the Galerkin cell of degree one with the classical point-matching cell at equal
-accuracy, the two given the same cell mean of the medium (Table~\ref{tab:equalacc}). Here are the comparisons at
-equal degree and at equal order, the classical cell with the medium sampled at its centre, the times, and the
-uniform sphere.
+accuracy, the two given the same cell mean of the medium. Here are that experiment in full, with the unknowns and the
+times, the comparisons at equal degree and at equal order, the classical cell with the medium sampled at its
+centre, and the uniform sphere.
+
+\paragraph{The experiment, and the unknowns at equal error.} In the terms of the experiment of \S\ref{sec:sphere}, the
+test of \S\ref{sec:gain} is this. The \emph{second
+reading} is the collocation cell with the contrast sampled at its centre, the usual practice of the
+coupled-dipole method.
+\begin{enumerate}
+\item \emph{The body.} The graded sphere of \S\ref{sec:sphere}, radius $a=10$\,m, its contrast full in
+the core $r<a/2$ and falling to zero across the shell as the smoothstep, at $\omega=150$ and
+$1200$\,rad\,s$^{-1}$, for which $k_Sa=0.5$ and $4$ and $k_Pa=0.3$ and $2.4$. At $k_Sa=4$ the sphere is
+more than half an S wavelength across its radius, so a cell of a given size carries a larger phase.
+\item \emph{The cells.} The collocation cell keeps every cell that overlaps the sphere, each with the mean
+of the contrast over the cell by the six-point Gauss rule per direction of the Galerkin projection, and has
+$9$ unknowns. The Galerkin cell, $p=r=1$, keeps the same cells with the $L^2$ projection of the contrast
+onto the constant and linear Legendre products, and has $36$. The hierarchy, $q=3$, keeps the same cells
+with the same projection, and has $60$. In the second reading the collocation cell keeps the cells whose
+centres lie inside the sphere, each with the contrast at its centre.
+\item \emph{The solve.} An FFT-accelerated product and GMRES to a relative residual of $10^{-10}$, in
+double-precision complex arithmetic on the CPU, each run in a process of its own.
+\item \emph{The error.} That of \S\ref{sec:sphere}: the largest component of the difference between the
+far field and the exact displacement over the nine scattering angles, $5\times10^8$ radii away, divided
+by the largest component of the exact one. The exact series is summed to order $10$ at $k_Sa=0.5$ and
+$17$ at $k_Sa=4$.
+\item \emph{The ladders.} $n_{\mathrm{sub}}=4$ to $64$ cells across for both collocation cells, $4$ to $40$
+for the Galerkin cell and $4$ to $24$ for the hierarchy, as far as memory allows. The unknowns and the time
+at a target error are read off each ladder by the rule used for the layer; an entry within $2\%$ of a
+measured row is that row.
+\end{enumerate}
+Table~\ref{tab:equalacc} gives the unknowns at equal error. The Galerkin cell reaches
+$10^{-5}$ with $60\,305$ unknowns and $10^{-6}$ with $317\,376$ (a run, $24$ cells across) at $k_Sa=0.5$. Carried at its
+second order from its finest grid, which is no run but the law
+$N=1.32\times10^6\,(1.47\times10^{-5}/\varepsilon)^{3/2}$, the collocation cell with the cell mean would need about
+$2.3\times10^6$ unknowns for $10^{-5}$ and $7\times10^7$ for $10^{-6}$, $39$ and about $230$ times the
+Galerkin cell's. At $k_Sa=4$ it does not
+reach $3\times10^{-4}$ on its finest grid ($8.0\times10^{-4}$); by the same law it would need about
+$3\times10^7$ for $10^{-4}$, about $150$ times the Galerkin cell's $192\,727$.
+\begin{table}[htbp]
+\centering
+\caption{Unknowns at equal error on the graded sphere, read off the ladders of Fig.~\ref{fig:equalacc}
+by interpolation, with the wall time of the whole computation in brackets. The collocation cell has the
+exact closure as its single site (\S\ref{app:pointcell}) and carries the cell mean of the contrast,
+as the Galerkin cell does, or its value at the centre. An asterisk marks a measured run; every other entry
+is interpolated between two runs. A dash marks an error the arm's finest grid does not reach, and ``$<$''
+one that its coarsest grid already passes. Times include setup, the solve and the far-field readout, on one
+workstation; they reflect the implementations as well as the schemes (below).}\label{tab:equalacc}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{collocation} & & \\
+\cmidrule(lr){3-4}
+$k_Sa$ & error & cell mean & centre value & Galerkin, $p=r=1$ & hierarchy, $q=3$ \\
+\midrule
+$0.5$ & $10^{-3}$          & $3\,053$ ($0.8$\,s)   & $3\,264$ ($0.8$\,s)   & $<2\,304$                 & $<3\,840$ \\
+      & $10^{-4}$          & $79\,056$ ($1.3$\,s)  & $11\,247$ ($0.8$\,s)  & $10\,610$ ($0.7$\,s)      & $14\,691$ ($2.7$\,s) \\
+      & $3\times10^{-5}$   & $461\,389$ ($4.5$\,s) & $23\,893$ ($0.9$\,s)  & $26\,187$ ($1.1$\,s)      & $35\,893$ ($6.9$\,s) \\
+      & $10^{-5}$          & --                    & $98\,637$ ($1.4$\,s)  & $60\,305$ ($2.0$\,s)      & $82\,459$ ($15$\,s) \\
+      & $3\times10^{-6}$   & --                    & $679\,751$ ($5.9$\,s) & $143\,734$ ($4.4$\,s)     & $195\,051$ ($40$\,s) \\
+      & $10^{-6}$          & --                    & --                    & $317\,376^{*}$ ($8.8$\,s) & $437\,847$ ($111$\,s) \\
+\addlinespace
+$4$   & $10^{-3}$          & $948\,406$ ($9.1$\,s) & $26\,878$ ($1.5$\,s)  & $38\,204$ ($1.5$\,s)      & $59\,983$ ($11$\,s) \\
+      & $3\times10^{-4}$   & --                    & $155\,304^{*}$ ($1.8$\,s) & $88\,004$ ($3.1$\,s)  & $134\,023$ ($26$\,s) \\
+      & $10^{-4}$          & --                    & $803\,610$ ($7.5$\,s) & $192\,727$ ($5.9$\,s)     & $280\,060$ ($57$\,s) \\
+      & $10^{-5}$          & --                    & --                    & $999\,775$ ($28$\,s)      & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Point matching of higher order: the gradient hierarchy.} The collocation voxel of
 \S\ref{sec:convergence} holds a uniform field and is second order. Its natural extension holds a
@@ -935,7 +1066,7 @@ $8$ & $3$ & $7$ & $8$ & $10^{-24}$ & $14.1$ & $17.9$ & $1.27$ \\
 \end{table}
 
 In three dimensions the same factor arises differently. On the graded sphere (the experiment is set out
-in \S\ref{sec:gain}) the hierarchy at $q=3$, with the contrast projected to degree $1$ in each cell as in the Galerkin
+above) the hierarchy at $q=3$, with the contrast projected to degree $1$ in each cell as in the Galerkin
 cell, is at least as accurate on every grid: its error is $13$ to $23\%$ below the Galerkin cell's at
 $k_Sa=0.5$ from $4$ to $24$ voxels across, and at $k_Sa=4$ equal on the coarsest grids and $23\%$ below at
 $24$ across. But it carries $60$ unknowns a cell against $36$, so at equal error the Galerkin cell needs
@@ -993,7 +1124,7 @@ uniform-strain closure of \S\ref{sec:tiling},
   \qquad
   \bS_{\text{self}}=\int_{\text{cube}}\bP(\mathbf y)\,\dd\mathbf y ,
 \end{equation}
-with $\bD$ the contrast of Eq.~\eqref{eq:delta} and $\bP$ the $9\times9$ point kernel of
+with $\bD$ the contrast of Eq.~\eqref{eq:ls} and $\bP$ the $9\times9$ point kernel of
 \S\ref{sec:setting}, centred on the cube. The closure is classical: it is the uniform-strain approximation
 of the equivalent-inclusion method \citep{Eshelby1957,Mura1987} applied to a cube, and the single site of
 the coupled-dipole method. Its self term is classical only in the static limit, where it is the
@@ -1001,7 +1132,7 @@ depolarisation of a cube \citep{Chiu1977,Nozaki2001}. At finite frequency we hav
 elastic cube: the dynamic inclusion problem has been formulated for shapes other than the ellipsoid,
 cubes among them \citep{WangMichelitsch2005}, and for the electromagnetic coupled-dipole method the
 Green's tensor has been integrated analytically over a cuboid to an error of $O((kd)^4)$
-\citep{YurkinSmunev2023}. The package's own cube $T$-matrix, the single site of \S\ref{sec:sphere}, is
+\citep{YurkinSmunev2023}. The package's own cube $T$-matrix, the single site of the sharp sphere of \S\ref{app:sphere}, is
 not Eq.~\eqref{eq:pointT}: it is that closure statically but adds far-field form-factor corrections,
 and on the graded sphere it makes the error $7$ to $11$ times larger (\S\ref{sec:gaindetail}). This section
 gives the self term exactly at every frequency.
