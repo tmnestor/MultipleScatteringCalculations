@@ -1194,8 +1194,16 @@ Each step leaves every document building, and is committed on its own.
    the errors of its four voxels in one table, `tab:spherevoxels`, in place of numbers in the text. The gain
    now follows the choice of degree and keeps its figure; its table and the experiment in full are in Supplement
    `sec:gaindetail`. The sections now have the numbers of 17.4.1, 2 to 10. The paper is at 63 pages and the
-   Supplement at 50. The introduction, the discussion with the table of claims, the conclusions and the abstract
-   remain.
+   Supplement at 50. New Sections 1, 10 and 11 and the abstract were done on 27 December,
+   which completes the step: just under three pages, two and under one, against budgets of three, two and one,
+   and an abstract of 250 words, each formula counted as one. The introduction has one paragraph on the
+   coupled-dipole method and its elastic counterparts, and one on polynomial cells and what is known of their
+   error; the longer accounts, with every citation, are in Supplement `app:related`. The old `sec:status` is now
+   part of the discussion and holds the short table of claims, evidence and limits, `tab:claims`. The limitations
+   are those of December. The abstract no longer gives a figure for the cells that an octree saves: it said at
+   most a factor of four, where the Supplement has up to nine at sixteen times the contrast, and
+   `sec:severalsizes` now gives both. The main text ends on page 44 against a budget of 42, the excess being the
+   layer's; the paper is at 57 pages with its appendices and the Supplement at 54.
 7. **Read and cite** the works of 17.4.3.
 8. **Merge Paper 2** to the contents of Section 17.5.
 9. **Update the Interface paper's** citations, and nothing else in it.

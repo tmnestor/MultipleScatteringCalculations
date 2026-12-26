@@ -19,7 +19,7 @@
 \title{\bfseries Supplement to\\[4pt]
 The Error of Polynomial Voxels for Elastic Waves}
 \author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
-\date{Draft, 26 December 2026}
+\date{Draft, 27 December 2026}
 
 \begin{document}
 \maketitle
@@ -476,7 +476,7 @@ $1$. Whether it is also a gain of the Galerkin formulation over point matching, 
 too, is measured in \S\ref{sec:gain}. The same model has been solved independently in Python, with a contrast for each plane: the raw
 reflected displacements agree with the Mathematica scheme to $1.1\times10^{-15}$ at normal incidence
 and at $20^\circ$, with and without the first moments. Lateral
-heterogeneity needs the full three-dimensional solver; it is the first extension discussed in \S\ref{sec:discussion}.
+heterogeneity needs the full three-dimensional solver, which the spheres of \S\S\ref{sec:sphere} to \ref{sec:degree} use.
 
 \FloatBarrier
 
@@ -2079,6 +2079,74 @@ dense Born series.
 
 \section{Relation to other methods}\label{app:related}
 
+\paragraph{The coupled-dipole method.} Replacing a heterogeneous body by a lattice of small
+scatterers that interact through the background Green's function is the multiple-scattering
+description of \citet{Foldy1945} and \citet{Lax1951}. In electromagnetics it became a numerical
+method as the coupled-dipole method, or discrete dipole approximation (DDA): each cell of a cubic
+grid is a polarisable point dipole driven by the incident field and by the fields of every other
+dipole \citep{Purcell1973,Draine1994}. The method is a collocation of the volume integral equation
+for the electric field, with the cell's self-interaction absorbed into its polarisability
+\citep{Lakhtakia1992}, and \citet{YurkinHoekstra2007} review it in that form. Its accuracy turns on
+two ingredients, and this paper takes up both for elasticity. The first is the polarisability. The
+Clausius--Mossotti value is the static response of a sphere; the lattice dispersion relation of
+\citet{Draine1993} adjusts it so that an infinite lattice propagates waves as the continuum does to
+a given order in $kd$; \citet{Rahmani2002} instead derive it from the exact static solution for the
+whole body, so that the method is exact in the long-wavelength limit. The second is the coupling.
+Integrating the Green tensor over the source cell rather than sampling it at the centre improves the
+accuracy, most of all for strong contrasts \citep{Chaumet2004}, and the filtered coupled dipoles of
+\citet{Piller1998}, revived by \citet{Yurkin2010} for large refractive indices, replace the point
+dipole by a source of finite extent whose spectrum is band-limited to the grid. The coupling summed
+over a lattice extends the method to periodic structures \citep{Chaumet2003}. Its error converges
+at second order in the dipole spacing when shape errors are absent \citep{Yurkin2006}, and for a
+cube, the one shape a cubic grid represents without a staircase, \citet{YurkinKahnert2013} reach
+relative uncertainties of $10^{-7}$ to $10^{-3}$ by extrapolation in the grid. On the mathematical
+side, \citet{Costabel2023} show that the method is a finite section of an infinite block Toeplitz
+matrix, stable for a large range of the contrast but not for all of it, and \citet{Costabel2023Hilbert}
+that in a one-dimensional model it converges at second order in the interior, with a boundary layer in
+which the consistency error does not vanish. The layer studied
+here is the elastic counterpart of that cube: a body the grid represents exactly, so that the
+discretisation error can be isolated. What this paper adds is the closed form: for cells that tile
+space, the coupling that makes the lattice reproduce the continuum exactly, and the order and the
+constant of the error that remains, as functions of the two bases. In the terms used here the
+coupled-dipole method is the pair $p=r=0$, and its refinements improve the polarisability and the
+coupling while leaving both bases constant in the cell.
+
+\paragraph{The elastic counterparts of the coupled-dipole method.} The elastic problem has the same volume integral equation
+\citep{Gubernatis1977}, and every cell-based solver of it is a coupled-dipole method whether or not
+it carries the name. \citet{Nestor1996} divided a two-and-a-half-dimensional medium into cells that
+interact through the background Green's tensor, each carrying a contrast renormalised by its own
+near field, with the multiple-scattering series summed. \citet{Kanaun2013} discretise the inclusion
+problem with Gaussian approximating functions whose matrix elements are analytic. \citet{Yang2008}
+solve a stress--velocity form of the integral equation on a grid by conjugate gradients with fast
+Fourier transforms, and \citet{Touhei2011} does the same for a half space with a generalised Fourier
+transform. \citet{Jakobsen2012} and \citet{Jakobsen2020} build the seismic forward and inverse problems on the
+transition operator of the discretised Lippmann--Schwinger equation, the first in the acoustic
+approximation and the second in arbitrary anisotropic elastic media with a nine-component state vector.
+
+\paragraph{Error estimation for adaptive cells.} Polynomial cells, and adaptive trees of them, are not new. For the scalar Lippmann--Schwinger equation in two
+dimensions, \citet{Ambikasaran2015} discretise on an adaptive quad tree with a polynomial on every
+leaf, splitting a leaf until it holds a set number of points per wavelength and resolves the contrast to
+a tolerance, and \citet{Gopal2020} accelerate the direct solve. In three dimensions
+\citet{Malhotra2015,Malhotra2016} represent volume sources by polynomials of bounded total degree on
+the leaves of an adaptive octree, refined where the highest coefficients exceed a tolerance, and
+evaluate their potentials with a kernel-independent fast multipole method \citep{Ying2004} for the
+Poisson, Stokes and low-frequency Helmholtz problems, at up to $10^{10}$ unknowns. Polynomials on the
+cells of a dyadic tree are the multiwavelets of \citet{Alpert1993}, in which integral operators are
+sparse \citep{Alpert1993b}. In electromagnetics, large volume elements carry fields of high polynomial
+order \citep{Chobanyan2013}, with the material represented to an order of its own \citep{Chobanyan2015},
+and voxels with a degree-one field are solved with fast Fourier transforms \citep{Georgakis2020}. Where
+error is estimated for such methods it is estimated \emph{a posteriori}, from a computed solution that
+is then refined and solved again \citep{Beilina2022}. The scalar
+equation is the exception. For it \citet{Bannister2026} analyse \emph{a priori} a Galerkin method with
+discontinuous piecewise polynomials of degree $p$, refined in the mesh width or in the degree: the
+solution converges at order $\min(p+1,s)$ in the mesh width when it lies in the Sobolev space $H^s$,
+and a linear functional of it, such as the far field, at up to twice that order, $2p+2$, with $s$
+limited by the regularity of the refractive index and of the boundary of the body. Their bounds give
+orders and not constants, they are expressed through the regularity of the solution, and the refractive
+index is integrated exactly on every element. For elastic waves the volume integral equation is
+solved on uniform grids at low order \citep{Shekhar2023}, and fast multipole methods exist for boundary
+integral equations \citep{Fujiwara2000,Chaillat2008}.
+
 \paragraph{Relation to the coupled-dipole method.} The same partition appears in the
 coupled-dipole method as the choice of polarisability. The Clausius--Mossotti relation, the lattice
 dispersion relation \citep{Draine1993}, the polarisability taken from the exact static solution
@@ -2102,6 +2170,26 @@ is the point of higher-order bases for volume integral equations
 \citep{Chobanyan2013,Georgakis2020}; the first-moment voxel is the
 lowest such basis, and in its spectral form the Galerkin double average makes the lattice sum
 converge without Ewald splitting.
+
+\paragraph{The tension between the two error sources.} The coupled-dipole method has two sources
+of error, the single site and the coupling between sites, and each has been corrected on its own:
+the polarisability by the Clausius--Mossotti relation, the lattice dispersion relation or the exact
+static limit, and the coupling by integrating or filtering the Green tensor. The two are not
+independent. The point kernel's evanescent orders carry a static local term whose size per voxel
+volume does not shrink with the voxels (\S\ref{sec:point}), and the single site must cancel exactly
+that term. A polarisability tuned for one kernel is therefore wrong for another: the lattice
+dispersion relation corrects the point-dipole lattice, and changing the kernel to an integrated or
+a filtered one changes the term it must cancel. Tuning either alone moves the error between the
+two, and refinement cannot reveal a mismatch, because the surviving term is scale-invariant. For
+space-filling cubes the tension is resolved rather than balanced: the cell-averaged kernel omits
+exactly the self term that the closure carries (Eq.~\eqref{eq:collocation}), so the coupling error
+vanishes identically and every remaining error is the single site's, the variation of the field
+across the cell. That error has a second tension of its own. It is a midpoint-rule error whose
+constants have opposite signs in reflection and transmission (Eq.~\eqref{eq:errorR}), so any
+scalar adjustment of the single site that improves one worsens the other; the package's far-field
+corrections reduce the reflection error by a factor $4.45$ and increase the transmission error by
+$1.7$. No polarisability, however chosen, can remove it. What removes it is a richer internal
+field: the first moment lowers the error by two orders in $kd$ in both observables at once.
 
 \paragraph{Relation to the spectral element method.} The voxel of degree $p$ is close kin to the
 spectral element \citep{Patera1984}, which was taken up for seismic wave propagation in the 1990s, is

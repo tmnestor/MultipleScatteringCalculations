@@ -14,275 +14,131 @@
 \large Isolated Exactly on a Layer of Cubes,\\
 and Known before the Solve in Three Dimensions}
 \author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
-\date{Draft, 8 December 2026}
+\date{Draft, 27 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-Volume-integral (coupled-dipole) methods divide a heterogeneous elastic medium into cubic voxels coupled
-through the Green's tensor of a reference medium. Each voxel represents the medium within it and the
-wavefield within it, each in a basis of its own, and we determine the error that a given pair of bases
-leaves, in a form known before the solve. On a layer of voxels, which for cubes is the layer itself so
-that its exact solution isolates the discretisation error, a voxel with the wavefield to Legendre degree
-$p$ and the contrast to degree $r$ converges at order $\min(2p+2,2r+2)$, with leading error
-$c_p(kd)^{2p+2}$ in closed form ($c_0=1/12$, $c_1=1/720$, $c_2=1/100800$, $k$ the wavenumber and $d$ the
-voxel side), for incident P, SV and SH waves at normal and oblique incidence, in a uniform background and
-in a plane-stratified one. At second order in the contrast the error is the relative projection error of
-the medium, the fraction of the squared norm of its profile that polynomials of degree $\min(p,r)$ on the
-cells cannot represent, so the two bases must be matched. In three dimensions the error of the scattered
-far field is the sum of two terms, both available before the solve: the error of the term of first order
-in the contrast, from one pass over the cells and in closed form for a cell of uniform contrast, with
-leading term $-(\bk_{\mathrm{in}}\cdot\bk_{\mathrm{out}})\,d^2/12$ for a constant field; and the nonlinear
-fraction of the response times the relative projection error of the medium, times a factor that we derive,
-in closed form and of order one for a body small against the wavelength, and at any frequency for constant
-cells, where the wave's own variation across a cell adds the layer's constant for each of the two waves,
-the nonlinear fraction itself following from two products with the matrix
-of a coarse grid, with no solve. A sphere whose contrast falls smoothly to zero converges at the orders
-the layer predicts, and against its exact solution the second term settles on one constant as the cells
-shrink, for constant and degree-one cells. On a sphere with a sharp boundary the projection error of
-constant cells falls only as the first power of the cell, so the second term overtakes the first and the
-scheme becomes first order, as grids solved to $1.33$ million unknowns confirm with the law's constant
-unchanged. With the contrast raised to $32$ times, a P impedance $2.6$ times the background's, the law
-holds to a tenth while less than a fifth of the response is nonlinear and overstates the second term
-beyond; and there the Gibbs overshoot of a polynomial fitted across a sharp surface leaves a cut cell of
-degree one or two with no admissible medium, at any cell size, so that only constant cells hold the
-surface. The constant is also nearly the same for cells of degree $0$, $1$ and $2$, so whether the
-unknowns are better spent on the degree or on smaller cells rests on the medium and is settled before
-the solve: from the two terms and one solve of $64$ cells, the degree with the smallest error at a given
-number of unknowns is named correctly in $44$ of $45$ comparisons on three bodies. Where the medium is
-smooth the degree wins by factors of $8$ to $130$; where a surface cuts the cells the degree and the cell
-size are interchangeable, an octree of small cells at the surface saves at most a factor of four in
-cells and nothing in time, and a tree that mixes two degrees gains only while it is small, each as the
-law says before the tree is solved. That constant is not independent of the frequency: a cell holds
-the product of medium and wave and loses $\nabla^{p+1}(fw)=w(\nabla+\mathrm{i}\bk)^{p+1}f$, so the wave's
-variation enters beside the medium's, in powers of $kL$ with $L$ the length over which the medium varies. On that sphere, given the same cell mean of the medium, the Galerkin cell of
-degree one needs $7.5$ to $25$ times fewer unknowns than the classical point-matching cell, whose single site
-we evaluate exactly at every frequency, a factor that grows as the three-quarters power of the accuracy asked
-because the two differ in order; with the medium sampled at the cell centres, where on smooth bodies the
-sampling error largely cancels the point cell's own, the two need about the same down to a crossover error.
-Against point matching carried to the same order by the gradients of the field it needs about $1.4$ times
-fewer unknowns. At equal degree the point cell is the more accurate: the Galerkin cell's gain is not
-accuracy cell for cell but cheap order. Every result is derived symbolically and checked against an independent
-implementation or an exact solution.
+Volume-integral methods divide an elastic medium into cubic voxels that hold the medium and
+the wavefield in separate polynomial bases. We determine the error that a pair of bases leaves, in
+a form known before the solve. A layer of cubes is the layer itself, so its exact solution isolates the
+discretisation error. With the wavefield and the contrast to Legendre degrees $p$ and $r$ the scheme
+converges at order $\min(2p+2,2r+2)$; in a uniform layer the leading error is $(kd)^2/12$ for $p=0$ and
+$(kd)^4/720$ for $p=1$, with $k$ the wavenumber and $d$ the voxel side. In three dimensions the
+far-field error is two terms. The first, made in scattering once, takes one pass over the
+cells. The second is the nonlinear fraction of the response, times the share of the medium that the cells cannot
+hold, times a derived factor of order one. Against exact solutions for spheres the law
+holds to about a tenth while less than a fifth of the response is nonlinear. It predicts first-order convergence
+at a sharp surface whose cut cells hold the volume fraction of the medium, as solved grids confirm.
+With one small solve to fix its constant, it names the best of three degrees at equal unknowns in $44$ of
+$45$ comparisons: a higher degree pays most where the medium is smooth. Given the same cell means, a
+degree-one Galerkin cell needs $7.5$ to $25$ times fewer unknowns than a point-matching cell; its gain is cheap
+order, not accuracy at equal degree.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-\paragraph{The problem this paper serves.} Seismic waves in the crust are scattered by heterogeneity
+\paragraph{The problem.} Seismic waves in the crust are scattered by heterogeneity
 on every scale, and the aim of the work this paper serves is an efficient model of the wavefield in a
-medium of realistic complication. The models that describe such a medium are parameterised in many
-ways (as layers or blocks, by smooth basis functions, or by interfaces), and a calculation that uses
-one must first sample it onto a grid. A volume-integral scattering calculation divides the medium into
-cells and treats every cell as a scatterer: a voxel carrying a single-site $T$-matrix, the operator
-that turns the field incident on the voxel into the sources it radiates, and coupled to every other
-voxel through the Green's tensor of the background, with the multiple-scattering series summed.
+medium of realistic complication. A volume-integral calculation divides the medium into
+cells and treats every cell as a scatterer: a voxel, coupled to every other
+voxel through the Green's tensor of a background, with the multiple-scattering series summed. The background may
+itself be stratified, so that it carries the layering of the crust exactly and the voxels need represent only the
+departure from it, which is the setting of the cell-based scheme of \citet{Nestor1996}.
 
-\paragraph{The question: two bases.} A voxel is a small region in which two functions must be
+A voxel is a small region in which two functions must be
 represented by a finite number of coefficients. One is the \emph{medium}: the contrast of the elastic
 moduli and the density from the background, which the model prescribes. The other is the
 \emph{wavefield}: the displacement and strain inside the voxel, which the calculation must find. Each
 is expanded in a basis on the cell, and the two bases are separate choices. Here both are Legendre
 polynomials, the wavefield to degree $p$ and the contrast to degree $r$; the usual scheme, a uniform
-field in a cell of constant properties, is $p=r=0$. Neither
-choice is new in itself. In higher-order volume integral methods for electromagnetics the material
-within an element is represented by polynomials whose orders are independent of those of the field
-\citep{Chobanyan2015}, as it is in finite elements, and voxels that carry a linear field are in use
-\citep{Georgakis2020}. What has been missing is the law that relates the two bases: the order a given
-pair attains, and the error it leaves. The answer decides the cost of everything built on it,
-because a voxel that represents its contents more accurately can be larger, and the number of voxels,
-not the size of each one's state, sets the cost of the multiple-scattering solve.
+field in a cell of constant properties, is $p=r=0$. This paper asks what error a given pair of bases leaves, and
+whether it can be known before the calculation is done.
 
-\paragraph{What an accurate model of the error gives.} A law that states the error of a grid before
-anything is solved, with its order, its constant and its dependence on the frequency, gives four things
-that convergence alone does not. The size and the degree of the cells that a required accuracy needs can
-be chosen in advance, from the wavenumber and the medium, without a refinement study. A refinement study
+\paragraph{Why it matters.} A law that states the error of a grid beforehand gives what
+convergence alone does not. The size and the degree of the cells that a required accuracy needs can
+be chosen from the wavenumber and the medium, without a refinement study. A refinement study
 becomes a test: the difference between two grids must have the known order and the known constant, and a
-computation whose differences do not is in error from some cause other than the discretisation. A result
-can be given with its error, and where the leading term is in closed form it can be removed
-(\S\ref{sec:factor}). And the law shows where effort pays, on the wave, on the medium or on neither,
-which no amount of refinement reveals (\S\ref{sec:summary}).
+computation whose differences do not is in error from some cause other than the discretisation. And the law shows
+where effort pays, on the wave, on the medium or on neither, which no amount of refinement reveals.
 
-\paragraph{Why the question is hard to answer.} For the media such a scheme is built for, there is no
-exact solution. Its error cannot be measured against the answer. Comparison with another numerical
-method mixes the errors of both. And a refinement study can mislead, because a voxel scheme can
-converge smoothly to the wrong limit. \S\ref{sec:point} shows how that happens with the most natural
-choice of coupling, the Green's tensor evaluated between voxel centres: it carries a local term whose
-size per unit volume does not shrink as the voxels do, and unless the single voxel's response is
-matched to cancel it, refinement converges to the wrong answer without revealing it.
-
-
-\paragraph{Why a layer matters beyond a test.} A plane-stratified medium is more than a convenient test
-of a voxel scheme. Seismic media are dominated by their layering, and a volume-integral scheme becomes
-competitive when its reference medium is itself stratified: the Green's tensor of the layered background
-then carries the layering exactly, with its reflections, conversions and guided waves, and the voxels
-need represent only the departure of the medium from it. That is the setting of the cell-based scheme of
-\citet{Nestor1996}. The law established here on a layer of voxels holds in such a background too: the
-orders, the term of first order and the projection-error law survive a background of two half-spaces and
-one of three layers, at normal and at oblique incidence (\S\ref{sec:hetero},
-Supplement~\S\ref{app:strat}).
-
-\paragraph{The method: a layer of voxels.} This paper therefore answers the question in the simplest
-configuration in which a voxel scheme runs in full (every voxel, every coupling, the whole
-multiple-scattering series, at normal and at oblique incidence) and the exact answer is nevertheless
+\paragraph{Why it is hard, and the way in.} For the media such a scheme is built for there is no
+exact solution, comparison with another numerical method mixes the errors of both, and a refinement study can
+mislead, because a voxel scheme can converge smoothly to the wrong limit (\S\ref{sec:point}). We therefore begin
+with the simplest configuration in which a voxel scheme runs in full and the exact answer is nevertheless
 known: a layer filled with voxels. Because cubes tile space, a layer of identical voxels does not
-approximate a homogeneous layer; it \emph{is} one. Any difference between its reflection and
-transmission and those of the continuous layer is therefore error of the discretisation alone, with no
-modelling error and no shape error behind which to hide. A sphere, the usual test object for
-volume-integral and discrete-dipole methods \citep{Yurkin2006}, cannot give this: its error mixes the
-discretisation with the staircase approximation of a curved surface by cubes. The layer plays the part
-of the patch test in finite elements: reproducing a uniform medium correctly is necessary, though not
-sufficient, for a scheme to be trusted in a heterogeneous one. The experiment is then made harder in
-three steps, each with an exact solution of its own: a randomly stratified layer, in which every cell
-is homogeneous but the cells differ; a layer whose properties vary smoothly within every cell, which is
-where the basis for the medium is tested; and a sphere whose contrast falls smoothly to zero at its
-surface, which carries the layer's prediction into three dimensions without a staircase. The coupling
-and the single site that the layer validates are the same in any medium; a laterally heterogeneous
-medium remains to be tested.
+approximate a homogeneous layer; it \emph{is} one, and any difference between its reflection and
+transmission and those of the continuous layer is error of the discretisation alone. A sphere, the usual test
+object \citep{Yurkin2006}, cannot give this, since its error mixes the
+discretisation with the staircase of a curved surface cut into cubes. The layer plays the part
+of the patch test in finite elements: necessary, though not
+sufficient. It is made harder in steps, each with an exact solution of its own: a stratified layer, a layer that
+varies within every cell, a sphere whose contrast falls smoothly to zero at its surface, and spheres with a sharp
+surface and a strong contrast.
 
-\paragraph{The answer.} (1) \emph{The order is set by the weaker basis.} The scheme converges at order
-$\min(2p+2,2r+2)$ in the cell size (\S\ref{sec:hetero}). A contrast held constant in each cell
-therefore caps every voxel at second order in a medium that varies within the cells, however rich the
-basis of its field; and a contrast of higher degree than the field is wasted. (2) \emph{The leading
-error is in closed form, for every grid.} For a voxel of side $d$ and a wave of wavenumber $k$ it is
-$c_p(kd)^{2p+2}$ with $c_0=1/12$, $c_1=1/720$ and $c_2=1/100800$ (\S\ref{sec:fourth}); the orders $2$, $4$
-and $6$ of $p=0$, $1$ and $2$ hold for P, SV and SH waves at normal and oblique incidence. For the collocation scheme, the uniform-field voxel in its simplest form, the error
-is $+(kd)^2/8$ in reflection and $-(kd)^2/24$ in transmission (\S\ref{sec:convergence}), and the
-opposite signs explain why no correction of the single site can improve both
-(\S\ref{sec:discussion}); for any pair of incident and scattered waves, converted or not and at any
-angle, it is the closed form of Eq.~\eqref{eq:pairlaw}, which a lattice of cubes obeys to one part in a
-thousand; a reading of the same solution makes it reciprocal (Eq.~\eqref{eq:pairsym}), and another
-removes it, leaving an error of second order in the contrast that is some hundred times smaller
-(Eq.~\eqref{eq:firstorder}). (3) \emph{The error that remains is the single site's, and it is the
-projection error of the medium.} The single-site $T$-matrix sums the rescattering within a voxel to all
-orders and the coupling between voxels is exact, but the $T$-matrix is that of the voxel as
-represented, its contrast projected to degree $r$ and its field held to degree $p$. The error of the
-term of second order in the contrast equals the \emph{relative projection error} of the medium, the
-fraction of the squared norm of its profile that polynomials of degree $\min(p,r)$ on the cells cannot
-represent (Eq.~\eqref{eq:defect}): exactly in the long-wave limit, and to within $1.3\%$ for all nine
-pairs with $p,r\le2$ (\S\ref{sec:hetero}). The wavefield basis must therefore carry what the medium
-imprints on the field, not only the wave, and the two bases must be matched. (4) \emph{The error is
-known in advance.} The projection error is a property of the medium and the grid alone, so the cell
-size and the degree that a required accuracy needs are chosen before anything is solved. (5) \emph{Where the medium is piecewise constant on the cells the projection error
-vanishes}, a constant suffices for the medium, and the degree of the field alone sets the order: in a
-randomly stratified model one first-moment voxel per model layer reaches a reflection accuracy of
-$10^{-6}$, where the uniform-field voxel needs about forty (\S\ref{sec:hetero}), and in the uniform
-layer it allows voxels $58$ times larger in each direction (Supplement~\S\ref{app:cost}). (6) \emph{In three
-dimensions} the smoothly graded sphere converges at second order with the mean-only voxel, as the layer
-predicts (\S\ref{sec:sphere}). And the error of a three-dimensional body separates into two terms, both
-known before the solve: the error of the term of first order, in closed form for a cell of uniform
-contrast, and the nonlinear fraction of the response times the relative projection error of the medium,
-times a factor derived in closed form for a body small against the wavelength and, for constant cells,
-at any frequency (\S\S\ref{sec:twoterm}--\ref{sec:degree}). The law is then put to use: it decides
-between a higher degree and smaller cells before the grids are solved, and it says in advance how
-little an octree of small cells at a surface, or a tree of mixed degree, will save
-(\S\S\ref{sec:jump} and \ref{sec:degree}).
+\paragraph{The answer.} On the layer the scheme converges at order $\min(2p+2,2r+2)$ in the cell size, with its
+leading error in closed form, and what the medium adds to the error is the \emph{relative projection error}: the
+fraction of the squared norm of its profile that the polynomials on the cells cannot represent (\S\ref{sec:layer}).
+The weaker basis sets the order, so the two must be matched; where the medium is constant on each cell the
+projection error vanishes, and the degree of the field alone counts.
 
-\paragraph{What the Galerkin cell gains, and what it costs.} The voxels here, the collocation voxel
-apart, are Galerkin cells: each is tested against its own polynomials, so every coupling is a double integral over two
-cells. Point matching, the closure of the coupled-dipole method, imposes the equation at each cell's centre
-and needs only single integrals. The double integrals are worth their price only if they buy something, and
-\S\ref{sec:gain} measures what. It is not accuracy cell for cell: at equal degree the two formulations
-differ only in their constants (Table~\ref{tab:ratio}), and on a sphere the point-matching cell's is
-$1.6$ to $1.9$ times the smaller. It is cheap order. On the graded sphere, with both cells given the cell
-mean of the medium, the classical point-matching cell, its single site in closed form
-(Supplement~\S\ref{app:pointcell}), needs $7.5$ to $25$ times the unknowns of the Galerkin cell of degree one
-at the errors both reach, a factor that grows as the three-quarters power of the accuracy asked. Sampling
-the medium at the cell centres narrows this to a crossover error, by a cancellation the point cell has on
-smooth bodies. Against point matching raised to the same order by carrying the gradients of the field at the
-centre, the Galerkin cell needs about $1.4$ times fewer unknowns, and in the layer $1.26$ to $1.47$ times fewer
-cells at orders $2$ to $8$. The price is
-that the double integrals of cells that touch are singular, which is where numerical integration is weakest.
-The companion papers evaluate them in closed form, once and exactly, as power series in the wavenumber whose
-coefficients are independent of the frequency, so that a sweep over many frequencies reuses the same
-numbers \citep{NestorLegendre2026,NestorCoupling2026}; with both exact, the errors measured here are those
-of the discretisation alone.
+In three dimensions the error of the scattered field is two terms. The first is the error made in scattering the
+incident wave once, from one pass over the cells and in closed form where the contrast is uniform in each. The
+second is the \emph{nonlinear fraction} of the response, the share that comes from scattering more than once,
+times the relative projection error of the medium, times a factor of order one that we derive
+(\S\S\ref{sec:twoterm}, \ref{sec:factorfreq}). None of the three needs the grid in question to be solved. The law is
+then put to use. It says when a sharp surface costs the scheme an order (\S\ref{sec:jump}), and whether a fixed
+number of unknowns is better spent on smaller cells or on a higher degree (\S\ref{sec:degree}). Last,
+\S\ref{sec:gain} asks what the Galerkin form of the cells, whose coupling is a double integral, gains over point
+matching, whose coupling is a single one. The answer is cheap order, and not accuracy at equal degree.
 
+The second term is derived for its leading part and measured for the whole; it is not proved. The bodies on which
+it is measured are spheres whose contrast depends on the radius alone. \S\ref{sec:status} sets each result beside
+its evidence and its limits.
 
-\paragraph{The coupled-dipole method.} Replacing a heterogeneous body by a lattice of small
-scatterers that interact through the background Green's function is the multiple-scattering
-description of \citet{Foldy1945} and \citet{Lax1951}. In electromagnetics it became a numerical
-method as the coupled-dipole method, or discrete dipole approximation (DDA): each cell of a cubic
-grid is a polarisable point dipole driven by the incident field and by the fields of every other
-dipole \citep{Purcell1973,Draine1994}. The method is a collocation of the volume integral equation
-for the electric field, with the cell's self-interaction absorbed into its polarisability
-\citep{Lakhtakia1992}, and \citet{YurkinHoekstra2007} review it in that form. Its accuracy turns on
-two ingredients, and this paper takes up both for elasticity. The first is the polarisability. The
-Clausius--Mossotti value is the static response of a sphere; the lattice dispersion relation of
-\citet{Draine1993} adjusts it so that an infinite lattice propagates waves as the continuum does to
-a given order in $kd$; \citet{Rahmani2002} instead derive it from the exact static solution for the
-whole body, so that the method is exact in the long-wavelength limit. The second is the coupling.
-Integrating the Green tensor over the source cell rather than sampling it at the centre improves the
-accuracy, most of all for strong contrasts \citep{Chaumet2004}, and the filtered coupled dipoles of
-\citet{Piller1998}, revived by \citet{Yurkin2010} for large refractive indices, replace the point
-dipole by a source of finite extent whose spectrum is band-limited to the grid. The coupling summed
-over a lattice extends the method to periodic structures \citep{Chaumet2003}. Its error converges
-at second order in the dipole spacing when shape errors are absent \citep{Yurkin2006}, and for a
-cube, the one shape a cubic grid represents without a staircase, \citet{YurkinKahnert2013} reach
-relative uncertainties of $10^{-7}$ to $10^{-3}$ by extrapolation in the grid. On the mathematical
-side, \citet{Costabel2023} show that the method is a finite section of an infinite block Toeplitz
-matrix, stable for a large range of the contrast but not for all of it, and \citet{Costabel2023Hilbert}
-that in a one-dimensional model it converges at second order in the interior, with a boundary layer in
-which the consistency error does not vanish. The layer studied
-here is the elastic counterpart of that cube: a body the grid represents exactly, so that the
-discretisation error can be isolated. What this paper adds is the closed form: for cells that tile
-space, the coupling that makes the lattice reproduce the continuum exactly, and the order and the
-constant of the error that remains, as functions of the two bases. In the terms used here the
-coupled-dipole method is the pair $p=r=0$, and its refinements improve the polarisability and the
-coupling while leaving both bases constant in the cell.
+\paragraph{The coupled-dipole method.} A lattice of small scatterers that interact through the background Green's
+function is the multiple-scattering description of \citet{Foldy1945} and \citet{Lax1951}. In electromagnetics it
+became the coupled-dipole method, or discrete dipole approximation \citep{Purcell1973,Draine1994}, which is a
+collocation of the volume integral equation \citep{Lakhtakia1992,YurkinHoekstra2007}: in the terms used here, the
+pair $p=r=0$. Its refinements improve the polarisability of the dipole \citep{Draine1993,Rahmani2002} or the
+coupling between dipoles \citep{Piller1998,Chaumet2004,Yurkin2010} and leave both bases constant in the cell. It
+converges at second order in the spacing when shape errors are absent \citep{Yurkin2006}, and the cube, which a
+cubic grid represents without a staircase, has served as its reference \citep{YurkinKahnert2013}; its stability and
+its order in a model problem are analysed by \citet{Costabel2023} and \citet{Costabel2023Hilbert}. The elastic
+problem has the same integral equation \citep{Gubernatis1977}, and every cell-based solver of it is a
+coupled-dipole method whether or not it carries the name
+\citep{Nestor1996,Yang2008,Touhei2011,Jakobsen2012,Kanaun2013,Jakobsen2020}. What the layer adds to this work is
+the closed form: the coupling that makes a lattice of cubes reproduce the continuum exactly, and the constant of
+the error that remains. Supplement~\S\ref{app:related} says more of each.
 
-\paragraph{Its elastic counterparts.} The elastic problem has the same volume integral equation
-\citep{Gubernatis1977}, and every cell-based solver of it is a coupled-dipole method whether or not
-it carries the name. \citet{Nestor1996} divided a two-and-a-half-dimensional medium into cells that
-interact through the background Green's tensor, each carrying a contrast renormalised by its own
-near field, with the multiple-scattering series summed. \citet{Kanaun2013} discretise the inclusion
-problem with Gaussian approximating functions whose matrix elements are analytic. \citet{Yang2008}
-solve a stress--velocity form of the integral equation on a grid by conjugate gradients with fast
-Fourier transforms, and \citet{Touhei2011} does the same for a half space with a generalised Fourier
-transform. \citet{Jakobsen2012} and \citet{Jakobsen2020} build the seismic forward and inverse problems on the
-transition operator of the discretised Lippmann--Schwinger equation, the first in the acoustic
-approximation and the second in arbitrary anisotropic elastic media with a nine-component state vector.
+\paragraph{Polynomial cells, and what is known of their error.} Voxels with polynomial fields are in use
+\citep{Chobanyan2013,Georgakis2020}, the material within an element has been given an order of its own
+\citep{Chobanyan2015}, and adaptive trees of polynomial cells are solved at large scale
+\citep{Ambikasaran2015,Malhotra2015,Malhotra2016,Gopal2020}. Where error is estimated for such methods it is
+estimated \emph{a posteriori}, from a computed solution that is then refined and solved again
+\citep{Beilina2022}. The scalar equation is the exception. For it \citet{Bannister2026} analyse \emph{a priori} a
+Galerkin method with discontinuous piecewise polynomials of degree $p$: the solution converges at order
+$\min(p+1,s)$ in the mesh width when it lies in the Sobolev space $H^s$, and a linear functional of it, such as the
+far field, at up to twice that order, $2p+2$, with $s$ limited by the regularity of the refractive index and of the
+boundary of the body. The order $2p+2$ is therefore not new here. Their bounds give orders and not constants, they
+are expressed through the regularity of the solution, and the refractive index is integrated exactly on every
+element. What this paper adds is the size of the error, the elastic case, and the rule that matches the basis of the
+medium to that of the field. We have found no earlier statement of the two-term law
+(Supplement~\S\ref{sec:statusfull}).
 
-
-\paragraph{Error estimation for adaptive cells.} Polynomial cells, and adaptive trees of them, are not new. For the scalar Lippmann--Schwinger equation in two
-dimensions, \citet{Ambikasaran2015} discretise on an adaptive quad tree with a polynomial on every
-leaf, splitting a leaf until it holds a set number of points per wavelength and resolves the contrast to
-a tolerance, and \citet{Gopal2020} accelerate the direct solve. In three dimensions
-\citet{Malhotra2015,Malhotra2016} represent volume sources by polynomials of bounded total degree on
-the leaves of an adaptive octree, refined where the highest coefficients exceed a tolerance, and
-evaluate their potentials with a kernel-independent fast multipole method \citep{Ying2004} for the
-Poisson, Stokes and low-frequency Helmholtz problems, at up to $10^{10}$ unknowns. Polynomials on the
-cells of a dyadic tree are the multiwavelets of \citet{Alpert1993}, in which integral operators are
-sparse \citep{Alpert1993b}. In electromagnetics, large volume elements carry fields of high polynomial
-order \citep{Chobanyan2013}, with the material represented to an order of its own \citep{Chobanyan2015},
-and voxels with a degree-one field are solved with fast Fourier transforms \citep{Georgakis2020}. Where
-error is estimated for such methods it is estimated \emph{a posteriori}, from a computed solution that
-is then refined and solved again \citep{Beilina2022}. The scalar
-equation is the exception. For it \citet{Bannister2026} analyse \emph{a priori} a Galerkin method with
-discontinuous piecewise polynomials of degree $p$, refined in the mesh width or in the degree: the
-solution converges at order $\min(p+1,s)$ in the mesh width when it lies in the Sobolev space $H^s$,
-and a linear functional of it, such as the far field, at up to twice that order, $2p+2$, with $s$
-limited by the regularity of the refractive index and of the boundary of the body. Their bounds give
-orders and not constants, they are expressed through the regularity of the solution, and the refractive
-index is integrated exactly on every element. For elastic waves the volume integral equation is
-solved on uniform grids at low order \citep{Shekhar2023}, and fast multipole methods exist for boundary
-integral equations \citep{Fujiwara2000,Chaillat2008}.
-
-
-\paragraph{This paper.} It extends the formulation of \citet{Nestor1996} to cubic voxels. \S\ref{sec:setting}
-sets out the two bases, the cells and the system, and the paper is then in two
-parts. Part~I establishes the law on a layer (\S\ref{sec:layer}): the coupling is made exact
-(\S\S\ref{sec:continuum}--\ref{sec:tiling}), and the error that is left is measured and put in closed form,
-first for the wavefield basis (\S\S\ref{sec:convergence}--\ref{sec:fourth}) and then for the medium basis
-and its projection error (\S\ref{sec:hetero}). Part~II carries the law to three dimensions: the graded sphere
+\paragraph{This paper.} \S\ref{sec:setting}
+sets out the two bases, the cells and the system. Part~I establishes the law on a layer (\S\ref{sec:layer}).
+Part~II carries it to three dimensions: a graded sphere
 (\S\ref{sec:sphere}), the error in two terms
 (\S\ref{sec:twoterm}) and the second of them at any frequency (\S\ref{sec:factorfreq}), a sharp surface and
-strong contrasts (\S\ref{sec:jump}), the choice between degree and cell size, with the matching of the two
-bases (\S\ref{sec:degree}), and what the Galerkin cell gains over point
-matching (\S\ref{sec:gain}). \S\ref{sec:discussion}
-discusses what the results imply, \S\ref{sec:status} states what is established, and
-\S\ref{sec:summary} concludes. Sections, equations, tables and figures whose numbers begin with an S are in
+strong contrasts (\S\ref{sec:jump}), the choice between degree and cell size
+(\S\ref{sec:degree}), and what the Galerkin cell gains (\S\ref{sec:gain}). \S\ref{sec:discussion}
+discusses what the results imply and what is established, and
+\S\ref{sec:summary} concludes. The singular double integrals over cells that touch are evaluated in closed form
+by the companion papers \citep{NestorLegendre2026,NestorCoupling2026}, so the errors measured here are those of the
+discretisation alone. Sections, equations, tables and figures whose numbers begin with an S are in
 the Supplement. Every result is derived symbolically in Mathematica and checked against an
 independent Python/Fortran implementation or an exact solution.
 
@@ -2059,9 +1915,10 @@ medium; where an interface falls inside a cell no degree matches it, and for the
 \subsection{Cells of several sizes}\label{sec:severalsizes}
 
 Small cells at a surface and nowhere else are an octree. Both terms of the law can be had for one with nothing
-solved, so a tree can be grown by the error it will have. Where the wave or
+solved, so a tree can be grown by the error it will have. At the standard contrast, where the wave or
 a surface leaves it something to save, a tree of $2200$ constant cells needs a third to two thirds of the cells
-of a uniform grid of the same error, and on the sharp sphere at $16\,000$ cells a quarter to a third. It saves
+of a uniform grid of the same error, and on the sharp sphere at $16\,000$ cells a quarter to a third; at sixteen times the contrast, where
+nearly all the error is at the surface, one tree of $16\,000$ cells needed a ninth. It saves
 unknowns and not time: its product costs what the product on the uniform grid of its smallest cells costs. A
 tree that mixes cells of degree zero and degree one gains a factor of $1.06$ to $1.9$ on trees of up to
 $19\,500$ unknowns, and is predicted to gain nothing at $144\,000$. The findings and their cautions are set
@@ -2157,221 +2014,143 @@ every frequency, by the closed forms of the companion papers \citep{NestorLegend
 
 \section{Discussion}\label{sec:discussion}
 
-\paragraph{What each basis is for.} A voxel holds two functions, and the results give each basis its
-part. The basis of the wavefield sets how well the voxel carries the field across itself: in a uniform
-medium the scheme converges at order $2p+2$ with the constant $c_p$ of Eq.~\eqref{eq:cp}, for P and S
-waves and at normal and oblique incidence alike. The basis of the medium sets how well the voxel
-\emph{is} the medium: with degree $r$ the order is capped at $2r+2$ (Eq.~\eqref{eq:graded}). Neither can
-make up for the other, and the second-order term shows why. The field scattered once is a copy of the
-medium's profile, so the wavefield basis must carry the profile as well as the wave, and the error of
-that term is the relative projection error of the profile at the lower of the two degrees
-(Eq.~\eqref{eq:defectlaw}). Which of the two decides the degree and the size of the cells depends on
-the product $kL$ of the wavenumber and the length $L$ over which the medium varies
-(Eq.~\eqref{eq:L2}). Where $kL\ll1$ the wave varies little across a cell and the medium may vary much, and
-it is the medium that decides. Where $kL$ is of order one or more the wave's variation enters the error of
-the nonlinear part with the same weight as the medium's (Eq.~\eqref{eq:slope}), and the cells must resolve
-both (\S\ref{sec:factorfreq}). Two cases bracket the choice. Where the medium is piecewise constant on the cells, as in a
-layered model with voxel faces on its interfaces, a constant is exact for the medium, the projection
-error vanishes, and the degree of the field is spent entirely on the wave. Where the medium varies
-smoothly within the cells, the two degrees should be equal: a higher degree for the contrast than for
-the field is wasted, and a higher degree for the field improves only the Born term. That the two
-degrees can be chosen independently is the practice of higher-order electromagnetic volume methods
-\citep{Chobanyan2015}; what the present results add is the rule for choosing them, and the error each
-choice leaves.
+\paragraph{What each basis is for.} The basis of the wavefield sets how well a voxel carries the field across
+itself, and the basis of the medium how well the voxel \emph{is} the medium. Neither can make up for the other, and
+the second-order term shows why: the field scattered once is a copy of the medium's profile, so the wavefield basis
+must carry the profile as well as the wave (Eq.~\eqref{eq:defectlaw}). Which of the two decides the size and the
+degree of the cells depends on the product $kL$ of the wavenumber and the length $L$ over which the medium varies
+(Eq.~\eqref{eq:L2}). Where $kL\ll1$ the wave varies little across a cell, and it is the medium that decides. Where
+$kL$ is of order one or more the wave's variation enters the error of the nonlinear part with the same weight as the
+medium's (Eq.~\eqref{eq:slope}), and the cells must resolve both. Two cases bracket the choice. In a layered model
+with voxel faces on its interfaces a constant is exact for the medium, and the degree is spent entirely on the wave.
+Where the medium varies smoothly within the cells the two degrees should be equal. That they can be chosen
+independently is the practice of higher-order electromagnetic volume methods \citep{Chobanyan2015}; what is added
+here is the rule for choosing them, and the error each choice leaves.
 
-\paragraph{Where the error of a voxel scheme lives.} The results separate the two approximations
-a voxel scheme makes. The \emph{coupling} between voxels makes none: averaged over the source cell it
-is the continuum's cell integral exactly, between planes by the form factor's zeros and within a
-plane by the tiling identity, and the self term it omits is exactly the one the single site
-carries. Every error therefore comes from the \emph{single site}: from the internal field it
-assumes and, where the medium varies within the cell, from the medium it is given. Its $T$-matrix sums
-the rescattering within the voxel exactly, but for the voxel as represented, and the split of the
-second-order term in \S\ref{sec:hetero} measures the consequence: the error sits in the part whose two
-scatterings lie in one cell, and the part between cells carries at most $0.2\%$ of it. For a uniform field that error is the midpoint rule's, known in closed form; for a linear
-field it is the next term of the same expansion. The converse is the practical warning. A kernel that
-is not the cell integral (the point Green's tensor, or a cell average that does not match the
-single site's closure) leaves a local term that does not vanish as the voxels shrink
-(\S\ref{sec:point}): the evanescent lattice orders carry a static contribution of fixed size per
-voxel volume. A scheme built that way converges to the wrong limit, and refinement cannot reveal
-it, because the error is scale-invariant.
+\paragraph{Where the error lives.} A voxel scheme makes two approximations, the coupling between cells and the
+response of the single cell. For cubes the first need not be an approximation: averaged over the source cell, the
+coupling is the continuum's, and the self term it omits is exactly the one the single site carries
+(\S\ref{sec:tiling}). Every error is then the single site's, from the internal field it assumes and the medium it is
+given. On the layer the error of second order sits in the part whose two scatterings lie in one cell, and the part
+between cells carries at most $0.2\%$ of it. Two warnings follow for schemes built otherwise. A kernel that is not
+the cell integral, or that does not match the single site's closure, leaves a static term whose size per voxel volume
+does not fall as the voxels shrink (\S\ref{sec:point}); the scheme converges to the wrong limit, and refinement cannot
+reveal it. And no polarisability, however chosen, can make a uniform-field voxel better than second order, because its
+error has opposite signs in reflection and transmission (Eq.~\eqref{eq:errorR}): what improves one worsens the other.
+What removes the error is a richer internal field.
 
-\paragraph{Relation to other methods.} The partition of the error is the coupled-dipole method's
-choice of polarisability seen from the other side: for space-filling cubes the tiling identity fixes
-the local field exactly, and the polarisability is neither needed nor a free parameter. The voxel of
-degree $p$ is close kin to the spectral element of seismology; the two share a Galerkin condition on
-polynomial bases, and differ as a differential formulation from an integral one, and so suit different
-problems. Supplement~\S\ref{app:related} sets out both relations, and where each method is the better
-choice. Small touching spheres in the place of the cubes, each exact at its own surface, bring no gain on a
-body with a sharp surface: carried to the quadrupole, which a small elastic sphere needs, they have the
-error of constant voxels at $2.8$ times the unknowns, because the surface on which they are exact is not the
-body's (\path{LatexPDFs/reports/SpherePacking/SpherePacking.pdf} in the repository).
+\paragraph{Other methods, and cost.} The voxel of degree $p$ is close kin to the spectral element of seismology. The
+two share a Galerkin condition on polynomial bases, and differ as a differential formulation from an integral one, and
+so suit different problems (Supplement~\S\ref{app:related}). Small touching spheres in the place of the cubes, each
+exact at its own surface, bring no gain on a body with a sharp surface: carried to the quadrupole, which a small
+elastic sphere needs, they have the error of constant voxels at $2.8$ times the unknowns, because the surface on which
+they are exact is not the body's (\path{LatexPDFs/reports/SpherePacking/SpherePacking.pdf} in the repository). A
+first-moment voxel carries four times the unknowns of a uniform one, and by the closed-form constants reaches a
+reflection error of $10^{-6}$ with voxels $58$ times larger in each direction. Because the discretisation error is
+known beforehand and the coupling between cells is exact, a fast product need be no more accurate than that error, and
+can be budgeted separately from it (Supplement~\S\ref{app:cost}).
 
-\paragraph{The tension between the two error sources.} The coupled-dipole method has two sources
-of error, the single site and the coupling between sites, and each has been corrected on its own:
-the polarisability by the Clausius--Mossotti relation, the lattice dispersion relation or the exact
-static limit, and the coupling by integrating or filtering the Green tensor. The two are not
-independent. The point kernel's evanescent orders carry a static local term whose size per voxel
-volume does not shrink with the voxels (\S\ref{sec:point}), and the single site must cancel exactly
-that term. A polarisability tuned for one kernel is therefore wrong for another: the lattice
-dispersion relation corrects the point-dipole lattice, and changing the kernel to an integrated or
-a filtered one changes the term it must cancel. Tuning either alone moves the error between the
-two, and refinement cannot reveal a mismatch, because the surviving term is scale-invariant. For
-space-filling cubes the tension is resolved rather than balanced: the cell-averaged kernel omits
-exactly the self term that the closure carries (Eq.~\eqref{eq:collocation}), so the coupling error
-vanishes identically and every remaining error is the single site's, the variation of the field
-across the cell. That error has a second tension of its own. It is a midpoint-rule error whose
-constants have opposite signs in reflection and transmission (Eq.~\eqref{eq:errorR}), so any
-scalar adjustment of the single site that improves one worsens the other; the package's far-field
-corrections reduce the reflection error by a factor $4.45$ and increase the transmission error by
-$1.7$. No polarisability, however chosen, can remove it. What removes it is a richer internal
-field: the first moment lowers the error by two orders in $kd$ in both observables at once.
+\subsection{What is established, and what is not}\label{sec:status}
 
-\paragraph{The cost of higher order, and a fast solver.} A first-moment voxel carries four times as
-many unknowns as a uniform one, but by the closed-form constants it reaches a reflection error of
-$10^{-6}$ with voxels $58$ times larger in each direction; the stratified model of \S\ref{sec:hetero}
-measures it directly, $347$ planes of uniform-field voxels against $8$ first-moment voxels. And because
-the discretisation error is known in advance and the coupling between cells is exact, a fast product
-need be no more accurate than that error, and can be budgeted separately from it.
-Supplement~\S\ref{app:cost} sets out the cost, and what the error analysis offers a fast solver.
+Table~\ref{tab:claims} sets each main result beside its evidence and its limits.
+Supplement~\S\ref{sec:statusfull} does the same in full for three dimensions, naming the derivation, the solver or the
+exact solution behind each result, and Table~\ref{tab:evidence} for the layer and the graded sphere.
+\begin{table}[htbp]
+\centering
+\caption{The main results, the evidence for each, and what the evidence does not cover. The \emph{standard contrast}
+is that of \S\ref{sec:convergence}.}\label{tab:claims}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}@{}}
+\toprule
+result & evidence & limits \\
+\midrule
+Layer: order $\min(2p+2,2r+2)$, constants $1/12$, $1/720$, $1/100800$ (\S\S\ref{sec:fourth}, \ref{sec:hetero})
+& exact solution; symbolic for $p=0$ to $5$; two implementations; P, SV and SH; whole-space and stratified backgrounds
+& the constants are for a uniform layer at first order in the contrast; contrasts of up to $15\%$ in density and moduli; the order $2p+2$ is known for the scalar equation \\
+\addlinespace
+Layer: the error of second order is the projection error of the medium (\S\ref{sec:hetero})
+& exact in the long-wave limit; to $1.3\%$ for nine pairs $(p,r)$
+& departs from the law as $(kD)^2$; to $6\%$ at $20^\circ$ \\
+\addlinespace
+Three dimensions: two terms (\S\ref{sec:twoterm})
+& exact solutions on grids to $80$ cells across; a second solver on the coarser grids
+& derived for the leading part of the second term and measured for the whole, not proved; radial bodies, $k_Sa\le4$ \\
+\addlinespace
+The factor of the second term, at any frequency (\S\S\ref{sec:factor3d}, \ref{sec:factorfreq})
+& closed form; the scheme to $2\%$ for constant cells, $k_Sa=0.125$ to $4$
+& one body; less tight for degree-one cells at $k_Sa=4$; not derived beyond third order \\
+\addlinespace
+The nonlinear fraction without a solve (\S\ref{sec:nu})
+& to $1.4\%$ on three bodies
+& $k_Sa\le1$, and at most $1.5\%$ of the response nonlinear \\
+\addlinespace
+First order at a sharp surface (\S\ref{sec:overtaking})
+& solved grids to $1.33$ million unknowns of constant cells and $2.3$ million of degree one
+& cut cells that hold the volume fraction, or the projection, of the medium; in one dimension the harmonic mean
+restores second order, and its counterpart in three is untested \\
+\addlinespace
+Strong contrast (\S\ref{sec:strong})
+& to a tenth up to $8$ times the standard contrast
+& overstates the second term by up to $1.6$ at $32$ times; positive contrasts only, weak in speed; degrees one and
+two inadmissible at a sharp surface from $11.8$ and $6.9$ times \\
+\addlinespace
+Degree or cell size, chosen beforehand (\S\ref{sec:degree})
+& the best of three degrees named in $44$ of $45$ comparisons
+& needs one solve of $64$ cells at each degree; most of the $45$ are not close; standard contrast \\
+\addlinespace
+A degree-one Galerkin cell needs $7.5$ to $25$ times fewer unknowns than the point cell (\S\ref{sec:gain})
+& ladders of solved grids against the exact solution
+& one smooth body, two frequencies, both cells given the cell mean; the point cell is the better at equal degree, and
+comparable down to a crossover when it samples the medium at its centre \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\paragraph{Limitations and outlook.} The results concern laterally uniform media, a homogeneous layer
-and a randomly stratified one, for which the discrete system is exactly a chain of planes; a laterally heterogeneous medium needs the
-first-moment voxel in a full three-dimensional solver, where the gradient channels couple through
-the evanescent lattice orders (\S\ref{sec:fourth}) and the tiling identity holds only to
-$O(k_\parallel h)$. The smoothly graded sphere of \S\ref{sec:sphere} shows the mean-only
-voxel converging at second order on a laterally heterogeneous body against an exact solution, and the
-first-moment voxel converges at fourth order there \citep{NestorCoupling2026}.
-A contrast that varies within a cell, which \S\ref{sec:hetero} shows is needed beyond second order in a
-smoothly varying medium, has a further consequence in three dimensions: its linear part is odd about
-the cell's centre, so it couples the single site's uniform-field and first-moment blocks, which parity
-keeps apart for a homogeneous cube \citep{NestorLegendre2026}. A graded voxel therefore needs at least the
-first-moment block; that voxel is the degree-one cell of \S\ref{sec:setting}. The numerical evidence is at moderate, physically typical contrasts (up to
-$15\%$ in density and moduli) and at $k_Sh\le0.3$, the range in which the single-site $T$-matrix is
-validated; the closed forms are first order in the contrast, and the departures from them at the
-full contrast are of second order. What is established in the layer is the \emph{order} of convergence
-and its leading constant, not the behaviour at strong contrast, where the single site's own closure may
-limit the accuracy before the lattice coupling does. In three dimensions the two-term law was carried to
-$32$ times the contrast of \S\ref{sec:convergence} on two spheres at one frequency (\S\ref{sec:strong},
-Table~\ref{tab:strongcontrast}): it holds to about a tenth while the nonlinear fraction of the response
-is below a fifth, and overstates the second term by up to $1.6$ beyond. That sweep multiplies one
-contrast, density with moduli, so it is strong in impedance (to $2.6$ times the background's) and weak
-in speed (to $16\%$ in the P speed), and every contrast in it is positive; a strong contrast of speed, a
-body softer than the background, and a cut cell whose fitted medium stays admissible at a strong
-contrast are not covered. The single site's dynamic error is in closed
-form for a sphere only; for a cube, for which no exact solution exists, it is known through the layer
-(\S\S\ref{sec:convergence}--\ref{sec:fourth}). Two extensions follow directly. The first is
-a fast three-dimensional solver. The second is a stratified \emph{background}, a layered
-reference medium, as distinct from the stratified contrast of \S\ref{sec:hetero}. For a
-laterally uniform layer of voxels the orders, the first-order factor and the projection-error law all
-survive it, at normal and at oblique incidence, for P, SV and SH waves, in a background of two
-half-spaces and in one of three layers (\S\ref{sec:hetero}). What remains is a body
-of finite lateral extent in such a background, where the image of a voxel in an interface it touches
-is singular.
+\paragraph{What remains.} The bodies tested in three dimensions are spheres in a whole space. Four things lie outside
+the evidence. A strong contrast of speed, and a body softer than its surroundings, have not been tried. No form is
+offered for the second term when most of the response is nonlinear. The average of a laminate, which may restore the
+second order at a surface, has not been tried in three dimensions. And the stratified background, in which the law
+holds for a layer of voxels at normal and at oblique incidence (\S\ref{sec:hetero}), has not been tested with a body of
+finite lateral extent, where the image of a voxel in an interface it touches is singular. That last is the setting for
+which the scheme is meant.
 
-
-\section{What is established in three dimensions, and what is not}\label{sec:status}
-
-How each three-dimensional result was established, by which derivation, solver or exact solution, and what is
-not established, is set out result by result in Supplement~\S\ref{sec:statusfull}; Table~\ref{tab:evidence}
-does the same for the layer and the graded sphere. The main limits are three. Every three-dimensional body is a
-sphere with a radial contrast; the frequencies run to $k_Sa=4$; and the factors of the fourth and higher terms
-are not derived.
-
+\FloatBarrier
 
 \section{Conclusions}\label{sec:summary}
 
-A voxel of a volume-integral scheme must represent the medium within it and the wavefield within it.
-This paper has determined what each basis must be and what error a given choice leaves, first by an
-experiment in which nothing else is approximated: a layer of cubes is the layer itself, so its exact
-solution isolates the discretisation error.
+A voxel of a volume-integral scheme must represent the medium within it and the wavefield within it. This paper has
+determined what error a given pair of bases leaves, and has shown that it can be known before the grid is solved.
 
-With the wavefield expanded to Legendre degree $p$ and the contrast to degree $r$ in each voxel, the
-scheme converges at order $\min(2p+2,2r+2)$, with the leading error $c_p(kd)^{2p+2}$ in closed form
-(Eq.~\eqref{eq:cp}) for P, SV and SH waves at normal and oblique incidence, in a whole space and in a
-plane-stratified background. A contrast held constant in each cell caps every voxel at second order.
-The error of the term of second order in the contrast is the relative projection error of the medium at
-degree $\min(p,r)$: it is the single site's, whose $T$-matrix sums the rescattering within a voxel
-exactly for the voxel as represented, so the two bases must be matched, and where the medium is
-piecewise constant on the cells it vanishes. A sphere whose contrast falls smoothly to zero at its
-surface converges at the orders the layer predicts.
+On a layer of cubes, where nothing else is approximated, the scheme converges at order $\min(2p+2,2r+2)$ for a
+wavefield of degree $p$ and a contrast of degree $r$, with leading error $c_p(kd)^{2p+2}$ in closed form in a uniform
+layer. The error of second order in the contrast is the relative projection error of the medium at the lower of the two
+degrees, so the two bases must be matched. A sphere whose contrast falls smoothly to zero converges at the orders the
+layer predicts.
 
-The Galerkin cell is not more accurate than a point-matching cell of the same size and degree; what it
-gains is cheap order; at equal degree the point-matching cell is $1.6$ to $1.9$ times the more accurate on
-a sphere. On the graded sphere, with both cells given the cell mean of the medium, the Galerkin cell of
-degree one needs $7.5$ to $25$ times fewer unknowns than the classical point-matching cell, its single site
-exact at every frequency (Supplement~\S\ref{app:pointcell}), at the errors both reach, a factor that grows as
-$\varepsilon^{-3/4}$. Sampling the medium at the cell centres, whose error on smooth bodies largely cancels
-the point cell's own, narrows the gain to a crossover, near $3\times10^{-5}$ at $k_Sa=0.5$ and
-$6\times10^{-4}$ at $k_Sa=4$. Against point matching of the same order, the
-gradient hierarchy with third gradients, it needs about $1.4$ times fewer unknowns in three dimensions and
-$1.26$ to $1.47$ times fewer cells in the layer, at orders $2$ to $8$ (\S\ref{sec:gain}). The price is
-the double integral over touching cells, which the closed forms of the companion papers pay once and
+In three dimensions the error of the scattered field is two terms. The first is the error made in scattering once, from
+one pass over the cells. The second is the nonlinear fraction of the response, times the relative projection error of
+the medium, times a factor of order one that is in closed form for a body small against the wavelength and, for
+constant and degree-one cells, at any frequency. The nonlinear fraction itself takes two products with the matrix of a
+coarse grid. The law holds to about a tenth while less than a fifth of the response is nonlinear, and overstates the
+second term beyond.
+
+The law says where effort pays. In a smooth medium it pays in the degree: at $300\,000$ unknowns a degree-one grid has
+an error $8$ to $130$ times smaller than a grid of constant cells. At a sharp surface whose cut cells hold the volume
+fraction of the medium, or its projection, the second term falls only as the first power of the cell and overtakes the
+first; the scheme is then of first order at every degree tried, and degree and cell size are interchangeable. Small
+cells placed only at such a surface save cells but no time. The law gave each of these before the fine grids were
+solved. At a strong contrast the choice at a sharp surface is not free: a polynomial fitted across a jump overshoots into
+media that do not exist, and only constant cells can hold it.
+
+The Galerkin cell is not more accurate than a point-matching cell of the same size and degree. What it gains is cheap
+order: given the same cell mean of the medium, the cell of degree one needs $7.5$ to $25$ times fewer unknowns than the
+classical point cell on a graded sphere, a factor that grows as the three-quarters power of the accuracy asked. The
+price is the double integral over cells that touch, which the closed forms of the companion papers pay once and
 exactly.
 
-In three dimensions the error of the scattered field is two terms, and both are known before the solve.
-The first is the error of the term of first order in the contrast, from one pass over the cells and in
-closed form for a cell of uniform contrast; its one-dimensional case is the constants $c_p$ of the layer.
-The second is the nonlinear fraction of the response times the relative projection error of the medium,
-times a factor of order one that is one in a layer and in three dimensions depends, in closed form, on the
-background and the direction of scattering through the axes of the cells. That closed form is for a body
-small against the wavelength. At a finite frequency a cell loses the slope of the product of medium and
-wave, so the wave's slope stands beside the medium's, and for constant cells the factor gains the layer's
-constant $(kd)^2/12$ once for the incident and once for the outgoing wave; the resulting expression
-follows the scheme to $2\%$ from $k_Sa=0.125$ to $4$ (\S\ref{sec:factorfreq}). The nonlinear fraction comes
-from two products with the matrix of a coarse grid, so neither term needs a solve, and the term of third
-order has a closed-form factor of its own.
-
-A body with a sharp boundary shows what the second term is worth. Volume fractions in the cut cells
-keep the first-order term at second order, but the relative projection error of a discontinuous medium
-on constant cells falls only as the first power of the cell, so the second term overtakes the first. On
-a uniform sphere it is the larger from $8$ cells across at $k_Sa=0.5$ and from about $64$ at $k_Sa=2$
-and $4$, after which the scheme is first order, and its ratio to the projection error is unchanged from
-$4$ to $64$ cells across (Table~\ref{tab:sharpsolved}). Raising the degree of the cells does not help at
-a jump: degree-one cells on the sharp sphere are first order too, with the same factor and $0.45$ of the
-projection error (Table~\ref{tab:sharpdeg1}).
-
-\paragraph{Degree or cell size: the medium decides, and it can be asked beforehand.} The constant that
-multiplies the projection error is nearly the same for cells of degree $0$, $1$ and $2$, to $3\%$ on the
-sharp sphere at $k_Sa=0.5$ (Table~\ref{tab:degreelaw}). At equal unknowns the better grid is therefore
-the one with the smaller projection error and the smaller first-order error, and neither needs a solve.
-Where the medium is smooth the unknowns belong in the degree: at $300\,000$ unknowns degree one has an
-error $8$ to $130$ times smaller than constant cells, and degree two an error smaller again by $2.3$ to
-$4.5$. Where a surface cuts the cells the error is of first order at every degree, degrees one and two
-are within $6\%$ of each other, and the degree and the cell size are interchangeable. From the two terms
-and one solve of $64$ cells, the degree with the smallest error is named correctly in $44$ of $45$
-comparisons (Table~\ref{tab:degreebudget}). The same law says what the refinements that suggest
-themselves are worth, and the solved errors agree with it (Supplement~\S\ref{sec:trees}). An octree with small
-cells only at the surface reaches the error of a uniform grid with a third to two thirds of its cells
-at $2200$ leaves and a quarter to a third at $16\,000$ on the sharp sphere, and with no saving in time,
-since its product runs on the lattice of its smallest cells. A tree that mixes constant and degree-one
-leaves gains a factor of $1.06$ to $1.9$ on trees of up to $19\,500$ unknowns and is predicted to gain
-nothing at $144\,000$, where four fifths of the unknowns are in cells that the surface cuts; the product
-for such a tree was not built, and the law was what decided it. At a strong contrast the choice at a
-sharp surface is not free at all (\S\ref{sec:strong}): the Gibbs overshoot of a polynomial fitted across
-the surface gives a cut cell of degree one or two a negative $\lambda$ or density once the contrast is
-some seven to twelve times the standard one, at any cell size, and only constant cells can hold the
-surface.
-
-\paragraph{The error is known in advance.} For every discretisation studied here the error is not
-something to be discovered by refining until the answer stops changing. Its order and its leading
-constant are known before anything is computed: $+(kd)^2/8$ in reflection and $-(kd)^2/24$ in
-transmission for the collocation voxel (Eq.~\eqref{eq:errorR}), $(kd)^2/12$, $(kd)^4/720$ and
-$(kd)^6/100800$ for the voxels of degree $0$, $1$ and $2$ (Eq.~\eqref{eq:cp}), and the order
-$\min(2p+2,2r+2)$ where the medium varies within a cell (Eq.~\eqref{eq:graded}), with the size of the
-error there given by the relative projection error of the medium (Eq.~\eqref{eq:defectlaw}), which is
-computed from the model and the grid alone. That is worth more than
-the order alone, for three reasons. First, the cell size and the degree of the voxel that a required
-accuracy needs follow from the wavenumber and the medium, before the computation and without a
-refinement study. Secondly, it turns a refinement study from a hope into a test. A scheme of this kind
-can converge smoothly to the wrong limit (\S\ref{sec:point}), and smooth convergence alone cannot
-reveal it; but the difference between two grids must have the known order and the known constant, and
-a computation whose differences do not is in error from some cause other than the discretisation.
-Thirdly, it shows where effort pays. The error is that of representing the field and the medium within
-a cell, so raising the degree of the cell does what multiplying the cells cannot: in the stratified
-model one first-moment voxel per layer reaches $10^{-6}$ where the uniform-field voxel needs about forty.
-For a body with three-dimensional structure the error is known in advance in the same way, through
-its two terms (\S\ref{sec:twoterm}), which also tell a grid of unequal cells where its cells are needed
-and give a fast solver the tolerance it must meet.
+The error of such a scheme, then, need not be discovered by refining until the answer stops changing. A refinement
+study becomes a test of the computation against an error already known, and the size and the degree of the cells follow
+from the wavenumber and the medium.
 
 
 \appendix
@@ -2556,7 +2335,9 @@ between cells as sources does not recover the order
 (\path{scripts/measure_derived_vs_independent_strain.py}). The state is expanded in the Legendre
 products of degree at most $p$ in the cell's local coordinates $\boldsymbol\xi\in[-1,1]^3$, and the
 contrast operator $\bD$ in those of degree at most $r$, its coefficients the $L^2$ projection of the
-medium; $p=r=1$ gives the first-moment voxel of $36$ weights. The source $\bD\psi$ is then a polynomial
+medium; $p=r=1$ gives the first-moment voxel of $36$ weights. The linear part of the contrast is odd about the cell's
+centre, so it couples the uniform-field and first-moment blocks of the single site, which parity keeps apart in a
+homogeneous cube \citep{NestorLegendre2026}: a cell whose medium varies needs at least the first moments. The source $\bD\psi$ is then a polynomial
 of degree $p+r$, expanded in monomials $m_c$. The Lippmann--Schwinger equation is tested with each basis
 function over each cell (Galerkin), and cells $m$ and $n$ couple through the blocks
 \begin{equation}\label{eq:block3d}
