@@ -1036,6 +1036,8 @@ Source: `LatexPDFs/PolynomialVoxelError/PolynomialVoxelError.tex`.
 
 'Supplement' means the supplementary file of the journal version. Pages are those the section occupies now.
 
+The line numbers are those of the paper at commit 36cb792, before anything was moved.
+
 | Now | Label | Lines | Pages | Goes to | What happens |
 |---|---|---|---|---|---|
 | Abstract | | 30–79 | 1 | Abstract | Rewrite to 250 words: the question, the two terms, the test, the use |
@@ -1159,7 +1161,9 @@ Each step leaves every document building, and is committed on its own.
 2. **Change numbered citations to labels** in the code, the tests and the index (17.4.4). Done on 26 December.
 3. **Freeze the adaptive paper** with its PDF as it stands. Done on 26 December: it is in
    `LatexPDFs/archive/AdaptiveOctree/`.
-4. **Move the small spheres** to their report, with their five tables and their scripts named.
+4. **Move the small spheres** to their report, with their five tables and their scripts named. Done on
+   26 December: `LatexPDFs/reports/SpherePacking/`, which also takes the matching item of `sec:status` and the
+   passage of the conclusions. The Error paper went from 113 to 105 pages.
 5. **Set up the supplement** of Paper 1 and move the material of 17.4.2 into it unchanged. The main text is not
    rewritten in this step, so nothing can be lost in it.
 6. **Rewrite Paper 1** to the contents of 17.4.1: sections 5 to 8 first, since they carry the claim, then the

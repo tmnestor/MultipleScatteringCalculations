@@ -112,6 +112,7 @@ Technical reports of the stratified-background programme.
 | `MultiscaleBackground/` | 26 Jul 2026 | A multiresolution background inside a Krylov solve, assessed: the proposed direction conflicts with inexact-Krylov theory, and the idea has been done |
 | `SolverHardwareScaling/` | 31 Oct 2026 | The FFT sphere solver measured on Graviton CPUs and an A10G: the Krylov basis was allocated in full (fixed); the GPU forms the product 15x (complex128) to 50x (complex64) faster; complex64 solves cost nothing in accuracy; the kernel stage for many CPU cores, the solve for a GPU |
 | `SphereMieArbiter/` | 31 Oct 2026 | The voxel T-matrix of a sphere against exact Mie; a T-matrix and its propagator must close on the same quantity, the condition for the scheme to converge at all (revised for the sign fixes, the far-field fix and the exact single site) |
+| `SpherePacking/` | 26 Dec 2026 | Small elastic spheres in place of cubic voxels, on a sphere with a sharp surface: each needs its quadrupole, and the packing then has the error of constant voxels at 2.8 times the unknowns, at every contrast once the rule for its contrast and the packing are right. Taken out of the Error paper |
 | `SpherePlaneWaveResponse/` | 19 Sep 2026 | The plane-wave content of the Mie field on planes bounding the sphere, in closed form |
 | `StratifiedComposition/` | 27 Sep 2026 | Composing the stratified and lateral propagators: reciprocity gates and the source convention |
 | `WrapperProblem/` | 14 Sep 2026 | The 9x9 wrapper problem resolved: three defects, the gates to 1e-15 |
