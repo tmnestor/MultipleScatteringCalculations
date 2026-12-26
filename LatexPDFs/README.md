@@ -15,7 +15,9 @@ Statuses:
 - **note**: an early working note.
 
 Equations, sections and tables of the live papers are cited by the label they carry in the `.tex` file, such as
-`eq:errorR`, because a number changes when something is moved.
+`eq:errorR`, because a number changes when something is moved. A label of the Error paper may be in the paper or
+in its supplement, `PolynomialVoxelError/Supplement.tex`. The two read each other's numbers, so build the paper,
+then the supplement, then both again.
 
 ## Withdrawn or corrected results
 
@@ -23,7 +25,7 @@ Read these before relying on any number from an older document.
 
 - **The exact closure is not the more accurate single site everywhere** (11 November 2026). On the graded
   sphere the exact uniform-strain closure is 7 to 11 times more accurate than the package's cube T-matrix
-  (Error paper, `sec:gain`). In reflection from a coarse uniform slab it is the reverse: with three planes
+  (Error paper, `sec:gaindetail`). In reflection from a coarse uniform slab it is the reverse: with three planes
   of voxels, k_S d = 0.2 to 1.0, the exact closure's R_PP error against the exact layer is about 6 times
   the package T-matrix's (1.8e-3 to 4.6e-2 against 2.7e-4 to 8.1e-3). The exact closure's error there is
   the paper's collocation law, sinc(kh)/sinc(2kh) - 1 = (k_P d)^2/8 + ... (`eq:errorR`), met to 0.01% at weak
@@ -81,7 +83,7 @@ Read these before relying on any number from an older document.
 
 | Folder | Title | Date | What it establishes |
 |---|---|---|---|
-| `PolynomialVoxelError/` | The Error of Polynomial Voxels for Elastic Waves | 11 Nov 2026 | Order min(2p+2, 2r+2) on a layer, with closed-form constants; the collocation error for any pair of incident and scattered waves in closed form, and its reciprocal reading (`eq:pairlaw` and `eq:pairsym`, met by a lattice of cubes to one part in a thousand), and the reading that removes it (`eq:firstorder`); in 3-D a two-term error known before the solve; the gain over point matching (7.5 to 25 times fewer unknowns like for like, growing as the three-quarters power of the accuracy asked); the point cell in closed form (`app:pointcell`) |
+| `PolynomialVoxelError/` | The Error of Polynomial Voxels for Elastic Waves | 11 Nov 2026 | Order min(2p+2, 2r+2) on a layer, with closed-form constants; the collocation error for any pair of incident and scattered waves in closed form, and its reciprocal reading (`eq:pairlaw` and `eq:pairsym`, met by a lattice of cubes to one part in a thousand), and the reading that removes it (`eq:firstorder`); in 3-D a two-term error known before the solve; the gain over point matching (7.5 to 25 times fewer unknowns like for like, growing as the three-quarters power of the accuracy asked); the point cell in closed form (`app:pointcell`). Its supplement, `Supplement.pdf`, holds the derivations, tests and records that support the paper, among them the law for any pair of waves (`sec:pairlaw`), the third-order term (`sec:higher`), the trees (`sec:trees`) and the list of scripts (`sec:scripts`) |
 | `LegendreCellTMatrix/` | The Single-Site T-Matrix of a Legendre Cell in Closed Form | 31 Oct 2026 | The degree-one Legendre cell's T-matrix, every power of the frequency on six constants |
 | `ExactCouplingIntegrals/` | The Coupling Integrals of Polynomial Cubes in Closed Form | 31 Oct 2026 | Coupling blocks exact and accurate to round-off, touching cells included; frequency-independent coefficients, 7.9 to 16.5 times cheaper than quadrature over 1024 frequencies |
 | `InterfaceCouplingIntegrals/` | Coupling Integrals of Polynomial Cubes at a Welded Elastic Interface | 31 Oct 2026 | The static image in closed form and plane waves for the rest; the static and order-omega^2 parts computed once for every frequency |

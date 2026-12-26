@@ -1,0 +1,2051 @@
+\documentclass[11pt,a4paper]{article}
+
+% Numbers without an S are the paper's, read from its .aux file: build the paper, this file, then both again.
+\usepackage{xr-hyper}
+\input{../shared/preamble}
+\externaldocument[][nocite]{PolynomialVoxelError}
+\input{../shared/convergence_orders}
+\fancyhead[L]{\small\itshape The Error of Polynomial Voxels: Supplement}
+\fancyhead[R]{\small\itshape Nestor (2026), draft}
+
+\input{macros}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thepage}{S\arabic{page}}
+
+\title{\bfseries Supplement to\\[4pt]
+The Error of Polynomial Voxels for Elastic Waves}
+\author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
+\date{Draft, 26 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+This supplement holds the derivations, tests and records that support the paper and are not needed to follow its
+argument. Sections, equations, tables and figures whose numbers begin with an S are here; every other number,
+and every appendix with a letter, is the paper's. The notation is the paper's.
+
+\section{The collocation error for any pair of waves}\label{sec:pairlaw}
+
+\S\ref{sec:convergence} gives the leading error of the collocation voxel for one wave at normal incidence. Here
+is the law for any pair of waves, with its test on a lattice of cubes.
+
+\paragraph{Any pair of waves: conversion, oblique incidence and reciprocity.}
+Equation~\eqref{eq:errorR} is for one wave at normal incidence, where a plane of voxels acts as a plate.
+The same argument gives the law for a lattice of cubic voxels and any pair of plane waves. Let the
+incident wave have wavevector $\mathbf{k}_{\text{in}}$ and the scattered wave $\mathbf{k}_{\text{out}}$,
+each P or S, and let
+\begin{equation}\label{eq:cubeaverage}
+  C(\mathbf{q})=\frac{1}{d^3}\int_{\text{cube}}\mathrm{e}^{\mathrm{i}\mathbf{q}\cdot\mathbf{x}}\,\dd^3x
+  =\sinc(q_xh)\,\sinc(q_yh)\,\sinc(q_zh)
+\end{equation}
+be the average of a plane wave over a cube of side $d=2h$ about its centre. At first order in the
+contrast the scattered amplitude of the pair is an integral over the body of
+$\mathrm{e}^{\mathrm{i}(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})\cdot\mathbf{x}}$, the incident
+phase against the outgoing one. Collocation takes the incident wave at each voxel's centre, which is a
+midpoint rule for that integral, in error by the factor $1/C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})$.
+It then radiates from a source that is uniform over the voxel, whose plane-wave amplitude is that of a
+point source at the centre times $C(\mathbf{k}_{\text{out}})$. For a medium that is uniform within each
+cube, whatever the cubes' arrangement and their contrasts, therefore,
+\begin{equation}\label{eq:pairlaw}
+  \frac{A_{\text{disc}}}{A}
+  =\frac{C(\mathbf{k}_{\text{out}})}{C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})}
+  =1+\frac{d^2}{24}\Bigl(\lvert\mathbf{k}_{\text{in}}\rvert^2-2\,\mathbf{k}_{\text{in}}\cdot\mathbf{k}_{\text{out}}\Bigr)+O(d^4),
+\end{equation}
+with $A$ the first-order amplitude of the pair and $A_{\text{disc}}$ the scheme's: the integral over each
+cube is its centre value times $C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})$, the same factor for every
+cube. (A medium that varies smoothly within the cubes and is sampled at their centres is a different
+case, met on the sphere of \S\ref{sec:gain}: the first-order sum over cubes is then a midpoint rule on a
+smooth integrand, which carries no factor of this kind.) Equation~\eqref{eq:errorR}
+is its two simplest cases: the wave reflected into itself at normal incidence,
+$\mathbf{k}_{\text{out}}=-\mathbf{k}_{\text{in}}$, gives $\sinc(kh)/\sinc(2kh)$ and the constant $1/8$, and
+the forward wave, $\mathbf{k}_{\text{out}}=\mathbf{k}_{\text{in}}$, gives $\sinc(kh)$ and the constant
+$-1/24$. For a reflection in which the incident wave has vertical wavenumber $k_j$ and the reflected wave
+$k_i$, the two sharing the lateral wavenumber $k_x$, the factor is
+$\sinc(k_ih)\,\sinc(k_xh)/\sinc\bigl((k_i+k_j)h\bigr)$: the two-way phase in depth is
+$\mathrm{e}^{\mathrm{i}(k_i+k_j)z}$, and laterally the two phases cancel, so that the exact integrand is
+flat across a voxel and the factor $\sinc(k_xh)$ is the whole of the lateral error, as $\sinc(kh)$ is in
+transmission.
+
+Equation~\eqref{eq:pairlaw} is not reciprocal. The exact reflection matrix, with the waves normalised by
+their energy flux, is symmetric, $R_{PS}=R_{SP}$; the factor of Eq.~\eqref{eq:pairlaw} belongs to the
+outgoing wave alone and differs between the two conversions. The scheme has a twin with the same matrix.
+The source-cell average of the kernel (\S\ref{sec:setting}) is the field at a cell's centre from a source
+uniform over another cell, which is collocation; by the symmetry of the Green's tensor it is equally the
+field averaged over a cell from a point source at the centre of another. The second reading averages the
+incident wave over the voxel and radiates from a point: it is the adjoint scheme, and its factor is
+$C(\mathbf{k}_{\text{in}})/C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})$. The reflection matrices of
+the two readings are transposes of one another. They agree on $R_{PP}$ and $R_{SS}$, and their conversions
+differ by the ratio $\sinc(k_Ph)/\sinc(k_Sh)$ of the two vertical factors, which is
+$1+(k_S^2-k_P^2)h^2/6$ to leading order with $k_P$, $k_S$ the vertical wavenumbers. The geometric mean of
+the two,
+\begin{equation}\label{eq:pairsym}
+  \frac{A_{\text{disc}}}{A}
+  =\frac{\sqrt{C(\mathbf{k}_{\text{in}})\,C(\mathbf{k}_{\text{out}})}}{C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})}
+  =1+\frac{d^2}{48}\Bigl(\lvert\mathbf{k}_{\text{in}}\rvert^2+\lvert\mathbf{k}_{\text{out}}\rvert^2
+     -4\,\mathbf{k}_{\text{in}}\cdot\mathbf{k}_{\text{out}}\Bigr)+O(d^4),
+\end{equation}
+is symmetric under the exchange of the two waves, and it equals both readings wherever the incident and
+scattered waves are of the same type. It costs nothing: the system solved is the same, and only the
+amplitude read from its solution changes, by a factor known in closed form. Averaging the incident wave
+\emph{and} radiating through the cell gives the product $C(\mathbf{k}_{\text{in}})\,C(\mathbf{k}_{\text{out}})$
+in the numerator, which is the mean-only Galerkin voxel (Eq.~\eqref{eq:wavefactor} with $p=0$), with
+leading term $-d^2\,\mathbf{k}_{\text{in}}\cdot\mathbf{k}_{\text{out}}/12$ and the constant $1/12$ of
+Table~\ref{tab:ratio} at normal incidence. Collocation, its adjoint, their symmetric mean and the
+mean-only voxel thus differ only in which of the two waves is averaged over the cell.
+
+\paragraph{The first order made exact.} A factor that is known can be removed. Let the amplitude be read
+from point sources at the cell centres, which leaves the midpoint rule's
+$1/C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})$ alone, and let it be multiplied by
+$C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})$:
+\begin{equation}\label{eq:firstorder}
+  A_{\text{read}}=C(\mathbf{k}_{\text{in}}-\mathbf{k}_{\text{out}})\,A_{\text{point}},
+  \qquad
+  \frac{A_{\text{read}}}{A}=1+O(\bD^2).
+\end{equation}
+The first-order term of the pair is then the exact integral over every cube, for any medium that is
+uniform within each cube, at every frequency and angle, and what is left of the error is of second order
+in the contrast. For a reflection the factor is $\sinc\bigl((k_i+k_j)h\bigr)$. It is symmetric in the two
+waves, so the reading is reciprocal, and like Eq.~\eqref{eq:pairsym} it is a reading of the same solution.
+It is not a constant fitted to a body: it is the cell integral of the pair's phase, the statement for the
+incident and scattered waves together that the source-cell average of the kernel is for the coupling
+between cells. It needs the two wavevectors, which a reflection matrix or a far-field pattern for a plane
+incident wave supplies.
+
+\paragraph{The law on a lattice of cubes.} Equations~\eqref{eq:pairlaw} and \eqref{eq:pairsym} are tested
+on the three-dimensional lattice itself, against the exact layer.
+\begin{enumerate}
+\item \emph{The medium.} The background and the contrast of the experiment of \S\ref{sec:convergence}. The layer is $6$\,m
+thick and is filled by three planes of cubes of side $d=2$\,m, or by six planes of cubes of side $1$\,m.
+\item \emph{The lattice.} The planes are periodic laterally, with four cubes to the period in each
+direction. A uniform layer cannot depend on that number, and it does not: with two cubes to the period
+and with four the reflection matrix of a single plane is the same to every digit computed.
+\item \emph{The scheme.} The system of Eq.~\eqref{eq:foldylax} for the nine-component state at the centre
+of every cube, with the uniform-strain closure exact as the single site (\S\ref{app:pointcell}),
+the lattice sums exact at the lateral wavenumber of the incident wave, and the propagator averaged over
+the source cell: Eq.~\eqref{eq:collocation} in three dimensions.
+\item \emph{The waves.} At normal incidence, a P wave at $k_Sd=0.2$, $0.4$, $0.6$ and $1.0$
+($\omega=300$ to $1500$\,rad\,s$^{-1}$). At oblique incidence, P and SV waves at $k_Sd=0.6$ with lateral
+wavenumber $k_x=0.09$\,rad\,m$^{-1}$, for which the P wave travels at $30^\circ$ to the vertical and the S
+wave at $17.5^\circ$; all four entries of the P--SV reflection matrix are computed.
+\item \emph{The exact answer.} The reflection matrix of the uniform layer by the recursion of
+\citet{Kennett1983}.
+\item \emph{The error.} $R_{\text{disc}}/R-1$ for each entry, a complex number. A ratio of this kind does
+not depend on how the waves are normalised.
+\item \emph{The contrast.} The full contrast, and one hundredth of it, at which the terms beyond the
+first order are a hundred times smaller and the law is seen alone.
+\end{enumerate}
+At a hundredth of the contrast the errors are those of the law to one part in ten thousand at normal
+incidence and to one part in a thousand or better for every entry at oblique incidence (Tables~\ref{tab:slablaw} and \ref{tab:slaboblique};
+\path{scripts/measure_slab_collocation_law.py}). At the full contrast they lie $0.6$ to $1.5\%$ below it
+at normal incidence and within $1.3\%$ of it at oblique incidence, the difference being the second order
+in the contrast, as on the layer of \S\ref{sec:convergence} ($0.124$ against $1/8$). The error is real and positive, as the law
+says: its imaginary part is under $2\%$ of it. With the symmetric reading of
+Eq.~\eqref{eq:pairsym} the two conversions agree to $10^{-10}$; with that of collocation they differ as
+Eq.~\eqref{eq:pairlaw} predicts, by $55\%$ of the smaller error. Halving the cubes divides every error by
+$4.03$ to $4.10$.
+
+Read with the first order exact, Eq.~\eqref{eq:firstorder}, the same solutions are far more accurate. At
+the full contrast the error of $R_{PP}$ at normal incidence falls to $1.1\times10^{-5}$ at $k_Sd=0.2$ and
+$7.7\times10^{-4}$ at $k_Sd=1.0$, $160$ to $60$ times smaller (Table~\ref{tab:slablaw}); at oblique
+incidence the errors of $R_{PP}$, $R_{SS}$ and the conversions fall from those of
+Table~\ref{tab:slaboblique} to $1.3\times10^{-4}$, $1.8\times10^{-4}$ and $2.4\times10^{-4}$, $85$, $230$
+and $94$ times smaller. At a hundredth of the contrast they are a hundred times smaller again, as an error
+of second order in the contrast must be.
+
+\begin{table}[htbp]
+\centering
+\caption{The collocation law on a lattice of cubes at normal incidence: $R_{PP}$ of three planes of
+$2$\,m cubes against the exact layer. Columns two to five are $R_{\text{disc}}/R-1$ in the symmetric
+reading (its real part; the imaginary part is under $1\%$ of it), against the law of
+Eq.~\eqref{eq:errorR} with $k=k_P$; the last is $\lvert R_{\text{read}}/R-1\rvert$ with the first order
+exact, Eq.~\eqref{eq:firstorder}.}\label{tab:slablaw}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+ & law, & \multicolumn{3}{c}{symmetric reading} & first order exact, \\
+$k_Sd$ & $\sinc(kh)/\sinc(2kh)-1$ & contrast $/\,100$ & full contrast & full / law & full contrast \\
+\midrule
+$0.2$ & $1.8027\times10^{-3}$ & $1.8026\times10^{-3}$ & $1.7925\times10^{-3}$ & $0.994$ & $1.12\times10^{-5}$ \\
+$0.4$ & $7.2435\times10^{-3}$ & $7.2428\times10^{-3}$ & $7.1918\times10^{-3}$ & $0.993$ & $6.19\times10^{-5}$ \\
+$0.6$ & $1.6422\times10^{-2}$ & $1.6420\times10^{-2}$ & $1.6269\times10^{-2}$ & $0.991$ & $1.82\times10^{-4}$ \\
+$1.0$ & $4.6752\times10^{-2}$ & $4.6745\times10^{-2}$ & $4.6052\times10^{-2}$ & $0.985$ & $7.66\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{The same at oblique incidence, $k_Sd=0.6$ on the $2$\,m cubes with the P wave at $30^\circ$:
+$R_{\text{disc}}/R-1$ for the entries of the P--SV reflection matrix, against the laws of
+Eqs.~\eqref{eq:pairsym} (symmetric) and \eqref{eq:pairlaw} (collocation). The two readings agree on
+$R_{PP}$ and $R_{SS}$.}\label{tab:slaboblique}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{three planes, $d=2$\,m} & \multicolumn{2}{c}{six planes, $d=1$\,m} \\
+entry & law & contrast $/\,100$ & full contrast & law & full contrast \\
+\midrule
+$R_{PP}$ & $1.091\times10^{-2}$ & $1.091\times10^{-2}$ & $1.087\times10^{-2}$ & $2.707\times10^{-3}$ & $2.696\times10^{-3}$ \\
+$R_{SS}$ & $4.099\times10^{-2}$ & $4.099\times10^{-2}$ & $4.096\times10^{-2}$ & $9.985\times10^{-3}$ & $9.980\times10^{-3}$ \\
+conversions, symmetric & $2.282\times10^{-2}$ & $2.282\times10^{-2}$ & $2.259\times10^{-2}$ & $5.620\times10^{-3}$ & $5.563\times10^{-3}$ \\
+S from P, collocation & $1.791\times10^{-2}$ & $1.790\times10^{-2}$ & $1.768\times10^{-2}$ & $4.413\times10^{-3}$ & $4.356\times10^{-3}$ \\
+P from S, collocation & $2.776\times10^{-2}$ & $2.776\times10^{-2}$ & $2.753\times10^{-2}$ & $6.829\times10^{-3}$ & $6.772\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The package $T$-matrix, put in place of the closure on the same lattice, has a reflection error of
+$2.7\times10^{-4}$ to $8.1\times10^{-3}$ at the four frequencies of Table~\ref{tab:slablaw}: about a sixth
+of the closure's in the symmetric reading, and $24$ to $11$ times the closure's with the first order
+exact. Its form-factor corrections remove most of the first-order reflection error, as \S\ref{sec:convergence}
+shows on the layer, at the cost of a larger error in transmission and, on the sphere of
+\S\ref{sec:gaindetail}, of an error $7$ to $11$ times larger; Eq.~\eqref{eq:firstorder} removes all of it, for
+every pair of waves, and changes nothing else.
+
+\FloatBarrier
+
+\section{Further tests of the Legendre voxel}\label{app:legendre}
+
+\paragraph{Oblique incidence.} The scheme is built spectrally. By Poisson summation the Bloch coupling
+between planes $i$ and $j$ at lateral wavenumber $\mathbf k_\parallel$ is
+\begin{equation}\label{eq:bloch}
+  C_{ab}(i,j)=\frac1{d^2}\sum_{\mathbf g}L_a(\boldsymbol\kappa)\,L_b(-\boldsymbol\kappa)\,
+  \int\!\!\int\phi_a(z)\,\hat{\bG}(\boldsymbol\kappa;z-z')\,\phi_b(z')\,\dd z\,\dd z',
+  \qquad \boldsymbol\kappa=\mathbf k_\parallel+\mathbf g,
+\end{equation}
+with $L_a$ the lateral Legendre factors. The whole-space tensor decays as $1/k_z^2$ and the nine-component
+state adds at most two powers of $k_z$, so each entry of $\hat{\bG}(\boldsymbol\kappa;z)$ is a $\delta(z)$
+of constant weight plus, per mode, $[\mathrm{i}\alpha/2\gamma+\mathrm{i}\beta\,\mathrm{sgn}(z)/2]\,\mathrm{e}^{\mathrm{i}\gamma|z|}$,
+$\gamma^2=k_W^2-\kappa^2$: every $z$ integral is closed-form. Double averaging makes the lattice sum
+converge without Ewald splitting, to three digits at $|p|,|q|\le8$. Against the exact layer, for a P
+wave incident at $20^\circ$ and $40^\circ$ (\nb{ContinuumLimit\_Oblique.wl}; Table~\ref{tab:oblique}).
+\begin{table}[htbp]
+\centering
+\caption{Relative error of the reflected P ($R_{PP}$) and converted S ($R_{PS}$) waves for a P wave incident at $20^\circ$, with the mean-only and first-moment voxels of Eq.~\eqref{eq:bloch}. The order is the apparent order from $n=2$ to $8$; at $40^\circ$ it is \ordrange{oblique-P-40-mean} and \ordrange{oblique-P-40-first}.}\label{tab:oblique}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{mean only} & \multicolumn{2}{c}{mean and first moments}\\
+$n$ & $R_{PP}$ & $R_{PS}$ & $R_{PP}$ & $R_{PS}$ \\
+\midrule
+$1$ & $9.3\times10^{-4}$ & $1.7\times10^{-3}$ & $7.2\times10^{-8}$ & $4.1\times10^{-7}$ \\
+$2$ & $2.3\times10^{-4}$ & $4.2\times10^{-4}$ & $4.5\times10^{-9}$ & $2.5\times10^{-8}$ \\
+$8$ & $1.4\times10^{-5}$ & $2.6\times10^{-5}$ & $1.7\times10^{-11}$ & $9.9\times10^{-11}$ \\
+order & $\ord{oblique-P-20-mean-RPP:2-8}$ & $\ord{oblique-P-20-mean-RPS:2-8}$ & $\ord{oblique-P-20-first-RPP:2-8}$ & $\ord{oblique-P-20-first-RPS:2-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The mean-only voxel is
+second order and the first-moment voxel fourth order in both the reflected P and the converted S wave:
+the breakdown of the tiling identity at $O(k_\parallel h)$ and the evanescent coupling of the gradient
+channels do not cost an order. At $\mathbf k_\parallel=0$ the construction reproduces
+Eq.~\eqref{eq:galerkin} to all printed digits.
+
+\paragraph{Incident S.} Nothing in the construction is specific to P. For a normally incident S wave
+the layer is the one-dimensional problem of Eq.~\eqref{eq:galerkin} with $M_P\to\mu$, $k_P\to k_S$ and
+$\Delta M\to\Delta\mu$; the collocation and mean-only schemes converge, from $n=4$ to $16$, at order \ordrange{normalS-second} and the
+first-moment voxel at \ordrange{normalS-first}, in reflection and transmission, and the full $9\times9$ construction
+with an incident SH wave reproduces that one-dimensional result to all printed digits. At oblique
+incidence, against the exact layer (\nb{ContinuumLimit\_IncidentS.wl}), the orders are those of
+Table~\ref{tab:incS}.
+\begin{table}[htbp]
+\centering
+\caption{Observed order of convergence ($n=2\to8$, $\omega=300$\,rad\,s$^{-1}$) for incident SV and SH waves, with the mean-only and first-moment voxels. The SV angles lie below the critical angle $\arcsin(\beta/\alpha)=36.9^\circ$.}\label{tab:incS}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & mean only & mean and first moments \\
+\midrule
+SV at $20^\circ$: $R_{SS}$ / $R_{SP}$ & $\ord{oblique-SV-20-mean-RSS:2-8}$ / $\ord{oblique-SV-20-mean-RSP:2-8}$ & $\ord{oblique-SV-20-first-RSS:2-8}$ / $\ord{oblique-SV-20-first-RSP:2-8}$ \\
+SV at $30^\circ$: $R_{SS}$ / $R_{SP}$ & $\ord{oblique-SV-30-mean-RSS:2-8}$ / $\ord{oblique-SV-30-mean-RSP:2-8}$ & $\ord{oblique-SV-30-first-RSS:2-8}$ / $\ord{oblique-SV-30-first-RSP:2-8}$ \\
+SH at $20^\circ$ / $40^\circ$: $R_{SH}$ & $\ord{oblique-SH-20-mean:2-8}$ / $\ord{oblique-SH-40-mean:2-8}$ & $\ord{oblique-SH-20-first:2-8}$ / $\ord{oblique-SH-40-first:2-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The orders, and with $k=k_S$ the closed-form constants of
+Eqs.~\eqref{eq:errorR} and \eqref{eq:ratio}, are those of the incident P wave.
+
+\paragraph{Degree two at oblique incidence.} In three dimensions the voxel of degree $2$ carries, on each
+of the nine components of its state, the ten Legendre products of total degree at most two in
+$(z,x,y)$. In the construction of Eq.~\eqref{eq:bloch} it converges at sixth order against the exact
+layer for incident P, SV and SH waves (Table~\ref{tab:deg2}; \path{scripts/measure_oblique_degree.py}).
+The test is run at $\omega=3000$\,rad\,s$^{-1}$ ($k_PD=1.2$, $k_SD=2$), ten times the frequency of the
+other tables, because at $300$\,rad\,s$^{-1}$ a sixth-order error on these grids lies below the round-off
+of double precision. The exact reflection coefficient is that of Kennett's recursion, an independent
+algorithm, and the same computation with the bases of degree $0$ and $1$ returns orders $2$ and $4$ in
+all five cases. At normal incidence the error on four planes, $6.95\times10^{-9}$, is the
+$c_2(kd)^6=7.2\times10^{-9}$ of Eq.~\eqref{eq:cp} to $4\%$. Doubling the number of lattice orders retained
+in Eq.~\eqref{eq:bloch} changes the errors by less than $1\%$. Unlike the degrees $0$ and $1$, this degree
+is implemented once at oblique incidence; its check is the exact solution.
+\begin{table}[htbp]
+\centering
+\caption{The voxel of degree $2$ (ten Legendre products per state component) at
+$\omega=3000$\,rad\,s$^{-1}$: relative error of the same-type reflection coefficient against the exact
+layer on $n$ planes, and the order over the last halving, with the orders of the degrees $0$ and $1$ from
+the same computation.}\label{tab:deg2}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{error, $p=2$} & order & orders \\
+incident wave & $n=1$ & $n=2$ & $n=4$ & $p=2$ & $p=0$ / $p=1$ \\
+\midrule
+P, normal: $R_{PP}$ & $3.4\times10^{-5}$ & $4.6\times10^{-7}$ & $7.0\times10^{-9}$ & $\ord{obldeg-P0-p2:2-4}$ & $\ord{obldeg-P0-p0:2-4}$ / $\ord{obldeg-P0-p1:2-4}$ \\
+P at $20^\circ$: $R_{PP}$ & $7.3\times10^{-6}$ & $1.0\times10^{-7}$ & $1.5\times10^{-9}$ & $\ord{obldeg-P20-p2:2-4}$ & $\ord{obldeg-P20-p0:2-4}$ / $\ord{obldeg-P20-p1:2-4}$ \\
+SV at $20^\circ$: $R_{SS}$ & $2.2\times10^{-4}$ & $2.3\times10^{-6}$ & $3.4\times10^{-8}$ & $\ord{obldeg-SV20-p2:2-4}$ & $\ord{obldeg-SV20-p0:2-4}$ / $\ord{obldeg-SV20-p1:2-4}$ \\
+SH at $20^\circ$: $R_{SH}$ & $2.3\times10^{-4}$ & $2.5\times10^{-6}$ & $3.6\times10^{-8}$ & $\ord{obldeg-SH20-p2:2-4}$ & $\ord{obldeg-SH20-p0:2-4}$ / $\ord{obldeg-SH20-p1:2-4}$ \\
+SH at $40^\circ$: $R_{SH}$ & $3.0\times10^{-4}$ & $3.6\times10^{-6}$ & $5.2\times10^{-8}$ & $\ord{obldeg-SH40-p2:2-4}$ & $\ord{obldeg-SH40-p0:2-4}$ / $\ord{obldeg-SH40-p1:2-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The spectral construction is implemented twice. The second implementation
+(\path{scripts/crosscheck_first_moment_voxel.py}) shares only the definition of the scheme: it takes
+the depth dependence of the transformed kernel from an independent residue construction, obtains
+the local weight as a numerical large-$k_z$ limit of the inverted Christoffel matrix, evaluates every
+double integral by quadrature and separates P from S by sampling the upgoing field at two depths.
+The raw reflected displacements of the two agree to $9\times10^{-16}$ in all $36$ cases compared:
+incident P, SV and SH, normal incidence and $20^\circ$, $n=1,2,4$, with and without the first moments.
+The one-dimensional scheme of any degree is also implemented twice. The second implementation
+(\path{scripts/crosscheck_second_moment_voxel.py}) evaluates every integral by Gauss quadrature, split
+at the receiver within a voxel, and the exact layer from its own interface system, in double
+precision. Its errors agree with the 40-digit ones within its round-off floor ($3\times10^{-14}$ in
+reflection, $1.6\times10^{-13}$ in transmission); at $\omega=1200$\,rad\,s$^{-1}$ it measures orders, from $n=1$ to $4$,
+$\ord{crosscheck-p1-R:1-4}$ / $\ord{crosscheck-p1-T:1-4}$ and $\ord{crosscheck-p2-R:1-4}$ / $\ord{crosscheck-p2-T:1-4}$; for one plane as the layer thins by a factor of four its differences from the exact
+layer fall as $D^{\ord{crosscheck-thin-p0:1-4}}$, $D^{\ord{crosscheck-thin-p1:1-4}}$ and $D^{\ord{crosscheck-thin-p2:1-4}}$ for $p=0$, $1$ and $2$; and it rederives $c_p$ for
+$p\le5$. Figure~\ref{fig:convergence}(a,b) shows the convergence, with the orders fitted to it.
+
+\FloatBarrier
+
+\section{The stratified model of the heterogeneous layer}\label{sec:stratmodel}
+
+A heterogeneous medium is not a layer of identical cells. The simplest heterogeneous case with an
+exact answer is a stratified model built from layers of constant properties, with real interfaces
+between them: the form of many layered crustal velocity models. This test takes such a model. A
+layer $D=4$\,m thick is divided into eight model layers of $0.5$\,m, and in each one $\Delta\lambda$, $\Delta\mu$
+and $\Delta\rho$ are drawn uniformly within $\pm15\%$ of the background (the values are listed in
+\nb{ContinuumLimit\_Heterogeneous.wl}). The result is a random stratification with physical contrasts. The voxels refine
+the model's layering, with $m$ planes of voxels in each model layer, so no voxel straddles a model
+interface: the natural discretisation when the model's interfaces are known. At $\omega=1500$\,rad\,s$^{-1}$ the layer is
+$k_PD=1.2$ and $k_SD=2.0$ thick, so the field reverberates between the model interfaces. The schemes are those of \S\S\ref{sec:convergence}--\ref{sec:fourth}, with the
+contrast now changing from plane to plane; nothing else in them changes. In the terms of the
+experiment of \S\ref{sec:convergence}, the test is this.
+\begin{enumerate}
+\item \emph{The medium.} The eight sets of contrasts are drawn once, from a fixed seed, and the same
+eight are used in every run, so that every grid and every scheme sees the same model.
+\item \emph{Normal incidence.} The source is the plane force at $z_s=-12$\,m, and the scattered
+displacement is taken at $z=-1$\,m, where it is the reflected wave, and at $z=D+2=6$\,m, where it is
+the change in the transmitted wave. The P problem has the modulus contrast
+$\Delta\lambda+2\Delta\mu$ and the wave speed $\alpha$; the S problem is the same one-dimensional
+problem with $\Delta\mu$ and $\beta$.
+\item \emph{Oblique incidence.} A P plane wave is incident at $20^\circ$ to the vertical. What is
+measured is the pair of displacement amplitude vectors of the reflected P and the reflected S plane
+waves, $R_{PP}$ and $R_{PS}$, in the specular order. The lateral sums of the coupling
+(\S\ref{sec:fourth}) run over the reciprocal-lattice orders $\lvert p\rvert,\lvert q\rvert\le8$.
+\item \emph{The exact answer.} The state of displacement and traction, two components at normal
+incidence and four for P--SV at $20^\circ$, is carried across each model layer by the matrix
+exponential of that layer's system matrix times its thickness, the eight matrices are multiplied in
+order, and the radiation conditions of the two half-spaces are imposed on the product. The arithmetic
+carries $30$ to $40$ digits. The reference shares nothing with the voxel scheme but the model. It is
+checked against a third algorithm, the reflection--transmission recursion of \citet{Kennett1983} over
+the nine interfaces: the same-type coefficients, $R_{PP}$ and $R_{SS}$ at normal incidence and $R_{PP}$
+at $20^\circ$, agree to $10^{-14}$ (\path{scripts/gate_heterogeneous_reference_vs_kennett.py}). Only
+same-type coefficients are compared, because they do not depend on how the up- and downgoing waves are
+normalised; a converted coefficient does. One sign differs, by convention: at normal incidence the
+one-dimensional model's $R_{PP}$ is a ratio of vertical displacements, the recursion's a ratio of
+amplitudes along each wave's own direction, and the reflected P wave travels upwards.
+\item \emph{The error.} As in \S\ref{sec:convergence}, the difference from the exact scattered
+quantity relative to its size: for the amplitude vectors at $20^\circ$,
+$\lvert\mathbf{R}_{\text{scheme}}-\mathbf{R}_{\text{exact}}\rvert/\lvert\mathbf{R}_{\text{exact}}\rvert$.
+\item \emph{The refinement.} Each model layer is cut into $m$ planes of voxels, so that the layer
+holds $n=8m$: $m=1$, $2$, $4$, $8$, $16$ at normal incidence and $m=1$, $2$, $4$ at $20^\circ$, where the
+lateral sums make each run dearer. The orders are apparent orders, from $m=4$ to $16$ and from $m=2$ to
+$4$.
+\end{enumerate}
+The errors are in Table~\ref{tab:hetero} and Fig.~\ref{fig:convergence}(c).
+\begin{table}[htbp]
+\centering
+\caption{Relative error against the exact stratified layer, for $m$ planes of voxels per model layer. At normal incidence the order is the apparent order from $m=4$ to $16$; over the same grids collocation has $\ord{stratified-P-collocation-R:4-16}$ (P) and $\ord{stratified-S-collocation-R:4-16}$ (S), and in transmission the mean-only voxel has $\ord{stratified-P-mean-T:4-16}$ and $\ord{stratified-S-mean-T:4-16}$ and the first-moment voxel $\ord{stratified-P-first-T:4-16}$ and $\ord{stratified-S-first-T:4-16}$; at $20^\circ$ it is the apparent order from $m=2$ to $4$.}\label{tab:hetero}
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & $m=1$ & $m=2$ & $m=4$ & order \\
+\midrule
+P, normal, $R$ & mean only & $1.9\times10^{-3}$ & $4.7\times10^{-4}$ & $1.2\times10^{-4}$ & $\ord{stratified-P-mean-R:4-16}$ \\
+ & first moment & $8.5\times10^{-7}$ & $5.3\times10^{-8}$ & $3.3\times10^{-9}$ & $\ord{stratified-P-first-R:4-16}$ \\
+S, normal, $R$ & mean only & $5.3\times10^{-3}$ & $1.3\times10^{-3}$ & $3.3\times10^{-4}$ & $\ord{stratified-S-mean-R:4-16}$ \\
+ & first moment & $6.2\times10^{-6}$ & $3.9\times10^{-7}$ & $2.4\times10^{-8}$ & $\ord{stratified-S-first-R:4-16}$ \\
+P, $20^\circ$, $R_{PP}$ & mean only & $1.4\times10^{-3}$ & $3.6\times10^{-4}$ & $9.0\times10^{-5}$ & $\ord{stratified-oblique-mean-PP:2-4}$ \\
+ & first moments & $3.3\times10^{-7}$ & $2.1\times10^{-8}$ & $1.3\times10^{-9}$ & $\ord{stratified-oblique-first-PP:2-4}$ \\
+P, $20^\circ$, $R_{PS}$ & mean only & $2.8\times10^{-3}$ & $6.9\times10^{-4}$ & $1.7\times10^{-4}$ & $\ord{stratified-oblique-mean-PS:2-4}$ \\
+ & first moments & $1.4\times10^{-6}$ & $8.8\times10^{-8}$ & $5.5\times10^{-9}$ & $\ord{stratified-oblique-first-PS:2-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The interfaces cost nothing.} Every order is the one measured for the uniform layer. At a
+model interface the strain of the true field jumps. A voxel basis that is discontinuous from voxel
+to voxel represents that jump exactly when the interface lies on a voxel boundary, so the interface
+adds no error of its own. The only requirement is that voxel boundaries coincide with the model's interfaces. A voxel
+that straddled an interface would carry a contrast that is not uniform within it, a case not
+examined here.
+
+\paragraph{What fourth order buys.} For a reflection error of $10^{-6}$ at normal incidence (P), the
+mean-only voxel needs $347$ planes of voxels, about $43$ per model layer. That figure is not a run: it
+is the second-order law carried from the finest grid computed, $128$ planes, whose error is
+$7.3\times10^{-6}$, to the target, $n=128\,(7.3\times10^{-6}/10^{-6})^{1/2}$. The first-moment voxel needs
+$8$, one per model layer, and that figure is a run: the model's own layering already gives
+$8.5\times10^{-7}$. Counting
+unknowns ($9$ per voxel against $36$), that is $3123$ against $288$ per vertical column of voxels, a
+factor of eleven. In three dimensions, with the lateral grid refined as the vertical one is, the
+number of voxels falls by $(347/8)^3\approx8\times10^4$ and the number of unknowns by about $2\times10^4$.
+This is the gain of order within one formulation, the Galerkin voxel of degree $0$ against that of degree
+$1$. Whether it is also a gain of the Galerkin formulation over point matching, which can raise its order
+too, is measured in \S\ref{sec:gain}. The same model has been solved independently in Python, with a contrast for each plane: the raw
+reflected displacements agree with the Mathematica scheme to $1.1\times10^{-15}$ at normal incidence
+and at $20^\circ$, with and without the first moments. Lateral
+heterogeneity needs the full three-dimensional solver; it is the first extension discussed in \S\ref{sec:discussion}.
+
+\FloatBarrier
+
+\section{The law in a stratified background}\label{sec:stratback}
+
+\paragraph{A stratified background.} The results of the paper's Part~I take the background to be a whole space. The
+method is meant for a background that is plane stratified, with the voxels carrying the departure from
+it, and the results must hold there. They do, in the one case tested: normal incidence, P, with the
+background two half-spaces joined at $z=z_I$ below the layer, the lower one faster and denser
+(displacement reflection coefficient $-0.19$). The voxels then interact through the Green's function
+of that background,
+\begin{equation}\label{eq:gstrat}
+  g(z,z')=\frac{\mathrm{i}}{2M_Pk}\Bigl[\mathrm{e}^{\mathrm{i}k|z-z'|}
+          +\rho_I\,\mathrm{e}^{\mathrm{i}k(2z_I-z-z')}\Bigr],\qquad z,z'<z_I,
+\end{equation}
+with $\rho_I$ the reflection coefficient of the interface: the whole-space term and a reverberation
+that is smooth and carries no local term. The incident field is the field of the source in the
+background, and the exact answer is the reflection of the whole stack less that of the background.
+With the interface $3$\,m below the layer, and again with the lowest voxel against it, the scheme
+converges on the uniform layer at order \ordrange{stratbg-uniform-p0} and \ordrange{stratbg-uniform-p1} for $p=0$ and $1$ (from $n=8$ to $16$) and at \ordrange{stratbg-uniform-p2} for $p=2$ (from $n=2$ to $4$, beyond which its error is at round-off), and at
+\ordrange{stratbg-smooth-p0}, \ordrange{stratbg-smooth-p1} and \ordrange{stratbg-smooth-p2} on the smooth profile with $r=p$ (from $n=8$ to $16$). The first-order term is predicted to
+round-off ($5\times10^{-16}$): it is the sum over four paths, the incident wave travelling down or up
+and the scattered wave leaving up or down, of the exact first-order term of each path times the factor
+$\sum_{a\le p}(2a+1)\,j_a(k_{\mathrm{in}}h)\,j_a(k_{\mathrm{out}}h)/j_0\bigl((k_{\mathrm{in}}-k_{\mathrm{out}})h\bigr)$
+for that path's pair of wavenumbers, whose leading terms are the constants of Eq.~\eqref{eq:cp}. And
+the relative error of $T_2$ over $\mathcal{E}_p$ is $1.00$ to $1.02$ at $kD=0.12$ on $4$ to $16$ cells
+for all three degrees, departing from one by $1.1\times10^{-4}$ and $3\times10^{-5}$ at $kD=0.012$ for
+the two positions of the interface: Eq.~\eqref{eq:defectlaw} holds as in the whole space
+(\path{scripts/measure_layer_stratified_background.py}; the exact stack is computed in $30$-digit
+arithmetic). The reason is the one given for Eq.~\eqref{eq:defectproof}: the reverberation adds no
+local term, so the second scattering in the cell of the first is unchanged. This check is by one
+implementation against an exact solution.
+
+\paragraph{Oblique incidence, and a three-layer background.} The same holds at oblique incidence, for
+P, SV and SH waves, in the two half-spaces and in a three-layer background in which the layer of voxels
+reverberates between two interfaces (\S\ref{app:strat}). At $20^\circ$ the orders are $2$, $4$
+and $6$ for $p=0$, $1$ and $2$ in all thirty-six cases (Table~\ref{tab:strat}), and the errors are
+close to those of the whole space: the background changes the field the voxels must represent, not how
+well they represent it. Both terms of the error remain known in advance. The scheme's first-order term
+equals a closed-form prediction, built from the thirty-six pairs of incident and radiated plane waves
+(Eq.~\eqref{eq:wavefactor}), to $2\times10^{-15}$; and the law of Eq.~\eqref{eq:defectlaw} holds to
+$3\%$ for $p\le1$ and $6\%$ for $p=2$ at $k_SD=0.2$, and to $0.6\%$ at $k_SD=0.067$, in every
+background and for every wave type (Table~\ref{tab:obliquelaw}).
+
+\FloatBarrier
+
+\section{The stratified-background construction}\label{app:strat}
+
+The experiment is built in four steps.
+
+\emph{The kernel.} At each lateral wavenumber $\boldsymbol\kappa$ the whole-space kernel between two
+depths factorises over the plane-wave modes, three going down and three going up (P, SV, SH):
+$\hat{\bG}(\boldsymbol\kappa;z-z')=\mathsf{D}_\downarrow\,\mathsf{E}(z-z')\,\mathsf{S}_\downarrow$ for
+$z>z'$, with $\mathsf{S}_\downarrow$ the $3\times9$ matrix of mode amplitudes radiated downwards by a
+nine-component source, $\mathsf{E}(L)=\operatorname{diag}(\mathrm{e}^{\mathrm{i}\gamma_mL})$ the
+propagation over a distance $L$ with $\gamma_m$ the vertical wavenumber of mode $m$, and
+$\mathsf{D}_\downarrow$ the $9\times3$ matrix of the modes' states; and likewise upwards. With the
+interfaces at $z_A$ above and $z_B$ below, $H=z_B-z_A$, and $\mathsf{R}_A$, $\mathsf{R}_B$ the
+$3\times3$ reflection matrices of the two interfaces seen from inside the layer, a source at $z'$
+sends $\mathsf{s}_\downarrow=\mathsf{S}_\downarrow q$ down and $\mathsf{s}_\uparrow=\mathsf{S}_\uparrow q$
+up, and the reverberation it sets up is
+\begin{equation}\label{eq:reverb}
+\begin{aligned}
+  \mathsf{d}_A&=\bigl(\mathsf{I}-\mathsf{R}_A\mathsf{E}(H)\mathsf{R}_B\mathsf{E}(H)\bigr)^{-1}\mathsf{R}_A
+     \bigl[\mathsf{E}(z'-z_A)\,\mathsf{s}_\uparrow+\mathsf{E}(H)\,\mathsf{R}_B\,\mathsf{E}(z_B-z')\,\mathsf{s}_\downarrow\bigr],\\
+  \mathsf{u}_B&=\mathsf{R}_B\bigl[\mathsf{E}(z_B-z')\,\mathsf{s}_\downarrow+\mathsf{E}(H)\,\mathsf{d}_A\bigr],\\
+  \hat{\bG}_{\text{rev}}(\boldsymbol\kappa;z,z')\,q&=\mathsf{D}_\downarrow\mathsf{E}(z-z_A)\,\mathsf{d}_A
+     +\mathsf{D}_\uparrow\mathsf{E}(z_B-z)\,\mathsf{u}_B ,
+\end{aligned}
+\end{equation}
+with $\mathsf{d}_A$ the downgoing amplitudes leaving the upper interface and $\mathsf{u}_B$ the upgoing
+ones leaving the lower. It is added to the whole-space kernel in every block of Eq.~\eqref{eq:bloch},
+at every order of the reciprocal lattice. It is smooth and separable in $z$ and $z'$, so its integrals
+over the cells are one-dimensional moments of exponentials. For two half-spaces $\mathsf{R}_A=0$ and
+only the second line survives.
+
+\emph{The interfaces.} $\mathsf{R}_A$, $\mathsf{R}_B$ and the transmission matrices into and out of
+the layer follow from continuity of displacement and traction at each interface: six equations in the
+states of the six modes on either side, solved for each lateral wavenumber, evanescent orders included.
+
+\emph{The incident field and the output.} A plane wave of unit amplitude arrives from the upper
+half-space. Its field in the layer, a downgoing part and an upgoing part with the reverberation summed
+as in Eq.~\eqref{eq:reverb}, is the right-hand side of the scheme. The output is the upgoing wave of
+the same type as the incident one, arriving at $z_A$ from the voxels and transmitted into the upper
+half-space: the change that the layer of voxels makes to the same-type reflection coefficient ($R_{PP}$,
+$R_{SS}$ or $R_{SH}$), a quantity that does not depend on how the waves are normalised.
+
+\emph{The reference, and a check of the construction.} The exact change is the same-type reflection
+coefficient of the stack with the layer, less that of the background, both from Kennett's recursion
+\citep{Kennett1983}, an independent algorithm. Before any voxel is introduced, the background's own
+reflection coefficient computed from the modes and the interface matrices above agrees with Kennett's
+to $5\times10^{-15}$ in all twelve cases.
+
+It is computed by two independent
+algorithms. The first is invariant imbedding, the impedance march of \citet{Haines2004}: the
+six-component state of displacement and traction obeys $\dd\mathsf{y}/\dd z=\mathsf{A}(z)\,\mathsf{y}$,
+and with the four $3\times3$ blocks $\mathsf{A}_{ij}$ of $\mathsf{A}$ the impedance $\mathsf{Y}$, which
+gives the traction from the displacement, obeys the Riccati equation
+\begin{equation}\label{eq:riccati}
+  \frac{\dd\mathsf{Y}}{\dd z}=\mathsf{A}_{21}+\mathsf{A}_{22}\mathsf{Y}-\mathsf{Y}\mathsf{A}_{11}
+     -\mathsf{Y}\mathsf{A}_{12}\mathsf{Y}.
+\end{equation}
+It is started below the stack with the impedance of the downgoing waves of the lower half-space, which
+is the radiation condition, marched upwards, exactly through the homogeneous gaps and by fourth-order
+Runge--Kutta with the medium sampled at the stages through the graded layer, and at the top the
+reflection matrix follows from continuity of displacement and traction with the modes of the upper
+half-space. $\mathsf{Y}$ stays bounded, so no growing exponential is formed. The second is the
+propagator: the same state is integrated across the graded layer as a $6\times6$ matrix, with
+$\mathsf{A}(z)=\mathsf{F}(z)\operatorname{diag}(\mathrm{i}\gamma_m)\,\mathsf{F}(z)^{-1}$ built at each
+depth from the plane-wave modes of the medium there, $\mathsf{F}$ the matrix of the six modes'
+displacements and tractions and $\gamma_m$ their vertical wavenumbers, and the radiation conditions of
+the two half-spaces are imposed on the result. For the graded layer the two agree to $10^{-12}$ in all
+twelve cases with $400$ steps of the march, whose error falls sixteenfold for each doubling of the
+steps; for a uniform layer the propagator equals Kennett's recursion to $3\times10^{-14}$. 
+
+\FloatBarrier
+
+\paragraph{Oblique incidence, and a three-layer background.} At oblique incidence the test is the
+three-dimensional scheme of Eq.~\eqref{eq:bloch}, with P, SV and SH waves, in two backgrounds: the two
+half-spaces above, and a three-layer background in which the voxels lie in a layer between a slower
+half-space above ($\alpha=4200$, $\beta=2400$\,m\,s$^{-1}$, $\rho=2300$\,kg\,m$^{-3}$) and the faster
+one below ($6500$, $3700$, $2800$), so that the layer reverberates between two interfaces. The construction is the one set out above: the reverberation added to the whole-space kernel
+at every order of the reciprocal lattice, Eq.~\eqref{eq:reverb}, the interface matrices, the
+incident field, and the reference, Kennett's recursion \citep{Kennett1983}, against which the
+background's own reflection coefficient is reproduced to $5\times10^{-15}$ in all twelve cases before
+any voxel is introduced.
+
+The results are in Table~\ref{tab:strat}, at $\omega=3000$\,rad\,s$^{-1}$ ($k_SD=2$; at
+$300$\,rad\,s$^{-1}$ the sixth-order errors lie below round-off, as in Table~\ref{tab:deg2}) and
+$20^\circ$ in the upper half-space. In all thirty-six cases the order is that of the whole space, with
+the interfaces $3$\,m from the layer and with the voxels against them
+(\path{scripts/measure_oblique_stratified_background.py}).
+\begin{table}[htbp]
+\centering
+\caption{The layer of voxels in a stratified background at $20^\circ$, $\omega=3000$\,rad\,s$^{-1}$:
+relative error of the change of the same-type reflection coefficient on $n=4$ planes, and the order
+over the last halving ($n=2\to4$), for field degrees $p=0$, $1$ and $2$.}\label{tab:strat}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+background & wave & $p=0$ & $p=1$ & $p=2$ \\
+\midrule
+two half-spaces, interface $3$\,m below
+ & P  & $6.1\times10^{-3}$ ($\ord{stratobl-halfgap-P-p0:2-4}$) & $2.7\times10^{-6}$ ($\ord{stratobl-halfgap-P-p1:2-4}$) & $2.3\times10^{-9}$ ($\ord{stratobl-halfgap-P-p2:2-4}$) \\
+ & SV & $1.5\times10^{-2}$ ($\ord{stratobl-halfgap-SV-p0:2-4}$) & $2.6\times10^{-5}$ ($\ord{stratobl-halfgap-SV-p1:2-4}$) & $3.7\times10^{-8}$ ($\ord{stratobl-halfgap-SV-p2:2-4}$) \\
+ & SH & $1.6\times10^{-2}$ ($\ord{stratobl-halfgap-SH-p0:2-4}$) & $2.7\times10^{-5}$ ($\ord{stratobl-halfgap-SH-p1:2-4}$) & $4.1\times10^{-8}$ ($\ord{stratobl-halfgap-SH-p2:2-4}$) \\
+two half-spaces, interface against the voxels
+ & P  & $5.1\times10^{-3}$ ($\ord{stratobl-halfagainst-P-p0:2-4}$) & $3.8\times10^{-6}$ ($\ord{stratobl-halfagainst-P-p1:2-4}$) & $2.1\times10^{-9}$ ($\ord{stratobl-halfagainst-P-p2:2-4}$) \\
+ & SV & $1.6\times10^{-2}$ ($\ord{stratobl-halfagainst-SV-p0:2-4}$) & $2.5\times10^{-5}$ ($\ord{stratobl-halfagainst-SV-p1:2-4}$) & $3.3\times10^{-8}$ ($\ord{stratobl-halfagainst-SV-p2:2-4}$) \\
+ & SH & $1.7\times10^{-2}$ ($\ord{stratobl-halfagainst-SH-p0:2-4}$) & $2.4\times10^{-5}$ ($\ord{stratobl-halfagainst-SH-p1:2-4}$) & $3.4\times10^{-8}$ ($\ord{stratobl-halfagainst-SH-p2:2-4}$) \\
+three layers, interfaces $3$\,m away
+ & P  & $6.3\times10^{-3}$ ($\ord{stratobl-layergap-P-p0:2-4}$) & $8.7\times10^{-7}$ ($\ord{stratobl-layergap-P-p1:2-4}$) & $2.4\times10^{-9}$ ($\ord{stratobl-layergap-P-p2:2-4}$) \\
+ & SV & $1.0\times10^{-2}$ ($\ord{stratobl-layergap-SV-p0:2-4}$) & $5.8\times10^{-6}$ ($\ord{stratobl-layergap-SV-p1:2-4}$) & $5.2\times10^{-8}$ ($\ord{stratobl-layergap-SV-p2:2-4}$) \\
+ & SH & $1.3\times10^{-2}$ ($\ord{stratobl-layergap-SH-p0:2-4}$) & $3.0\times10^{-6}$ ($\ord{stratobl-layergap-SH-p1:2-4}$) & $9.3\times10^{-8}$ ($\ord{stratobl-layergap-SH-p2:2-4}$) \\
+three layers, interfaces against the voxels
+ & P  & $4.8\times10^{-3}$ ($\ord{stratobl-layeragainst-P-p0:2-4}$) & $2.4\times10^{-6}$ ($\ord{stratobl-layeragainst-P-p1:2-4}$) & $4.1\times10^{-9}$ ($\ord{stratobl-layeragainst-P-p2:2-4}$) \\
+ & SV & $8.5\times10^{-3}$ ($\ord{stratobl-layeragainst-SV-p0:2-4}$) & $7.1\times10^{-6}$ ($\ord{stratobl-layeragainst-SV-p1:2-4}$) & $5.0\times10^{-8}$ ($\ord{stratobl-layeragainst-SV-p2:2-4}$) \\
+ & SH & $1.4\times10^{-2}$ ($\ord{stratobl-layeragainst-SH-p0:2-4}$) & $5.8\times10^{-6}$ ($\ord{stratobl-layeragainst-SH-p1:2-4}$) & $8.5\times10^{-8}$ ($\ord{stratobl-layeragainst-SH-p2:2-4}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+The errors are close to those of the whole space at the same frequency (Table~\ref{tab:deg2}): the
+background changes the field the voxels must represent, not how well they represent it. 
+
+\paragraph{The two terms of the error at oblique incidence.} The orders say that the scheme
+converges; the two-term analysis says what its error is. Both terms are tested at $20^\circ$, in the
+whole space and in the stratified backgrounds, for P, SV and SH waves.
+
+\emph{The first-order term.} The scheme is written as $(\mathsf{M}-\mathsf{K})\mathsf{c}=\mathsf{b}$ with
+the output $u=\mathsf{r}\,\mathsf{c}$, as in Eq.~\eqref{eq:bornscheme}, so that
+$T_1^{\text{scheme}}=\mathsf{r}\,\mathsf{M}^{-1}\mathsf{b}$ with no differencing. The prediction is built
+from plane waves. The background field in the layer is a sum of six, P, SV and SH going down and going
+up, and the voxels radiate into six. For a pair made of an incident wave of wavevector
+$\mathbf{k}_{\text{in}}$ and a radiated wave of wavevector $\mathbf{k}_{\text{out}}$, a cubic voxel of
+half-side $h$ whose field is held to total degree $p$ gives the exact first-order term of that pair
+times
+\begin{equation}\label{eq:wavefactor}
+  1+E_p\bigl(\mathbf{k}_{\text{in}},\mathbf{k}_{\text{out}}\bigr)
+  =\frac{\displaystyle\sum_{|a|\le p}\ \prod_{i=1}^{3}(2a_i+1)\,
+        j_{a_i}\bigl(k_{\text{in},i}h\bigr)\,j_{a_i}\bigl(k_{\text{out},i}h\bigr)}
+       {\displaystyle\prod_{i=1}^{3}j_0\bigl((k_{\text{in},i}-k_{\text{out},i})h\bigr)},
+\end{equation}
+the sum being over the Legendre products $P_{a_1}P_{a_2}P_{a_3}$ of the voxel's basis and $j_n$ the
+spherical Bessel functions: the numerator is the projection of the incident wave onto the basis paired
+with that of the outgoing wave, the denominator the exact pairing. Its leading departure from one is
+$-d^2\,\mathbf{k}_{\text{in}}\cdot\mathbf{k}_{\text{out}}/12$ for $p=0$, with $d=2h$, and along one axis it is the
+factor of Eq.~\eqref{eq:ratio}. The predicted first-order term is the sum over the thirty-six pairs of
+the exact term of each pair, an integral of two exponentials over the voxel, times its factor, the
+radiated waves then being carried to the observer by the reverberation of Eq.~\eqref{eq:reverb}
+exactly. On one and two planes of voxels of degree $0$, $1$ and $2$, at
+$\omega=3000$\,rad\,s$^{-1}$, the scheme's first-order term equals this prediction to
+$2\times10^{-15}$ in all twelve combinations of background and wave type. The first-order error is
+therefore known in closed form at oblique incidence, in a stratified background, for every wave type.
+
+\emph{The second-order term.} For the law of Eq.~\eqref{eq:defectlaw} the contrast must vary within
+the voxels. Each plane of voxels is given the smooth profile of \S\ref{sec:hetero} in depth, projected
+to Legendre degree $r=p$, and the coupling is that of Eq.~\eqref{eq:gradedcoupling} with the
+reverberation added. The second-order term of the scheme is
+$T_2^{\text{scheme}}=\mathsf{r}\,\mathsf{M}^{-1}\mathsf{K}\,\mathsf{M}^{-1}\mathsf{b}$. The exact $T_2$
+needs the exact stack with a layer whose properties vary continuously in depth, at oblique incidence,
+for which a recursion over homogeneous layers is not exact. It is computed by two independent algorithms, invariant imbedding \citep{Haines2004} and the
+propagator of the six-component state, which agree to $10^{-12}$ in all twelve cases
+(above). $T_2$ then follows
+from Eq.~\eqref{eq:isolate} at $\epsilon=0.1$, where halving $\epsilon$ changes it by $2\times10^{-8}$. The ratio of the relative error of $T_2$ to the
+relative projection error $\mathcal{E}_p$ is in Table~\ref{tab:obliquelaw}.
+\begin{table}[htbp]
+\centering
+\caption{The relative error of the second-order term over the relative projection error of the medium,
+at $20^\circ$, on $n=4$ planes with $r=p$; the law of Eq.~\eqref{eq:defectlaw} predicts one in the
+long-wave limit.}\label{tab:obliquelaw}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{$k_SD=0.2$} & \multicolumn{3}{c}{$k_SD=0.067$} \\
+background & wave & $p=0$ & $p=1$ & $p=2$ & $p=0$ & $p=1$ & $p=2$ \\
+\midrule
+whole space & P & $1.000$ & $0.998$ & $1.011$ & $1.000$ & $1.000$ & $1.000$ \\
+ & SV & $0.998$ & $0.992$ & $1.032$ & $1.000$ & $0.999$ & $1.004$ \\
+ & SH & $0.999$ & $0.992$ & $1.031$ & $1.000$ & $0.999$ & $1.003$ \\
+two half-spaces, interface $3$\,m below & P & $1.010$ & $1.009$ & $1.019$ & $1.001$ & $1.001$ & $1.001$ \\
+ & SV & $1.012$ & $1.008$ & $1.046$ & $1.001$ & $1.001$ & $1.005$ \\
+ & SH & $1.027$ & $1.025$ & $1.059$ & $1.003$ & $1.003$ & $1.006$ \\
+three layers, interfaces $3$\,m away & P & $1.004$ & $1.003$ & $1.013$ & $1.000$ & $1.000$ & $1.000$ \\
+ & SV & $0.979$ & $0.973$ & $1.002$ & $0.997$ & $0.996$ & $1.000$ \\
+ & SH & $1.007$ & $1.004$ & $1.035$ & $1.001$ & $1.001$ & $1.004$ \\
+three layers, interfaces against the voxels & P & $1.002$ & $1.001$ & $1.011$ & $1.000$ & $1.000$ & $1.000$ \\
+ & SV & $0.995$ & $0.988$ & $1.018$ & $0.999$ & $0.999$ & $1.002$ \\
+ & SH & $1.004$ & $1.002$ & $1.032$ & $1.000$ & $1.000$ & $1.003$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+On four planes the law holds to $3\%$ for $p=0$ and $1$ and to $6\%$ for $p=2$ at $k_SD=0.2$, and to
+$0.6\%$ for all three degrees at $k_SD=0.067$, in every background and for every wave type: the
+departure falls about ninefold as the frequency falls threefold, as $(kD)^2$. On two planes the ratios
+for $p=0$ and $1$ lie within $0.03$ of those in the table; for $p=2$ they are lower, $0.89$ to $0.99$ at
+$k_SD=0.2$ and $0.988$ to $0.999$ at $k_SD=0.067$. The law is loosest for the highest degree at the
+highest frequency, because the projection error of degree $2$ is so small ($1.6\times10^{-5}$ on four
+planes) that the departure from the long-wave limit is a larger share of it. Both terms of
+the error are thus known in advance at oblique incidence and in a stratified background, as they are
+at normal incidence in the whole space (\path{scripts/measure_oblique_two_term.py}).
+
+Two limits stand. The oblique construction is implemented once, and its checks are the exact
+solutions. And the voxels here fill their plane, so that the image of a voxel in an interface it
+touches is the image of a whole plane; a body of finite lateral extent against an interface, where
+that image is singular, has not been run.
+
+\FloatBarrier
+
+\section{The sphere: near field, an impedance march and a sharp surface}\label{app:sphere}
+
+\paragraph{The near field.} A receiver is seldom at infinity, and the scheme does not require it to
+be. The scattered field at a point $\mathbf{x}$ outside the voxels is the propagator applied to the
+source that each voxel carries, the contrast times the field found in it:
+\begin{equation}\label{eq:nearfield}
+  \psi^{\text{sc}}(\mathbf{x})=\sum_{j}\int_{V_j}
+     \bK(\mathbf{x}-\mathbf{x}')\,\bD(\mathbf{x}')\,e_j(\mathbf{x}')\,\dd\mathbf{x}',
+\end{equation}
+with $\bK$ the nine-component Green's tensor of \S\ref{sec:setting}, the same one that couples the
+voxels in the solve, $\bD$ the contrast operator of Eq.~\eqref{eq:delta} and $e_j$ the polynomial
+internal state of voxel $j$. Its first three rows are the displacement and its last six the strain.
+Nothing is dropped: the terms in $1/r^2$ and $1/r^3$ are in $\bK$. The integrand's source is a polynomial in each voxel and is integrated
+by a tensor Gauss rule with six nodes a side; the rule's own error is measured by repeating the readout
+with four nodes, and from $8$ voxels across the two differ by less than $4\times10^{-6}$ at $1.25a$ and
+by less than $10^{-10}$ at $2a$. The observers are the nine angles of Fig.~\ref{fig:sphere}(b) on
+spheres of radius $1.25a$, $2a$ and $10a$, where $k_Sr$ runs from $0.6$ to $10$; the reference is the
+exact partial-wave displacement at the same points; and the error is the measure of the far-field
+test. Table~\ref{tab:spherenear} gives it for the mean-only voxel and for the first-moment voxel
+(Appendix~\ref{app:solver}).
+\begin{table}[htbp]
+\centering
+\caption{The graded sphere read in the near field: relative error of the scattered displacement at
+$1.25$, $2$ and $10$ radii from the centre, against the exact displacement at the same points, and the
+apparent order between the two finest grids.}\label{tab:spherenear}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{mean only} & \multicolumn{3}{c}{first moment} \\
+$n_{\mathrm{sub}}$ & $1.25a$ & $2a$ & $10a$ & $1.25a$ & $2a$ & $10a$ \\
+\midrule
+\multicolumn{7}{@{}l}{$k_Sa=0.5$} \\
+$4$  & $3.3\times10^{-2}$ & $1.2\times10^{-2}$ & $5.3\times10^{-3}$ & $1.4\times10^{-2}$ & $1.6\times10^{-3}$ & $6.3\times10^{-4}$ \\
+$6$  & $1.4\times10^{-2}$ & $5.2\times10^{-3}$ & $1.9\times10^{-3}$ & $1.2\times10^{-3}$ & $3.8\times10^{-4}$ & $1.9\times10^{-4}$ \\
+$8$  & $8.0\times10^{-3}$ & $2.9\times10^{-3}$ & $1.1\times10^{-3}$ & $4.7\times10^{-4}$ & $1.4\times10^{-4}$ & $7.3\times10^{-5}$ \\
+$12$ & $3.5\times10^{-3}$ & $1.2\times10^{-3}$ & $4.7\times10^{-4}$ & $7.8\times10^{-5}$ & $3.1\times10^{-5}$ & $1.7\times10^{-5}$ \\
+$16$ & $2.0\times10^{-3}$ & $6.7\times10^{-4}$ & $2.6\times10^{-4}$ & $2.5\times10^{-5}$ & $1.0\times10^{-5}$ & $5.7\times10^{-6}$ \\
+order, $12\to16$ & $\ord{spherenear-ka0.5-mean-1.25a:12-16}$ & $\ord{spherenear-ka0.5-mean-2a:12-16}$ & $\ord{spherenear-ka0.5-mean-10a:12-16}$ & $\ord{spherenear-ka0.5-first-1.25a:12-16}$ & $\ord{spherenear-ka0.5-first-2a:12-16}$ & $\ord{spherenear-ka0.5-first-10a:12-16}$ \\
+\midrule
+\multicolumn{7}{@{}l}{$k_Sa=1.0$} \\
+$4$  & $4.8\times10^{-2}$ & $3.5\times10^{-2}$ & $3.3\times10^{-2}$ & $9.9\times10^{-3}$ & $1.3\times10^{-3}$ & $6.0\times10^{-4}$ \\
+$6$  & $2.0\times10^{-2}$ & $1.4\times10^{-2}$ & $1.4\times10^{-2}$ & $9.3\times10^{-4}$ & $3.0\times10^{-4}$ & $2.0\times10^{-4}$ \\
+$8$  & $1.2\times10^{-2}$ & $8.1\times10^{-3}$ & $7.8\times10^{-3}$ & $3.5\times10^{-4}$ & $1.1\times10^{-4}$ & $7.4\times10^{-5}$ \\
+$12$ & $5.2\times10^{-3}$ & $3.6\times10^{-3}$ & $3.5\times10^{-3}$ & $6.0\times10^{-5}$ & $2.5\times10^{-5}$ & $1.7\times10^{-5}$ \\
+$16$ & $2.9\times10^{-3}$ & $2.0\times10^{-3}$ & $1.9\times10^{-3}$ & $1.9\times10^{-5}$ & $8.3\times10^{-6}$ & $5.7\times10^{-6}$ \\
+order, $12\to16$ & $\ord{spherenear-ka1-mean-1.25a:12-16}$ & $\ord{spherenear-ka1-mean-2a:12-16}$ & $\ord{spherenear-ka1-mean-10a:12-16}$ & $\ord{spherenear-ka1-first-1.25a:12-16}$ & $\ord{spherenear-ka1-first-2a:12-16}$ & $\ord{spherenear-ka1-first-10a:12-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The orders of the far field hold in the near field: second for the mean-only voxel at every distance
+and both frequencies, and $\ord{spherenear-first:lo}$ to $\ord{spherenear-first:hi}$ for the first-moment voxel, still rising towards four as in
+the far field at this contrast. A quarter of a radius from the surface, with $16$ voxels across, the
+first-moment voxel's error is $2.5\times10^{-5}$ and $1.9\times10^{-5}$, $78$ and $153$ times below the
+mean-only voxel's. The error grows towards the body, by a factor of $1.5$ to $7$ between $10a$ and $1.25a$,
+because the near field carries the higher multipoles of the source, which a given grid resolves less
+well; the order does not change. On the coarsest grid a voxel is as wide as the graded shell and twice as
+wide as the gap to the nearest observer, and the sequence is not yet asymptotic. Read at these distances
+with the asymptotic formula, the same solutions would be in error by $48\%$ to $85\%$: the far-field
+readout is for the far field
+(\path{scripts/measure_graded_sphere_near_field.py}; the readout is
+\texttt{graded\_field} of the package, tested against the propagator of a point source, against the
+gradient of its own displacement, and against the far-field readout at great distance).
+
+\begin{table}[htbp]
+\centering
+\caption{The smoothly graded sphere, voxelised with the mean-only voxel on grids of $n_{\mathrm{sub}}$
+voxels across, against its exact solution: relative far-field error, and the apparent order between
+successive grids. Nine unknowns per cell, every cell overlapping the sphere kept.}
+\label{tab:spheregraded}
+\small
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$k_Sa=0.5$} & \multicolumn{2}{c}{$k_Sa=1.0$} \\
+$n_{\mathrm{sub}}$ & unknowns & error & order & error & order \\
+\midrule
+$4$  & $576$    & $7.70\times10^{-3}$ &        & $3.24\times10^{-2}$ &        \\
+$6$  & $1\,872$  & $3.04\times10^{-3}$ & $\ord{sphere-mean-ka0.5:4-6}$ & $1.32\times10^{-2}$ & $\ord{sphere-mean-ka1:4-6}$ \\
+$8$  & $3\,672$  & $1.68\times10^{-3}$ & $\ord{sphere-mean-ka0.5:6-8}$ & $7.52\times10^{-3}$ & $\ord{sphere-mean-ka1:6-8}$ \\
+$12$ & $11\,520$ & $7.30\times10^{-4}$ & $\ord{sphere-mean-ka0.5:8-12}$ & $3.34\times10^{-3}$ & $\ord{sphere-mean-ka1:8-12}$ \\
+$16$ & $24\,984$ & $4.06\times10^{-4}$ & $\ord{sphere-mean-ka0.5:12-16}$ & $1.88\times10^{-3}$ & $\ord{sphere-mean-ka1:12-16}$ \\
+$20$ & $47\,304$ & $2.58\times10^{-4}$ & $\ord{sphere-mean-ka0.5:16-20}$ & $1.20\times10^{-3}$ & $\ord{sphere-mean-ka1:16-20}$ \\
+$24$ & $79\,344$ & $1.79\times10^{-4}$ & $\ord{sphere-mean-ka0.5:20-24}$ & $8.34\times10^{-4}$ & $\ord{sphere-mean-ka1:20-24}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The voxels against an impedance march.} A second route to the same body is invariant
+imbedding. The impedance of \S\ref{app:strat}, Eq.~\eqref{eq:riccati}, is marched upwards through the
+depth range of the sphere with the lateral variation of the medium carried inside the march, on a
+laterally periodic grid, and a second sweep carries the field down \citep{Haines2004}; the march
+returns the reflected plane waves on a plane above the body and the transmitted ones on a plane below.
+It is run here on the graded sphere and set beside the voxels, to ask how many voxels a given accuracy
+costs against an established alternative. Four things are fixed so that the comparison is of like with
+like.
+\begin{enumerate}
+\item \emph{The planes.} Both methods are read on the planes $z=-1.25a$ and $z=+1.25a$. On the tangent
+planes $z=\pm a$ themselves the observers lie on the faces of the voxels at the poles, where the Gauss
+rule of the voxel readout (Eq.~\eqref{eq:nearfield}) cannot integrate the singular kernel: its change
+from four to six nodes is $2\%$ to $10\%$ there, more than the scheme's error, and below $10^{-4}$ a
+quarter of a radius away. The march's amplitudes are carried across the same homogeneous gap by each
+order's own phase, which is exact.
+\item \emph{The periodic array.} The march needs a laterally periodic grid, so it solves a square array
+of spheres. Its answer is scored against the exact solution of one sphere summed over the array, by
+Poisson summation, which is exact but for scattering between the spheres. That part, and the lateral
+resolution, are errors of the method as used on a single body, and are counted.
+\item \emph{The error.} For the march, the norm of the difference over the plane-wave orders of the
+grid, relative to the norm of the exact scattered orders; for the voxels, the norm of the difference of
+the scattered displacement over a patch of side $5a$ on each plane, relative to the norm of the exact
+one. The two are the same quantity in wavenumber and in space, for the array and for the single body.
+\item \emph{The refinement.} For the march, the lateral grid, with the depth step refined until the
+error no longer changes; for the voxels, the grid and the degree.
+\end{enumerate}
+\begin{table}[htbp]
+\centering
+\caption{The graded sphere at $k_Sa=0.5$ read on the planes $z=\mp1.25a$: relative error in reflection
+and in transmission. The march's unknowns are those of one plane, on which it carries a dense matrix;
+the period is $5a$ unless stated.}\label{tab:march}
+\small
+\begin{tabular}{@{}llrcc@{}}
+\toprule
+method & setting & unknowns & reflection & transmission \\
+\midrule
+impedance march & $12\times12$, $16$ steps & $432$ & $1.2\times10^{-2}$ & $9.9\times10^{-3}$ \\
+ & $16\times16$, $32$ steps & $768$ & $4.3\times10^{-3}$ & $3.6\times10^{-3}$ \\
+ & $20\times20$, $32$ steps & $1200$ & $7.6\times10^{-4}$ & $7.3\times10^{-4}$ \\
+ & $28\times28$, $48$ steps & $2352$ & $2.5\times10^{-4}$ & $5.6\times10^{-4}$ \\
+ & $30\times30$, period $7.5a$ & $2700$ & $7.2\times10^{-4}$ & $4.7\times10^{-4}$ \\
+mean-only voxel & $8$ across & $3672$ & $5.0\times10^{-3}$ & $7.9\times10^{-3}$ \\
+ & $16$ across & $24\,984$ & $1.2\times10^{-3}$ & $2.0\times10^{-3}$ \\
+first-moment voxel & $6$ across & $7488$ & $3.3\times10^{-4}$ & $5.2\times10^{-4}$ \\
+ & $8$ across & $14\,688$ & $1.4\times10^{-4}$ & $2.2\times10^{-4}$ \\
+ & $16$ across & $99\,936$ & $1.1\times10^{-5}$ & $1.8\times10^{-5}$ \\
+second-moment voxel & $8$ across & $36\,720$ & $1.4\times10^{-5}$ & $2.3\times10^{-5}$ \\
+ & $10$ across & $69\,120$ & $2.6\times10^{-6}$ & $4.2\times10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:march} gives the result. The march converges quickly in the lateral grid, because the
+body is smooth, and with far fewer unknowns than any voxel scheme: at $20\times20$ it is at
+$7\times10^{-4}$ with $1200$ unknowns on a plane. The mean-only voxel does not reach that with sixteen
+voxels across and twenty times the unknowns; on a sharp sphere, where it also carries a staircase, it
+fares worse. The first-moment voxel reaches the march's accuracy with six voxels across, and below
+about $2\times10^{-4}$ it continues at close to fourth order where the march does not: in transmission
+the march's error at a period of $5a$ stops near $5\times10^{-4}$, which is the scattering between the
+spheres of its array, since lengthening the period lowers it and refining the grid does not. The costs
+are of different kinds. The march's unknowns are few but its operator is a dense matrix on the plane,
+marched through the depth, and a finer lateral grid requires a smaller depth step (with eight steps the
+$20\times20$ march diverged); the voxel schemes have many unknowns and a product done by fast Fourier
+transform. In the timings of these runs, taken on one machine with other work in progress and
+therefore only indicative, the first-moment voxel at six across was solved in about a sixth of the time of
+the $20\times20$ march. The march has what the comparison does not use: it returns the reflection and
+transmission for every incident plane wave of the grid at once, and a laterally periodic or laterally
+extended medium is its natural problem and not a cost. The comparison is at one frequency
+(\path{scripts/measure_graded_sphere_march.py}, \path{scripts/measure_graded_sphere_planes.py}).
+
+\paragraph{A sphere with a sharp surface.} The homogeneous sphere is the familiar test, and its
+voxelisation changes with every grid. Table~\ref{tab:sphereraw} shows its error for grids of $4$, $6$
+and $8$ voxels across: $4.6\%$, then $19\%$, then $4.2\%$ at $k_Sa=0.5$. The error tracks the
+staircase's volume, which is $5\%$, $17\%$ and $4\%$ too large on these grids. Rescaled by the ratio of
+the sphere's volume to the staircase's, it falls below $1\%$ at $k_Sa=0.5$ and to at most
+$3\%$ at $k_Sa=1.0$, but it still does not converge: what remains is the staircase's shape. A refinement
+study of a sharp sphere measures its staircase; the smooth sphere, like the layer, measures the scheme.
+
+\begin{table}[htbp]
+\centering
+\caption{A homogeneous sphere voxelised on grids of $n_{\mathrm{sub}}$ voxels across, against exact
+elastic scattering: relative far-field error, raw and rescaled by the ratio of the sphere's volume to the
+staircase's. It does not converge with refinement, because the staircase changes with the grid.}
+\label{tab:sphereraw}
+\small
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{$k_Sa=0.5$} & \multicolumn{2}{c}{$k_Sa=1.0$} \\
+$n_{\mathrm{sub}}$ & voxels & raw & volume-rescaled & raw & volume-rescaled \\
+\midrule
+$4$ & $32$  & $4.6\times10^{-2}$ & $1.4\times10^{-3}$ & $5.0\times10^{-2}$ & $5.4\times10^{-3}$ \\
+$6$ & $136$ & $1.94\times10^{-1}$ & $7.9\times10^{-3}$ & $1.68\times10^{-1}$ & $3.0\times10^{-2}$ \\
+$8$ & $280$ & $4.2\times10^{-2}$ & $2.3\times10^{-3}$ & $3.5\times10^{-2}$ & $8.9\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{The Galerkin cell against point matching: the other comparisons}\label{sec:gaindetail}
+
+\S\ref{sec:gain} compares the Galerkin cell of degree one with the classical point-matching cell at equal
+accuracy, the two given the same cell mean of the medium (Table~\ref{tab:equalacc}). Here are the comparisons at
+equal degree and at equal order, the classical cell with the medium sampled at its centre, the times, and the
+uniform sphere.
+
+\paragraph{Point matching of higher order: the gradient hierarchy.} The collocation voxel of
+\S\ref{sec:convergence} holds a uniform field and is second order. Its natural extension holds a
+polynomial field and imposes more conditions at the same point. In the \emph{gradient hierarchy} of
+depth $q$ the displacement in a cell is its Taylor polynomial of degree $q$ about the centre, with
+$\binom{q+3}{3}$ coefficients for each of its three components, and the strain is derived from it; the
+integral equation and its derivatives up to order $q$ are imposed at the centre, which gives as many
+equations as unknowns. In the layer the cell carries $q+1$ coefficients. The contrast is projected in
+each cell as for the Galerkin cell, and the source of a cell is that projection times the field's
+polynomial. The order is set by the two sources, the density term, whose polynomial has degree $q$, and
+the stiffness term, whose strain has degree $q-1$. A source held to its Taylor polynomial of degree $d$
+leaves a remainder that begins at the power $d+1$, and a remainder that begins at an odd power
+integrates to zero against the even part of the kernel at leading order, so the source converges at
+order $d+1$ when $d$ is odd and at $d+2$ when $d$ is even. The hierarchy converges at the lesser of the
+two: with both contrasts present its orders in the layer are $2$, $2$, $4$, $4$, $6$, $6$ and $8$ for
+$q=1$ to $7$, so gradients pay in pairs, and fourth order needs $q=3$, which in three dimensions is
+$3\times20=60$ unknowns a cell against the Galerkin cell's $36$ at the same order. The hierarchy has
+real advantages. The receiving cell is a point, so every coupling between distinct cells is a single
+integral over the source cell of a kernel that is smooth there, the receiving centre lying at least half
+a cell away: the touching-cell double integrals do not arise. Its singular self block is a set of
+moments of the cube against the Green's tensor and its derivatives, known in closed form. And on a
+given grid it is slightly the more accurate of the two fourth-order cells (below).
+
+\paragraph{At equal degree the classical cell has the smaller constant.} The collocation voxel and the
+mean-only Galerkin voxel both hold a uniform field and both converge at second order, with the same number
+of unknowns. In the layer their leading constants, Table~\ref{tab:ratio}, are $(kd)^2/8$ against
+$(kd)^2/12$ in reflection and $-(kd)^2/24$ against $-(kd)^2/12$ in transmission: the Galerkin voxel is the
+more accurate in reflection and collocation in transmission. The far field of a sphere favours collocation.
+Like for like, each cell carrying the cell mean of the contrast on every cell that overlaps the body, and
+with the closure exact as the collocation cell's single site (\S\ref{app:pointcell}), the collocation
+voxel's error is $1.6$ to $1.9$ times smaller than the mean-only voxel's from $6$ to $32$ cells across, at
+$k_Sa=0.5$ and $1$, on the graded sphere and on a second sphere with a core of $3$\,m and a $\cos^2$ taper
+(\path{scripts/measure_equal_degree_sphere.py}); with the package $T$-matrix as its single site the two are
+within $13\%$, which is why they once looked alike (\S\ref{sec:sphere}). Sampling the contrast at the cell
+centre instead makes the collocation cell more accurate still, $8$ times at $k_Sa=0.5$ and $41$ times at
+$1$ on both spheres. The error of sampling a smooth profile at the centre is second order, as the cell's
+own error is, and on these bodies the two have opposite signs and largely cancel; the cell's apparent order
+between grids, from $6$ cells across the graded sphere, then ranges from $\ord[1]{sphere-collocation-6to32:lo}$ to $\ord[1]{sphere-collocation-6to32:hi}$ before it settles at two. At equal degree, then, the
+Galerkin voxel is not the more accurate, and nothing here claims that a Galerkin cell is more accurate
+than a point-matching cell of the same size and degree.
+
+\paragraph{At equal order the Galerkin cell keeps a modest advantage.} The layer gives the cleanest
+statement. Its model is that of \S\ref{sec:convergence}, the P wave at normal incidence and
+$\omega=300$\,rad\,s$^{-1}$; the Galerkin voxel of degree $p=0$ to $3$ (orders $2$ to $8$) and the
+hierarchy of depth $q=1$, $3$, $5$ and $7$ (the same orders) are each run on $n=1$, $2$, $3$, $4$, $6$,
+$8$, $12$, \dots, $64$ cells, stopping once the error passes $10^{-25}$, in $40$-digit arithmetic for the
+Galerkin chain and $60$-digit for the hierarchy, against the exact layer; the error of a run is the larger
+of the relative errors in reflection and transmission. The number of cells needed for a target error is
+read off each ladder by linear interpolation of $\log n$ against the logarithm of the error between the
+two grids that bracket the target, which is exact for a power law; a target outside a ladder is not
+extrapolated, and the counts are therefore not integers. In one dimension the two schemes carry the same
+number of unknowns a cell at each order, $2(p+1)$ for the Galerkin voxel (the displacement and the
+strain, $p+1$ Legendre moments each) and $q+1$ for the hierarchy, so the comparison isolates the error
+constant. The Galerkin voxel needs $1.26$ to $1.47$ times fewer cells (Table~\ref{tab:gainlayer};
+\nb{ContinuumLimit\_EqualAccuracy.wl}), and the ratio is the same at every target an order's two
+ladders share, to two digits. Between its two finest grids the Galerkin voxel has orders $\ord[3]{eqacc-galerkin-order2:finest}$, $\ord[3]{eqacc-galerkin-order4:finest}$, $\ord[3]{eqacc-galerkin-order6:finest}$ and
+$\ord[3]{eqacc-galerkin-order8:finest}$, and the hierarchy $\ord[3]{eqacc-hierarchy-order2:finest}$, $\ord[3]{eqacc-hierarchy-order4:finest}$, $\ord[3]{eqacc-hierarchy-order6:finest}$ and $\ord[3]{eqacc-hierarchy-order8:finest}$.
+\begin{table}[htbp]
+\centering
+\caption{The layer at equal order: cells needed by the Galerkin voxel of degree $p$ and by the gradient
+hierarchy of depth $q$ for a target error, read off measured ladders by interpolation (neither scheme
+is extrapolated). In one dimension both carry $2p+2=q+1$ unknowns a cell, so the ratio is the ratio of
+their error constants to the power $1/\text{order}$; it is the same, to two digits, at every target the
+two ladders of an order share ($10^{-3}$ to $10^{-6}$ at order $2$, $10^{-7}$ to $10^{-13}$ at $4$,
+$10^{-11}$ to $10^{-20}$ at $6$, $10^{-15}$ to $10^{-25}$ at $8$).}\label{tab:gainlayer}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+order & $p$ & $q$ & unknowns a cell & target & Galerkin cells & hierarchy cells & ratio \\
+\midrule
+$2$ & $0$ & $1$ & $2$ & $10^{-6}$  & $42.0$ & $57.9$ & $1.38$ \\
+$4$ & $1$ & $3$ & $4$ & $10^{-12}$ & $22.9$ & $33.6$ & $1.47$ \\
+$6$ & $2$ & $5$ & $6$ & $10^{-18}$ & $18.6$ & $23.4$ & $1.26$ \\
+$8$ & $3$ & $7$ & $8$ & $10^{-24}$ & $14.1$ & $17.9$ & $1.27$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In three dimensions the same factor arises differently. On the graded sphere (the experiment is set out
+in \S\ref{sec:gain}) the hierarchy at $q=3$, with the contrast projected to degree $1$ in each cell as in the Galerkin
+cell, is at least as accurate on every grid: its error is $13$ to $23\%$ below the Galerkin cell's at
+$k_Sa=0.5$ from $4$ to $24$ voxels across, and at $k_Sa=4$ equal on the coarsest grids and $23\%$ below at
+$24$ across. But it carries $60$ unknowns a cell against $36$, so at equal error the Galerkin cell needs
+$1.36$ to $1.39$ times fewer unknowns at $k_Sa=0.5$ (errors $10^{-4}$ to $10^{-6}$) and $1.45$ to
+$1.57$ times fewer at $k_Sa=4$ ($10^{-3}$ to $10^{-4}$), Table~\ref{tab:equalacc}. At equal order the
+gain is modest, and in three dimensions it is a gain in unknowns a cell, not in error a cell.
+
+\paragraph{The second reading: the contrast at the centre.} Sampled at the cell centre, the contrast
+carries an error of second order that on smooth bodies largely cancels the collocation cell's own
+(above). That cell needs about as many unknowns as the Galerkin cell from $10^{-4}$ to $3\times10^{-5}$ at
+$k_Sa=0.5$ ($11\,247$ against $10\,610$, and $23\,893$ against $26\,187$), and fewer at $10^{-3}$ at
+$k_Sa=4$ ($0.70$ times). Beyond a crossover, near $3\times10^{-5}$ at $k_Sa=0.5$ and $6\times10^{-4}$ at
+$k_Sa=4$, it needs more, by the same $\varepsilon^{-3/4}$: $1.6$ and $4.7$ times at $10^{-5}$ and
+$3\times10^{-6}$, and $1.8$ and $4.2$ times at $3\times10^{-4}$ and $10^{-4}$; from its finest grids,
+$2.1\times10^{-6}$ and $7.5\times10^{-5}$, the same law gives about $12$ times at $10^{-6}$ and $25$ times
+at $10^{-5}$. The cancellation is measured on two smooth spheres, at two frequencies each, and is not
+peculiar to one body, but it is a cancellation: it makes the cell's convergence erratic on coarse grids,
+it is not available to a cell that represents the medium by its mean, and on a body with a sharp surface
+the staircase dominates instead (below). The package's cube $T$-matrix, whose far-field form-factor
+corrections depart from the closure by about $0.25(kh)^2$, leaves an error of $1.45\times10^{-5}$ and
+$8.3\times10^{-4}$ with $64$ cells across, $7$ and $11$ times the closure's, at the same second order.
+
+\paragraph{Time.} Unknowns belong to the discretisation; time belongs also to the implementation. The
+collocation and Galerkin solvers have both been optimised, and per unknown the collocation cell is about
+$3.5$ times the cheaper (at about $1.3$ million unknowns, $10.9$\,s against $37$\,s); its exact self term
+adds about $0.7$\,s once for each grid and frequency. Like for like the Galerkin cell is nevertheless the
+faster at every error both reach ($0.7$\,s against $1.3$\,s at $10^{-4}$ and $1.1$\,s against $4.5$\,s at
+$3\times10^{-5}$ at $k_Sa=0.5$, $1.5$\,s against $9.1$\,s at $10^{-3}$ at $k_Sa=4$). With the centre value
+the collocation cell is the faster down to about $10^{-5}$ at $k_Sa=0.5$ and $3\times10^{-4}$ at $k_Sa=4$.
+The Galerkin cell's times exclude one cost: its touching-cell blocks come from a table of universal
+coefficients computed once, for every grid and every frequency \citep{NestorCoupling2026}. The hierarchy's
+implementation is a research code whose tables have not been through the same optimisation, so its
+times measure that code and not the scheme; its unknowns are the comparison that counts.
+
+\paragraph{A sharp sphere.} On the homogeneous sphere, whose voxelised surface is a staircase that
+changes with the grid, neither cell converges cleanly (\S\ref{sec:sphere}), and an error at equal
+accuracy cannot be read off ladders that rise and fall. The raw runs are clear enough at the lower
+frequency: at $k_Sa=0.5$ the Galerkin cell's error with $16$ cells across, $99\,936$ unknowns, is
+$7.5\times10^{-4}$, and the collocation cell's with $64$ across, $1.24$ million, is $8.1\times10^{-4}$
+($8.0\times10^{-4}$ with the package $T$-matrix: on this body the staircase, not the single site,
+dominates). At $k_Sa=4$ the two are alike at the finest grids, $1.0\times10^{-3}$ with $1.37$ million
+unknowns against $1.3\times10^{-3}$ with $1.24$ million. Part of the Galerkin cell's error here is not its
+own: it projects a contrast that jumps inside the cells cut by the surface with a six-point Gauss rule in
+each direction, which is not exact for a step. The smooth body carries the comparison.
+
+\FloatBarrier
+
+\section{The point cell in closed form}\label{app:pointcell}
+
+The classical point-matching cell of \S\ref{sec:gain} holds the nine-component state $e$ uniform in a
+cube of side $d=2h$ and imposes the integral equation at the centre. Its single site is the
+uniform-strain closure of \S\ref{sec:tiling},
+\begin{equation}\label{eq:pointT}
+  \bT=d^3\,\bD\bigl(\bI-\bS_{\text{self}}\bD\bigr)^{-1},
+  \qquad
+  \bS_{\text{self}}=\int_{\text{cube}}\bP(\mathbf y)\,\dd\mathbf y ,
+\end{equation}
+with $\bD$ the contrast of Eq.~\eqref{eq:delta} and $\bP$ the $9\times9$ point kernel of
+\S\ref{sec:setting}, centred on the cube. The closure is classical: it is the uniform-strain approximation
+of the equivalent-inclusion method \citep{Eshelby1957,Mura1987} applied to a cube, and the single site of
+the coupled-dipole method. Its self term is classical only in the static limit, where it is the
+depolarisation of a cube \citep{Chiu1977,Nozaki2001}. At finite frequency we have not found it for the
+elastic cube: the dynamic inclusion problem has been formulated for shapes other than the ellipsoid,
+cubes among them \citep{WangMichelitsch2005}, and for the electromagnetic coupled-dipole method the
+Green's tensor has been integrated analytically over a cuboid to an error of $O((kd)^4)$
+\citep{YurkinSmunev2023}. The package's own cube $T$-matrix, the single site of \S\ref{sec:sphere}, is
+not Eq.~\eqref{eq:pointT}: it is that closure statically but adds far-field form-factor corrections,
+and on the graded sphere it makes the error $7$ to $11$ times larger (\S\ref{sec:gaindetail}). This section
+gives the self term exactly at every frequency.
+
+\paragraph{The integrals.} Write the Green's tensor in the form of \citet{Kupradze1963},
+\begin{equation}\label{eq:kupradze}
+  G_{ab}=\frac{1}{\rho\omega^2}\Bigl[\delta_{ab}\,k_S^2\,g_S+\partial_a\partial_b D\Bigr],
+  \qquad g_c=\frac{\mathrm{e}^{\mathrm{i}k_cr}}{4\pi r},\qquad D=g_S-g_P .
+\end{equation}
+The blocks of $\bP$ are $\bG$, its first derivatives and its second, so
+$\bS_{\text{self}}$ needs the integrals over the cube of $g_S$, of $\partial^2g_S$, of $\partial^2D$ and of
+$\partial^4D$. Those of odd order vanish by the cube's symmetry, so $\bS_{\text{self}}$, like $\bT$, is block
+diagonal: within the cell a force makes no strain and a moment no displacement. The difference $D$ is
+regular at the origin, $D=\mathrm{i}(k_S-k_P)/4\pi-(k_S^2-k_P^2)\,r/8\pi+O(r^2)$, but $\partial^2g_S$ and
+$\partial^4D$ decay there as $r^{-3}$. They are not absolutely integrable, and a principal value depends on
+the shape of the region excluded about the origin; for a spherical excision the depolarisation vanishes
+altogether. Taken as distributions they have a definite integral. Pairing with the cube's indicator
+$\mathbf 1_V$, whose derivative is $-n\,\delta_{\partial V}$, moves one derivative onto the faces,
+\begin{equation}\label{eq:facepeel}
+  \int_V\partial_{i_1}\partial_{i_2}\cdots\partial_{i_n}f\,\dd V
+  =\oint_{\partial V}n_{i_1}\,\partial_{i_2}\cdots\partial_{i_n}f\,\dd A ,
+\end{equation}
+which holds whenever the derivative of order $n-1$ is locally integrable, here at worst as $r^{-2}$.
+Every face lies a distance $h$ from the source, so every face integrand is analytic on its face. The
+undifferentiated $g_S$, weakly singular, is the divergence of $F(r)\,\mathbf x/r^3$ away from the origin,
+with no flux into it, where
+\begin{equation}\label{eq:radialF}
+  F(r)=\int_0^r g_S(s)\,s^2\,\dd s=\frac{\mathrm{e}^{\mathrm{i}k_Sr}(1-\mathrm{i}k_Sr)-1}{4\pi k_S^2},
+\end{equation}
+so it too is a face integral. Equation~\eqref{eq:facepeel} is exact at every frequency; it is not a
+series in $kh$. The $\delta$-function term of the inclusion problem, which a quadrature over the volume
+misses, is carried by the divergence theorem itself. The sharp check is the sum rule: since
+$(\nabla^2+k^2)g=-\delta$, the trace of $\int_V\partial_a\partial_bg_S\,\dd V$ is $-1-k_S^2\int_Vg_S\,\dd V$,
+which Eq.~\eqref{eq:facepeel} satisfies and a spherical excision does not.
+
+\paragraph{The static limit.} As $\omega\to0$ the face integrals are elementary, and the corner sums of
+\S\ref{sec:tiling} give them. With $\int_V r^{-1}\,\dd V=h^2\bigl[12\ln(2+\sqrt3)-2\pi\bigr]$, the
+displacement block is
+\begin{equation}\label{eq:pointSuu}
+  \bS^{uu}_{\text{self}}=\Bigl(\frac{2}{\mu}+\frac{1}{M_P}\Bigr)\frac{h^2\bigl[6\ln(2+\sqrt3)-\pi\bigr]}{6\pi}\,\bI_3 .
+\end{equation}
+The strain block is diagonal on the three sets of strains that the cube's symmetries mix only among
+themselves: the dilatation, the two traceless combinations of the diagonal strains, and the three
+off-diagonal shears. The eigenvalues of $\bI-\bS_{\text{self}}\bD$ on them, the inverse strain
+concentrations of the cell, are
+\begin{equation}\label{eq:pointchannels}
+  1+\frac{\Delta\lambda+\tfrac23\Delta\mu}{M_P},
+  \qquad 1+2\Delta\mu\,S_{\text{diag}},
+  \qquad 1+2\Delta\mu\,S_{\text{off}},
+\end{equation}
+\begin{equation*}
+  S_{\text{diag}}=\frac{3\sqrt3\,(\lambda+\mu)+2\pi\mu}{6\pi\mu M_P},
+  \qquad
+  S_{\text{off}}=\frac{\pi M_P-\sqrt3\,(\lambda+\mu)}{3\pi\mu M_P}.
+\end{equation*}
+The dilatational channel is the sphere's \citep{Eshelby1957}: it involves the Green's tensor only through
+$\partial_a\partial_bG_{ab}$, which the static equation of motion makes $-\delta(\mathbf r)/M_P$, whose
+integral does not depend on the shape. The cube splits the sphere's single shear channel in two, and their
+isotropic average is the sphere's, $\tfrac15(3S_{\text{off}}+2S_{\text{diag}})=(4-5\nu)/[15\mu(1-\nu)]$, with
+$\nu$ Poisson's ratio of the background.
+
+\paragraph{At finite frequency.} The imaginary part, the radiation damping, involves only
+$\operatorname{Im}g=\sin(kr)/4\pi r$, which is entire, so it is elementary at every order; its leading term
+is
+\begin{equation}\label{eq:pointdamping}
+  \operatorname{Im}\bS^{uu}_{\text{self}}=\frac{d^3\,\omega}{12\pi\rho}\Bigl(\frac{2}{\beta^3}+\frac{1}{\alpha^3}\Bigr)\bI_3+O(\omega^3).
+\end{equation}
+Expanding $\mathrm{e}^{\mathrm{i}kr}$ in powers of $kr$, every term of the real part is a face integral of
+a power of $r$ times a polynomial over a square, elementary like the static terms, so $\bS_{\text{self}}$ is
+an entire series in $kh$ whose coefficients are in closed form. For computation the face integrals are
+evaluated directly, by a Gauss rule of $16$ points in each direction on each quarter of each face, which
+converges exponentially because the integrands are analytic there. The result reproduces the static forms
+Eqs.~\eqref{eq:pointSuu} and \eqref{eq:pointchannels} to $10^{-8}$ at $k_Sh=10^{-4}$, the leading damping
+Eq.~\eqref{eq:pointdamping} to $10^{-7}$, and the sum rule to round-off at $k_Sh=0.01$, $0.5$ and $2$; and,
+applied to a cube that does not contain the source, the receiver-averaged blocks of distinct cells to
+$10^{-14}$ against a product Gauss rule over the volume (\path{cubic_scattering/point_cell_self.py},
+\path{cubic_scattering/tests/test_point_cell_self.py}). Against the closure, the package's cube $T$-matrix
+agrees to $2.5\times10^{-5}$ at $k_Sh=0.01$ and departs as $(kh)^2$, by $0.25(kh)^2$ in the
+displacement block.
+
+\paragraph{The coupling.} Between distinct cells the point cell couples through the kernel averaged over
+the receiving cell from a point source at the centre of the other, a single integral whose integrand is
+regular, the receiving cell staying at least $h$ from the source. Equation~\eqref{eq:facepeel} gives it
+too, through the faces of the receiving cell. The solver evaluates it by a series in the wavenumber whose
+coefficients are computed once, and by a converged Gauss rule for the few offsets beyond the series'
+reach (\path{cubic_scattering/cell_averaged_pair.py}). With Eq.~\eqref{eq:pointT} as its single site and
+this coupling, the point cell's scheme is Eq.~\eqref{eq:collocation}: the self term cancels, and what
+remains is the collocation of the continuum equation with the state uniform in each cell, second order
+because the field is not uniform there, however exactly the integrals are done.
+
+\FloatBarrier
+
+\section{The factor at a finite frequency: density, every order and degree-one cells}\label{sec:freqtests}
+
+\S\ref{sec:factorfreq} derives the factor of the second term at a finite frequency and tests it for constant
+cells and a stiffness contrast. These are the further tests.
+
+\paragraph{With a density contrast.} Nothing in the derivation depends on which part of the contrast
+scatters. A density contrast is a force where a stiffness contrast is a stress, the product of profile
+and wave is lost by the cell in the same way, and Eq.~\eqref{eq:Fdyn} holds with $T_2$ the second-order
+term of the whole contrast. Only the local part differs: a force that varies rapidly along an axis leaves
+no strain at this order, so the density enters the local part through nothing but $T_2$ in its
+denominator. The test was repeated on the same sphere with the density contrast of
+Table~\ref{tab:twoterm} added to the stiffness contrast (Table~\ref{tab:factorfreqrho}).
+\begin{table}[htbp]
+\centering
+\caption{As Table~\ref{tab:factorfreq}, with a density contrast added to the stiffness contrast:
+Eq.~\eqref{eq:Fdyn} (predicted) and the scheme with constant cells on $32$ cells across
+(scheme).}\label{tab:factorfreqrho}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{P at $0.2$\,rad} & \multicolumn{2}{c}{SV at $0.2$\,rad} &
+   \multicolumn{2}{c}{SV at $1.91$\,rad} & \multicolumn{2}{c}{SV at $2.94$\,rad} \\
+$k_Sa$ & predicted & scheme & predicted & scheme & predicted & scheme & predicted & scheme \\
+\midrule
+$0.5$ & $1.057$ & $1.071$ & $1.409$ & $1.417$ & $\phantom{-}1.584$ & $\phantom{-}1.593$ & $1.512$ & $1.521$ \\
+$1$   & $1.036$ & $1.049$ & $1.325$ & $1.333$ & $\phantom{-}1.298$ & $\phantom{-}1.305$ & $1.551$ & $1.559$ \\
+$2$   & $1.200$ & $1.212$ & $1.495$ & $1.503$ & $\phantom{-}0.729$ & $\phantom{-}0.733$ & $1.014$ & $1.016$ \\
+$4$   & $1.428$ & $1.440$ & $1.969$ & $1.963$ & $-1.076$ & $-1.096$ & $2.702$ & $2.715$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Compare the column for the SV wave at $1.91$\,rad with the same column of Table~\ref{tab:factorfreq}.
+With the stiffness contrast alone the factor went $1.410$, $1.238$, $0.913$, $4.170$ from $k_Sa=0.5$ to
+$4$; with the density added it goes $1.584$, $1.298$, $0.729$, $-1.076$. The density changes the factor by
+as much as the frequency does, and at $k_Sa=4$ it reverses its sign: there the scheme's second-order term
+is too large, where the static closed form says it is too small by one and a half times $\cE$. The
+prediction follows every one of these, to $0.02$ or better in $F$ at all nine angles and both outgoing
+waves, and to $0.03$ in the quadrature part. With the density present the SV wave at right angles no
+longer vanishes, and there too the two agree ($0.630$ against $0.635$ at $k_Sa=0.5$, $-0.071$ against
+$-0.085$ at $k_Sa=4$).
+
+\paragraph{The two-term table at four frequencies.} Table~\ref{tab:twoterm} was one body at one
+frequency. Table~\ref{tab:twotermfreq} repeats it on the same body, with the same contrast in stiffness
+and density, at $k_Sa=1$, $2$ and $4$ (\path{scripts/measure_two_term_fft.py}). Here the whole response
+is used, every order in the contrast, and the error is the largest over the nine angles: it is the
+practical form of the law, not the term-by-term test of Tables~\ref{tab:factorfreq} and
+\ref{tab:factorfreqrho}. Three quantities are given for each grid.
+\begin{itemize}
+\item \emph{First / error}: the first-order error of \S\ref{sec:born}, computed without a solve, over the
+whole error. Where it is near one the first term is the whole error and the grid is set by it.
+\item \emph{Rest / error}: the rest, which is the error less the first-order error, over the whole error.
+(The two are complex and need not sum to one.)
+\item \emph{Rest /} $\nu\cE$: the rest over the nonlinear fraction times the relative projection error.
+The two-term law in its low-frequency form says this is a number of order one, the same on every grid.
+\end{itemize}
+\begin{table}[htbp]
+\centering
+\caption{The two-term separation of Table~\ref{tab:twoterm} at four frequencies: the sphere with a graded
+shell, stiffness and density contrast, uniform grids. $\nu$ is the nonlinear fraction of the exact response
+at each frequency. The columns are defined in the text.}\label{tab:twotermfreq}
+\small
+\begin{tabular}{@{}llrcccc@{}}
+\toprule
+$k_Sa$ ($\nu$) & cells & across & error & first / error & rest / error & rest / $\nu\cE$ \\
+\midrule
+$0.5$ ($0.0151$) & constant & $8$ & $1.61\times10^{-3}$ & $1.31$ & $0.79$ & $1.02$ \\
+ & & $48$ & $5.04\times10^{-5}$ & $1.14$ & $1.02$ & $1.11$ \\
+ & degree one & $8$ & $2.20\times10^{-4}$ & $0.02$ & $1.00$ & $0.96$ \\
+ & & $24$ & $6.01\times10^{-6}$ & $0.005$ & $1.00$ & $1.03$ \\
+\midrule
+$1$ ($0.0184$) & constant & $8$ & $7.68\times10^{-3}$ & $1.08$ & $0.21$ & $1.07$ \\
+ & & $48$ & $2.08\times10^{-4}$ & $1.10$ & $0.31$ & $1.14$ \\
+ & degree one & $8$ & $2.60\times10^{-4}$ & $0.08$ & $1.00$ & $0.94$ \\
+ & & $24$ & $7.22\times10^{-6}$ & $0.05$ & $1.00$ & $1.01$ \\
+\midrule
+$2$ ($0.0265$) & constant & $8$ & $3.25\times10^{-2}$ & $0.99$ & $0.08$ & $1.15$ \\
+ & & $48$ & $9.21\times10^{-4}$ & $0.98$ & $0.10$ & $1.15$ \\
+ & degree one & $8$ & $6.07\times10^{-4}$ & $0.81$ & $0.66$ & $1.01$ \\
+ & & $24$ & $1.05\times10^{-5}$ & $0.53$ & $1.00$ & $1.03$ \\
+\midrule
+$4$ ($0.0529$) & constant & $8$ & $7.49\times10^{-2}$ & $1.01$ & $0.08$ & $1.36$ \\
+ & & $48$ & $2.06\times10^{-3}$ & $1.01$ & $0.13$ & $1.63$ \\
+ & degree one & $8$ & $4.01\times10^{-3}$ & $0.90$ & $0.44$ & $2.22$ \\
+ & & $24$ & $5.18\times10^{-5}$ & $0.99$ & $0.88$ & $2.23$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{How to read it.} Take constant cells at $k_Sa=2$ on $48$ cells across. The error is
+$9.21\times10^{-4}$. The first-order error is $0.98$ of it and the rest a tenth: on this body, at this
+frequency, the error of constant cells is the first-order error, which is known in closed form
+(\S\ref{sec:factor}), and the second term is a correction to it. The rest is $1.15$ times $\nu\cE$, and
+it was $1.15$ on $8$ cells too. Now take degree-one cells at the same frequency on $24$ cells: the first
+term is half the error and the rest is all of it (the two differ in phase), and the rest is $1.03$ times
+$\nu\cE$.
+
+\emph{What it shows.} Up to $k_Sa=2$ the last column lies between $0.94$ and $1.15$ for both kinds of
+cell, on every grid: the low-frequency form of the law, a number of order one times $\nu\cE$, describes
+the practical error there. At $k_Sa=4$ it is $1.6$ for constant cells and $2.2$ for degree-one cells.
+It is still the same on every grid, to $1\%$ for degree-one cells from $8$ to $24$ across, so the rest is
+still proportional to the projection error; what has changed is the constant, and it has changed in the
+direction and by about the amount that Eq.~\eqref{eq:slope} gives. The length of this body is
+$L=0.22a$, so $k_SL$ is $0.11$, $0.22$, $0.43$ and $0.87$ at the four frequencies: the constant leaves its
+low-frequency value as $k_SL$ approaches one.
+
+\emph{What it means for choosing a grid.} For constant cells on a body of this kind the first term
+decides from $k_Sa=1$ upwards (at $0.5$ the two terms are comparable), and it is closed. For degree-one cells the first term is negligible
+at low frequency and the second decides; by $k_Sa=4$ the two are comparable. In both cases the error is
+known before the solve; what must not be done is to carry the low-frequency constant of the second term
+to a body more than about a wavelength across.
+
+\paragraph{Degree-one cells: the test.} For degree-one cells the three terms of Eq.~\eqref{eq:t2split}
+were evaluated from Eqs.~\eqref{eq:D1out}, \eqref{eq:D1in} and \eqref{eq:local1}
+(\path{scripts/measure_t2_factor_operators.py}), on the same sphere with the stiffness contrast, and set
+against the factor of the scheme with degree-one cells. Three things about the comparison need saying.
+\begin{itemize}
+\item \emph{The scheme.} Its factor was measured on $8$, $16$, $32$ and, at $k_Sa=1$ and $2$, $48$ cells
+across ($2.3$ million unknowns). At $k_Sa=2$ it is $0.914$, $0.897$, $0.890$, $0.889$ for the outgoing P
+wave at $0.2$\,rad: converged. At $k_Sa=4$ it is $1.050$, $0.980$, $0.959$ on $8$, $16$ and $32$ cells and
+still falling, so there the scheme is the less certain of the two numbers.
+\item \emph{The prediction.} The field scattered once is taken from a fine grid of constant cells, which
+holds it as cell means, so the prediction carries an error of second order in the fine cell. It is
+removed by extrapolating from the two finest grids at that order. At $k_Sa=2$, where three fine grids
+were run ($32$, $48$ and $64$ across), the values are $0.841$, $0.864$, $0.873$ and the last two
+extrapolate to $0.885$.
+\item \emph{The check of the evaluation.} Two, each against something obtained another way. At
+$k_Sa=0.125$ the prediction must reproduce the closed forms of \S\ref{sec:factor3d} for degree-one cells,
+which were derived and tested separately; from fine grids of $48$ and $64$ it gives $1.068$, $0.951$ and
+$1.340$ against $1.066$, $0.950$ and $1.337$. And the same program run for constant cells must reproduce
+the scheme with constant cells and Eq.~\eqref{eq:Fdyn}, which was evaluated by a separate program along a
+separate route; at $k_Sa=0.5$ and $4$ it agrees with the scheme on $32$ cells to $0.9\%$ and $0.6\%$ at
+worst over the angles (at $k_Sa=4$, $4.218$ against $4.192$ for the outgoing SV wave at $1.91$\,rad).
+\end{itemize}
+\begin{table}[htbp]
+\centering
+\caption{The factor $F$ of the second term for degree-one cells against frequency: the three terms of
+Eq.~\eqref{eq:t2split} from Eqs.~\eqref{eq:D1out}--\eqref{eq:local1} (predicted) and the scheme on its
+finest grid ($32$ cells across; $48$ at $k_Sa=1$ and $2$). The sphere of Table~\ref{tab:t2factor}, a
+stiffness contrast, an incident P wave.}\label{tab:factorfreq1}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{P at $0.2$\,rad} & \multicolumn{2}{c}{P at $\pi/2$} &
+   \multicolumn{2}{c}{SV at $0.2$\,rad} & \multicolumn{2}{c}{SV at $1.91$\,rad} \\
+$k_Sa$ & predicted & scheme & predicted & scheme & predicted & scheme & predicted & scheme \\
+\midrule
+$0.125$ & $1.068$ & $1.065$ & $0.951$ & $0.948$ & $1.340$ & $1.340$ & $\phantom{-}1.335$ & $\phantom{-}1.335$ \\
+$0.5$   & $1.045$ & $1.041$ & $0.939$ & $0.931$ & $1.276$ & $1.278$ & $\phantom{-}1.196$ & $\phantom{-}1.200$ \\
+$1$     & $0.981$ & $0.979$ & $0.886$ & $0.883$ & $1.150$ & $1.153$ & $\phantom{-}0.815$ & $\phantom{-}0.821$ \\
+$2$     & $0.885$ & $0.889$ & $0.735$ & $0.738$ & $1.032$ & $1.033$ & $-0.352$ & $-0.350$ \\
+$4$     & $0.939$ & $0.959$ & $0.498$ & $0.512$ & $1.325$ & $1.346$ & $\phantom{-}4.936$ & $\phantom{-}4.906$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{How to read it.} Take the outgoing SV wave at $1.91$\,rad. At low frequency its factor is $1.34$,
+the closed form of Eq.~\eqref{eq:Fps}. It falls to $0.82$ at $k_Sa=1$, is negative at $k_Sa=2$ ($-0.350$
+in the scheme, $-0.352$ predicted) and is $4.9$ at $k_Sa=4$. The prediction follows it through the
+change of sign and back.
+
+\emph{What it shows.} Up to $k_Sa=2$ the two agree to $0.01$ or better in $F$ at the median of the
+seventeen comparisons at each frequency (nine angles for P and eight for SV), and to $0.017$ at worst at
+$k_Sa=1$. The largest differences are for the SV wave scattered backwards, $0.037$ at $k_Sa=2$ ($0.435$
+against $0.473$), where the prediction converges most slowly on its fine grids. At $k_Sa=4$ the median
+difference is $0.026$ and the largest $0.065$ in a factor of $3$; there neither number has converged, the
+scheme having been run to $32$ cells only. Degree-one cells differ from constant cells in one respect
+that the table makes plain: for the outgoing P wave their factor \emph{falls} with frequency, to a half
+at right angles at $k_Sa=4$, where for constant cells it rises. The wave part of Eq.~\eqref{eq:Fdyn},
+which only adds, has no counterpart of fixed sign for degree-one cells: the terms in $\bk$ of
+Eqs.~\eqref{eq:D1out} and \eqref{eq:D1in} are of both signs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_factor_frequency.pdf}
+\caption{The factor $F$ of the second term of the error against the angle of scattering, at four
+frequencies, for constant cells (upper row) and degree-one cells (lower row): the scheme (markers), the
+prediction of Eqs.~\eqref{eq:Fdyn} and \eqref{eq:D1out}--\eqref{eq:local1} (heavy lines) and the value at
+low frequency (thin grey lines; for constant cells the closed forms of \S\ref{sec:factor3d}, for
+degree-one cells the prediction at $k_Sa=0.125$). Solid lines and filled circles are the outgoing P wave,
+dashed lines and open squares the outgoing SV wave, which is not shown at right angles, where its
+second-order term vanishes. The sphere of Table~\ref{tab:t2factor}, a stiffness contrast, an incident P
+wave. Each marker is one angle of one pair of solves; the vertical scale of the panels at $k_Sa=4$ and of
+the degree-one panel at $k_Sa=2$ differs from the others. Where the markers lie on the heavy lines the
+law predicts the scheme; where the heavy lines leave the grey ones the factor depends on the
+frequency.}\label{fig:factorfreq}
+\par\smallskip{\footnotesize\textit{Alt text:} Eight small panels in two rows of four, each plotting a
+factor between about $-0.5$ and $5$ against scattering angle from $0$ to $180$ degrees, with a legend
+below. Columns are $k_Sa=0.125$, $1$, $2$ and $4$. In every panel filled circles lie on a solid heavy
+line and open squares on a dashed heavy line, the dashed line broken at $90$ degrees. In the first column
+the heavy lines coincide with thin grey ones: a shallow bowl from $1.1$ down to $0.93$ for circles and a
+level line near $1.5$ (upper row) or $1.34$ (lower row) for squares. Moving right the heavy lines leave
+the grey ones. In the upper row at $k_Sa=2$ the squares rise to $1.75$ near $70$ degrees and drop to
+$0.9$ near $110$; at $k_Sa=4$ the circles lie near $1.5$ to $1.9$ and the squares rise from $2.5$ to
+$4.2$. In the lower row at $k_Sa=2$ the circles fall steadily from $0.9$ to $0.55$ and the squares drop to
+$-0.35$ near $110$ degrees; at $k_Sa=4$ the circles dip to $0.15$ near $120$ degrees and the squares jump
+from $1.5$ to $4.9$ across $90$ degrees.\par}
+\end{figure}
+
+\FloatBarrier
+
+\section{The terms of third and higher order}\label{sec:higher}
+
+\paragraph{Why they matter.} The law of \S\ref{sec:rest} was measured on the whole nonlinear part,
+$u-T_1$, and \S\ref{sec:factor3d} derived the factor of its second-order term only. Each further term
+carries an error of its own, and in the layer the whole nonlinear part does not follow the
+second-order law: all orders together give $0.90$ to $0.94$ times $\cE$ where $T_2$ alone gives one
+(Appendix~\ref{app:borndefect}).
+
+\paragraph{The layer, exactly.} In the long-wave limit the layer's kernel is local, the strain scattered
+by a stiffness contrast being $c\,f\boldsymbol\varepsilon$ with $c=-\Delta M/M_P$, $M_P=\lambda+2\mu$. With
+field and contrast of the same degree in each cell the scheme's term of order $n$ is then
+$c^{\,n-1}\!\int(\Pi f)^n\,\dd z$ against the exact $c^{\,n-1}\!\int f^n\,\dd z$, for $n\le3$ at every degree and for
+every $n$ in constant cells, so the relative error of each term is a property of the profile,
+\begin{equation}\label{eq:en}
+  e_n=\frac{\int f^n\,\dd z-\int(\Pi f)^n\,\dd z}{\int f^n\,\dd z},\qquad e_2=\cE .
+\end{equation}
+Summed, the exact strain is $\boldsymbol\varepsilon_0/(1-cf)$, and the scheme's is the Galerkin solution
+of $\boldsymbol\varepsilon=\boldsymbol\varepsilon_0+c\,f\boldsymbol\varepsilon$ in each cell separately,
+on that cell's polynomials: the error of the whole nonlinear part is the single site's, in closed form.
+On the heterogeneous layer of \S\ref{sec:hetero} (profile $1+\tfrac12\sin(2\pi z/D)$) at
+$\omega=30$\,rad\,s$^{-1}$ the scheme's $T_3$ has the error $e_3$ of Eq.~\eqref{eq:en} to $10^{-4}$, for
+constant, degree-one and degree-two cells on $4$ to $16$ cells, in reflection and in transmission, and to
+$0.5\%$ at $\omega=300$\,rad\,s$^{-1}$; $e_3/\cE=2.455$ on every grid, which is
+$3\,\langle f\rangle_{g^2}\int f^2\,\dd z/\int f^3\,\dd z$ with $\langle f\rangle_{g^2}$ the mean of the profile weighted
+by the squared residual. Because $T_3/T_2=-0.078$, the second and third terms together have $0.877$ times
+$\cE$, and the whole nonlinear part at the full contrast $0.896$ times $\cE$, which the cell-by-cell
+Galerkin solution reproduces to four digits with $c=-0.0640$ from the contrast; the exact layer's
+$T_3/T_2$ returns the same $c$ to five digits (\path{scripts/measure_layer_t3_law.py}). This is the
+$0.90$ of Appendix~\ref{app:borndefect}.
+
+\paragraph{Three dimensions.} The kernel is not local, and the third-order term involves the
+once-scattered strain fields themselves: with $\mathbf{u}_{\mathbf{b}}=\boldsymbol\Gamma*(f\mathbf{b})$ and
+$\mathbf{u}_{\mathbf{a}}=\boldsymbol\Gamma*(f\mathbf{a})$ in the notation of Eq.~\eqref{eq:mfactor},
+$T_3=\int f\,\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:\mathbf{u}_{\mathbf{b}}\,\dd V$, and constant cells compute
+$\int\Pi f\,\Pi\mathbf{U}_{\mathbf{a}}:\Delta\mathbf{C}:\Pi\mathbf{U}_{\mathbf{b}}\,\dd V$ with
+$\mathbf{U}=\boldsymbol\Gamma*(\Pi f\,\cdot)$. Its factor $F_3$, defined as $F$ is by
+Eq.~\eqref{eq:t2factor}, therefore depends on the body's own field and not only on averages of $m$.
+
+\paragraph{The closed form.} The difference is expanded to second order in the half-width, as for
+the second term, with $\mathbf{u}=\Pi\mathbf{u}+\mathbf{u}'$ the cell decomposition of each field. Four
+pieces appear, each from a lemma already in hand. The residual $g$ meets a smooth field
+$w_{\mathbf{ab}}=\mathbf{a}:\boldsymbol\Gamma*(f\,\Delta\mathbf{C}:\mathbf{u}_{\mathbf{b}})$ through its first
+moments, giving $(h^2/3)\nabla f\cdot\nabla w_{\mathbf{ab}}$. The field scattered by the residual is a
+sawtooth on each cube axis carrying $\boldsymbol\Gamma$ on that axis,
+$\mathbf{G}_{i\mathbf{b}}=\boldsymbol\Gamma(\mathbf{e}_i)\mathbf{b}$, with amplitude $\partial_if$. The
+smooth fields vary across a cell as sawtooths of amplitude $\partial_i\mathbf{u}$. And a cell's mean of
+a product of three fields splits exactly into the product of the means and the means of products of
+the departures. The terms in $(\partial_if)^2\mathbf{G}\mathbf{G}$ cancel, and
+\begin{equation}\label{eq:F3}
+\begin{split}
+  \frac{T_3-T_3^{\mathrm{scheme}}}{h^2/3}=\int\Bigl[&\nabla f\cdot\nabla(w_{\mathbf{ab}}+w_{\mathbf{ba}})\\
+  &+f\sum_i\bigl(\partial_i\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:\partial_i\mathbf{u}_{\mathbf{b}}
+     -\partial_if\,(\partial_i\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:\mathbf{G}_{i\mathbf{b}}
+     +\mathbf{G}_{i\mathbf{a}}:\Delta\mathbf{C}:\partial_i\mathbf{u}_{\mathbf{b}})\bigr)\\
+  &+\sum_i\partial_if\,\bigl(\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:\partial_i\mathbf{u}_{\mathbf{b}}
+     +\partial_i\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:\mathbf{u}_{\mathbf{b}}\bigr)\\
+  &-\sum_i(\partial_if)^2\bigl(\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:\mathbf{G}_{i\mathbf{b}}
+     +\mathbf{G}_{i\mathbf{a}}:\Delta\mathbf{C}:\mathbf{u}_{\mathbf{b}}\bigr)\Bigr]\,\dd V,
+\end{split}
+\end{equation}
+with $F_3=(T_3-T_3^{\mathrm{scheme}})/(T_3\cE)$ and $\cE=(h^2/3)\int\lvert\nabla f\rvert^2\dd V/\int
+f^2\dd V$. It is a closed form in the sense of Eq.~\eqref{eq:F0}: the cells enter only through
+$\boldsymbol\Gamma$ on their three axes, and everything else is an integral of the body's smooth,
+once-scattered static fields, so it needs no grid of cells. In a layer every field is local and the
+integrand is $3ff'^2\,\mathbf{G}_{\mathbf{a}}:\Delta\mathbf{C}:\mathbf{G}_{\mathbf{b}}$, which is the
+layer's $e_3$; the same expansion of the second term gives Eq.~\eqref{eq:F0}. The algebra is verified
+symbolically in $7$ checks (\path{Mathematica/AdaptiveOctree_F3.wl}).
+
+\paragraph{The test.} Equation~\eqref{eq:F3} is evaluated on the sphere of \S\ref{sec:factor3d} by fast
+Fourier transform of the smooth fields alone, converged in resolution and in the padding against the
+images of the periodic box (\path{scripts/measure_f3_closed_form.py}; its value of $F$ for the second
+term is $1.1016$ against the exact $1.1009$). It is set against two evaluations on cells: the scheme,
+whose terms are those of its Born series (\path{scripts/measure_t3_law_3d.py}), and the cell forms
+computed directly with $\boldsymbol\Gamma$ applied by fast Fourier transform
+(\path{scripts/measure_t3_tensor_forms.py}). On $4$ cells across the last two agree to $0.3\%$ for the
+outgoing P wave. The details of every measurement are in Appendix~\ref{app:experiments}.
+
+\paragraph{Degree-one cells.} With the field and the contrast in $1,x_1,x_2,x_3$ the projection on the
+outgoing side can be moved onto the profile, and the scheme's term is
+$\int\Pi f\,\mathbf{U}_{\mathbf{a}}:\Delta\mathbf{C}:\Pi\mathbf{U}_{\mathbf{b}}\,\dd V$, with one
+projection, on the incident side; for constant cells it is the form above. The residual is now the
+quadratic part of the profile less its projection, $\tfrac12\sum_if_{,ii}P_i+\sum_{i<j}f_{,ij}Q_{ij}$ with
+$P_i=x_i^2-h^2/3$ and $Q_{ij}=x_ix_j$ (local coordinates), and every term reduces to two cell rules. A
+cell-scale function meets a smooth one through their second derivatives,
+\begin{equation}\label{eq:Brule}
+  B(S,T)=h^4\Bigl[\sum_i\frac{S_{,ii}T_{,ii}}{45}+\sum_{i<j}\frac{S_{,ij}T_{,ij}}{9}\Bigr],
+\end{equation}
+and the field the residual scatters carries $\boldsymbol\Gamma$ on the axes for its parabolas and
+$\mathbf{M}_{ij}$, the average of $\boldsymbol\Gamma$ over the lattice of the $(i,j)$ plane with
+$\langle u^2v^2\rangle=6G/\pi^2-\tfrac25$ (\S\ref{sec:factor3d}), for its products. The term in two
+scattered residual fields is absent, because the projection removes the part of $\mathbf{U}_{\mathbf{b}}$
+at the scale of the cell, and
+\begin{equation}\label{eq:F3lin}
+\begin{split}
+  T_3-T_3^{\mathrm{scheme}}=\int\Bigl[&B(f\Delta\mathbf{C}\mathbf{u}_{\mathbf{a}},\mathbf{u}_{\mathbf{b}})
+   +B(f,w_{\mathbf{ab}}+w_{\mathbf{ba}}+\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:\mathbf{u}_{\mathbf{b}})
+   -H(f\Delta\mathbf{C}\mathbf{u}_{\mathbf{a}},f;\mathbf{b})\\
+  &-f\,K(f;\mathbf{a},\mathbf{u}_{\mathbf{b}})-\mathbf{u}_{\mathbf{a}}:\Delta\mathbf{C}:B(f,\mathbf{u}_{\mathbf{b}})
+   -K_2(f;\mathbf{a}):\Delta\mathbf{C}:\mathbf{u}_{\mathbf{b}}\Bigr]\dd V,
+\end{split}
+\end{equation}
+where $H$, $K$ and $K_2$ are $B$ with one smooth factor replaced by the scattered residual,
+\begin{align*}
+  H(S,f;\mathbf{b})&=h^4\Bigl[\sum_i\frac{S_{,ii}:\mathbf{G}_{i\mathbf{b}}\,f_{,ii}}{45}
+    +\sum_{i<j}\frac{S_{,ij}:\mathbf{M}_{ij}\mathbf{b}\,f_{,ij}}{9}\Bigr],\\
+  K(f;\mathbf{a},\mathbf{u})&=h^4\Bigl[\sum_i\frac{f_{,ii}\,\mathbf{G}_{i\mathbf{a}}:\Delta\mathbf{C}:\mathbf{u}_{,ii}}{45}
+    +\sum_{i<j}\frac{f_{,ij}\,\mathbf{M}_{ij}\mathbf{a}:\Delta\mathbf{C}:\mathbf{u}_{,ij}}{9}\Bigr],\\
+  K_2(f;\mathbf{a})&=h^4\Bigl[\sum_i\frac{f_{,ii}^2\,\mathbf{G}_{i\mathbf{a}}}{45}
+    +\sum_{i<j}\frac{f_{,ij}^2\,\mathbf{M}_{ij}\mathbf{a}}{9}\Bigr],
+\end{align*}
+and $\cE=h^4\int[\sum_if_{,ii}^2/45+\sum_{i<j}f_{,ij}^2/9]\dd V/\int f^2\dd V$. In a layer the integrand is
+$(h^4/45)\,\kappa\,(6f'^2f''+3ff''^2)$, $\kappa=\mathbf{G}_{\mathbf{a}}:\Delta\mathbf{C}:\mathbf{G}_{\mathbf{b}}$,
+which is the direct expansion of $\int f^3-\int(\Pi f)^3$; and the same rules give the second term as
+$2B(f,\mathbf{a}:\mathbf{u}_{\mathbf{b}})-\mathbf{a}:K_2(f;\mathbf{b})$, whose ratio is the $F_1$ of
+Eq.~\eqref{eq:F1}. The algebra is verified in $8$ checks (\path{Mathematica/AdaptiveOctree_F3Linear.wl}).
+The closed form gives $F_3=1.475$, $1.428$ and $1.387$ for the outgoing P wave at $0.2$, $0.885$ and
+$\pi/2$\,rad and $1.892$ for the SV wave, and its value of $F_1$ for the second term is $1.0672$ against
+the exact $1.0659$. The direct evaluation on cells approaches it at second order in the cell size, and
+extrapolated from $16$ and $24$ cells gives $1.475$, $1.436$, $1.404$ and $1.874$. The scheme on $8$
+cells gives $1.350$, $1.299$, $1.254$ and $1.79$, which the direct evaluation on $8$ cells reproduces
+($1.351$, $1.264$ and $1.79$): for degree-one cells $F_3$, unlike $F_1$, is still far from its limit on $8$
+cells.
+
+\begin{table}[htbp]
+\centering
+\caption{The factors of the second and third terms and of the whole nonlinear part, $k_Sa=0.125$: the
+scheme on $8$ cells across, the direct evaluation of $F_3$ (constant cells: $32$ cells, outgoing P, the SV
+wave not converged; degree-one cells: extrapolated from $16$ and $24$), and the closed forms,
+Eqs.~\eqref{eq:F3} and \eqref{eq:F3lin}.}\label{tab:higher}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+outgoing wave & $F$ (scheme) & $F_3$ (scheme) & $F_3$ (direct) & $F_3$ (closed form) & $T_3/T_2$ & nonlinear part \\
+\midrule
+\multicolumn{7}{@{}l}{constant cells} \\
+P at $0.2$\,rad & $1.073$ & $1.600$ & $1.586$ & $1.594$ & $-0.036$ & $1.054$ \\
+P at $\pi/2$    & $0.944$ & $1.494$ & $1.417$ & $1.410$ & $-0.042$ & $0.921$ \\
+SV at $0.2$\,rad & $1.375$ & $2.145$ & & $2.46$ & $-0.021$ & $1.358$ \\
+\multicolumn{7}{@{}l}{degree-one cells} \\
+P at $0.2$\,rad & $1.066$ & $1.350$ & $1.475$ & $1.475$ & $-0.036$ & $1.056$ \\
+P at $\pi/2$    & $0.948$ & $1.254$ & $1.404$ & $1.387$ & $-0.042$ & $0.935$ \\
+SV at $0.2$\,rad & $1.341$ & $1.79$ & $1.874$ & $1.892$ & $-0.021$ & $1.332$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The direct evaluation converges as the cells shrink ($1.62$, $1.58$, $1.59$ on $8$, $16$ and $32$
+cells, outgoing P at $0.2$\,rad) to the closed form, $1.594$, and agrees with it to $0.5\%$ at both
+angles. The scheme on $8$ cells is three quarters of the way to it for the SV wave, as it is for the
+second term. The nonlinear part's factor is the mean of the terms' factors
+weighted by the terms: $(F+F_3T_3/T_2)/(1+T_3/T_2)=1.054$ against the measured $1.054$, so the fourth
+and higher terms contribute $0.05\%$.
+
+\paragraph{What it means.} Every order has its own factor, larger than the second's, and the factor of the
+nonlinear part is their mean weighted by the terms. Where the contrast is moderate the second term
+dominates ($\lvert T_3/T_2\rvert$ is $0.02$ to $0.04$ here) and the nonlinear part's factor is $F$ to
+within $\lvert T_3/T_2\rvert(F_3-F)$, two percent here; the estimate of \S\ref{sec:nu} already carries the
+third term. In the layer the whole series is derived; in three dimensions the factor of the third
+term is derived in closed form for constant and for degree-one cells, Eqs.~\eqref{eq:F3} and \eqref{eq:F3lin},
+and those of the higher terms are measured.
+
+\FloatBarrier
+
+\section{A body with a sharp surface: the second term, the contrast and the overshoot}\label{sec:jumpterm}
+
+The three bodies, the frequencies and the measure of the error are those of \S\ref{sec:jump}.
+
+\paragraph{The second term on a body with a jump.} The law of \S\ref{sec:rest} says what the error
+beyond first order should follow: the relative projection error $\cE$ of the medium
+(Eq.~\eqref{eq:proj}). Its leading part can be tested with nothing solved. The scheme's response of
+second order in the contrast is the second term of its own Born series, which is one product of the
+assembled matrix with the first-order state (the projected incident wave in every cell); its far field
+less the exact term of second order (a second difference of the exact solution in the contrast) is the
+second-order error $\delta T_2$ of the grid. Table~\ref{tab:secondenergy} gives it, divided by $\cE$, on
+uniform grids of the three bodies and on the octrees of \S\ref{sec:trees}
+(\path{scripts/measure_octree_first_order_greedy.py} with the option \texttt{--secondorder}).
+\begin{table}[htbp]
+\centering
+\caption{The second-order error of constant cells, $|\delta T_2|$ (largest over the nine test directions,
+as a fraction of the peak of the exact far field), divided by the relative projection error $\cE$ of the
+medium, with nothing solved. Uniform grids of $4$, $6$, $8$ and $12$ cells across; \emph{trees}
+is the range over the three grown octrees of $600$, $1300$ and $2200$ leaves of
+\S\ref{sec:trees} where they were run. The first
+line of each body gives $\cE$ itself.}\label{tab:secondenergy}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+body & $k_Sa$ & $4$ & $6$ & $8$ & $12$ & trees \\
+\midrule
+graded shell, core $0.75a$ & $\cE$ & $0.264$ & $0.136$ & $0.082$ & $0.041$ & \\
+                           & $0.5$ & $0.0157$ & $0.0158$ & $0.0160$ & $0.0164$ & \\
+                           & $2$   & $0.0329$ & $0.0320$ & $0.0319$ & $0.0319$ & \\
+                           & $4$   & $0.0620$ & $0.0720$ & $0.0768$ & $0.0816$ & \\
+\midrule
+halo                       & $\cE$ & $0.575$ & $0.336$ & $0.143$ & $0.116$ & \\
+                           & $0.5$ & $0.0050$ & $0.0051$ & $0.0053$ & $0.0052$ & \\
+                           & $2$   & $0.0084$ & $0.0082$ & $0.0087$ & $0.0084$ & \\
+                           & $4$   & $0.0285$ & $0.0284$ & $0.0290$ & $0.0314$ & \\
+\midrule
+sharp uniform sphere       & $\cE$ & $0.238$ & $0.165$ & $0.123$ & $0.083$ & $0.105$, $0.064$, $0.054$ \\
+                           & $0.5$ & $0.0174$ & $0.0173$ & $0.0173$ & $0.0172$ & $0.0165$ to $0.0172$ \\
+                           & $2$   & $0.0391$ & $0.0378$ & $0.0372$ & $0.0365$ & $0.0344$ to $0.0348$ \\
+                           & $4$   & $0.1072$ & $0.0967$ & $0.1002$ & $0.1021$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the sharp sphere at $k_Sa=0.5$. From $4$ cells across to $12$ the projection error falls from
+$0.238$ to $0.083$ and the second-order error from $4.13\times10^{-3}$ to $1.42\times10^{-3}$; their ratio
+stays between $0.0172$ and $0.0174$. On the three trees, whose cells are of four sizes, it is $0.0165$ to
+$0.0172$. So the second term of the law holds on a body with a jump as it does on a smooth one, on
+uniform grids and on trees, with one number for each body and frequency: level to $1\%$ at best and
+$10\%$ at worst, except on the graded shell at $k_Sa=4$, where it rises by $30\%$ as the grid is refined
+(the dependence of the factor on the cell at a finite frequency, \S\ref{sec:factorfreq}). On the graded
+shell at $k_Sa=0.5$ the ratio, $0.0157$ rising to $0.0164$, is the $0.0169$ that Table~\ref{tab:twoterm}
+reaches at $80$ cells across with every order included. The halo is a harder test than it looks: its
+projection error does not fall evenly ($0.143$ at $8$ across and $0.116$ at $12$, because of where the
+cells fall on the steep rise), and the second-order error follows it step for step.
+
+What is different about the jump is the rate. On a smooth body $\cE$ falls as the square of the cell size
+for constant cells; on the sharp sphere it is the volume of the cut cells, weighted by $\phi(1-\phi)$
+with $\phi$ the fraction of a cell inside, and it falls as the first power ($0.238$, $0.165$, $0.123$,
+$0.083$ are $0.95$, $0.99$, $0.98$ and $0.99$ divided by the number of cells across). The first term is of
+second order on both. So on a body with a sharp boundary the second term must overtake the first as the
+grid is refined, at any frequency, and it does so first where the body is small against the
+wavelength (Table~\ref{tab:sharpsolved}). This is not the familiar loss of order at a staircase boundary, which
+the volume fractions remove from the first-order term; it is a statement about the nonlinear part, and
+the law gives its size before anything is solved.
+
+\paragraph{The contrast.} The law has a third factor, the nonlinear fraction $\nu$ of the response
+(\S\ref{sec:rest}), and on the sharp sphere it can be tested by solving at a reduced contrast. The whole
+contrast, in $\lambda$, $\mu$ and density, was multiplied by $0.1$, $0.3$ and $0.6$, the exact solution
+taken at the same reduced contrast, and the grids of $8$, $16$ and $32$ across solved again
+(\texttt{--scale}). Table~\ref{tab:sharpcontrast} gives the rest of Table~\ref{tab:sharpsolved} divided
+by $\nu\,\cE$, which is the factor $F$ of the law as the scheme delivers it, every order included.
+\begin{table}[htbp]
+\centering
+\caption{The sharp uniform sphere at four strengths of the contrast, on the uniform grid of $32$ cells
+across. $\nu$ is the nonlinear fraction of the exact response: the largest difference over the nine test
+directions between the exact far field and its first-order term, as a fraction of the peak. $F$ is the
+solved error less the first-order error (the rest of Table~\ref{tab:sharpsolved}), divided by
+$\nu\,\cE$, with $\cE=0.0309$ on this grid.}\label{tab:sharpcontrast}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{contrast $\times0.1$} & \multicolumn{2}{c}{$\times0.3$} & \multicolumn{2}{c}{$\times0.6$} & \multicolumn{2}{c}{full} \\
+$k_Sa$ & $\nu$ & $F$ & $\nu$ & $F$ & $\nu$ & $F$ & $\nu$ & $F$ \\
+\midrule
+$0.5$ & $0.0017$ & $0.975$ & $0.0052$ & $0.973$ & $0.0103$ & $0.970$ & $0.0169$ & $0.966$ \\
+$2$   & $0.0033$ & $1.063$ & $0.0098$ & $1.064$ & $0.0194$ & $1.065$ & $0.0319$ & $1.067$ \\
+$4$   & $0.0068$ & $1.416$ & $0.0203$ & $1.411$ & $0.0405$ & $1.404$ & $0.0673$ & $1.394$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read the first row. From a tenth of the contrast to the whole of it the nonlinear fraction grows
+tenfold, from $0.0017$ to $0.0169$, and the rest of the error grows with it: the factor that is left
+moves from $0.975$ to $0.966$, by $1\%$. At $k_Sa=2$ it moves by $0.4\%$ and at $4$ by $1.5\%$. On the
+grids of $8$ and $16$ across the same holds to $2.6\%$ at worst, with factors of $0.97$ to
+$0.98$, $1.08$ to $1.11$ and $1.36$ to $1.42$ at the three frequencies. So on a body with a jump all
+three factors of the second term behave as the law says: the error beyond first order is the nonlinear
+fraction, times the relative projection error, times a number of order one that depends on the frequency
+and hardly at all on the contrast or the grid. One consequence is practical. At a tenth of the contrast
+the first-order error is unchanged as a fraction of the peak ($1.29\times10^{-4}$ at $k_Sa=0.5$ on this
+grid) and the rest is a tenth of what it was, so the sharp sphere is second order again on these grids:
+whether a jump costs an order depends on how nonlinear the response is, and $\nu\,\cE$ against the
+first-order error says in advance on which grid it will.
+
+\paragraph{The Gibbs overshoot in a cut cell.} The entries marked \emph{refused} in Table~\ref{tab:strongcontrast} are not failures of the
+solver. A cell of degree one or two holds the fit of the medium by its polynomials in the mean square,
+and a polynomial fitted to a jump overshoots on both sides of it: the Gibbs overshoot. Take a surface
+parallel to a face that cuts the cell at the local coordinate $c$, with the body on the side $\xi>c$. The
+fit of degree one is $\phi+3m\,\xi$ with $\phi=(1-c)/2$ and $m=(1-c^2)/4$, and at the far face, $\xi=-1$,
+it is $-(1-c)(1+3c)/4$: negative for every $c>-1/3$, and $-1/3$ at its lowest, although the indicator
+it fits is nowhere below zero. On the sphere, whose surface crosses the cells obliquely, it is larger.
+The lowest value of the fit over the cut cells, taken at the $27$ points of each cell at which the
+implementation tests it (the corners, the midpoints of the edges, the centres of the faces and the
+centre), is $-0.67$, $-0.69$, $-0.74$ and $-0.74$ for degree one on grids of $8$, $16$, $24$ and $32$
+across, and $-1.18$, $-1.27$, $-1.21$ and $-1.15$ for degree two; inside the surface, where the indicator
+is one, the fit rises to between $1.74$ and $1.78$ for degree one and between $1.91$ and $2.18$ for
+degree two (\path{scripts/measure_cut_cell_overshoot.py}). The overshoot does not fall as the cells are
+made smaller, because the fit in a cut cell depends on how the surface crosses the cell and not on the
+size of the cell, and it is larger at degree two than at degree one.
+
+At the standard contrast this does no harm: the cell holds the background plus the contrast times the
+fit, which stays near the background, and Table~\ref{tab:sharpdeg1} stands. At a strong contrast what
+the cell holds is no longer a medium. With the contrast multiplied by $s$, the fitted $\lambda$ is
+$\lambda_0$ plus $s\,\Delta\lambda$ times the fit, and it is negative at a corner of some cut cell once
+$s$ exceeds $11.8$ for degree one and $6.9$ for degree two; the bulk modulus follows at $16.5$ and
+$9.6$, the shear modulus at $30$ and $18$ and the density at $34$ and $20$. A
+negative density or shear modulus is no medium at all. A negative $\lambda$ is elastically stable while
+the bulk modulus is positive, but it is a Poisson's ratio below zero, which no rock has. The
+implementation refuses a cell whose fitted medium has a density that is not positive, a shear modulus or
+a $\lambda$ that is negative, or a bulk modulus that is not positive, and solves nothing
+(\path{cubic_scattering/graded_voxel/site.py}); that is why the sharp sphere has no entry at degree two
+from $8$ times the contrast and none at degree one from $16$. For a body that is softer or lighter than
+the background the same happens on the other side of the surface and sooner: the overshoot above one
+takes a property to zero once its contrast exceeds $1/1.78=56\%$ of the background's value for degree
+one and $1/2.18=46\%$ for degree two. A constant cell holds the fraction of its volume inside the body,
+which lies between zero and one, and is never refused.
+
+On a smooth body the overshoot is that of a steep profile not yet resolved, and refinement removes it.
+On the graded shell the lowest value of the fit is $-0.48$, $-0.32$, $-0.17$ and $-0.11$ at degree one
+on the four grids, and $-0.71$, $-0.18$, $-0.04$ and $-0.005$ at degree two. So at $32$ times the
+contrast its cells of degree one are refused on $8$ and $16$ across and accepted on $24$, and its cells
+of degree two are refused on $8$ across at $16$ and $32$ times and accepted on $16$.
+
+Two cautions belong with this. The refusal is a rule on the fitted medium and not a measured failure of
+the scheme: whether the solved error suffers when the fit in a cut cell passes through zero was not
+tested. And the remedy was not tried: a cut cell could hold a fit kept within the range of the two media
+it contains, at its simplest the mean alone, at the price of the projection error of a constant cell
+there. What the sweep establishes is narrower. With the cells as they are, a strong contrast across a
+sharp surface can be held by constant cells only, on which the scheme is of first order
+(Table~\ref{tab:sharpsolved}).
+
+\FloatBarrier
+
+\section{Cells of several sizes: what the law says of a tree, and what a tree saves}\label{sec:trees}
+
+Small cells at a surface and nowhere else are an octree, and the law can be asked what one will save
+before it is built. Both terms are to be had for a tree with nothing solved: the first-order error
+$\delta T_1$ is a sum over the leaves, and the second-order error $\delta T_2$ of \S\ref{sec:jumpterm} is
+one product with the tree's matrix. A tree can therefore be grown by the error it will have. Starting
+from two cells across, the one division of a leaf that most reduces the first-order error on $40$
+directions spread over the sphere is made, again and again, with one test that keeps the rule from
+stalling where the errors of large leaves cancel one another; the tree is judged on the nine test
+directions, which the growth never sees. The product with the matrix of a tree is exact and matrix-free,
+since a leaf is a union of cells of the smallest size (set out at the end of this section), and it carries the
+trees from the $2200$ constant leaves of the dense solver to $16\,000$. The experiments are on the three
+bodies of \S\ref{sec:jump}. They are reported here in summary: the full record, with its nine tables of trees,
+each read row by row, is archived as \path{LatexPDFs/archive/AdaptiveOctree/AdaptiveOctree.pdf} in the
+repository. Seven things were found, the last of them at a strong contrast and not in that record.
+\begin{enumerate}
+\item \emph{The law holds on cells of several sizes.} The two terms added as complex amplitudes,
+$\lvert\delta T_1+\delta T_2\rvert$ with nothing solved, are within $1.3\%$ of the solved error on the
+two smooth bodies and within $2\%$ on the sharp sphere at $k_Sa=2$ and $4$, over the $30$ trees of up
+to $2200$ constant leaves that the dense solver reaches; on the sharp sphere at $k_Sa=0.5$ they are
+$5\%$ high, by a term of third order in the contrast. On the largest trees of the sharp sphere, of
+$16\,000$ constant leaves, they are within $4\%$. The error beyond first order, divided by $\cE$, is
+$0.0166$ to $0.0167$ on the trees of $4000$ to $16\,000$ leaves at $k_Sa=0.5$, against $0.0163$ to
+$0.0165$ on the uniform grids of Table~\ref{tab:sharpsolved}; at $k_Sa=4$ it is a tenth lower than on
+the uniform grids ($0.084$ to $0.090$ against $0.094$). The two worst predictions are on trees of
+degree-one leaves of the halo, $32\%$ and $13\%$ out at $k_Sa=2$ and $4$, where the errors are near
+$10^{-5}$ of the peak and the cause has not been separated.
+\item \emph{The detail of the medium alone is the wrong guide.} A tree refined where the medium has
+detail, and left coarse where the medium is uniform, has an error of $0.072$ on the graded shell at
+$k_Sa=4$ with $1700$ leaves, where the tree grown by its first-order error has $0.026$. This is
+Eq.~\eqref{eq:slope}: a cell holds the product of medium and wave, and in a uniform region the product
+has detail though the medium has none.
+\item \emph{A tree of constant cells saves a factor of one and a half to four in cells, and the first
+term said so.} The first-order error of a grown tree, set with no solve against that of uniform grids,
+promised the same error from two fifths to three fifths of the cells on all three bodies, and no saving
+on the graded shell at $k_Sa=4$. Solved, a tree of $2200$ constant leaves reaches its error with
+between a third and two thirds of the cells of a uniform grid where the wave or a surface leaves it
+something to save, and with as many elsewhere; on the sharp sphere at $16\,000$ leaves the share is a
+quarter to a third ($0.24$, $0.31$ and $0.27$ at $k_Sa=0.5$, $2$ and $4$). The saving is not larger because a constant cell must resolve the wave
+wherever there is contrast, so that the interior of a body cannot be made coarse. On the graded shell,
+whose contrast is at full strength over most of the body, a tree saves nothing in five cases of six.
+\item \emph{Degree-one leaves hold a surface as well as constant leaves at equal unknowns, and no
+better.} This was predicted from the uniform grids before the trees were run. At a cut cell, raising the
+degree multiplies the unknowns by four and the projection error by $0.45$
+(Table~\ref{tab:sharpdeg1}); dividing a constant cut cell once makes about four cut cells and halves the
+projection error. The two are the same trade, so the second term should be the same for the two kinds
+of tree at equal unknowns and degree one should gain only through the first term. It is so: at
+$144\,000$ unknowns on the sharp sphere the relative projection errors of the degree-one and the
+constant tree are $0.0191$ and $0.0202$ at $k_Sa=0.5$, where the degree-one tree has $8\%$ less error,
+and at $k_Sa=2$ and $4$ its gains of $2.1$ and $1.6$ are the first-order error that the constant tree
+still carries. On the two smooth bodies the degree-one trees have errors $6.5$ to $101$ times smaller
+than constant trees of as many unknowns, but that is the gain of fourth order over second, and a
+uniform grid of degree-one cells has nearly all of it already
+(Table~\ref{tab:degreebudget}): on a smooth body the degree is the large factor and the tree a small
+one.
+\item \emph{Leaves of two degrees in one tree gain on small trees only, and the law said so before the
+product for them was built.} The growth rule was extended so that the degree of each leaf, $0$ or $1$,
+is open to it: a leaf may be divided into eight of its own degree, a constant leaf raised to degree
+one, or a degree-one leaf divided into eight constant ones, and the step taken is the one with the
+largest fall of $\lvert\delta T_1\rvert^2+(c_0\cE_0+c_1\cE_1)^2$ for each unknown it adds, with
+$\cE_0$ and $\cE_1$ the projection errors of the leaves of each degree and $c_0$, $c_1$ read from the
+solved trees of one degree. On the sharp sphere, at $4500$, $9000$ and $19\,500$ unknowns, which is as
+far as the dense solver goes, the mixed tree's solved error is smaller than that of the better tree of
+one degree by factors of $1.36$, $1.34$ and $1.06$ at $k_Sa=0.5$ and of $1.88$, $1.37$ and $1.17$ at
+$k_Sa=4$. The second term predicted with no solve is within $7\%$ of the solved error beyond first
+order on all six mixed trees. Grown on to $144\,000$ unknowns with nothing solved, the mixed tree is
+predicted to gain nothing, and the reason can be counted: left free to choose, the rule puts $3\%$ and
+$9\%$ of the unknowns in constant leaves at the two frequencies, and in a degree-one tree of that size
+$81\%$ and $78\%$ of the unknowns are in leaves that the surface cuts, where by the previous item the
+choice of degree is indifferent. The matrix-free product takes one degree for the whole tree, and on
+this evidence it was left so.
+\item \emph{A tree saves unknowns and not time.} The product with a tree's matrix costs what the
+product on the uniform lattice of its smallest cells costs, at the highest degree in the tree. What a
+tree extends is the number of cells that a given memory for the unknowns can hold, not the speed of a
+product.
+\item \emph{At a strong contrast a tree saves more, and the rule that weighs the medium grows the better
+tree.} The trees of constant leaves on the sharp sphere at $k_Sa=2$ were grown again at $16$ times the
+standard contrast (Table~\ref{tab:strongcontrast}), where the nonlinear fraction of the response is
+$0.40$ and the uniform grids converge only as the first power of the cell: their errors are $0.0140$,
+$0.0106$, $0.0072$ and $0.0054$ on $24$, $32$, $48$ and $64$ cells across. A rule that grows by the
+first-order error is blind to the multiple and grows the tree it grew at the standard contrast. Solved,
+that tree of $16\,000$ leaves has an error of $0.0069$, which a uniform grid reaches with $69\,600$
+cells: a share of $0.23$, where it was $0.31$ at the standard contrast. The rule that adds the
+projection error of the medium to what it minimises puts more of the smallest leaves at the surface
+($10\,920$ of $16\,005$, against $9448$ of $16\,000$), and its trees of $8002$ and $16\,005$ leaves have
+errors of $0.0081$ and $0.0055$ and shares of $0.18$ and $0.11$. The larger has the error of the
+uniform grid of $64$ across, whose cells are its smallest leaves, with a ninth of that grid's cells:
+at this contrast nearly all of the error is at the surface. On the trees of $1301$ to $4003$ leaves the
+two rules differ by $4\%$ at most and the share is $0.33$ to $0.53$. What does not carry over is the
+prediction. The two terms with nothing solved give $0.041$ on the tree of $1301$ leaves, where the
+solved error is $0.020$; with two fifths of the response nonlinear, a series in the contrast cut off at
+its second term is not the error, and the second term serves the rule as a weight and no longer as a
+forecast. This is one frequency and one multiple
+(\path{scripts/measure_octree_first_order_greedy.py} with \texttt{--scale=16}, set against the uniform
+grids of \path{scripts/measure_two_term_fft.py} with the same option).
+\end{enumerate}
+
+\paragraph{What it means.} An octree of polynomial voxels is worth a factor of up to four in cells
+where a surface cuts the cells, and of up to nine at sixteen times the contrast, little on a smooth body, and nothing in time; a higher degree is worth
+far more than a tree where the medium is smooth, and no more than smaller cells where it jumps; and a
+mixture of degrees adds to these only on small trees. None of this recommends the tree. What it shows
+is the law at work: the first-order saving, the equal trade of degree and cell size at a surface, and
+the falling gain of a mixture were each computed from the two terms with nothing solved, and each was
+then found in the solved errors as far as the solvers reach.
+
+\paragraph{Cautions.} Three bodies, all radial. The trees of the two smooth bodies refined by an
+indicator rest on the dense solver; the grown trees and the uniform grids do not. The numbers of cells
+that a uniform grid needs for a tree's error come from an interpolation between solved uniform grids,
+and on the halo, whose uniform-grid errors do not fall evenly, they are a guide and no more. The
+degree-one trees were held to a smallest half-width of $a/32$ and to $4000$ leaves. The trees of mixed
+degree are solved only to $19\,500$ unknowns, on the sharp sphere; beyond that, and on the two smooth
+bodies throughout, what is said of them is a prediction of the law with the constants of the trees of
+one degree. The mixture is of degrees $0$ and $1$ alone, and its growth rule takes single best steps,
+so that its failure to gain on large trees is weaker evidence than a gain would have been. A body with
+both a jump and a smooth variation inside it has not been tried.
+
+\paragraph{A matrix-free product for cells of several sizes.} On an octree the cells differ in size and
+the blocks no longer depend on an offset alone, so the solver for trees assembles its matrix densely and
+stops near $20\,000$ unknowns. The convolution is recovered one level down. Let $h$ be the smallest
+half-width in the tree. A leaf of half-width $2^jh$ is the union of $8^j$ cells of half-width $h$, and
+on each such cell $d$ the leaf's field functions $Q_a$ and source monomials $m_c$ are polynomials of
+the same degree in the cell's own coordinate,
+\begin{equation}\label{eq:reexpand}
+Q_a^{\text{leaf}}=\sum_b C^{(d)}_{ab}\,Q_b^{(d)},\qquad m_c^{\text{leaf}}=\sum_f D^{(d)}_{cf}\,m_f^{(d)},
+\end{equation}
+with $C^{(d)}$ and $D^{(d)}$ depending only on $j$ and on the place of $d$ within the leaf. The block
+between leaves $m$ and $n$ is then
+$K_{ac}(m,n)=\sum_{d\in m}\sum_{e\in n}\sum_{bf}C^{(d)}_{ab}\,K_{bf}(d-e)\,D^{(e)}_{cf}$, exactly, with
+$K(d-e)$ the block between equal cells of half-width $h$. So the product with the tree's matrix is three
+steps: each leaf's source coefficients are spread to its smallest cells by $D^{\mathsf T}$; the sources
+on the uniform lattice of smallest cells are convolved with $K$ by FFT, with the kernel and the compiled
+product of the uniform solver; and the result is gathered to the leaves by $C$. The mass term and the
+right-hand side are each leaf's own, and the preconditioner is block-Jacobi with each leaf's self block
+at its own size. The unknowns are those of the tree, while the time of a product and the memory of the
+kernel are those of the uniform grid of smallest cells over the cube that bounds the tree; the gain over
+the dense solver is in the number of leaves that can be solved, not in the cost of a product. It is
+tested against the dense matrix on a tree of three sizes for constant and degree-one cells (agreement to
+$4\times10^{-14}$ of the coupling, although the dense solver takes the block between two large leaves at
+their own size and this product sums it over their descendants), and against the dense solve and the
+dense Born series.
+
+\FloatBarrier
+
+\section{Relation to other methods}\label{app:related}
+
+\paragraph{Relation to the coupled-dipole method.} The same partition appears in the
+coupled-dipole method as the choice of polarisability. The Clausius--Mossotti relation, the lattice
+dispersion relation \citep{Draine1993}, the polarisability taken from the exact static solution
+\citep{Rahmani2002} and the integrated Green tensor \citep{Chaumet2004} all adjust the single site
+so that the lattice reproduces the continuum. For space-filling cubes the adjustment is neither
+needed nor a free parameter: the tiling identity fixes the local field exactly, the self term of the
+collocation closure is the one that makes it cancel, and what is left is a closed-form error rather
+than an empirical one. That the method is a collocation of the volume integral equation was shown
+for the electromagnetic case by \citet{Lakhtakia1992}; Eq.~\eqref{eq:collocation} is the same
+statement for the elastic lattice with the self term evaluated over the finite cube, and it is what
+makes the error a midpoint-rule error. The filtered coupled dipoles of \citet{Piller1998} and
+\citet{Yurkin2010} band-limit the source to the grid; the source-cell average does the
+complementary thing exactly, its form factor vanishing on the reciprocal lattice, and the spectral
+construction of Eq.~\eqref{eq:bloch} is the periodic coupled-dipole method of \citet{Chaumet2003}
+with the Galerkin double average in place of the point dipole. The second-order convergence
+reported for the DDA by \citet{Yurkin2006} corresponds to the uniform-field voxel's, and the
+opposite-signed constants of Eq.~\eqref{eq:errorR} explain why a polarisability correction can
+improve one observable only at the expense of another, as the package's own form-factor corrections
+do in reflection and transmission. Going beyond second order requires a richer internal field, which
+is the point of higher-order bases for volume integral equations
+\citep{Chobanyan2013,Georgakis2020}; the first-moment voxel is the
+lowest such basis, and in its spectral form the Galerkin double average makes the lattice sum
+converge without Ewald splitting.
+
+\paragraph{Relation to the spectral element method.} The voxel of degree $p$ is close kin to the
+spectral element \citep{Patera1984}, which was taken up for seismic wave propagation in the 1990s, is
+set out for three-dimensional models by \citet{Komatitsch1999}, and is now a standard tool for it. Both divide the medium into hexahedra,
+represent the field in each by polynomials of high degree, and determine the coefficients by a Galerkin
+condition on a weak form. The spectral element uses Lagrange interpolants through the
+Gauss--Lobatto--Legendre points of the element; the voxel uses the Legendre polynomials themselves.
+Four of the present results have their counterparts there.
+\begin{enumerate}
+\item \emph{A diagonal mass matrix.} The spectral element obtains one by integrating at the
+Gauss--Lobatto--Legendre points, at which each interpolant vanishes but one \citep{Komatitsch1999}.
+That rule is not exact for the product of two interpolants, so that the diagonal form is reached, in
+their words, by a process of subintegration, as in the finite-element methods that lump the mass. Here
+the Gram matrix $\mathsf{M}$ of Eq.~\eqref{eq:bornscheme} is diagonal with no approximation, because
+the Legendre functions are orthogonal on the cell; this is why the first-order term needs no solve. The
+two routes serve different ends: theirs an explicit march in time, ours the terms of the scattering
+series.
+\item \emph{The doubled order.} A scattered amplitude is a functional of the field, and a Galerkin
+method gives a functional to twice the order of the field itself. The order $2p+2$ is this doubling: the
+leading error of Eq.~\eqref{eq:ratio} is the product of the part of the incident wave that the cell's
+polynomials miss and the part of the outgoing wave that they miss, each of order $h^{p+1}$.
+\item \emph{The medium to the degree of the field.} In a spectral element the density and the elastic
+moduli are evaluated at the element's own grid points and may vary from one to the next, so that a
+fully heterogeneous medium is held to the degree of the field \citep{Komatitsch1999}. The rule
+$\min(2p+2,2r+2)$ says why that is the right choice, and what a coarser representation of the medium
+would cost.
+\item \emph{Elements that honour the interfaces.} A spectral-element mesh is designed to honour the
+free surface and the main geological boundaries of the model \citep{Komatitsch1999}. The stratified
+layer of \S\ref{sec:hetero} is the same requirement seen from the integral side: with voxel faces on
+the interfaces the projection error vanishes, and a jump inside a voxel costs the order.
+\end{enumerate}
+The two methods differ as a differential formulation differs from an integral one, and they suit
+different problems. The spectral element discretises the weak form of the equations of motion in the
+time domain. Its coupling is local and its matrices are sparse; it treats heterogeneity, anisotropy
+and topography of any form throughout a three-dimensional model; and the price is that the whole
+model is meshed, that the outgoing waves are absorbed at an artificial boundary, and that over a long
+simulation the accuracy is governed by the time scheme \citep{Komatitsch1999}. The voxel scheme
+discretises the volume integral equation in the frequency domain. Only the departure from a stratified
+background is meshed, the field of each voxel is independent of its neighbours', and propagation
+through the background, the radiation condition included, is carried exactly by the background's
+Green's tensor; the price is a coupling between every pair of voxels, and a background restricted to
+one whose Green's tensor is known. It differs also from the boundary integral methods, which are
+restricted to a finite number of homogeneous regions \citep{Komatitsch1999}: a volume integral
+equation admits a medium that varies within the scatterer. The voxel scheme is therefore a candidate
+where the heterogeneity is localised in a layered medium, and not a replacement for the spectral element
+in a model that is heterogeneous throughout. A spectral-element mesh is designed by a rule of
+resolution, about five grid points to the shortest wavelength at polynomial degrees between five and
+ten \citep{Komatitsch1999}. The error analysis of the paper is the counterpart of that rule for the
+integral formulation: it gives the size and the degree of the voxels for a required accuracy in closed
+form, and it adds a term, the projection error of the medium.
+
+\FloatBarrier
+
+\section{The cost of higher order, and what the error analysis offers a fast solver}\label{app:cost}
+
+\paragraph{The cost of fourth order.} A first-moment voxel carries four times as many unknowns as
+a uniform one (36 against 9 in three dimensions). The closed forms show what that buys. To reach an
+error $\varepsilon$ in reflection, the uniform voxel needs $kd=\sqrt{8\varepsilon}$ and the
+first-moment voxel $kd=(720\,\varepsilon)^{1/4}$; at $\varepsilon=10^{-6}$ that is $kd=2.8\times
+10^{-3}$ against $0.16$, voxels $58$ times larger in each direction. In a three-dimensional model the
+voxel count falls by $58^3\approx2\times10^5$ and the number of unknowns by about $5\times10^4$
+(these are the Born-order constants; at the contrast studied the first-moment voxel's measured errors
+lie within $5\%$ of them, while the uniform voxel's transmission constant grows with the contrast, so
+the comparison is if anything conservative).
+The stratified model of \S\ref{sec:stratmodel} measures it directly: $347$ planes of uniform-field voxels
+against $8$ first-moment voxels for the same accuracy. Higher moments continue the trend in one
+dimension: by Eq.~\eqref{eq:cp} the second-moment voxel reaches $\varepsilon=10^{-6}$ at $kd=0.68$ and
+the third-moment voxel at $kd=1.5$, where a voxel is already a quarter of a wavelength. In three dimensions, with the Legendre products of total degree at most $p$, a voxel carries $10$
+($p=2$) or $20$ ($p=3$) weights per state component, against $4$ for the first-moment voxel. The voxel
+of degree $2$ converges at sixth order in the layer at oblique incidence (Table~\ref{tab:deg2}); that of
+degree $3$ has not been built in three dimensions. The gain is largest precisely where it matters: when the model varies on scales that are coarse
+compared with the accuracy the wavefield must have.
+
+\paragraph{What the error analysis offers a fast solver.} A voxel scheme is dense, and for a large
+medium it is solved iteratively with a fast product. The adaptive integral method
+\citep{Bleszynski1996} and the precorrected fast Fourier transform \citep{Phillips1997} are the
+standard forms: the sources are projected onto a regular grid, in the first by matching their multipole
+moments and in the second by matching the potentials they produce at a set of test points, the
+interactions between distant cells are evaluated on that grid by fast Fourier transforms, and those
+between near cells are computed directly and corrected. Such a method has three accuracies to set, that
+of the discretisation, that of the projection, and the radius of the near zone, and they are usually
+set by trial. The results of the paper set them beforehand, in five ways.
+\begin{enumerate}
+\item \emph{The target is known.} The discretisation error is known before the solve, in order and in
+size: the first-order factor of a cell, Eq.~\eqref{eq:ratio} and its form for any pair of wavenumbers
+(\S\ref{sec:stratback}), and the projection error of the medium, Eq.~\eqref{eq:defectlaw}. A fast product
+need be no more accurate than that, and it is known when it is accurate enough.
+\item \emph{The two errors do not mix.} The error of the scheme is the single site's: the coupling
+between cells, averaged over the cells, is exact (\S\ref{sec:tiling}). An approximation of the far
+coupling to a set tolerance therefore adds its own error to the discretisation's and does not alter
+it, so the two can be budgeted separately.
+\item \emph{For cubes on a lattice there is nothing to project.} The cells are the regular grid. The
+coupling depends on the separation of the cells alone, so the product is a convolution, block by block
+in the polynomial degrees, and the fast Fourier transform applies to it exactly, as in
+\citet{Georgakis2020} for the linear voxel. What the projection onto the grid approximates in general is here an identity.
+\item \emph{For cells of several sizes the moments are already in hand.} Where the cells differ in
+size or degree and are mapped to a uniform auxiliary grid, the quantities to be matched are the
+polynomial moments of a cell, which are the unknowns of the scheme; and the first-order factor says
+how many of them matter at a given $kd$.
+\item \emph{A stratified background splits as the method requires.} The Green's tensor of a
+plane-stratified background is the whole-space tensor, which is invariant under translation in three
+dimensions and carries all the singularity, plus a reverberation, Eq.~\eqref{eq:reverb}, which is
+smooth, is invariant under lateral translation, and separates in depth into one-dimensional moments.
+The first is the convolution above; the second is a fast Fourier transform laterally and a product in
+depth, with no near-zone correction except where a voxel touches an interface. A splitting of the kernel into a term that carries the singularity and a nonsingular
+remainder is used to a related end by \citet{Sharma2021}, for surface integral equations in homogeneous
+and in layered backgrounds: there the singular term is independent of frequency, so that the direct
+near-zone integrals are computed once for a whole sweep in frequency. And because the orders and the error law are unchanged by the background
+(\S\ref{sec:stratback}), the error budget of the whole space carries over to it.
+\end{enumerate}
+No such solver is built here. These are consequences of the analysis, and they are to be tested.
+
+\FloatBarrier
+
+\section{What is established in three dimensions, and what is not}\label{sec:statusfull}
+
+\begin{itemize}
+\item \emph{Established twice.} The wave factor, Eqs.~\eqref{eq:factor} and \eqref{eq:lead}: a symbolic
+derivation and an independent numerical implementation, and both against the solver.
+\item \emph{Established against an exact solution, by two solvers.} The two-term separation
+(Table~\ref{tab:twoterm}): a dense solver and a matrix-free one agree to $2\times10^{-9}$ where both
+run, and the second carries the table to $80$ cells across for constant cells and $32$ for degree-one
+cells, over a range of $445$ in the error, where the ratio of the rest to the projection error is level.
+One body, one frequency.
+\item \emph{Established against exact solutions, by one implementation.} The matched-degree rule
+(\S\ref{sec:which}): one frequency each, two bodies, both spheres with radial profiles.
+\item \emph{Derived, and established twice.} The factor of the second term, Eqs.~\eqref{eq:t2factor}
+to \eqref{eq:Fps}: a symbolic derivation, and the scheme and a direct evaluation against it
+(Table~\ref{tab:t2factor}), the scheme carried to $64$ cells across, within $0.5\%$ of the closed
+forms (Table~\ref{tab:t2factorfft}). The closed forms are for the term of second order, in the long-wave
+limit, for a body with an isotropic spectrum.
+\item \emph{Derived, and established against the scheme.} The factor of the second term at a finite
+frequency for constant cells, Eq.~\eqref{eq:Fdyn}: it agrees with the scheme to $2\%$ at nine angles and
+six frequencies from $k_Sa=0.125$ to $4$ (Table~\ref{tab:factorfreq}), and to $0.02$ in $F$ with a density
+contrast added (Table~\ref{tab:factorfreqrho}). One body.
+\item \emph{Derived symbolically, and established against the scheme.} The same for degree-one cells,
+Eqs.~\eqref{eq:D1out}--\eqref{eq:local1}: the densities by a symbolic expansion that also checks the
+printed forms, and the factor against the scheme at five frequencies (Table~\ref{tab:factorfreq1},
+Fig.~\ref{fig:factorfreq}), to $0.01$ at the median up to $k_Sa=2$ and $0.04$ at worst; at $k_Sa=4$ to
+$0.03$ at the median, limited by the grids. A stiffness contrast, one body.
+\item \emph{Measured, by one solver.} The two-term separation at $k_Sa=1$, $2$ and $4$
+(Table~\ref{tab:twotermfreq}, Fig.~\ref{fig:twotermlaw}): the low-frequency constant holds to $k_Sa=2$
+and not at $4$, as the origin of the frequency dependence, Eq.~\eqref{eq:slope}, requires.
+\item \emph{Established against exact solutions, by one implementation.} The nonlinear fraction from
+two products with the matrix of a coarse grid, Eq.~\eqref{eq:nuest}: within $1.4\%$ on three bodies,
+for constant and degree-one cells (Table~\ref{tab:nu}).
+\item \emph{Derived in the layer; measured twice in three dimensions.} The terms of third and higher
+order (\S\ref{sec:higher}): in the layer each term's error and the whole series in closed form, the
+latter the cell-by-cell Galerkin solution of the local problem; in three dimensions the third term's
+factor for constant cells in closed form, Eq.~\eqref{eq:F3}, verified symbolically and against the
+scheme and a direct evaluation, and for degree-one cells, Eq.~\eqref{eq:F3lin}, likewise. The factors of the
+fourth and higher terms are not derived.
+\item \emph{Established against an exact solution, by one implementation of each scheme.} The gain of
+the Galerkin cell at equal accuracy (\S\ref{sec:gain}): one smooth body at two frequencies, the three
+schemes sharing its observers and error measure, the point cell with its single site exact
+(\S\ref{app:pointcell}; its self term checked against the cube's static closed forms and, off
+centre, against a volume quadrature); in the layer, at orders $2$ to $8$, against the exact solution in
+high-precision arithmetic.
+\item \emph{Measured against exact solutions; the trees by one solver, the uniform grids by two.}
+The second term on a
+sharp boundary (Tables~\ref{tab:secondenergy} and \ref{tab:sharpsolved}): its ratio to the projection
+error is level from $4$ to $64$ cells across, the scheme loses an order as that predicts, and the
+factor that remains moves by under $3\%$ over a tenfold range of the contrast
+(Table~\ref{tab:sharpcontrast}). Degree-one
+cells on the sharp sphere (Table~\ref{tab:sharpdeg1}): first order, with the factor of the constant
+cells to $3\%$, on grids to $2.3$ million unknowns. The choice between degree and cell size
+(Tables~\ref{tab:degreelaw} and \ref{tab:degreebudget}): on uniform grids of three radial bodies to
+$1.78$ million unknowns the constant of the law is the same for degrees $0$, $1$ and $2$ to $3\%$ on the
+sharp sphere at $k_Sa=0.5$ and to $12\%$ and $29\%$ at $2$ and $4$, and the two terms with one solve of
+$64$ cells name the degree with the smallest solved error in $44$ of $45$ comparisons, the error itself
+to a factor of $2.3$ at worst. Cells of several sizes (\S\ref{sec:trees}, in summary, with the tables in
+the record cited there): the two-term prediction with nothing solved is within $2\%$ of the solved error
+on $30$ trees of constant cells and $5\%$ high in one case, and $13\%$ and $32\%$ out on two trees of
+degree-one cells; a tree of constant cells needs a third to two thirds of a uniform grid's cells at
+$2200$ leaves and a quarter to a third at $16\,000$ on the sharp sphere, the larger trees by a
+matrix-free product that agrees with the dense solver where both run; trees of degree-one cells hold the
+surface as well as constant trees at equal unknowns and no better; and a tree of both degrees gains a
+factor of $1.06$ to $1.9$ on trees of up to $19\,500$ unknowns, solved densely, and is predicted to gain
+nothing at $144\,000$. Not established: degree two in a tree of mixed degree, a body with both a jump
+and a smooth variation inside it, and a body without radial symmetry.
+\item \emph{Measured against exact solutions, by one solver.} Strong contrasts
+(Table~\ref{tab:strongcontrast}): with the contrast multiplied by up to $32$, on the graded shell and the
+sharp sphere at $k_Sa=2$, the factor of the law stays within a tenth of its value at the standard
+contrast while the nonlinear fraction is below $0.2$ (eight times the contrast, $91\%$ in $\lambda$), and
+falls to between $0.64$ and $0.89$ at $32$ times, where the law overstates the second term; the scheme
+converges at every contrast run, and the products of the solve rise from $7$ or $8$ to between $21$ and $27$ with the contrast
+and not with the grid. Measured on the fits alone, with nothing solved: the Gibbs overshoot of a cut
+cell of degree one or two, which does not fall with the cell size and which makes the fitted medium
+inadmissible from $11.8$ and $6.9$ times the contrast. Not established: the factor that replaces the
+linear form at a large nonlinear fraction; why the three degrees differ there; a strong contrast of
+speed; a negative contrast; whether the scheme's error suffers where the fitted medium is inadmissible;
+and a cut cell that keeps it admissible.
+\item \emph{Size.} The dense solver stops near $20\,000$ unknowns ($1256$ constant cells or $408$
+degree-one cells). The two-term table and the factor of the second term no longer rest on it: the
+matrix-free solver has carried them to $2.56$ million unknowns. The other three-dimensional results of
+Part~II (the nonlinear fraction, the third term, the matched-degree rule) are still at the dense solver's
+sizes.
+\item \emph{Earlier work.} The survey behind \S\ref{sec:intro} found no statement of the two-term law,
+of the cell's factor or of the matched-degree rule, and no elastic volume scheme with polynomial cells.
+The order $2p+2$ of the far field is not among the new results: for the scalar equation it is the
+superconvergence of a linear functional of a Galerkin solution, proved by \citet{Bannister2026}, who also
+bound the order on a mesh that a jump of the medium cuts (\S\ref{sec:jump}). What is added here to the
+order is the size of the error. The survey
+rests on some forty searches and on the opening pages of most of the works cited.
+\end{itemize}
+
+\FloatBarrier
+
+\section{The scripts and notebooks}\label{sec:scripts}
+
+\paragraph{The layer and the graded sphere.} Every numerical value of Part~I and of \S\S\ref{sec:sphere} and
+\ref{sec:gain} is reproducible from the Mathematica notebooks
+\path{Mathematica/ContinuumLimit_X.wl}, for X in Reference, ThinLayer, SpecularSums,
+StaticLocal, AveragedSums, CubeT, Chain, ErrorConstant, FourthOrder, FourthOrderError, Reduction3D,
+Oblique, IncidentS, Heterogeneous, SecondMoment, GradedContrast, LayerDefect and Figure (data for the figure), and their reference dumps
+\path{scripts/continuum_limit_*.py}; the stratified reference against Kennett's recursion is
+\path{scripts/gate_heterogeneous_reference_vs_kennett.py}; the voxelised spheres are
+\path{scripts/pilot_sphere_voxel_vs_mie.py} (sharp) and \path{scripts/pilot_graded_voxel_sphere.py} (graded, with the mean-only voxel of \path{cubic_scattering/graded_voxel}), the graded sphere's exact solution
+\path{Mathematica/ContinuumLimit_GradedSphere.wl} with the library \path{Mathematica/TakeuchiSaito.wl}
+and \path{scripts/crosscheck_graded_sphere.py};
+the exact kernel is
+\path{cubic_scattering/cell_averaged_lattice.py}; the independent implementation of the
+first-moment voxel is \path{scripts/crosscheck_first_moment_voxel.py}, and of the voxel of any
+degree \path{scripts/crosscheck_second_moment_voxel.py}, and of the graded cell
+\path{scripts/crosscheck_graded_contrast.py}; the projection-error law and its split are measured by
+\path{scripts/measure_layer_bases.py}, in a stratified background by
+\path{scripts/measure_layer_stratified_background.py},
+\path{scripts/measure_oblique_stratified_background.py} and \path{scripts/measure_oblique_two_term.py}, and the voxel of degree $2$ at oblique incidence by
+\path{scripts/measure_oblique_degree.py}; every order of convergence is computed by
+\path{scripts/compute_convergence_orders.py} from the error sequences named in
+\path{scripts/convergence_orders.yml}; the convergence figure is drawn by
+\path{scripts/plot_convergence_orders.py}; the near field of the sphere is measured by
+\path{scripts/measure_graded_sphere_near_field.py}; the comparison at equal accuracy is
+\path{scripts/compare_point_galerkin.py} (its runs in \path{scripts/data/point_vs_galerkin.jsonl}), with
+the point cell's exact self term in \path{cubic_scattering/point_cell_self.py} and the comparison at equal
+degree on two spheres in \path{scripts/measure_equal_degree_sphere.py},
+\path{scripts/equal_accuracy.py} and \path{scripts/plot_equal_accuracy.py} for the sphere, with the
+hierarchy of \path{scripts/measure_graded_sphere_gradient_hierarchy_fft.py}, and
+\path{Mathematica/ContinuumLimit_EqualAccuracy.wl} for the layer. All are available at
+\url{https://github.com/tmnestor/MultipleScatteringCalculations}.
+
+\paragraph{The three-dimensional results.} The cells, their blocks and the solver are \path{cubic_scattering/graded_voxel/octree.py},
+with tests in \path{cubic_scattering/tests/test_graded_voxel_octree.py}; the matrix-free product for
+cells of several sizes is \path{cubic_scattering/graded_voxel/octree_fft.py}, with tests in
+\path{cubic_scattering/tests/test_graded_voxel_octree_fft.py}. The wave factor is derived in
+\path{Mathematica/AdaptiveOctree_WaveFactor.wl} and measured by
+\path{scripts/measure_octree_wave_term.py}; the factor of the second term is derived in
+\path{Mathematica/AdaptiveOctree_T2Factor.wl} and measured by \path{scripts/measure_t2_law_3d.py} and
+\path{scripts/measure_t2_quadratic_forms.py}; Table~\ref{tab:nu} is
+\path{scripts/measure_octree_nu_estimate.py}; the terms of higher order are
+\path{scripts/measure_layer_t3_law.py}, \path{scripts/measure_t3_law_3d.py} and
+\path{scripts/measure_t3_tensor_forms.py}, with the closed form of the third term derived in
+\path{Mathematica/AdaptiveOctree_F3.wl} and evaluated by \path{scripts/measure_f3_closed_form.py};
+Table~\ref{tab:twoterm} is \path{scripts/measure_octree_two_term.py} (dense solver) and
+\path{scripts/measure_two_term_fft.py} (matrix-free solver); Tables~\ref{tab:t2factorfft} and
+\ref{tab:factorfreq} are \path{scripts/measure_t2_factor_fft.py} and
+\path{scripts/measure_t2_factor_dynamic.py}; Table~\ref{tab:factorfreq1} is
+\path{scripts/measure_t2_factor_operators.py}, with the symbolic step in
+\path{scripts/derive_cell_residual_moments.py}; their results are stored beside them in \path{scripts},
+and Figs.~\ref{fig:twotermlaw} and \ref{fig:factorfreq} are drawn from those files by
+\path{scripts/plot_error_law_figures.py}; Table~\ref{tab:secondenergy} is
+\path{scripts/measure_octree_first_order_greedy.py} and Tables~\ref{tab:sharpsolved}, \ref{tab:sharpcontrast} and
+\ref{tab:sharpdeg1} are \path{scripts/measure_two_term_fft.py}; Table~\ref{tab:strongcontrast} is
+\path{scripts/analyse_contrast_sweep.py}, from the grids stored by
+\path{scripts/measure_two_term_fft.py}, and the overshoot of the cut cells is
+\path{scripts/measure_cut_cell_overshoot.py}; Tables~\ref{tab:degreelaw} and
+\ref{tab:degreebudget} are \path{scripts/analyse_degree_vs_size.py}, from the grids stored by
+\path{scripts/measure_two_term_fft.py}; the trees of \S\ref{sec:trees} are
+\path{scripts/measure_octree_product_indicator.py},
+\path{scripts/measure_octree_first_order_greedy.py} and
+\path{scripts/measure_octree_mixed_degree.py}, with their tables in
+\path{LatexPDFs/archive/AdaptiveOctree/AdaptiveOctree.pdf}; the constant medium with a richer
+field is \path{scripts/pilot_octree_hp_refinement.py}. Their results are stored in
+\path{LatexPDFs/PolynomialVoxelError/figures}. Material on octree refinement, removed from the paper, is
+archived in \path{LatexPDFs/archive/OctreeRefinementArchive/}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

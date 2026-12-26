@@ -2,7 +2,8 @@
 
 An equation or section number changes whenever something is moved in a paper; its label does not. A citation
 names the paper and then the labels, for example "Error paper, sec:gain and app:pointcell", or the paper's
-folder and a label. Archived papers are frozen, so their numbers are left alone.
+folder and a label. The label may be in the paper or in its supplement, which share a folder and no label.
+Archived papers are frozen, so their numbers are left alone.
 """
 
 import re
@@ -89,14 +90,26 @@ def test_no_live_paper_is_cited_by_number(sources: dict[str, str]) -> None:
     assert not found, f"cite the label instead of the number, e.g. 'Error paper, sec:gain': {found}"
 
 
+def labels_of(folder: str) -> list[str]:
+    """Every label in the paper and, where it has one, its supplement."""
+    paper = ROOT / "LatexPDFs" / folder / f"{folder}.tex"
+    supplement = paper.with_name("Supplement.tex")
+    files = [paper, supplement] if supplement.exists() else [paper]
+    return [label for f in files for label in re.findall(r"\\label\{([^}]+)\}", f.read_text())]
+
+
+def test_paper_and_supplement_share_no_label() -> None:
+    labels = labels_of(PAPERS["Error"])
+    assert {"eq:errorR", "eq:firstorder"} <= set(labels), "one from the paper, one from its supplement"
+    repeated = sorted({label for label in labels if labels.count(label) > 1})
+    assert not repeated, (
+        f"each file reads the other's numbers, so a repeated label is ambiguous: {repeated}"
+    )
+
+
 def test_every_cited_label_exists(sources: dict[str, str]) -> None:
-    labels = {
-        folder: set(
-            re.findall(r"\\label\{([^}]+)\}", (ROOT / "LatexPDFs" / folder / f"{folder}.tex").read_text())
-        )
-        for folder in PAPERS.values()
-    }
+    labels = {folder: set(labels_of(folder)) for folder in PAPERS.values()}
     found = [(f, folder, label) for f, text in sources.items() for folder, label in cited(text)]
     assert len(found) >= 20, "the pattern no longer finds the citations"
     missing = [c for c in found if c[2] not in labels[c[1]]]
-    assert not missing, f"labels that are not in the paper's .tex: {missing}"
+    assert not missing, f"labels that are in neither the paper nor its supplement: {missing}"

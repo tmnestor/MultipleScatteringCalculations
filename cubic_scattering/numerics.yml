@@ -78,7 +78,7 @@ single_site:
   #   package  effective_contrasts.compute_cube_tmatrix: the closure statically, plus far-field form-factor
   #            corrections derived for a lone sphere and moved to the cube (partly heuristic). In a lattice
   #            they depart from the closure by about 0.25 (kh)^2 and made the graded sphere's error 7 to 11
-  #            times larger at 64 cells across (Error paper, sec:gain).
+  #            times larger at 64 cells across (Error paper, sec:gaindetail).
   # A lone cube (cube_eshelby, resonance_tmatrix.validate_rayleigh_limit) uses compute_cube_tmatrix always.
   lattice: exact
 
@@ -87,7 +87,7 @@ slab_readout:
   # reflected plane-wave amplitudes, when the cells carry the exact closure (single_site.lattice: exact).
   # The three read the same solution and differ by a closed-form factor on each amplitude. With k_i, k_j the
   # vertical wavenumbers of the outgoing and incident modes and h the cube's half-side (Error paper,
-  # sec:convergence):
+  # sec:pairlaw):
   #   point        the sources as points at the cell centres. First-order error 1 / sinc((k_i + k_j) h) - 1,
   #                (k d)^2 / 6 for a wave reflected into itself.
   #   symmetric    the reciprocal reading of collocation, the cell average of each wave taken half on the

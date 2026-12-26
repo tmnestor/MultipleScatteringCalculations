@@ -206,7 +206,7 @@ sequences:
     finest_above: 1.0e-7
     expand: {ka: [0.5, 2, 4], p: [0, 1, 2], what: [error, E]}
 
-  # ---- The layer at equal order: Galerkin voxel against the gradient hierarchy (Error paper, sec:gain) ----
+  # ---- The layer at equal order: Galerkin voxel against the gradient hierarchy (Error paper, sec:gaindetail) ----
   eqacc-{scheme}-order{order}:
     description: Uniform layer, {scheme} scheme of predicted order {order}, omega = 300 rad/s
     produced_by: Mathematica/ContinuumLimit_EqualAccuracy.wl
@@ -461,7 +461,7 @@ groups:
   deglaw-sharp-p1-E: ["deglaw-sharp-ka*-p1-E:finest"]
   deglaw-sharp-p2-E: ["deglaw-sharp-ka*-p2-E:finest"]
   deglaw-sharp-p1p2-error: ["deglaw-sharp-ka*-p1-error:finest", "deglaw-sharp-ka*-p2-error:finest"]
-  # Error paper, sec:gain: the collocation voxel at the centre value, from 6 cells across, both frequencies
+  # Error paper, sec:gaindetail: the collocation voxel at the centre value, from 6 cells across, both frequencies
   sphere-collocation-6to32: ["sphere-collocation-ka*:6-8", "sphere-collocation-ka*:8-12", "sphere-collocation-ka*:12-16", "sphere-collocation-ka*:16-24", "sphere-collocation-ka*:24-32"]
   # Error paper, Table tab:spherenear: the order from 12 to 16 across, all distances and both frequencies
   spherenear-mean: ["spherenear-ka*-mean-*:12-16"]

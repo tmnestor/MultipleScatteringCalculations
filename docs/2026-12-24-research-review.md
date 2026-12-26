@@ -180,7 +180,7 @@ tensor archive.
 | Location | What it holds |
 | --- | --- |
 | `LatexPDFs/` | The papers and reports. `LatexPDFs/README.md` is the index, with the status of each document and a list headed 'Withdrawn or corrected results' that should be read before any older number is relied on |
-| `LatexPDFs/PolynomialVoxelError/` | The Error paper: the error of polynomial voxels |
+| `LatexPDFs/PolynomialVoxelError/` | The Error paper: the error of polynomial voxels, and its supplement |
 | `LatexPDFs/LegendreCellTMatrix/` | The Legendre paper: the single-site T-matrix of a Legendre cell in closed form |
 | `LatexPDFs/ExactCouplingIntegrals/` | The Coupling paper: the coupling integrals of polynomial cubes in closed form |
 | `LatexPDFs/InterfaceCouplingIntegrals/` | The Interface paper: coupling integrals at a welded elastic interface |
@@ -1095,8 +1095,8 @@ of them were given from memory.
 
 - **Labels cited by the code.** Since 26 December the package, the tests, the scripts and
   `LatexPDFs/README.md` cite the live papers by label, which survives a move within a paper. A label that
-  leaves the paper fails `test_paper_citations.py`: the slab reading the solver uses, `eq:firstorder`, moves
-  to the supplement, so the test must then read the supplement too.
+  leaves the paper fails `test_paper_citations.py`. The slab reading the solver uses, `eq:firstorder`, is now in
+  the supplement, and the test reads the supplement too.
 - **The adaptive paper** read nine labels from the Error paper's `.aux` file. It is archived with those
   numbers frozen in its PDF, so cutting the Error paper no longer affects it.
 - **Orders of convergence.** The paper reads 275 of them from the registry (`\ord` and its relatives).
@@ -1164,8 +1164,12 @@ Each step leaves every document building, and is committed on its own.
 4. **Move the small spheres** to their report, with their five tables and their scripts named. Done on
    26 December: `LatexPDFs/reports/SpherePacking/`, which also takes the matching item of `sec:status` and the
    passage of the conclusions. The Error paper went from 113 to 105 pages.
-5. **Set up the supplement** of Paper 1 and move the material of 17.4.2 into it unchanged. The main text is not
-   rewritten in this step, so nothing can be lost in it.
+5. **Set up the supplement** of Paper 1 and move the material of 17.4.2 into it unchanged. Done on 26 December:
+   `LatexPDFs/PolynomialVoxelError/Supplement.tex`, 43 pages, and the paper went from 105 to 69. The main text was
+   not rewritten; where text left, a short passage states the result and points to the supplement. Left for
+   step 6: 'What a cell loses' is still in `sec:factorfreq` and not yet an appendix, the short table of claims,
+   evidence and limits in `sec:status` is not written (a paragraph stands in for it), and no two tables have been
+   merged.
 6. **Rewrite Paper 1** to the contents of 17.4.1: sections 5 to 8 first, since they carry the claim, then the
    layer, then the introduction, conclusions and abstract.
 7. **Read and cite** the works of 17.4.3.
