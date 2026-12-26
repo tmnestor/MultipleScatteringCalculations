@@ -1007,7 +1007,7 @@ cells'. The section on trees (line 3337) says up to four, and up to nine at sixt
 | Claim | Limits that must be stated with it |
 |---|---|
 | The self block of the degree-one cell is exact at every power of the wavenumber, on six constants | A uniform contrast in the cell |
-| The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | The static block, degree one and two, at corner and edge contact, against a forty-digit reference. Self and face contact are compared with quadrature only, for degree one: worst term 1.9e-15 and 8.3e-15 |
+| The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | The static block, degree one and two, at corner and edge contact, against a forty-digit reference. Self and face contact are compared with quadrature only, term by term: worst term 1.2e-14 and 5.5e-14, at degree two (`scripts/audit_self_face_contact.json`) |
 | The two-centre series cannot supply them: it diverges at face contact and does not converge at edge contact | It does converge, algebraically, at corner contact |
 | A sweep costs 2.3 to 5.2 times less than quadrature over 256 frequencies, and 7.9 to 16.5 times less over 1,024 | Cells of degree one. The blocks alone, without the solve, and without the 3,802 s table computed once for every model. Stored in `scripts/measure_frequency_sweep_cost.json` |
 | The response of a whole model expands in powers of the frequency, one static solve per power | One body, the graded sphere: 8e-8 to 2e-7 at 12 cells across with degree-two cells |
@@ -1206,8 +1206,8 @@ Three things differ from the outline of 26 December.
    references to C for the single-site equation and for the static entries now lead nowhere.
 2. **The accuracy claim is wider than its evidence.** C's abstract says that the touching blocks are accurate to
    5.4e-16 to 3.6e-15. That is the static block at corner and edge contact, the only two the forty-digit
-   reference covers. Self and face contact are compared with quadrature, for degree one, with a worst term of
-   1.9e-15 and 8.3e-15.
+   reference covers. Self and face contact are compared with quadrature, and only for degree one until 27
+   December, when degree two was added: the worst terms are 1.2e-14 and 5.5e-14.
 3. **The time and slowness section with degree-two cells does not come from stored coefficients alone.** The
    abstract says that 'the same coefficients' give it, and the text that every block comes 'from the same
    coefficients'. For degree two the four touching blocks were integrated by quadrature at each frequency.
@@ -1219,18 +1219,42 @@ Three things differ from the outline of 26 December.
    1.1 ms against 12 to 28 ms. The first pair has no record and goes.
 6. **Figure `fig:taup` falls on the last page of C,** after the references.
 
-**Numbers with no stored record**
+**Numbers that had no stored record**
 
-| Result | Script | State |
+Eight results rested on output that was never kept. On 27 December the five scripts that only printed were made to
+write a data file beside themselves and rerun, and a sixth was written for what had no script.
+
+| Result | Script, with its `.json` beside it | What the rerun gave |
 |---|---|---|
-| `tab:strainlayer` | `measure_derived_vs_independent_strain.py` | Prints only |
-| `tab:twocentre` | `measure_touching_multipole_series.py` | Prints only |
-| `tab:accuracy`, rows 2 and 3 | `gate_galerkin_corner_reference.py` | Prints only; the reference itself is stored |
-| Self and face contact | `audit_self_face_contact.py` | Prints only |
-| `tab:distant` and the degree-two routes | `measure_distant_cell_blocks.py` | Prints only |
-| `tab:accuracy`, row 1 (power basis) | None found | The package no longer evaluates in the power basis |
-| The four-way experiment A to D, and the marching errors | None found | Came in with the first draft, 4 October |
-| 998 s in the power basis; the factor of 2.3 | None | Known since step 1. Both go |
+| `tab:strainlayer` | `measure_derived_vs_independent_strain.py` | The table, digit for digit |
+| `tab:twocentre` | `measure_touching_multipole_series.py` | The table, digit for digit |
+| `tab:accuracy`, rows 2 and 3 | `gate_galerkin_corner_reference.py` | The Legendre basis to within 0.3e-16. Quadrature gives 8.6e-16 to 2.5e-15, not 5.4e-16 to 1.3e-15: its last digit depends on the order in which the library sums |
+| Self and face contact | `audit_self_face_contact.py` | Degree one: 2.0e-15 and 1.7e-14. Degree two, not measured before: 1.2e-14 and 5.5e-14 |
+| `tab:distant` and the degree-two routes | `measure_distant_cell_blocks.py` | The times, to within about a half for most entries, and the same ranking. The largest errors are larger than printed; see below |
+| `tab:accuracy`, row 1; the experiment A to D; marching | `measure_power_basis_conditioning.py`, new | See below |
+| 998 s in the power basis; the factor of 2.3 | None | Both go |
+
+The power basis loses what the paper says it loses: 2.8e-13, 1.1e-13, 3.0e-11 and 4.1e-12 against 2.3e-13, 9.4e-14,
+1.7e-11 and 5.5e-12, and 2.1e-12 on the piece farthest from the singular point. Three statements about the cause
+and the remedy were not reproduced and must change in the merge.
+
+- **It is the moments that cost the digits, not the weights.** The paper says that rounding the weights alone costs
+  three digits. Rounding the weights alone gives 1.1e-15; rounding the moments alone gives 8.0e-14. The terms that
+  are summed add up in magnitude to 1.0e5 times the piece when the boxes are anchored at the singular point, to
+  7.8e3 with the piece's own moments, to 65 in local powers and to 2 in the Legendre basis. Those four numbers
+  explain the errors 1.1e-12, 6.7e-14, 5.2e-16 and 1.3e-16, and are the clearest way to put the argument.
+- **The moments do not reach 2e19.** The largest that carries a weight on that piece is 1.4e3.
+- **The band where marching fails is wider, in the scheme as rewritten here.** Backward marching on a face is at
+  round-off from two side lengths. The paper says from 1.73, where the rerun is still wrong by 3.6e-3 or more from
+  a starting degree of 70. Forward marching loses up to 2e-12 by degree 8, far less than the 1e-9 to 2e-8 of the
+  paper, but no face between one and two side lengths away is at round-off in either direction. On an edge the
+  forward loss at 2.45 lengths is 8e-9, not 1e-7. The first script is lost, so the differences cannot be traced;
+  the conclusion, that marching gives no complete scheme, stands.
+
+The errors of the distant blocks need four corrections. At degree one the largest are 4.1e-15 (Gauss), 1.4e-14
+(multipole series) and 9.4e-15 (its piecewise form), all at k_S h = 2, against 1e-15, 8e-15 and 3e-15 in the text;
+the series in k reaches 5.1e-13 at sixty-four cells, not 2e-13. At degree two the text calls 2e-14 the largest error
+of any route; the series in k reaches 4.7e-14 at offset (4,3,2) and k_S h = 0.5.
 
 The times of the time and slowness section (37 and 24 minutes) were taken on a different computer from those of
 `tab:sweep`: the paths in `scratch/taup/` show it. They are either timed again or left out.
@@ -1268,8 +1292,8 @@ is C's at zero offset.
 
 Each part leaves every document building and is committed on its own.
 
-1. Store the records that are missing: make the five scripts that only print write a data file, and rerun them.
-   Write one script for the power basis, the four-way experiment and marching, or drop those numbers.
+1. Store the records that are missing. Done on 27 December (17.5.3). The orders of `tab:strainlayer` are still
+   typed; they go into the registry when the table moves.
 2. Read the box-integral papers.
 3. Set up the merged file and its supplement, and move the text with no rewriting beyond labels, symbols and
    the bibliography.

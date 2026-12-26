@@ -19,21 +19,27 @@ Each cell carries Legendre polynomials of degree p, tested against the same (Gal
 
 B drops the face terms that C keeps; C is the derived-strain scheme made consistent. The reflected
 displacement is compared with the exact layer's. Measured: the error and its order for p = 1, 2, 3.
+Writes scripts/measure_derived_vs_independent_strain.json.
 
 Run:  python -u scripts/measure_derived_vs_independent_strain.py
 """
 
 import math
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from numpy.polynomial.legendre import Legendre, leggauss
+from timing_record import write_record
 
 ALPHA, RHO = 5000.0, 2500.0
 M_P = RHO * ALPHA**2
 DM, DRHO = 4.0e9, 100.0  # Delta(lambda + 2 mu), Delta rho
 D_LAYER, Z_OBS = 2.0, -1.0
 NG = 24  # Gauss points per (sub)interval
+OMEGA = 1500.0
+CELLS = (2, 4, 8, 16, 32)
+SCHEMES = {"A": "independent", "B": "derived", "C": "derived, with faces"}
 
 
 def green(z: np.ndarray, k: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -160,18 +166,30 @@ def solve(scheme: str, p: int, n: int, omega: float) -> complex:
     return out
 
 
+def error(case: tuple[int, str, int]) -> float:
+    """The relative error of the reflected displacement for (degree, scheme, number of cells)."""
+    p, scheme, n = case
+    ref = exact_reflection(OMEGA)
+    return float(abs(solve(scheme, p, n, OMEGA) - ref) / abs(ref))
+
+
 def main() -> int:
-    omega = 1500.0
+    omega = OMEGA
     ref = exact_reflection(omega)
     k = omega / ALPHA
     print(
         f"layer D = {D_LAYER} m, omega = {omega}, k_P D = {k * D_LAYER:.2f}; exact reflected u = {ref:.6e}"
     )
-    ns = [2, 4, 8, 16, 32]
+    ns = list(CELLS)
+    cases = [(p, scheme, n) for p in (1, 2, 3) for scheme in SCHEMES for n in ns]
+    with ProcessPoolExecutor() as pool:
+        errors = dict(zip(cases, pool.map(error, cases), strict=True))
+    rows = []
     for p in (1, 2, 3):
         print(f"p = {p}")
-        for scheme in "ABC":
-            errs = [abs(solve(scheme, p, n, omega) - ref) / abs(ref) for n in ns]
+        for scheme, name in SCHEMES.items():
+            errs = [errors[p, scheme, n] for n in ns]
+            rows.append({"degree": p, "strain": name, "errors": errs})
             ords = [math.log(errs[i] / errs[i + 1]) / math.log(2) for i in range(len(ns) - 1)]
             print(
                 f"   {scheme}: err "
@@ -179,6 +197,9 @@ def main() -> int:
                 + " | order "
                 + " ".join(f"{o:.2f}" for o in ords)
             )
+    layer = {"thickness": D_LAYER, "omega": omega, "k_P_D": k * D_LAYER, "alpha": ALPHA, "rho": RHO}
+    layer |= {"delta_modulus": DM, "delta_rho": DRHO}
+    write_record(__file__, {"layer": layer, "cells": ns, "rows": rows})
     return 0
 
 

@@ -1,0 +1,125 @@
+"""The accuracy records behind the papers on the cell integrals: complete, and measured with sound parts.
+
+The power-basis script carries its own exact arithmetic (weights, local bases, starting moments of the recurrences),
+so each part is checked here against the package or against quadrature. The stored records are checked for every case
+the papers' tables use and for the conclusions drawn from them, not for their last digits.
+"""
+
+import itertools
+import json
+import sys
+from pathlib import Path
+
+import mpmath as mp
+import numpy as np
+import pytest
+
+SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+import measure_power_basis_conditioning as power  # noqa: E402
+
+from cubic_scattering.graded_voxel import blocks  # noqa: E402
+
+
+def stored(name: str) -> dict:
+    return json.loads((SCRIPTS / f"{name}.json").read_text())
+
+
+@pytest.mark.parametrize("n_der", [0, 1, 2])
+def test_exact_weights_are_the_packages(n_der: int) -> None:
+    x = np.linspace(-2.0, 2.0, 7)
+    for e_t, e_s in itertools.product(range(3), range(5)):
+        ours, theirs = power.axis_pieces(e_t, e_s, n_der), blocks._axis_parts(e_t, e_s, n_der, 1.0)
+        for (kind, lo, hi, poly), (kind2, lo2, hi2, poly2) in zip(ours, theirs, strict=True):
+            assert (kind, lo, hi) == (kind2, lo2, hi2)
+            value = sum(float(c) * x**k for k, c in enumerate(poly))
+            expected = poly2(x) if callable(poly2) else np.full_like(x, poly2)
+            assert np.allclose(value, expected, rtol=0, atol=1e-12)
+
+
+@pytest.mark.parametrize("basis", ["power", "legendre"])
+def test_local_bases_reproduce_the_polynomial(basis: str) -> None:
+    poly = power.axis_pieces(2, 3, 0)[1][3]
+    coefs = power.basis_coefficients(poly, 0, basis)
+    for sigma in (0, 1, 2):  # tau = sigma here, and P_k(tau - 1) at the ends and the middle
+        fns = [power.poly_at(power.local_poly(k, 0, basis), sigma) for k in range(len(coefs))]
+        assert sum(c * f for c, f in zip(coefs, fns, strict=True)) == power.poly_at(poly, sigma)
+
+
+@pytest.mark.parametrize(("r", "a2", "low", "n"), [(0, 1, 1, -3), (7, 5, 1, 1), (12, 1, 0, -1)])
+def test_edge_moments_against_quadrature(r: int, a2: int, low: int, n: int) -> None:
+    exact = mp.quad(lambda u: u**r * (a2 + (u + low) ** 2) ** (mp.mpf(n) / 2), [0, 1])
+    assert abs(power.edge_moment(r, a2, low, n) - exact) < mp.mpf(10) ** -22 * exact
+
+
+def test_face_moment_against_a_gauss_rule() -> None:
+    x, w = np.polynomial.legendre.leggauss(40)
+    u, w = (x + 1) / 2, w / 2
+    s = np.sqrt(1 + (u[:, None] + 1) ** 2 + u[None, :] ** 2)
+    rule = float((w * u**3) @ (1 / s) @ (w * u**2))
+    assert float(power.face_moment(3, 2, 1, 1, 0, -1)) == pytest.approx(rule, rel=1e-13)
+
+
+def test_a_term_in_the_power_basis_is_the_term_less_accurately() -> None:
+    m, idx, off = 1, (0, 0), (1, 1, 0)
+    stable = blocks.static_term_integral_closed(m, idx, off, 1.0, 10, 4)
+    err = np.abs(power.power_basis_term(m, idx, off, 10, 4) - stable).max() / np.abs(stable).max()
+    assert err < 1e-9
+
+
+def test_power_basis_record() -> None:
+    record = stored("measure_power_basis_conditioning")
+    reference = stored("gate_galerkin_corner_reference")
+    stable = {(r["cell"], r["contact"]): r["routes"]["closed"]["error"] for r in reference["rows"]}
+    in_powers = {(r["cell"], r["contact"]): r["error"] for r in record["blocks"]}
+    assert set(stable) == set(in_powers) == set(itertools.product(power.CELLS, power.OFFSETS))
+    assert all(e < 1e-14 for e in stable.values())
+    assert all(in_powers[case] > 30 * stable[case] for case in stable)
+    assert len(record["one_term"]["pieces"]) == 8
+    far = next(r for r in record["cause"] if (r["cell"], r["piece"]) == ("linear", "far"))
+    assert set(far["errors"]) == {
+        "A",
+        "B",
+        "C weights rounded",
+        "C moments rounded",
+        "local power",
+        "local legendre",
+    }
+    errors, sums = far["errors"], far["sum_of_magnitudes"]
+    assert errors["A"] > errors["B"] > errors["local power"]
+    assert errors["C moments rounded"] > 10 * errors["C weights rounded"]  # the moments cost the digits
+    assert sums["A"] > sums["B"] > sums["local power"] > 1.0 > 0.0
+    assert len(record["marching"]["edges"]) == len(power.EDGES)
+    assert len(record["marching"]["faces"]) == len(power.FACES)
+
+
+def test_self_and_face_contact_are_recorded_for_both_fields() -> None:
+    rows = {(r["field"], r["contact"]): r["worst"] for r in stored("audit_self_face_contact")["rows"]}
+    assert {("degree two", "self"), ("degree two", "face"), ("degree one", "corner")} <= set(rows)
+    assert max(rows.values()) < 1e-12
+
+
+def test_two_centre_record_shows_the_divergence_at_face_contact() -> None:
+    record = {
+        tuple(r["offset"]): r["orders"] for r in stored("measure_touching_multipole_series")["offsets"]
+    }
+    assert set(record) == {(1, 0, 0), (1, 1, 0), (1, 1, 1), (2, 0, 0), (2, 1, 1), (3, 0, 0)}
+    assert all(rows[-1]["N"] == 48 for rows in record.values())
+    assert record[1, 0, 0][-1]["error_60_digits"] > 1.0
+    assert record[3, 0, 0][-1]["error_60_digits"] < 1e-14
+
+
+def test_strain_record_holds_every_scheme_and_degree() -> None:
+    record = stored("measure_derived_vs_independent_strain")
+    assert record["cells"] == [2, 4, 8, 16, 32]
+    assert len(record["rows"]) == 9
+    assert all(len(r["errors"]) == 5 for r in record["rows"])
+
+
+def test_distant_block_record_holds_every_route() -> None:
+    record = stored("measure_distant_cell_blocks")
+    assert {k: len(v) for k, v in record["fields"].items()} == {"linear": 32, "quadratic": 12}
+    for row in itertools.chain(*record["fields"].values()):
+        assert set(row["routes"]) == {"gauss", "multipole", "piecewise", "kseries"}
+        assert row["routes"]["gauss"]["error"] < 1e-12

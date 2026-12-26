@@ -16,16 +16,18 @@ its definition and Duffy pyramids at s*.
 
     python scripts/gate_galerkin_corner_reference.py export    # the spec the Mathematica script reads
     wolframscript -file Mathematica/GradedVoxel_CornerReference.wl <cell> <n>
-    python scripts/gate_galerkin_corner_reference.py compare <cell>
+    python scripts/gate_galerkin_corner_reference.py compare   # both cells; writes the .json beside this
 
 The static part is compared at k_S h = 1e-12, where the dynamic part of the real part is below 1e-23.
 """
 
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+from timing_record import write_record
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -64,52 +66,73 @@ def rel(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.linalg.norm(a - b) / np.linalg.norm(b))
 
 
-def compare(cell: str) -> int:
+def compare(case: tuple[str, str]) -> dict:
+    """The three routes of the package against the reference, for (cell, contact)."""
+    cell, name = case
+    off = OFFSETS[name]
     n_source, n_test = CELLS[cell]
     data = json.loads(Path(str(OUT).format(cell=cell)).read_text())
     h = 1.0
     omega = 1e-12 * REF.beta / h
-    for name, off in OFFSETS.items():
-        # field rows (the identity for the four rows of a linear field)
-        ref_blk = np.array(data[name]["block"], dtype=float).reshape(n_test, n_source, 9, 9)
-        series = blocks.near_block_series(off, h, omega, REF, n_source, n_test).real
-        blocks._NEAR_CACHE.clear()
-        quad = blocks.near_block(off, h, omega, REF, n_q=20, n_source=n_source, n_test=n_test).real
-        blocks._NEAR_CACHE.clear()
-        closed = blocks.near_block(
-            off, h, omega, REF, n_q=20, n_source=n_source, n_test=n_test, static="closed"
-        ).real
-        print(f"{cell} {name}: |K| = {np.linalg.norm(ref_blk):.6e}", flush=True)
-        for label, blk in (("series", series), ("quadrature", quad), ("closed", closed)):
-            err = rel(blk, ref_blk)
-            parts = {
-                p: rel(blk[..., sl_r, sl_c], ref_blk[..., sl_r, sl_c])
-                for p, (sl_r, sl_c) in {
-                    "G": (slice(0, 3), slice(0, 3)),
-                    "C": (slice(0, 3), slice(3, 9)),
-                    "H": (slice(3, 9), slice(0, 3)),
-                    "S": (slice(3, 9), slice(3, 9)),
-                }.items()
-            }
-            print(
-                f"  {label:10s} against the reference {err:.1e}   by block "
-                + "  ".join(f"{p} {e:.1e}" for p, e in parts.items()),
-                flush=True,
-            )
-        # per term, the series' universal moments against the reference's
-        worst = []
-        for term in data[name]["terms"]:
-            u_ref = np.array(term["U"], dtype=float)[:n_test, :n_source]
-            u_py = blocks.universal_moment(term["m"], tuple(term["idx"]), off, n_source, n_test)
-            scale = np.abs(u_ref).max()
-            if scale > 0:
-                worst.append((float(np.abs(u_py - u_ref).max() / scale), term["m"], tuple(term["idx"])))
-        worst.sort(reverse=True)
-        print(
-            "  universal moments, worst terms (max entry / max |U|): "
-            + ", ".join(f"m={m} {idx}: {e:.1e}" for e, m, idx in worst[:5]),
-            flush=True,
+    # field rows (the identity for the four rows of a linear field)
+    ref_blk = np.array(data[name]["block"], dtype=float).reshape(n_test, n_source, 9, 9)
+    series = blocks.near_block_series(off, h, omega, REF, n_source, n_test).real
+    blocks._NEAR_CACHE.clear()
+    quad = blocks.near_block(off, h, omega, REF, n_q=20, n_source=n_source, n_test=n_test).real
+    blocks._NEAR_CACHE.clear()
+    closed = blocks.near_block(
+        off, h, omega, REF, n_q=20, n_source=n_source, n_test=n_test, static="closed"
+    ).real
+    row: dict = {"cell": cell, "contact": name, "routes": {}, "terms": {}}
+    lines = [f"{cell} {name}: |K| = {np.linalg.norm(ref_blk):.6e}"]
+    for label, blk in (("series", series), ("quadrature", quad), ("closed", closed)):
+        err = rel(blk, ref_blk)
+        parts = {
+            p: rel(blk[..., sl_r, sl_c], ref_blk[..., sl_r, sl_c])
+            for p, (sl_r, sl_c) in {
+                "G": (slice(0, 3), slice(0, 3)),
+                "C": (slice(0, 3), slice(3, 9)),
+                "H": (slice(3, 9), slice(0, 3)),
+                "S": (slice(3, 9), slice(3, 9)),
+            }.items()
+        }
+        row["routes"][label] = {"error": err, "by_block": parts}
+        lines.append(
+            f"  {label:10s} against the reference {err:.1e}   by block "
+            + "  ".join(f"{p} {e:.1e}" for p, e in parts.items())
         )
+    # per term, the stable moments and quadrature's against the reference's
+    errors: dict[str, list] = {"stable": [], "quadrature": []}
+    for term in data[name]["terms"]:
+        u_ref = np.array(term["U"], dtype=float)[:n_test, :n_source]
+        m, idx = term["m"], tuple(term["idx"])
+        scale = np.abs(u_ref).max()
+        if scale > 0:
+            stable = blocks.static_term_integral_closed(m, idx, off, h, n_source, n_test)
+            quadrature = blocks.static_term_integral(m, idx, off, h, 20, n_source, n_test)
+            for label, u in (("stable", stable), ("quadrature", quadrature)):
+                errors[label].append((float(np.abs(u - u_ref).max() / scale), m, idx))
+    for label, errs in errors.items():
+        errs.sort(reverse=True)
+        median = float(np.median([e for e, _, _ in errs]))
+        row["terms"][label] = {
+            "median": median,
+            "errors": [{"m": m, "idx": list(idx), "error": e} for e, m, idx in errs],
+        }
+        lines.append(
+            f"  {label} moments, median {median:.1e}, worst (max entry / max |U|): "
+            + ", ".join(f"m={m} {idx}: {e:.1e}" for e, m, idx in errs[:5])
+        )
+    return row | {"lines": lines}
+
+
+def compare_all() -> int:
+    cases = [(cell, name) for cell in CELLS for name in OFFSETS]
+    with ProcessPoolExecutor(max_workers=len(cases)) as pool:
+        rows = list(pool.map(compare, cases))
+    for row in rows:
+        print("\n".join(row.pop("lines")))
+    write_record(__file__, {"h": 1.0, "k_S_h": 1e-12, "gauss_points": 20, "rows": rows})
     return 0
 
 
@@ -117,4 +140,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "export":
         export()
         sys.exit(0)
-    sys.exit(compare(sys.argv[2]))
+    sys.exit(compare_all())
