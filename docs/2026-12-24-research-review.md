@@ -744,9 +744,8 @@ These are not directions. Each is a gap between what the repository says and wha
   `cubic_scattering/tests/test_paper_citations.py` refuses a number or a label that does not exist.
 - **The closed-form block inverses of the Legendre cell** are defined only in
   `scripts/derive_legendre_cell_dynamic.py`, not in the package.
-- **The index of documents** still lists `AdaptiveOctree/` among the live papers, dated 24 November,
-  while the Error paper's abstract now carries the results on degree against cell size and on trees.
-  Which is current should be confirmed and the index brought into line (Section 17.9).
+- **The adaptive paper was listed among the live papers until 26 December,** though the Error paper's
+  abstract carries its results on degree against cell size and on trees. It is now archived.
 - **No packaging and no automatic run of the tests.** There is no `pyproject.toml` and no continuous
   integration, and tests that need `finufft` are skipped silently where it is missing.
 - **The archive has no index.** Section 16 and `scripts/survey_notebook_dates.json` are a start.
@@ -1096,9 +1095,8 @@ of them were given from memory.
   `LatexPDFs/README.md` cite the live papers by label, which survives a move within a paper. A label that
   leaves the paper fails `test_paper_citations.py`: the slab reading the solver uses, `eq:firstorder`, moves
   to the supplement, so the test must then read the supplement too.
-- **The adaptive paper** reads nine labels from the Error paper's `.aux` file: `sec:cells3d`, `sec:born`,
-  `sec:rest`, `sec:factorfreq`, `sec:which`, `app:solver`, `eq:proj`, `eq:slope` and `tab:twoterm`. Settle
-  what becomes of it (Section 17.9) before the first cut.
+- **The adaptive paper** read nine labels from the Error paper's `.aux` file. It is archived with those
+  numbers frozen in its PDF, so cutting the Error paper no longer affects it.
 - **Orders of convergence.** The paper reads 275 of them from the registry (`\ord` and its relatives).
   They are computed, never typed: each must move with its table. `scripts/convergence_orders.yml` also names
   the labels they serve.
@@ -1159,7 +1157,8 @@ Each step leaves every document building, and is committed on its own.
    costs in the Coupling paper still have no record: the 998 s of the power basis, the factor of 2.3 saved on
    the table, and the 0.3 ms against 9 ms for one block of cells that do not touch.
 2. **Change numbered citations to labels** in the code, the tests and the index (17.4.4). Done on 26 December.
-3. **Freeze the adaptive paper**, once its place is decided, with its PDF as it stands.
+3. **Freeze the adaptive paper** with its PDF as it stands. Done on 26 December: it is in
+   `LatexPDFs/archive/AdaptiveOctree/`.
 4. **Move the small spheres** to their report, with their five tables and their scripts named.
 5. **Set up the supplement** of Paper 1 and move the material of 17.4.2 into it unchanged. The main text is not
    rewritten in this step, so nothing can be lost in it.
@@ -1168,8 +1167,7 @@ Each step leaves every document building, and is committed on its own.
 7. **Read and cite** the works of 17.4.3.
 8. **Merge Paper 2** to the contents of Section 17.5.
 9. **Update the Interface paper's** citations, and nothing else in it.
-10. **Bring the index into line:** titles, dates, statuses and the entry for the adaptive paper, which is
-    still listed as live and dated 24 November.
+10. **Bring the index into line:** titles, dates and statuses.
 
 ### 17.8 Checks
 
@@ -1191,9 +1189,8 @@ Before either paper goes out:
 
 ### 17.9 Decisions still open
 
-1. **What becomes of the adaptive paper.** Proposed: move it to `LatexPDFs/archive/` as the record of the
-   tree experiments, before the Error paper is cut. Its nine cross-references would then be frozen in its
-   PDF. The alternative is to keep it live and repair them.
+1. **What becomes of the adaptive paper.** Decided on 26 December: archived, as the record of the tree
+   experiments.
 2. **Whether to test the laminate average at a cut cell before Paper 1 is written.** Without it the paper
    can still go out, with first order claimed only for volume fractions. With it the section on sharp
    surfaces ends in a remedy or in a measured negative. The cheapest first test is a layer of cubes whose
