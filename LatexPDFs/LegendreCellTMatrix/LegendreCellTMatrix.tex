@@ -59,8 +59,8 @@ constant $N$ per channel; the dilatational channel is Eshelby's sphere exactly, 
 average to the sphere's. Through $(k_Sh)^6$ the closed form reproduces the $T$-matrix computed by quadrature to
 $3.5\times10^{-9}$ at $k_Sh=0.2$, falling as $(k_Sh)^7$ as the next term predicts, and each of its $223$
 moments to $1.7\times10^{-15}$. Because the coefficients depend on neither the frequency, the cell size nor
-the medium, a frequency sweep integrates nothing at any frequency: the $T$-matrix costs $0.43$\,ms per frequency
-against $1.2$\,s by quadrature, after a one-off derivation of $30$\,s.
+the medium, a frequency sweep integrates nothing at any frequency: the $T$-matrix costs $0.26$\,ms per frequency
+against $0.99$\,s by quadrature, after a one-off derivation of $14$\,s.
 \end{abstract}
 
 % =====================================================================================================
@@ -710,20 +710,20 @@ in exact arithmetic, and stored. Each frequency then takes two steps: evaluate e
 polynomial in $k_Sh$ with stored coefficients (Eq.~\eqref{eq:kseries} reduced to the representation); then evaluate each block's $T$-matrix
 from its closed-form inverse, Eqs.~\eqref{eq:tgamma} and~\eqref{eq:schurcomplement}. Nothing singular is
 integrated and nothing larger than $4\times4$ is inverted at any frequency. Measured on one machine
-(\path{scripts/measure_legendre_cell_sweep.py}), one frequency costs $0.43$\,ms by the eight block formulas,
+(\path{scripts/measure_legendre_cell_sweep.py}), one frequency costs $0.26$\,ms by the eight block formulas,
 each the Schur complement on its displacement unknown with the complement inverted by Cramer's rule,
-against $1.2$\,s by quadrature of the singular self integrals, a factor of about $2800$, and against
-$9.4$\,ms by the package's numerical series of the same moments. The one-off cost of the closed form, the
-$223$ exact moments and their assembly and reduction through $(k_Sh)^6$, is $30$\,s on four cores, paid
-once for every cell, frequency and medium; against quadrature it is recovered after about twenty-five
-frequencies, and a sweep of a thousand frequencies that quadrature would take twenty minutes to tabulate
-costs half a minute in all. The coupling between cells has
+against $0.99$\,s by quadrature of the singular self integrals, a factor of about $3800$, and against
+$5.4$\,ms by the package's numerical series of the same moments. The one-off cost of the closed form, the
+$223$ exact moments and their assembly and reduction through $(k_Sh)^6$, is $14$\,s on four processes, paid
+once for every cell, frequency and medium; against quadrature it is recovered after fourteen
+frequencies, and a sweep of a thousand frequencies that quadrature would take $17$ minutes to tabulate
+costs a quarter of a minute in all. The coupling between cells has
 the same structure \citep{NestorCoupling2026}: its coefficients too are universal and computed once, and over
-$1024$ frequencies its series costs $1.8$ to $10.5$\,min against $34$ to $98$\,min by quadrature on the grids
+$1024$ frequencies its series costs $2.2$ to $10.9$\,min against $36$ to $87$\,min by quadrature on the grids
 measured there. With both, a model of cells is assembled at any frequency from stored numbers.
 
 \paragraph{What the closed-form inverse buys.} The block formulas are not the fastest way to a number:
-assembling $\bK$ and handing the $36\times36$ system to a library solver takes $0.14$\,ms, a third of their
+assembling $\bK$ and handing the $36\times36$ system to a library solver takes $0.10$\,ms, two fifths of their
 cost, because at this size the time goes to the interpreter, not the arithmetic. They cost more code as
 well: the partner vectors of Table~\ref{tab:vectors}, the reduction of each $\bK_n$, and one inverse
 formula per representation. What that code buys is that $\bT$ stops being a number and becomes a function,

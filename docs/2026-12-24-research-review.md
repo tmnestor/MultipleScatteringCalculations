@@ -567,7 +567,7 @@ whether it restores second order there is unverified. Section 10.2 takes this up
 | Doubling the number of planes from 4 to 8 multiplies the time of one product by 3.6 (12 cells across: 67.0 s to 243 s) and by 3.95 (24 across: 95.2 s to 376 s) | The same file | record |
 | The sharp sphere is of first order, confirmed on grids to 1.33 million unknowns | Error paper, abstract | paper |
 | A full sweep in three dimensions does not scale: 68 GB of accumulators and a 615 GB stack at 16 cells cubed; it was replaced by real-space tables with a transformed reverberation, 36 times cheaper | Report `DirectionalSweepSolver` | paper |
-| The Coupling paper's gains over quadrature, 2.6 to 5.5 times over 256 frequencies and 9.3 to 19 times over 1,024, leave out the universal table (3,745 s, computed once for every model) and the solve at each frequency | Coupling paper | paper |
+| The Coupling paper's gains over quadrature, 2.3 to 5.2 times over 256 frequencies and 7.9 to 16.5 times over 1,024, leave out the universal table (3,802 s, computed once for every model) and the solve at each frequency | Coupling paper | paper |
 | Five entries of withdrawn or corrected results, among them three defects of the slab solver corrected on 11 November 2026 and a Mie arbiter with three sign errors before 20 September 2026 | `LatexPDFs/README.md` | checked (read) |
 | A wrong sign of SciPy's spherical Bessel function at a negative zero made one gate fail from the day it was written; it went unseen because the gate was not rerun | `cubic_scattering/special.py` | checked (read) |
 
@@ -735,9 +735,9 @@ These are not directions. Each is a gap between what the repository says and wha
 
 - **Gate verdicts.** A gate that writes its verdict beside itself, with the date and the commit, can be
   listed and found stale. A hundred of the 102 do not.
-- **Two records cited by papers are missing.** `scripts/measure_legendre_cell_sweep.json` (the Legendre
-  paper's 0.43 ms a frequency) and `scripts/measure_frequency_sweep_cost.json` (the Coupling paper's cost
-  comparison) do not exist, though both scripts do.
+- **Two records cited by papers were missing until 26 December.** `scripts/measure_legendre_cell_sweep.json`
+  (the Legendre paper's cost per frequency) and `scripts/measure_frequency_sweep_cost.json` (the Coupling
+  paper's cost comparison) are now stored, and both papers quote them.
 - **The Error paper contradicts itself on trees.** Its abstract says an octree saves at most a factor of
   four in cells; its section on trees says up to four, and up to nine at sixteen times the contrast.
 - **The code cites the Error paper by number.** `cubic_scattering/numerics.yml`, two test files and
@@ -1009,7 +1009,7 @@ cells'. The section on trees (line 3337) says up to four, and up to nine at sixt
 | The self block of the degree-one cell is exact at every power of the wavenumber, on six constants | A uniform contrast in the cell |
 | The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | Degree one and two |
 | The two-centre series cannot supply them: it diverges at face contact and does not converge at edge contact | It does converge, algebraically, at corner contact |
-| A sweep costs 2.6 to 5.5 times less than quadrature over 256 frequencies, and 9.3 to 19 times less over 1,024 | The blocks alone, without the solve, and without the 3,745 s table computed once for every model. **No output file backs this at present** (Section 17.7, step 1) |
+| A sweep costs 2.3 to 5.2 times less than quadrature over 256 frequencies, and 7.9 to 16.5 times less over 1,024 | The blocks alone, without the solve, and without the 3,802 s table computed once for every model. Stored in `scripts/measure_frequency_sweep_cost.json` |
 | The response of a whole model expands in powers of the frequency, one static solve per power | One body, the graded sphere: 8e-8 to 2e-7 at 12 cells across with degree-two cells |
 
 ### 17.4 Paper 1: where everything goes
@@ -1132,7 +1132,7 @@ holds more of the text.
   gain, cited from Paper 1 in one paragraph.
 - **One derivation, not two.** Both papers set out the governing equation, the independent strain and the
   series of the Green's tensor. Write them once.
-- **Two sweeps, one account.** The single site (0.43 ms against 1.2 s) and the blocks (Table `tab:sweep`)
+- **Two sweeps, one account.** The single site (0.26 ms against 0.99 s) and the blocks (Table `tab:sweep`)
   are parts of one cost. State both, and the one-off costs, together.
 - **Provenance.** Keep the Legendre paper's credit to the unpublished notebook of 2011 to 2012 for the
   split by parity, the Schur complement and the static inverse (lines 490 and 769). The moments ordered by
@@ -1154,11 +1154,11 @@ holds more of the text.
 
 Each step leaves every document building, and is committed on its own.
 
-1. **Store the missing evidence.** `scripts/measure_frequency_sweep_cost.py` and
-   `scripts/measure_legendre_cell_sweep.py` print their results and store nothing. Make each write a JSON
-   beside itself and rerun both. The first must be run with the arguments `6 10 14`: its default leaves out
-   the grid of 14 that the paper's table has. Timings will differ from the printed ones, so replace the
-   numbers in the text with the stored ones.
+1. **Store the missing evidence.** Done on 26 December. `scripts/measure_frequency_sweep_cost.py`,
+   `scripts/measure_legendre_cell_sweep.py` and `scripts/measure_galerkin_near_blocks.py` (the 3,802 s table)
+   each write a JSON beside themselves, all three were rerun, and both papers quote the stored numbers. Three
+   costs in the Coupling paper still have no record: the 998 s of the power basis, the factor of 2.3 saved on
+   the table, and the 0.3 ms against 9 ms for one block of cells that do not touch.
 2. **Change numbered citations to labels** in the code, the tests and the index (17.4.4).
 3. **Freeze the adaptive paper**, once its place is decided, with its PDF as it stands.
 4. **Move the small spheres** to their report, with their five tables and their scripts named.

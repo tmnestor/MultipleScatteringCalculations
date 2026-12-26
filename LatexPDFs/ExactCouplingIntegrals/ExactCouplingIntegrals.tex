@@ -54,7 +54,7 @@ no transcendental function evaluated; the pieces at the singular point are split
 touching blocks are then accurate to $5.4\times10^{-16}$ to $3.6\times10^{-15}$ for fields of degree one and
 two. Cells that do not touch are coupled by the same series with coefficients computed once per offset, and
 distant cells also by a two-centre multipole series where it converges. Every block at every frequency is
-then a weighted sum of stored numbers, and over $256$ frequencies the series costs $2.6$ to $5.5$ times less
+then a weighted sum of stored numbers, and over $256$ frequencies the series costs $2.3$ to $5.2$ times less
 than quadrature, the one-off cost of the model included (the universal moments of the touching blocks are
 computed once for every model). Because the coefficients are exact, the response of a whole
 cell model can be expanded in powers of the frequency, each power by one solve with the static operator.
@@ -102,7 +102,7 @@ case. Closed forms avoid both: the singular integrals are a power series in the 
 coefficients are universal numbers, independent of the frequency, the cell size and the medium, each a
 finite sum of elementary master integrals reduced from volume to faces to edges. They are computed once and
 reused at every frequency, which in multi-frequency modelling, where a synthetic seismogram needs hundreds to
-thousands of frequencies, makes the blocks of $1024$ frequencies $9.3$ to $19$ times cheaper than quadrature
+thousands of frequencies, makes the blocks of $1024$ frequencies $7.9$ to $16.5$ times cheaper than quadrature
 at each frequency, the one-off cost included (\S\ref{sec:sweep}). And quadrature on touching cells can fail
 without warning: \S\ref{sec:discussion} measures a Gauss rule whose steps shrink with its order as if it
 were converging, while its value is $3.4$ times too large.
@@ -879,14 +879,16 @@ $O(k)$ with an $O(k^3)$ correction, which the rule above preserves.
 
 \paragraph{The cost of the touching blocks.} The universal moments are computed once for each contact geometry and cell degree: they
 depend on neither the frequency nor the cell size. For all four geometries and both degrees, with the
-series carried to the powers that $k_Sh=0.0625$ needs, that one-off step took $3745$\,s on one machine,
-against $998$\,s in the power basis: about $0.75$\,s per term against $0.3$\,s, over some
-$2600$ terms. Stability has a price, and it is paid once. Each block thereafter costs the assembly of the
-series alone, $5$\,ms for the degree-one field and $33$\,ms for the degree-two one, against $0.4$ to $13$\,s for
-a quadrature block at the number of points (14 to 20 per axis) that reaches $10^{-15}$. One frequency
-needs all eight blocks: $17.4$\,s by quadrature at $14$ points ($2.3$\,s for the degree-one field, $15.1$\,s
-for the degree-two field), $0.15$\,s by the series. The one-off cost is therefore recovered after about $220$
-frequencies, and a synthetic over $256$ frequencies is already cheaper by the series. Two choices keep the one-off cost down, by a factor of $2.3$, without changing any
+series carried to the powers that $k_Sh=0.0625$ needs, that one-off step took $3802$\,s on one machine
+(\path{scripts/measure_galerkin_near_blocks.py}, its results stored beside it), for $2320$ moments in closed
+form and the even powers of $r$, which a Gauss rule integrates exactly. An earlier measurement in the power
+basis took $998$\,s: stability has a price, and it is paid once. Each block thereafter costs the assembly of the
+series alone, at this frequency $3$\,ms for the degree-one field and $12$\,ms for the degree-two one, against
+$0.4$ to $14$\,s for a quadrature block at the number of points (14 to 20 per axis) that reaches
+$5\times10^{-16}$ to $4\times10^{-15}$. One frequency needs all eight blocks: $15.5$\,s by quadrature at $14$
+points ($2.4$\,s for the degree-one field, $13.0$\,s for the degree-two field), $0.06$\,s by the series. The
+one-off cost is therefore recovered after about $250$ frequencies: charged to a single synthetic of $256$
+frequencies the two routes cost about the same, and every later one is cheaper by the series. Two choices keep the one-off cost down, by a factor of $2.3$, without changing any
 block beyond round-off: a truncation margin of $8$ Legendre degrees (the blocks are the same to the digits
 shown for margins from $4$ to $16$), and one truncation shared by every term of a cell degree, so that the
 sparse systems are solved once and reused.
@@ -895,7 +897,8 @@ sparse systems are solved once and reused.
 sphere of radius $a$), all the blocks of one frequency were formed for the Legendre cell with a field and a contrast of degree
 one, at $256$
 frequencies $k_Sa=0.5\,j/256$. The cost per frequency was timed at $j=1$, $64$, $160$ and $256$, and the
-total is the one-off cost plus $256$ times their mean, on one machine with eight threads.
+total is the one-off cost plus $256$ times their mean, on one machine with eight threads
+(\path{scripts/measure_frequency_sweep_cost.py}, its results stored beside it).
 
 \begin{table}[h]
 \centering
@@ -904,33 +907,33 @@ total is the one-off cost plus $256$ times their mean, on one machine with eight
 \toprule
 $n$ & quadrature & series \\
 \midrule
-$6$  & $8.4$  & $1.5$ \\
-$10$ & $12.0$ & $3.9$ \\
-$14$ & $24.6$ & $9.4$ \\
+$6$  & $9.1$  & $1.7$ \\
+$10$ & $13.7$ & $4.3$ \\
+$14$ & $21.7$ & $9.3$ \\
 \bottomrule
 \end{tabular}
 \caption{Minutes for the blocks of $256$ frequencies, the one-off cost of the model included. The series costs
-$87$, $224$ and $542$\,s once for the model (the coefficients of every offset that does not touch) and $0.018$,
-$0.040$ and $0.087$\,s per frequency; quadrature $1.97$, $2.82$ and $5.76$\,s per frequency. The universal
+$94$, $243$ and $523$\,s once for the model (the coefficients of every offset that does not touch) and $0.037$,
+$0.056$ and $0.130$\,s per frequency; quadrature $2.13$, $3.21$ and $5.08$\,s per frequency. The universal
 moments of the touching blocks are read from a table computed once, for every contact geometry and both cell
-degrees, in $3745$\,s (\S\ref{sec:sweep}, above), and are not charged to any one model.}
+degrees, in $3802$\,s (\S\ref{sec:sweep}, above), and are not charged to any one model.}
 \label{tab:sweep}
 \end{table}
 
-Over the sweep the series is the cheaper route by a factor of $5.5$, $3.1$ and $2.6$, and it agrees with the
+Over the sweep the series is the cheaper route by a factor of $5.2$, $3.2$ and $2.3$, and it agrees with the
 quadrature blocks to round-off. Its one-off cost is in two tiers. The universal moments of the touching blocks
 depend on nothing but the contact geometry and the cell degree, so they are computed once and stored for every
 model, every cell size and every frequency; the coefficients of the offsets that do not touch are computed
-once for each grid. A model pays the second tier alone, recovered after $44$, $81$ and $96$ frequencies. Were
+once for each grid. A model pays the second tier alone, recovered after $45$, $77$ and $106$ frequencies. Were
 the stored table computed for this one model, the series would cost more than quadrature over $256$
-frequencies, and would recover both tiers only after $760$ to $1960$; the table is what makes the series
+frequencies, and would recover both tiers only after $870$ to $1860$; the table is what makes the series
 cheap, and it is paid once. The comparison is of the blocks alone: the solve, repeated at each frequency, is
 not included.
 
 \paragraph{Longer sweeps.} With the costs of Table~\ref{tab:sweep}, $1024$ frequencies cost
-the Legendre cell $1.8$, $4.4$ and $10.5$\,min by its series in the wavenumber, the model's one-off cost
-included, against $34$, $48$ and $98$\,min for quadrature at each frequency ($n=6$, $10$ and $14$): $19$, $11$
-and $9.3$ times less. The gain is the series'; the closed forms are what make the series exact for the touching
+the Legendre cell $2.2$, $5.0$ and $10.9$\,min by its series in the wavenumber, the model's one-off cost
+included, against $36$, $55$ and $87$\,min for quadrature at each frequency ($n=6$, $10$ and $14$): $16.5$, $11$
+and $7.9$ times less. The gain is the series'; the closed forms are what make the series exact for the touching
 blocks, and its coefficients universal, so that their cost is paid once for every model.
 
 \section{Applications to a graded sphere}\label{sec:applications}
@@ -1322,8 +1325,8 @@ to five digits that the closed forms lose in the power basis (\S\ref{sec:conditi
 \item \emph{Universal tables.} The coefficients depend on neither the frequency, the cell size nor the
 medium. Computed in closed form and checked once, they can be tabulated and reused for every model, with no
 rule to choose and no calibration to trust for each new one. The universal moments of the touching blocks
-are computed once, in $3745$\,s, for every contact geometry, both cell degrees, every model and every
-frequency; the coefficients of the offsets that do not touch then cost a grid $1.4$ to $9.0$ minutes on the
+are computed once, in $3802$\,s, for every contact geometry, both cell degrees, every model and every
+frequency; the coefficients of the offsets that do not touch then cost a grid $1.6$ to $8.7$ minutes on the
 grids of Table~\ref{tab:sweep}.
 \end{itemize}
 

@@ -1,0 +1,31 @@
+  moments of linear self: 105.3 s
+  moments of linear face: 60.2 s
+  moments of linear edge: 42.6 s
+  moments of linear corner: 42.6 s
+  moments of quadratic self: 1757.7 s
+  moments of quadratic face: 934.7 s
+  moments of quadratic edge: 517.8 s
+  moments of quadratic corner: 341.6 s
+universal moments for every touching geometry and both degrees (one-off): 3802.5 s
+
+k_S h = 0.0625
+  linear    self    series      3 ms | quadrature n4:5e-06/0.21s  n6:3e-08/0.20s  n8:3e-11/0.25s  n10:1e-13/0.36s  n14:5e-16/0.91s  n20:8e-16/2.51s | closed static n6:2e-10/9.45s  n10:1e-15/9.37s  n20:4e-16/9.57s
+  linear    face    series      2 ms | quadrature n4:1e-05/0.16s  n6:5e-08/0.18s  n8:7e-11/0.23s  n10:3e-13/0.29s  n14:1e-15/0.64s  n20:1e-15/1.71s | closed static n6:3e-10/5.51s  n10:2e-15/5.45s  n20:6e-16/5.58s
+  linear    edge    series      3 ms | quadrature n4:2e-05/0.15s  n6:5e-08/0.17s  n8:1e-10/0.21s  n10:3e-13/0.24s  n14:7e-16/0.47s  n20:1e-15/1.32s | closed static n6:3e-10/3.50s  n10:2e-15/3.48s  n20:6e-16/3.59s
+  linear    corner  series      3 ms | quadrature n4:2e-05/0.15s  n6:3e-08/0.16s  n8:7e-11/0.19s  n10:2e-13/0.22s  n14:6e-16/0.42s  n20:8e-16/1.12s | closed static n6:1e-10/2.47s  n10:8e-16/2.50s  n20:4e-16/2.58s
+  quadratic self    series     12 ms | quadrature n4:9e-04/0.45s  n6:7e-08/0.60s  n8:1e-10/1.24s  n10:4e-13/1.21s  n14:2e-15/5.18s  n20:2e-15/13.97s | closed static n6:1e-08/168.19s  n10:3e-15/175.26s  n20:2e-15/179.85s
+  quadratic face    series     13 ms | quadrature n4:1e-03/0.42s  n6:1e-07/0.52s  n8:3e-10/0.89s  n10:7e-13/0.97s  n14:3e-15/3.42s  n20:3e-15/10.10s | closed static n6:1e-08/91.99s  n10:7e-15/91.61s  n20:5e-15/93.30s
+  quadratic edge    series     12 ms | quadrature n4:1e-03/0.41s  n6:3e-07/0.48s  n8:6e-10/0.70s  n10:1e-12/1.01s  n14:3e-15/2.53s  n20:4e-15/7.62s | closed static n6:9e-09/53.15s  n10:7e-15/54.40s  n20:3e-15/51.15s
+  quadratic corner  series     12 ms | quadrature n4:8e-04/0.39s  n6:2e-07/0.50s  n8:4e-10/0.59s  n10:7e-13/0.77s  n14:3e-15/1.89s  n20:3e-15/6.28s | closed static n6:7e-09/29.78s  n10:4e-15/29.43s  n20:2e-15/30.09s
+
+k_S h = 0.5
+  linear    self    series      4 ms | quadrature n4:8e-05/0.17s  n6:3e-08/0.20s  n8:4e-11/0.25s  n10:2e-13/0.33s  n14:6e-16/0.69s  n20:9e-16/1.98s | closed static n6:1e-08/8.81s  n10:9e-14/8.97s  n20:5e-16/9.27s
+  linear    face    series      6 ms | quadrature n4:1e-04/0.16s  n6:5e-08/0.18s  n8:6e-11/0.22s  n10:2e-13/0.27s  n14:1e-15/0.56s  n20:1e-15/1.32s | closed static n6:2e-08/5.22s  n10:1e-13/5.30s  n20:7e-16/5.67s
+  linear    edge    series      6 ms | quadrature n4:1e-04/0.15s  n6:5e-08/0.17s  n8:1e-10/0.20s  n10:3e-13/0.25s  n14:8e-16/0.50s  n20:1e-15/1.16s | closed static n6:2e-08/3.39s  n10:1e-13/3.35s  n20:7e-16/3.48s
+  linear    corner  series      6 ms | quadrature n4:8e-05/0.14s  n6:4e-08/0.16s  n8:7e-11/0.19s  n10:2e-13/0.22s  n14:9e-16/0.38s  n20:1e-15/0.86s | closed static n6:1e-08/2.42s  n10:5e-14/2.39s  n20:8e-16/2.45s
+  quadratic self    series     26 ms | quadrature n4:1e-03/0.44s  n6:8e-07/0.59s  n8:2e-10/1.07s  n10:4e-13/1.22s  n14:2e-15/5.10s  n20:2e-15/14.09s | closed static n6:8e-07/175.79s  n10:1e-13/176.10s  n20:2e-15/177.15s
+  quadratic face    series     21 ms | quadrature n4:1e-03/0.42s  n6:9e-07/0.51s  n8:2e-10/0.75s  n10:7e-13/0.96s  n14:3e-15/3.11s  n20:3e-15/9.58s | closed static n6:8e-07/95.93s  n10:3e-13/100.89s  n20:5e-15/99.85s
+  quadratic edge    series     26 ms | quadrature n4:1e-03/0.43s  n6:7e-07/0.52s  n8:6e-10/0.78s  n10:1e-12/0.95s  n14:3e-15/2.67s  n20:4e-15/8.44s | closed static n6:7e-07/54.47s  n10:4e-13/53.56s  n20:3e-15/52.73s
+  quadratic corner  series     24 ms | quadrature n4:8e-04/0.44s  n6:5e-07/0.47s  n8:4e-10/0.59s  n10:7e-13/0.75s  n14:3e-15/1.77s  n20:3e-15/6.63s | closed static n6:5e-07/30.23s  n10:2e-13/30.88s  n20:3e-15/30.72s
+
+wrote /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_galerkin_near_blocks.json

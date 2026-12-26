@@ -13,14 +13,21 @@ complement of order at most three inverted by Cramer's rule). Measured here, per
               frequency), then ``single_site_t36``;
 
 and the accuracy of the closed form truncated at n = N against quadrature over k_S h, which sets the range of
-the truncated series (every further power is available in closed form).
+the truncated series (every further power is available in closed form). The one-off cost is measured too:
+the exact moments are derived again from nothing, on four processes, and assembled and reduced.
+
+Every sweep is timed three times; the medians are printed and all of them are stored, with the errors, in
+measure_legendre_cell_sweep.json beside this script.
 
 Run:  python -u scripts/measure_legendre_cell_sweep.py     (after derive_legendre_cell_dynamic.py)
 """
 
 import pickle
+import statistics
 import sys
+import tempfile
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +35,7 @@ import sympy as sp
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+import derive_legendre_cell_dynamic as derive  # noqa: E402
 from derive_legendre_cell_dynamic import (  # noqa: E402
     BASIS,
     OUT,
@@ -36,7 +44,9 @@ from derive_legendre_cell_dynamic import (  # noqa: E402
     numeric_k,
     reduce_on_irreps,
 )
+from timing_record import machine_record, write_record  # noqa: E402
 
+from cubic_scattering.graded_voxel import blocks as package_blocks  # noqa: E402
 from cubic_scattering.graded_voxel.blocks import (  # noqa: E402
     near_block,
     near_block_series,
@@ -48,6 +58,8 @@ from cubic_scattering.graded_voxel.site import (  # noqa: E402
 
 H = 1.0
 DLAM, DMU, DRHO = 2.0e9, 1.0e9, 100.0
+REPEATS = 3
+WORKERS = 4
 
 
 def delta_at(omega: float) -> np.ndarray:
@@ -56,7 +68,40 @@ def delta_at(omega: float) -> np.ndarray:
     return d
 
 
+def derivation_cost(n_max: int) -> dict:
+    """Seconds to derive the exact moments from nothing and to assemble the exact series from them."""
+    kept = derive.CACHE
+    with tempfile.TemporaryDirectory() as empty:
+        derive.CACHE = Path(empty) / "moments.pkl"
+        try:
+            t0 = time.perf_counter()
+            exact = derive.exact_moments(n_max, workers=WORKERS)
+            t_moments = time.perf_counter() - t0
+        finally:
+            derive.CACHE = kept
+    t0 = time.perf_counter()
+    derive.series_blocks(exact, n_max)
+    return {
+        "moments": len(exact),
+        "processes": WORKERS,
+        "moments_s": t_moments,
+        "assembly_s": time.perf_counter() - t0,
+    }
+
+
+def cost_per_call(fn: Callable[[float], object], points: np.ndarray) -> list[float]:
+    """Seconds per point of a sweep of ``fn`` over ``points``, once for each repeat."""
+    out = []
+    for _ in range(REPEATS):
+        t0 = time.perf_counter()
+        for x in points:
+            fn(float(x))
+        out.append((time.perf_counter() - t0) / len(points))
+    return out
+
+
 def main() -> int:
+    machine = machine_record()
     data = pickle.loads((OUT / "series_blocks.pkl").read_bytes())
     blocks, consts, n_max = data["blocks"], data["constants"], data["n_max"]
     values = {c: float(sp.N(c, 40)) for c in consts}
@@ -83,6 +128,13 @@ def main() -> int:
     t_reduce = time.perf_counter() - t0
     print(
         f"one-off: numerical K_0..K_{n_max} {t_coeff:.1f} s; exact reduction on the irreps {t_reduce:.1f} s"
+    )
+    one_off = derivation_cost(n_max)
+    one_off |= {"reduction_s": t_reduce, "numerical_coefficients_s": t_coeff}
+    one_off["total_s"] = sum(v for k, v in one_off.items() if k.endswith("_s"))
+    print(
+        f"one-off: {one_off['moments']} exact moments {one_off['moments_s']:.1f} s on {WORKERS} processes, "
+        f"assembly {one_off['assembly_s']:.1f} s; everything {one_off['total_s']:.1f} s"
     )
 
     gram = np.kron(np.diag([8.0, 8 / 3, 8 / 3, 8 / 3]) * H**3, np.eye(9))
@@ -195,50 +247,47 @@ def main() -> int:
     # the closed form's 36 x 36 against the single_site_t36 convention, once
     kh = 0.1
     t_q = single_site_t36(H, delta_at(kh * REF.beta), near_block((0, 0, 0), H, kh * REF.beta, REF, n_q=14))
-    print(
-        f"closed-form T36 against quadrature at k_S h = 0.1: "
-        f"{np.abs(t36_closed(kh) - t_q).max() / np.abs(t_q).max():.1e}"
-    )
+    t36_error = float(np.abs(t36_closed(kh) - t_q).max() / np.abs(t_q).max())
+    print(f"closed-form T36 against quadrature at k_S h = 0.1: {t36_error:.1e}")
 
-    # cost per frequency over a sweep (distinct frequencies, so no cache hits)
-    sweep = np.linspace(0.01, 0.3, 24)
-    rows = []
-    t0 = time.perf_counter()
-    for kh in sweep:
-        single_site_t36(H, delta_at(kh * REF.beta), near_block((0, 0, 0), H, kh * REF.beta, REF, n_q=14))
-    rows.append(("quadrature (near_block) + single_site_t36", (time.perf_counter() - t0) / len(sweep)))
-    near_block_series((0, 0, 0), H, 0.5 * REF.beta, REF, n_source=10, n_test=4)  # fill the moment cache
-    t0 = time.perf_counter()
-    for kh in sweep:
-        single_site_t36(
-            H,
-            delta_at(kh * REF.beta),
-            near_block_series((0, 0, 0), H, kh * REF.beta, REF, n_source=10, n_test=4),
-        )
-    rows.append(
-        ("package series (near_block_series) + single_site_t36", (time.perf_counter() - t0) / len(sweep))
-    )
-    reps = 2000
-    t0 = time.perf_counter()
-    for i in range(reps):
-        t36_closed(0.01 + 0.29 * i / reps)
-    rows.append((f"closed form, 36 x 36 (n <= {n_max})", (time.perf_counter() - t0) / reps))
-    t0 = time.perf_counter()
-    for i in range(reps):
-        t_irreps(0.01 + 0.29 * i / reps)
-    rows.append(
-        (
+    # cost per frequency over a sweep; near_block keeps its blocks, so they are dropped before each repeat's points
+    def by_quadrature(kh: float) -> None:
+        package_blocks._NEAR_CACHE.clear()
+        near = near_block((0, 0, 0), H, kh * REF.beta, REF, n_q=14)
+        single_site_t36(H, delta_at(kh * REF.beta), near)
+
+    def by_series(kh: float) -> None:
+        near = near_block_series((0, 0, 0), H, kh * REF.beta, REF, n_source=10, n_test=4)
+        single_site_t36(H, delta_at(kh * REF.beta), near)
+
+    sweep, long_sweep = np.linspace(0.01, 0.3, 24), 0.01 + 0.29 * np.arange(2000) / 2000
+    by_series(0.5)  # fill the moment cache
+    routes = {
+        "quadrature": ("quadrature (near_block) + single_site_t36", by_quadrature, sweep),
+        "package_series": ("package series (near_block_series) + single_site_t36", by_series, sweep),
+        "closed_form_36x36": (f"closed form, 36 x 36 (n <= {n_max})", t36_closed, long_sweep),
+        "closed_form_irreps": (
             f"closed form, irreducible blocks, Schur + Cramer (n <= {n_max})",
-            (time.perf_counter() - t0) / reps,
-        )
+            t_irreps,
+            long_sweep,
+        ),
+    }
+    costs: dict[str, dict] = {}
+    print("cost per frequency, the median of the repeats:")
+    for key, (name, fn, points) in routes.items():
+        runs = cost_per_call(fn, points)
+        sec = statistics.median(runs)
+        base = costs["quadrature"]["per_frequency_s"] if costs else sec
+        costs[key] = {"per_frequency_s": sec, "repeats_s": runs, "times_cheaper": base / sec}
+        print(f"   {name:58s} {sec * 1e3:10.3f} ms   ({base / sec:8.0f}x)", flush=True)
+    recovered = one_off["total_s"] / (
+        costs["quadrature"]["per_frequency_s"] - costs["closed_form_irreps"]["per_frequency_s"]
     )
-    base = rows[0][1]
-    print("cost per frequency:")
-    for name, sec in rows:
-        print(f"   {name:58s} {sec * 1e3:10.3f} ms   ({base / sec:8.0f}x)")
+    print(f"   the one-off cost is recovered after {recovered:.1f} frequencies")
 
     # range: the truncated closed form against quadrature over k_S h
     print(f"accuracy of the closed form truncated at n = {n_max} (and at n = 4) against quadrature:")
+    accuracy = []
     for kh in (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0):
         omega = kh * REF.beta
         t_q = single_site_t36(H, delta_at(omega), near_block((0, 0, 0), H, omega, REF, n_q=14))
@@ -251,10 +300,34 @@ def main() -> int:
             k_top = sum(kh**n * k_n[n] for n in range(top + 1))
             t_c = gram @ dl @ np.linalg.solve(gram - k_top @ dl, gram)
             errs.append(np.abs(t_c - t_q).max() / np.abs(t_q).max())
+        package = float(np.abs(t_s - t_q).max() / np.abs(t_q).max())
         print(
             f"   k_S h = {kh:<4}: n <= {n_max} {errs[0]:.1e}   n <= 4 {errs[1]:.1e}   "
-            f"(package series against quadrature {np.abs(t_s - t_q).max() / np.abs(t_q).max():.1e})"
+            f"(package series against quadrature {package:.1e})",
+            flush=True,
         )
+        accuracy.append(
+            {
+                "kh": kh,
+                f"error_to_n{n_max}": float(errs[0]),
+                "error_to_n4": float(errs[1]),
+                "package_series_error": package,
+            }
+        )
+    path = write_record(
+        __file__,
+        {
+            "machine": machine,
+            "n_max": n_max,
+            "one_off": one_off,
+            "cost": costs,
+            "one_off_recovered_after_frequencies": recovered,
+            "irrep_blocks_error": float(worst),
+            "t36_error_at_kh_0.1": t36_error,
+            "accuracy_against_quadrature": accuracy,
+        },
+    )
+    print(f"wrote {path}")
     return 0
 
 

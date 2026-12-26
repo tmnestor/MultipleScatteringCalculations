@@ -1,0 +1,25 @@
+n_sub = 6: 55 orbits besides the self cell, cell k_S d up to 0.167
+  k-series against Gauss, max entry / max table, at k_S a = 0.002: 5.8e-12, 0.125: 5.8e-12, 0.312: 5.8e-12, 0.500: 5.8e-12
+  hierarchy self         one-off     0.00 s   per frequency    0.065 s (range 0.052-0.104)   256 frequencies    0.28 min
+  hierarchy Gauss        one-off     0.00 s   per frequency    0.321 s (range 0.311-0.343)   256 frequencies    1.37 min
+  hierarchy k-series     one-off    26.09 s   per frequency    0.021 s (range 0.019-0.023)   256 frequencies    0.53 min
+  Legendre quadrature    one-off     0.00 s   per frequency    2.129 s (range 2.076-2.256)   256 frequencies    9.08 min
+  Legendre series        one-off    94.26 s   per frequency    0.037 s (range 0.022-0.047)   256 frequencies    1.73 min
+  Legendre series: 5.25 times cheaper over 256 frequencies, 16.50 over 1024; one-off cost recovered after 45; worst difference from quadrature 2.3e-15
+n_sub = 10: 219 orbits besides the self cell, cell k_S d up to 0.100
+  k-series against Gauss, max entry / max table, at k_S a = 0.002: 1.1e-11, 0.125: 1.1e-11, 0.312: 1.1e-11, 0.500: 1.1e-11
+  hierarchy self         one-off     0.00 s   per frequency    0.055 s (range 0.054-0.057)   256 frequencies    0.24 min
+  hierarchy Gauss        one-off     0.00 s   per frequency    0.875 s (range 0.834-0.948)   256 frequencies    3.73 min
+  hierarchy k-series     one-off   101.91 s   per frequency    0.077 s (range 0.067-0.082)   256 frequencies    2.03 min
+  Legendre quadrature    one-off     0.00 s   per frequency    3.207 s (range 2.924-3.582)   256 frequencies   13.68 min
+  Legendre series        one-off   242.67 s   per frequency    0.056 s (range 0.044-0.068)   256 frequencies    4.28 min
+  Legendre series: 3.20 times cheaper over 256 frequencies, 10.97 over 1024; one-off cost recovered after 77; worst difference from quadrature 2.5e-15
+n_sub = 14: 559 orbits besides the self cell, cell k_S d up to 0.071
+  k-series against Gauss, max entry / max table, at k_S a = 0.002: 1.2e-11, 0.125: 1.2e-11, 0.312: 1.2e-11, 0.500: 1.2e-11
+  hierarchy self         one-off     0.00 s   per frequency    0.055 s (range 0.054-0.055)   256 frequencies    0.23 min
+  hierarchy Gauss        one-off     0.00 s   per frequency    1.672 s (range 1.586-1.755)   256 frequencies    7.14 min
+  hierarchy k-series     one-off   255.17 s   per frequency    0.179 s (range 0.175-0.182)   256 frequencies    5.02 min
+  Legendre quadrature    one-off     0.00 s   per frequency    5.084 s (range 4.963-5.380)   256 frequencies   21.69 min
+  Legendre series        one-off   523.37 s   per frequency    0.130 s (range 0.121-0.148)   256 frequencies    9.28 min
+  Legendre series: 2.34 times cheaper over 256 frequencies, 7.93 over 1024; one-off cost recovered after 106; worst difference from quadrature 3.8e-15
+wrote /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_frequency_sweep_cost.json

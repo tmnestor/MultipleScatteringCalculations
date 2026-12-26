@@ -1,0 +1,31 @@
+one-off: numerical K_0..K_6 0.0 s; exact reduction on the irreps 0.6 s
+   20/223 moments (1 s)
+   40/223 moments (2 s)
+   60/223 moments (3 s)
+   80/223 moments (4 s)
+   100/223 moments (5 s)
+   120/223 moments (5 s)
+   140/223 moments (6 s)
+   160/223 moments (7 s)
+   180/223 moments (8 s)
+   200/223 moments (9 s)
+   220/223 moments (11 s)
+   223/223 moments (11 s)
+one-off: 223 exact moments 11.1 s on 4 processes, assembly 1.9 s; everything 13.6 s
+numerical irrep blocks reproduce the exact ones to 3.8e-06 (absolute)
+closed-form T36 against quadrature at k_S h = 0.1: 2.7e-11
+cost per frequency, the median of the repeats:
+   quadrature (near_block) + single_site_t36                     992.142 ms   (       1x)
+   package series (near_block_series) + single_site_t36            5.426 ms   (     183x)
+   closed form, 36 x 36 (n <= 6)                                   0.105 ms   (    9483x)
+   closed form, irreducible blocks, Schur + Cramer (n <= 6)        0.262 ms   (    3782x)
+   the one-off cost is recovered after 13.8 frequencies
+accuracy of the closed form truncated at n = 6 (and at n = 4) against quadrature:
+   k_S h = 0.05: n <= 6 2.1e-13   n <= 4 5.9e-10   (package series against quadrature 2.5e-16)
+   k_S h = 0.1 : n <= 6 2.7e-11   n <= 4 1.9e-08   (package series against quadrature 2.5e-16)
+   k_S h = 0.2 : n <= 6 3.5e-09   n <= 4 6.1e-07   (package series against quadrature 2.5e-16)
+   k_S h = 0.3 : n <= 6 5.9e-08   n <= 4 4.6e-06   (package series against quadrature 6.2e-17)
+   k_S h = 0.5 : n <= 6 2.1e-06   n <= 4 5.8e-05   (package series against quadrature 6.4e-17)
+   k_S h = 0.7 : n <= 6 2.2e-05   n <= 4 3.1e-04   (package series against quadrature 6.2e-17)
+   k_S h = 1.0 : n <= 6 2.6e-04   n <= 4 1.8e-03   (package series against quadrature 1.3e-16)
+wrote /Users/tod/Desktop/MultipleScatteringCalculations/scripts/measure_legendre_cell_sweep.json
