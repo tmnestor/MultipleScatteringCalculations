@@ -19,10 +19,18 @@ grids. Scheme: psi0 = M^-1 <L, psi_inc>, psi1 = M^-1 sum_n K(o_mn) E_n psi0_n, T
 Exact: T2 = (f(d) + f(-d)) / (2 d^2) from the exact sphere at contrast +-d. Far fields are split into
 their P (radial) and S (transverse) parts at 5e8 radii.
 
+THE STEP d. The error of T2 that is measured is E of T2, 5e-3 for cells of degree one on 8 cells, so the
+exact T2 must be good to far better than that. At d = 1e-3, used until 26 December 2026, the sum
+f(d) + f(-d) cancels to a relative error of 3e-5 (P) and 6e-5 (S), which put 0.007 and 0.014 on the factor
+of degree-one cells and made it unsymmetric about a right angle. At d = 1e-2 the error is below 2e-6.
+
+Results are written to ``scripts/measure_t2_law_3d_ka<ka>_p<p>.json``.
+
 Run:  conda run -n seismic python -u scripts/measure_t2_law_3d.py <k_S a> <p> <n ...>
       e.g. ... 0.125 0 4 6 8
 """
 
+import json
 import sys
 from pathlib import Path
 
@@ -51,6 +59,7 @@ from cubic_scattering.sphere_scattering_fft import _build_grid_index_map  # noqa
 
 K = np.array([1.0, 0.0, 0.0])
 CONTRAST = MaterialContrast(GATE.Dlambda, GATE.Dmu, 0.0)  # stiffness only
+STEP = 1e-2  # of the contrast, for the exact T2; see THE STEP d above
 
 
 # ------------------------------------------------------------------ the p = 0 prediction
@@ -108,6 +117,16 @@ def split(u: np.ndarray, dirs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return up, u - up
 
 
+def exact_second_order(omega: float, pts: np.ndarray, d: float = STEP) -> np.ndarray:
+    """The exact second-order far field at pts, (f(d) + f(-d)) / (2 d^2), f(s) the field at s contrasts."""
+
+    def exact(scale: float) -> np.ndarray:
+        c = MaterialContrast(scale * CONTRAST.Dlambda, scale * CONTRAST.Dmu, 0.0)
+        return mie_scattered_displacement(graded_mie_result(omega, RADIUS, RADIUS / 2, REF, c, 12), pts)
+
+    return (exact(d) + exact(-d)) / (2 * d * d)
+
+
 def main() -> int:
     ka = float(sys.argv[1])
     p_deg = int(sys.argv[2])
@@ -116,14 +135,7 @@ def main() -> int:
     rf = 5e8 * RADIUS
     pts = obs_points(rf, THETA)
     dirs = pts / np.linalg.norm(pts, axis=1, keepdims=True)
-    d = 1e-3
-
-    def exact(scale: float) -> np.ndarray:
-        c = MaterialContrast(scale * CONTRAST.Dlambda, scale * CONTRAST.Dmu, 0.0)
-        return mie_scattered_displacement(graded_mie_result(omega, RADIUS, RADIUS / 2, REF, c, 12), pts)
-
-    fp, fm = exact(d), exact(-d)
-    t2p_ex, t2s_ex = split((fp + fm) / (2 * d * d), dirs)
+    t2p_ex, t2s_ex = split(exact_second_order(omega, pts), dirs)
 
     tangents = np.stack([-dirs[:, 1], dirs[:, 0], np.zeros(len(dirs))], 1)
     # the closed-form limit is derived for constant cells only; for p = 1 the column is left empty
@@ -144,6 +156,7 @@ def main() -> int:
         f"T2 law in 3-D: k_S a = {ka}, p = r = {p_deg}, stiffness contrast, graded sphere core a/2",
         flush=True,
     )
+    rows = []
     for n in ns:
         h = RADIUS / n
         grid, centres, _ = _build_grid_index_map(
@@ -173,6 +186,7 @@ def main() -> int:
         e_proj = projection_error(centres, h, p_deg)
         print(f"\n n = {n}: {len(centres)} cells, relative projection error E = {e_proj:.4e}", flush=True)
         print("  angle   P: (T2-T2s)/(T2 E)  predicted     S: (T2-T2s)/(T2 E)  predicted")
+        row = {"n": n, "cells": len(centres), "E": float(e_proj), "F_P": [], "F_S": []}
         for j, th in enumerate(THETA):
             rp = ((t2p_ex[j] - up[j]) @ np.conj(t2p_ex[j])) / (np.vdot(t2p_ex[j], t2p_ex[j]) * e_proj)
             rs = ((t2s_ex[j] - us[j]) @ np.conj(t2s_ex[j])) / (np.vdot(t2s_ex[j], t2s_ex[j]) * e_proj)
@@ -181,6 +195,12 @@ def main() -> int:
                 f"      {rs.real: .4f}{rs.imag:+.4f}i   {pred_s[j]: .4f}",
                 flush=True,
             )
+            row["F_P"].append(float(rp.real))
+            row["F_S"].append(float(rs.real))
+        rows.append(row)
+    out = W / f"scripts/measure_t2_law_3d_ka{ka:g}_p{p_deg}.json"
+    record = {"ka_s": ka, "p": p_deg, "step": STEP, "theta": [float(t) for t in THETA], "rows": rows}
+    out.write_text(json.dumps(record, indent=1) + "\n")
     return 0
 
 

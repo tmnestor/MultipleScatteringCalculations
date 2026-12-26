@@ -1084,6 +1084,80 @@ because the field is not uniform there, however exactly the integrals are done.
 
 \FloatBarrier
 
+\section{The two terms: checks and detail}\label{sec:twotermdetail}
+
+This section belongs to \S\ref{sec:twoterm}: the checks of the first term, the behaviour of the second on coarse
+grids, and the residual of degree-one cells with the evaluation of the factor that does not use the scheme.
+
+\paragraph{Checks of the wave factor.} Equation~\eqref{eq:factor} is derived symbolically, built a second way without
+Bessel functions (project, multiply, integrate over the cube) and found identical for $p=0$, $1$, $2$;
+Eq.~\eqref{eq:lead} and its one-dimensional reduction are verified symbolically; and the implementation
+used in this paper agrees with $30$-digit values of the factor to $10^{-13}$ in $36$ cases. Against the solver,
+on a homogeneous cube (which every grid of cubes represents exactly) at $k_SA=1$ for half-side $A$: the
+Born far field divided by $1+E_p$ agrees across $p=0,1,2$ and two grids to $9\times10^{-7}$, where the
+uncorrected fields differ by up to $14\%$; and the Born far field of $15$ cells of mixed sizes and
+degrees equals the sum over the cells of exact contribution times factor to $2\times10^{-9}$.
+
+\paragraph{Why the ratio rises on coarse grids.} The rise of rest$/\cE$ in Table~\ref{tab:twoterm}, from
+$0.0149$ to $0.0169$, is not a part of the
+first-order error left behind in the rest. Two measurements show this. At a tenth of the contrast, where
+the response is ten times closer to linear ($\nu=0.00156$), the same rise appears in the same proportion:
+the rest over $\nu\cE$ goes $1.00$, $1.02$, $1.06$, $1.10$, $1.11$ at $4$, $8$, $16$, $32$ and $40$ cells
+across, against $0.99$, $1.02$, $1.06$, $1.10$, $1.10$ at the full contrast. A part of the first-order
+error would not scale with $\nu$; this does, so it belongs to the nonlinear part. And the factor of the
+term of second order, measured by itself (Table~\ref{tab:t2factor}), rises with the number of cells in the
+same way towards its closed-form limit. The derivation of the factor is for cells small against the scale
+on which the medium varies, here the shell of width $a/4$, which $4$ cells across a diameter of $2a$ do
+not resolve at all; for constant cells the ratio is level once the shell holds about eight cells, for
+degree-one cells about three.
+
+The largest grid of the table took six minutes on a desktop computer, five of them in building the kernel; the
+solve took six or seven matrix-vector products at every size.
+
+\paragraph{The residual of degree-one cells.} The residual is the quadratic part of $f$ less its projection,
+$\tfrac12\sum_iH_{ii}(x_i^2-h^2/3)+\sum_{i<j}H_{ij}x_ix_j$ with $H$ the second derivatives of $f$.
+Its energy is $\sum_iH_{ii}^2h^4/45+\sum_{i<j}H_{ij}^2h^4/9$ per unit volume, and its second moments,
+$2h^4/45$ on the diagonal and $h^4/9$ off it, give its transform at small wavenumbers as
+$h^4W(\boldsymbol\xi)\hat f$ with
+$W=\sum_k\xi_k^4/45+\sum_{k<l}\xi_k^2\xi_l^2/9$, which is no longer the same in every direction. The
+parabolas $x_i^2-h^2/3$ have their spectrum on their axes; each product $x_ix_j$ of two sawtooths has its
+spectrum on the lattice of the $(i,j)$ plane, at the points $(m,n)$, $m,n\neq0$, with weights
+$1/(m^2n^2)$, over which the averages of $u^2v^2$ and $u^4$ ($u$, $v$ the direction cosines) are
+$6G/\pi^2-\tfrac25$ and $\tfrac9{10}-6G/\pi^2$, $G$ being Catalan's constant, from the lattice sum
+$\sum_{m,n\neq0}(m^2+n^2)^{-2}=4\zeta(2)\beta(2)-4\zeta(4)$.  These
+weights and averages give Eq.~\eqref{eq:F1}.
+
+\paragraph{The factor evaluated without the scheme.} The two forms of Eq.~\eqref{eq:t2factor} were also evaluated
+directly, by fast Fourier transform on a grid finer than the cells (\path{scripts/measure_t2_quadratic_forms.py}),
+on the sphere of Table~\ref{tab:t2factor}. Table~\ref{tab:t2direct} sets the result beside the scheme on $8$ cells
+across, solved densely (\path{scripts/measure_t2_law_3d.py}); the details are in Appendix~\ref{app:experiments}.
+\begin{table}[htbp]
+\centering
+\caption{The factor $F$ of Eq.~\eqref{eq:t2factor}: the scheme on $8$ cells across by the dense solver, the direct
+evaluation on finer grids ($32$ cells for constant, $24$ for degree one), and the limit,
+Eqs.~\eqref{eq:F0}--\eqref{eq:Fps}.}\label{tab:t2direct}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{constant cells} & \multicolumn{3}{c}{degree-one cells} \\
+outgoing wave & scheme & direct & limit & scheme & direct & limit \\
+\midrule
+P at $0.2$\,rad & $1.073$ & $1.092$ & $1.101$ & $1.066$ & $1.067$ & $1.066$ \\
+P at $\pi/2$    & $0.944$ & $0.930$ & $0.923$ & $0.948$ & $0.949$ & $0.950$ \\
+SV at $0.2$\,rad & $1.375$ & $1.470$ & $1.516$ & $1.342$ & $1.342$ & $1.337$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+On $8$ cells the scheme and the direct evaluation agree to $1\%$ where both are computed on the same
+grid, which confirms Eq.~\eqref{eq:t2factor}. As the cells shrink both approach the limit: for constant
+cells $\langle g,Kg\rangle/(\bar m\lVert g\rVert^2)$ goes $0.926$, $0.909$, $0.902$ on $8$, $16$ and
+$32$ cells against its limit $m_{\mathrm{ax}}/\bar m=0.899$ (outgoing P at $0.2$\,rad), slowly, the
+distance falling as about $h^{1.7}$; for degree-one cells the factor is within $0.4\%$ of the limit by $24$
+cells. The scheme on $8$ cells is three quarters of the way to the limit
+for constant cells.
+
+\FloatBarrier
+
 \section{The factor at a finite frequency: density, every order and degree-one cells}\label{sec:freqtests}
 
 \S\ref{sec:factorfreq} derives the factor of the second term at a finite frequency and tests it for constant
@@ -1373,7 +1447,7 @@ cell-scale function meets a smooth one through their second derivatives,
 \end{equation}
 and the field the residual scatters carries $\boldsymbol\Gamma$ on the axes for its parabolas and
 $\mathbf{M}_{ij}$, the average of $\boldsymbol\Gamma$ over the lattice of the $(i,j)$ plane with
-$\langle u^2v^2\rangle=6G/\pi^2-\tfrac25$ (\S\ref{sec:factor3d}), for its products. The term in two
+$\langle u^2v^2\rangle=6G/\pi^2-\tfrac25$ (\S\ref{sec:twotermdetail}), for its products. The term in two
 scattered residual fields is absent, because the projection removes the part of $\mathbf{U}_{\mathbf{b}}$
 at the scale of the cell, and
 \begin{equation}\label{eq:F3lin}
@@ -1897,8 +1971,8 @@ One body, one frequency.
 (\S\ref{sec:which}): one frequency each, two bodies, both spheres with radial profiles.
 \item \emph{Derived, and established twice.} The factor of the second term, Eqs.~\eqref{eq:t2factor}
 to \eqref{eq:Fps}: a symbolic derivation, and the scheme and a direct evaluation against it
-(Table~\ref{tab:t2factor}), the scheme carried to $64$ cells across, within $0.5\%$ of the closed
-forms (Table~\ref{tab:t2factorfft}). The closed forms are for the term of second order, in the long-wave
+(Table~\ref{tab:t2direct}), the scheme carried to $64$ cells across for constant cells, within $0.5\%$ of the
+closed forms, and to $32$ for degree-one cells, within $1\%$ (Table~\ref{tab:t2factor}). The closed forms are for the term of second order, in the long-wave
 limit, for a body with an isotropic spectrum.
 \item \emph{Derived, and established against the scheme.} The factor of the second term at a finite
 frequency for constant cells, Eq.~\eqref{eq:Fdyn}: it agrees with the scheme to $2\%$ at nine angles and
@@ -2016,14 +2090,15 @@ cells of several sizes is \path{cubic_scattering/graded_voxel/octree_fft.py}, wi
 \path{cubic_scattering/tests/test_graded_voxel_octree_fft.py}. The wave factor is derived in
 \path{Mathematica/AdaptiveOctree_WaveFactor.wl} and measured by
 \path{scripts/measure_octree_wave_term.py}; the factor of the second term is derived in
-\path{Mathematica/AdaptiveOctree_T2Factor.wl} and measured by \path{scripts/measure_t2_law_3d.py} and
-\path{scripts/measure_t2_quadratic_forms.py}; Table~\ref{tab:nu} is
+\path{Mathematica/AdaptiveOctree_T2Factor.wl} and measured, for Table~\ref{tab:t2direct}, by
+\path{scripts/measure_t2_law_3d.py} (dense scheme) and \path{scripts/measure_t2_quadratic_forms.py} (direct
+evaluation), each with its results stored beside it; Table~\ref{tab:nu} is
 \path{scripts/measure_octree_nu_estimate.py}; the terms of higher order are
 \path{scripts/measure_layer_t3_law.py}, \path{scripts/measure_t3_law_3d.py} and
 \path{scripts/measure_t3_tensor_forms.py}, with the closed form of the third term derived in
 \path{Mathematica/AdaptiveOctree_F3.wl} and evaluated by \path{scripts/measure_f3_closed_form.py};
 Table~\ref{tab:twoterm} is \path{scripts/measure_octree_two_term.py} (dense solver) and
-\path{scripts/measure_two_term_fft.py} (matrix-free solver); Tables~\ref{tab:t2factorfft} and
+\path{scripts/measure_two_term_fft.py} (matrix-free solver); Tables~\ref{tab:t2factor} and
 \ref{tab:factorfreq} are \path{scripts/measure_t2_factor_fft.py} and
 \path{scripts/measure_t2_factor_dynamic.py}; Table~\ref{tab:factorfreq1} is
 \path{scripts/measure_t2_factor_operators.py}, with the symbolic step in

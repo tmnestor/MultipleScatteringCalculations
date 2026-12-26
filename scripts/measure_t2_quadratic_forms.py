@@ -19,11 +19,15 @@ spurious low moments (harmless for p = 0, large for the small residual of p = 1)
 scripts/measure_t2_law_3d.py, which measures the scheme itself.
 
 Run:  python scripts/measure_t2_quadratic_forms.py <n cells across> <s> <padding> <p> [samples|exact]
-      e.g. ... 8 16 2 0     (about 2 s; 32 8 1.5 0 needs about 5 GB)
+      e.g. ... 8 16 2 0     (about 2 s; 24 16 1.25 1, a grid of 480^3, needs about 7 GB)
+
+Results are written to ``scripts/measure_t2_quadratic_forms_n<n>_s<s>_pad<pad>_p<p>_<projection>.json``.
 """
 
+import json
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -105,16 +109,23 @@ assert np.abs(outside).max() == 0.0, "the body must lie inside the voxel box"
 if PROJ == "samples":
     E = float(np.sum(g * g) / np.sum(f * f))
 
-F = np.fft.fftn(f)
-G = np.fft.fftn(g)
+# the transforms of real arrays: half the spectrum, each plane counted twice but the first and the last
+del outside, g_core, core
+F = np.fft.rfftn(f)
+del f
+G = np.fft.rfftn(g)
+del g
 k1 = np.fft.fftfreq(N, dx)
-KX, KY, KZ = np.meshgrid(k1, k1, k1, indexing="ij", sparse=True)
+KX, KY, KZ = np.meshgrid(k1, k1, np.fft.rfftfreq(N, dx), indexing="ij", sparse=True)
 kk = np.sqrt(KX**2 + KY**2 + KZ**2)
 kk[0, 0, 0] = 1.0
 u = [KX / kk, KY / kk, KZ / kk]
-FF = (F * F.conj()).real
-GF = (G.conj() * F).real
-GG = (G * G.conj()).real
+FF = F.real**2 + F.imag**2
+GF = G.real * F.real + G.imag * F.imag
+GG = G.real**2 + G.imag**2
+del F, G
+for spectrum in (FF, GF, GG):
+    spectrum[..., 1:-1] *= 2.0
 print(f"n = {n}, s = {s}, grid {N}^3, E = {E:.4e}  [{time.perf_counter() - t0:.0f} s]", flush=True)
 
 
@@ -132,6 +143,7 @@ def mult(a, b):
 
 
 b = dC(np.outer([1, 0, 0], [1, 0, 0]))
+rows = []
 print(" angle wave   2<g,Kf>/(m_bar|g|^2)  <g,Kg>/(m_bar|g|^2)  <f,Kf>/(m_bar|f|^2)   F")
 for th in THETA:
     nv = np.array([np.cos(th), np.sin(th), 0.0])
@@ -149,9 +161,22 @@ for th in THETA:
         nf, ng = np.sum(FF), np.sum(GG)
         # F with the exact <f, K f> = m_bar |f|^2 of a radial profile, and E by quadrature
         ratio = (2 * q_gf - q_gg) / (m_bar * nf * E)
+        rows.append(
+            {
+                "theta": float(th),
+                "wave": wave,
+                "two_gKf": float(2 * q_gf / (m_bar * ng)),
+                "gKg": float(q_gg / (m_bar * ng)),
+                "fKf": float(q_ff / (m_bar * nf)),
+                "F": float(ratio),
+            }
+        )
         print(
             f" {th:5.2f}  {wave}     {2 * q_gf / (m_bar * ng): .4f}              {q_gg / (m_bar * ng): .4f}"
             f"              {q_ff / (m_bar * nf): .4f}        {ratio: .4f}",
             flush=True,
         )
+out = Path(__file__).with_name(f"measure_t2_quadratic_forms_n{n}_s{s}_pad{pad:g}_p{P_DEG}_{PROJ}.json")
+record = {"n": n, "s": s, "pad": pad, "p": P_DEG, "projection": PROJ, "E": E, "rows": rows}
+out.write_text(json.dumps(record, indent=1) + "\n")
 print(f"[{time.perf_counter() - t0:.0f} s]")

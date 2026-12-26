@@ -1170,8 +1170,14 @@ Each step leaves every document building, and is committed on its own.
    step 6: 'What a cell loses' is still in `sec:factorfreq` and not yet an appendix, the short table of claims,
    evidence and limits in `sec:status` is not written (a paragraph stands in for it), and no two tables have been
    merged.
-6. **Rewrite Paper 1** to the contents of 17.4.1: sections 5 to 8 first, since they carry the claim, then the
-   layer, then the introduction, conclusions and abstract.
+6. **Rewrite Paper 1** to the contents of 17.4.1: sections 5 to 8 first, since they carry the claim, then
+   the layer, then the introduction, conclusions and abstract. New Sections 5 and 6 were done on 26 December
+   (they are numbered 12 and 13 until the sections before them are rewritten): six pages and three and a
+   half, against budgets of six and three. 'What a cell loses' is now an appendix; the two tables of the
+   factor are one, `tab:t2factor`, and the older dense and direct values are in the new Supplement section
+   `sec:twotermdetail`. The dense values for degree-one cells were corrected on the way (1.073 to 1.066 and
+   1.356 to 1.342): `scripts/measure_t2_law_3d.py` read the exact second-order term at a step of the
+   contrast too small for it. New Sections 7 and 8 are next.
 7. **Read and cite** the works of 17.4.3.
 8. **Merge Paper 2** to the contents of Section 17.5.
 9. **Update the Interface paper's** citations, and nothing else in it.

@@ -297,7 +297,9 @@ coupling fails, and \S\ref{sec:tiling} why the source-averaged coupling succeeds
 basis and its projection error. Part~II carries the law to three dimensions: the Galerkin cells
 (\S\ref{sec:cells3d}), the graded sphere (\S\ref{sec:sphere}), what the Galerkin cell gains over point
 matching (\S\ref{sec:gain}), the error in two terms
-(\S\ref{sec:twoterm}) and the matching of the bases (\S\ref{sec:which}). \S\ref{sec:discussion}
+(\S\ref{sec:twoterm}) and the second of them at any frequency (\S\ref{sec:factorfreq}), a body with a sharp
+surface (\S\ref{sec:jump}), the choice between degree and cell size (\S\ref{sec:degree}) and the matching of the
+bases (\S\ref{sec:which}). \S\ref{sec:discussion}
 discusses what the results imply, \S\ref{sec:status} states what is established, and
 \S\ref{sec:summary} concludes. Sections, equations, tables and figures whose numbers begin with an S are in
 the Supplement. Every result is derived symbolically in Mathematica and checked against an
@@ -1321,24 +1323,45 @@ every frequency, by the closed forms of the companion papers \citep{NestorLegend
 
 \FloatBarrier
 
-\section{The error in two terms}\label{sec:twoterm}
+\section{The error of a body in two terms}\label{sec:twoterm}
 
-Write the scattered far field as a series in the contrast: $u=T_1+T_2+\dots$, with $T_1$ the term of
-first order (the Born term) and the rest the nonlinear part of the response. The error of the scheme
-separates the same way.
+A layer of cubes scatters each wave in a few directions, and its long-wave coupling is local. A body scatters
+in every direction, and its cells act on one another at a distance. This section shows that the error of its
+scattered field is nevertheless two terms, and that both can be computed before the solve. Write the scattered
+far field as a series in the contrast, $u=T_1+T_2+T_3+\dots$, with $T_1$ the term of first order (the Born
+term), in which the incident wave is scattered once, and $N=u-T_1$ the rest, the nonlinear part of the
+response. The scheme has a series of its own, so its error separates in the same way:
+\begin{equation}\label{eq:twoterm}
+  u-u^{\mathrm{scheme}}=\underbrace{T_1-T_1^{\mathrm{scheme}}}_{\text{first term, }\delta T_1}
+  +\underbrace{N-N^{\mathrm{scheme}}}_{\text{second term, }\delta N},\qquad
+  \frac{\max\lvert\delta N\rvert}{\max\lvert u\rvert}\simeq\nu\,\cE\,F .
+\end{equation}
+The maxima are over the angles of observation. The first term is the error made in scattering once from the
+medium and the wave as the cells hold them; \S\ref{sec:born} computes it from one pass over the cells, and in
+closed form where the contrast is uniform in each. The second is a product of three numbers. The
+\emph{nonlinear fraction} $\nu=\max\lvert N\rvert/\max\lvert u\rvert$ belongs to the body: it is the share of
+the response that comes from scattering more than once. The \emph{relative projection error} $\cE$ belongs to
+the grid: it is the share of the medium that the cells cannot hold, Eq.~\eqref{eq:proj}. The factor $F$ is a
+number of order one, and is exactly one in the layer. \S\ref{sec:rest} measures the law,
+\S\ref{sec:factor3d} derives $F$, and \S\ref{sec:nu} finds $\nu$ without a solve.
 
-\subsection{The first-order error needs no solve}\label{sec:born}
+The separation is an identity. The form of the second term is derived for its leading part, the error of
+$T_2$, and measured for the whole; it is not proved. It holds to about a tenth
+while less than a fifth of the response is nonlinear, and overstates the second term beyond that
+(\S\ref{sec:jump}). Every body here is a sphere whose contrast depends on the
+radius alone. This section takes contrasts that vary smoothly and bodies small against the wavelength;
+\S\ref{sec:factorfreq} removes the limit on the wavelength, and \S\ref{sec:jump} takes a body with a sharp
+surface and strong contrasts.
+
+\subsection{The first term: one pass over the cells}\label{sec:born}\label{sec:factor}
 
 At first order in the contrast Eq.~\eqref{eq:system} is $M_\ell\psi_\ell=\langle Q,\psi^0\rangle_\ell$:
-each cell holds the $L^2$ projection of the incident wave onto its field functions. The scheme's Born
-term is therefore known from one pass over the cells, with no system to solve, and its difference from
-the Born term of a finer representation (each cell's eight children with degree-two cells) is the
-first-order error of the grid, cell by cell. On a grid of cells of two sizes this projected Born term
-equals the weak-contrast limit of the full solver to $10^{-5}$ of its size.
+each cell holds the $L^2$ projection of the incident wave onto its field functions, and no cell acts on
+another. The scheme's Born term is therefore known from one pass over the cells, with no system to solve. Its
+difference from the exact Born term is $\delta T_1$; where no exact term is to hand, a finer representation
+(each cell's eight children, with degree-two cells) takes its place.
 
-\subsection{The wave factor of a cell}\label{sec:factor}
-
-For a cell whose contrast is uniform the first-order error is a closed form. The cell represents the
+For a cell whose contrast is uniform the first term is a closed form. The cell represents the
 incident wave $\mathrm{e}^{\mathrm{i}\bk_{\mathrm{in}}\cdot\bx}$ by its projection, and it radiates
 towards the observer through the moments of $\mathrm{e}^{-\mathrm{i}\bk_{\mathrm{out}}\cdot\bx}$, with
 $\bk_{\mathrm{out}}$ the P or the S wavevector in the direction of observation. Since
@@ -1360,57 +1383,40 @@ leading term is
 For a constant field the error of a cell therefore depends on the angle of scattering, vanishes at
 right angles to the incident wave, and differs between the P and the S far field. Along one axis, with
 $\bk_{\mathrm{out}}=\pm\bk_{\mathrm{in}}$ of magnitude $k$, Eq.~\eqref{eq:lead} is
-$-(\pm1)^{p+1}c_p(kd)^{2p+2}$ with $c_p=(2p+3)/\bigl(4^{p+1}[(2p+3)!!]^2\bigr)$: the constants
-$c_0=1/12$, $c_1=1/720$ and $c_2=1/100800$ of the layer, Eq.~\eqref{eq:cp}. The layer's
-closed-form error is the one-dimensional case of the cell's.
+$-(\pm1)^{p+1}c_p(kd)^{2p+2}$ with the constants $c_0=1/12$, $c_1=1/720$ and $c_2=1/100800$ of
+Eq.~\eqref{eq:cp}: the layer's closed-form error is the one-dimensional case of the cell's. Both equations are
+derived symbolically, and the solver obeys them to $9\times10^{-7}$ on a homogeneous cube, where the
+uncorrected fields differ by up to $14\%$ (Supplement~\S\ref{sec:twotermdetail}).
 
-\paragraph{Checks.} Equation~\eqref{eq:factor} is derived symbolically, built a second way without
-Bessel functions (project, multiply, integrate over the cube) and found identical for $p=0$, $1$, $2$;
-Eq.~\eqref{eq:lead} and its one-dimensional reduction are verified symbolically; and the implementation
-used below agrees with $30$-digit values of the factor to $10^{-13}$ in $36$ cases. Against the solver,
-on a homogeneous cube (which every grid of cubes represents exactly) at $k_SA=1$ for half-side $A$: the
-Born far field divided by $1+E_p$ agrees across $p=0,1,2$ and two grids to $9\times10^{-7}$, where the
-uncorrected fields differ by up to $14\%$; and the Born far field of $15$ cells of mixed sizes and
-degrees equals the sum over the cells of exact contribution times factor to $2\times10^{-9}$.
+\subsection{The second term: the projection error of the medium}\label{sec:rest}
 
-\subsection{The rest is the projection error of the medium}\label{sec:rest}
-
-Let $\cE_r$ be the relative projection error of the medium on the grid,
+Let $f(\bx)$ be the profile of the contrast and $\Pi_r$ the $L^2$ projection onto the polynomials of
+degree at most $r$ on each cell. The relative projection error of the medium on the grid is
 \begin{equation}\label{eq:proj}
   \cE_r=\frac{\sum_\ell\int_\ell\bigl(f-\Pi_rf\bigr)^2\,\dd V}{\int f^2\,\dd V},
 \end{equation}
-with $f(\bx)$ the profile of the contrast and $\Pi_r$ the $L^2$ projection onto the polynomials of
-degree at most $r$ on each cell. Subtract from the error of the far field the first-order error of
-\S\ref{sec:born}. What is left, divided by $\cE_r$, settles on one constant as the cells shrink
-(Table~\ref{tab:twoterm}). The test
-body is a sphere of radius $a$ with a uniform core of radius $0.75a$ and a shell across which the
-contrast falls smoothly to zero, at $k_Sa=0.5$, whose exact solution is known; the error is the largest
-difference of the far field from the exact one over nine scattering angles, relative to its peak.
+the three-dimensional form of Eq.~\eqref{eq:defect}. It is computed from the model and the grid alone, before
+anything is solved. The degree of the cells is understood where the subscript is left out.
 
-\paragraph{What the table holds.} Each row is one uniform grid of cubes laid over the sphere.
-\begin{itemize}
-\item \emph{Across} is the number of cells along a diameter and \emph{cells} the number that overlap the
-sphere; each cell carries $9$ unknowns if constant and $36$ if of degree one, so the largest grids hold
-$2.56$ million unknowns (constant) and $0.71$ million (degree one).
-\item \emph{Error} is the error of the far field as just defined.
-\item $\cE$ is the relative projection error of Eq.~\eqref{eq:proj} at the degree of the cells. It is
-computed from the model and the grid alone, before anything is solved.
-\item \emph{Error}$/\cE$ is the test of the simplest law one might hope for, that the whole error is a
-fixed multiple of $\cE$.
-\item \emph{Rest}$/\cE$ is the test of the two-term law. The rest is the error less the first-order error
-of \S\ref{sec:born}, which is also known before the solve. The law says this ratio is the same on every
-grid.
-\end{itemize}
-The first four rows of the constant cells and the first three of the degree-one cells were computed
-twice, by a dense direct solver and by a matrix-free solver that shares the coupling blocks but not the
-assembly or the solve (Appendix~\ref{app:solver}); the two agree to $2\times10^{-9}$ of the error. The
-rows beyond are the matrix-free solver's alone, the dense one stopping near $20\,000$ unknowns.
+The law is tested by solving. The body is a sphere of radius $a$ with a uniform core of radius $0.75a$ and a
+shell across which the contrast, that of \S\ref{sec:convergence} in stiffness and density, falls smoothly to
+zero, at $k_Sa=0.5$; its exact solution is known, and its nonlinear fraction is $\nu=0.0151$. It is solved on
+uniform grids of $4$ to $80$ cells across, with constant cells and with cells of degree one in both field and
+contrast, by the matrix-free solver of Appendix~\ref{app:solver}; on the coarser grids a dense direct solver,
+which shares its coupling blocks but not its assembly or its solve, agrees with it to $2\times10^{-9}$ of the error. The error is
+the largest difference of the far field from the exact one over nine scattering angles, relative to the peak
+of the exact field. Taking $\delta T_1$ from it, angle by angle and before the maximum, leaves the second term,
+called \emph{the rest} in the tables. Table~\ref{tab:twoterm} gives the error and the rest, each divided by
+$\cE$. If the whole error were a fixed multiple of $\cE$, the column `error$/\cE$' would be level; the law says
+that `rest$/\cE$' is.
 \begin{table}[htbp]
 \centering
-\caption{The error of the far field in two terms, on the sphere with a graded shell at $k_Sa=0.5$. The
-rest is the error less the first-order error, which is computed without a solve. $\cE$ is the relative
-projection error of Eq.~\eqref{eq:proj} at the degree of the cells. The nonlinear fraction of the exact
-response is $\nu=0.0151$. The columns are defined in the text.}\label{tab:twoterm}
+\caption{The error of the far field in two terms, on the sphere with a graded shell at $k_Sa=0.5$. Each row is
+one uniform grid. \emph{Across} is the number of cells along a diameter and \emph{cells} the number that
+overlap the sphere, with $9$ unknowns in a constant cell and $36$ in one of degree one. $\cE$ is the relative
+projection error of Eq.~\eqref{eq:proj} at the degree of the cells. The \emph{rest} is the error less the
+first-order error, which is computed without a solve. The nonlinear fraction of the exact response is
+$\nu=0.0151$.}\label{tab:twoterm}
 \small
 \begin{tabular}{@{}lrrcccc@{}}
 \toprule
@@ -1438,58 +1444,36 @@ degree one ($p=r=1$) & $4$ & $64$ & $8.99\times10^{-4}$ & $6.12\times10^{-2}$ & 
 \end{tabular}
 \end{table}
 
-\paragraph{How to read it.} Take the constant cells at $4$ and at $80$ across. The error falls from
-$8.17\times10^{-3}$ to $1.84\times10^{-5}$, a factor of $445$, and the projection error from $0.264$ to
-$1.11\times10^{-3}$, a factor of $238$. Had the whole error been a fixed multiple of $\cE$ the two factors
-would be equal; they are not, and error$/\cE$ falls from $0.0309$ to $0.0165$, a factor of $1.9$. With
-the first-order error removed the ratio moves from $0.0149$ to $0.0169$, a factor of $1.14$, and from
-$64$ to $80$ cells across, where $\cE$ falls by a further third, it does not move in the fourth decimal
-place. For degree-one cells the first-order error is a tenth of the error on the coarsest grid and a
-hundredth of it or less from $12$ cells across, so the two ratios nearly coincide; they move from $0.0146$
-to $0.0155$ and are level from $20$ cells across.
+Take the constant cells at $4$ and at $80$ across. The error falls by a factor of $445$ and the projection
+error by $238$, so the whole error is not a fixed multiple of $\cE$: their ratio falls from $0.0309$ to
+$0.0165$. With the first term removed the ratio moves only from $0.0149$ to $0.0169$, and between $64$ and $80$
+cells across, where $\cE$ falls by a further third, it does not move in the fourth decimal place
+(Fig.~\ref{fig:twotermlaw}(a)). For degree-one cells the first term is a tenth of the error on the coarsest
+grid and a hundredth or less from $12$ cells across, so the two ratios nearly coincide, and both are level at
+$0.0155$ from $24$ cells across.
 
-\paragraph{What it means.} The rest is a fixed multiple of the projection error once the cells are small,
-$0.0169$ for constant cells and $0.0155$ for degree-one cells, and both multiples are close to the
-nonlinear fraction of the exact response, $\nu=\lvert u-T_1\rvert/\lvert u\rvert=0.0151$: $1.12\,\nu$ and
-$1.03\,\nu$. This is the law of the layer (\S\ref{sec:hetero}) carried to three dimensions: the error of
-the nonlinear part is that part times the relative projection error of the medium, times a factor of
-order one that \S\ref{sec:factor3d} derives. It holds for constant cells as it does for degree-one cells,
-once the first-order error is accounted for; without that, constant cells appear not to follow it.
+The two limits are $1.12\,\nu$ and $1.03\,\nu$. This is the law of the layer (\S\ref{sec:hetero}) carried to
+three dimensions: the error of the nonlinear part is that part, times the projection error of the medium, times
+a factor of order one. Constant cells follow it as degree-one cells do, once the first term is accounted for;
+without that they appear not to. The slow rise of the ratio on coarse grids belongs to the nonlinear part and
+not to a remnant of the first term, since it keeps its proportion when the contrast is cut to a tenth
+(Supplement~\S\ref{sec:twotermdetail}); it is the factor $F$ approaching its limit, as the next subsection
+shows. The numbers $1.12$ and $1.03$ are properties of this body, frequency and set of angles, and not
+universal constants.
 
-\paragraph{Why the ratio rises on coarse grids.} The rise from $0.0149$ to $0.0169$ is not a part of the
-first-order error left behind in the rest. Two measurements show this. At a tenth of the contrast, where
-the response is ten times closer to linear ($\nu=0.00156$), the same rise appears in the same proportion:
-the rest over $\nu\cE$ goes $1.00$, $1.02$, $1.06$, $1.10$, $1.11$ at $4$, $8$, $16$, $32$ and $40$ cells
-across, against $0.99$, $1.02$, $1.06$, $1.10$, $1.10$ at the full contrast. A part of the first-order
-error would not scale with $\nu$; this does, so it belongs to the nonlinear part. And the factor of the
-term of second order, measured by itself (\S\ref{sec:factor3d}), rises with the number of cells in the
-same way towards its closed-form limit. The derivation of the factor is for cells small against the scale
-on which the medium varies, here the shell of width $a/4$, which $4$ cells across a diameter of $2a$ do
-not resolve at all; for constant cells the ratio is level once the shell holds about eight cells, for
-degree-one cells about three.
+\subsection{The factor of the second term}\label{sec:factor3d}
 
-\paragraph{Cautions.} The table is one body at one frequency. The limit of the ratio is $\nu$ times the
-factor $F$ of \S\ref{sec:factor3d} at the angle and for the wave type where the error is largest, and $F$
-depends on the frequency (\S\ref{sec:factorfreq}), so $1.12$ and $1.03$ are properties of this test and
-not universal numbers. The largest grid took five minutes on a desktop computer, almost all of it in
-building the kernel; the solve took seven matrix-vector products at every size.
+\paragraph{Why a factor appears.} In the layer the relative error of $T_2$ equals the relative projection error
+exactly in the long-wave limit, because there the kernel that maps a strain source to the strain it scatters is
+local: the once-scattered strain is the profile itself, and a cell holds it as the profile's projection
+(\S\ref{sec:hetero}). In three dimensions the same kernel has, besides its local part, a part that falls as the
+inverse cube of the distance. The once-scattered strain then depends on how the part of the medium that the
+cells lose is arranged in space, and cubic cells arrange it along their axes.
 
-\subsection{The factor of the second term in three dimensions}\label{sec:factor3d}
-
-\paragraph{Why a factor appears.} In the layer the relative error of the term of second order in the
-contrast, $T_2$, equals the relative projection error exactly in the long-wave limit, because there the
-kernel that maps a strain source to the strain it scatters is local: the once-scattered strain is the
-profile itself, and a cell holds it as the profile's projection (\S\ref{sec:hetero}). In three
-dimensions the same kernel has, besides its local part, a part that falls as the inverse cube of the
-distance. The once-scattered strain then depends on how the residual of the projection is arranged in
-space, and cubic cells arrange it along their axes. The question is what replaces the
-layer's equality.
-
-\paragraph{The second-order term of the scheme.} Take a stiffness contrast $f(\bx)\,\Delta\mathbf{C}$,
-with $f$ the profile, struck by a uniform strain $\boldsymbol\varepsilon_{\mathrm{in}}$ and observed
-through a uniform strain $\boldsymbol\varepsilon_{\mathrm{out}}$ of the outgoing P or S wave (the
-long-wave limit, in which the derivation is made; the test below is at $k_Sa=0.125$). The second
-term is the quadratic form $T_2=\langle f,Kf\rangle$ of the operator $K$ whose Fourier multiplier is
+\paragraph{The error of $T_2$.} Take a stiffness contrast $f(\bx)\,\Delta\mathbf{C}$ struck by a uniform strain
+$\boldsymbol\varepsilon_{\mathrm{in}}$ and observed through a uniform strain
+$\boldsymbol\varepsilon_{\mathrm{out}}$ of the outgoing P or S wave: the long-wave limit. The second-order term
+is the quadratic form $T_2=\langle f,Kf\rangle$ of the operator $K$ whose Fourier multiplier is
 \begin{equation}\label{eq:mfactor}
   m(\hat{\boldsymbol\xi})=\mathbf{a}:\boldsymbol\Gamma(\hat{\boldsymbol\xi}):\mathbf{b},\qquad
   \mathbf{a}=\Delta\mathbf{C}:\boldsymbol\varepsilon_{\mathrm{out}},\quad
@@ -1500,18 +1484,18 @@ direction $\hat{\boldsymbol\xi}$ of the wavevector:
 $m=\hat{\boldsymbol\xi}\cdot\tfrac12(\mathbf{a}\mathbf{b}+\mathbf{b}\mathbf{a})\cdot\hat{\boldsymbol\xi}/\mu
 -\tfrac{\lambda+\mu}{\mu(\lambda+2\mu)}(\hat{\boldsymbol\xi}\cdot\mathbf{a}\cdot\hat{\boldsymbol\xi})
 (\hat{\boldsymbol\xi}\cdot\mathbf{b}\cdot\hat{\boldsymbol\xi})$. Cells whose field and contrast are
-of the same degree compute $\langle\Pi f,K\Pi f\rangle$, $\Pi$ the projection of \S\ref{sec:rest}, so
+of the same degree compute $\langle\Pi f,K\Pi f\rangle$, with $\Pi$ the projection of \S\ref{sec:rest}, so
 with $g=f-\Pi f$ the residual,
 \begin{equation}\label{eq:t2factor}
   \frac{T_2-T_2^{\mathrm{scheme}}}{T_2}=\cE\,F,\qquad
   F=\frac{2\langle g,Kf\rangle-\langle g,Kg\rangle}{\langle f,Kf\rangle\,\cE}.
 \end{equation}
-In the layer $F=1$. For a body whose spectrum is the same in every direction, as a radial profile's is,
-$\langle f,Kf\rangle=\bar m\lVert f\rVert^2$ with
+In the layer $F=1$. For a body whose spectrum is the same in every direction, as that of a radial profile is,
+$\langle f,Kf\rangle=\bar m\lVert f\rVert^2$ with $\bar m$ the average of $m$ over directions,
 $\bar m=\operatorname{tr}\bigl(\tfrac12(\mathbf{a}\mathbf{b}+\mathbf{b}\mathbf{a})\bigr)/(3\mu)
 -\tfrac{\lambda+\mu}{\mu(\lambda+2\mu)}\bigl(\operatorname{tr}\mathbf{a}\operatorname{tr}\mathbf{b}
-+2\,\mathbf{a}:\mathbf{b}\bigr)/15$, the average of $m$ over directions. The two remaining forms are
-evaluated as the cells shrink, from what the residual looks like inside one cell.
++2\,\mathbf{a}:\mathbf{b}\bigr)/15$. The two forms in $g$ are evaluated as the cells shrink, from what the
+residual looks like inside one cell.
 
 \paragraph{Constant cells.} In a cell of half-width $h$ the residual is $\nabla f\cdot(\bx-\bx_\ell)$, a
 sum of three sawtooths, one along each axis. Two facts settle the two forms. Its first moments and its
@@ -1526,26 +1510,21 @@ g\rVert^2$, with $m_{\mathrm{ax}}$ the mean of $m$ over the three cube axes. Hen
 The cell enters through its axes: a residual arranged along them sees the operator along them, while the
 body sees it averaged over all directions.
 
-\paragraph{Degree-one cells.} The residual is the quadratic part of $f$ less its projection,
-$\tfrac12\sum_iH_{ii}(x_i^2-h^2/3)+\sum_{i<j}H_{ij}x_ix_j$ with $H$ the second derivatives of $f$.
-Its energy is $\sum_iH_{ii}^2h^4/45+\sum_{i<j}H_{ij}^2h^4/9$ per unit volume, and its second moments,
-$2h^4/45$ on the diagonal and $h^4/9$ off it, give its transform at small wavenumbers as
-$h^4W(\boldsymbol\xi)\hat f$ with
-$W=\sum_k\xi_k^4/45+\sum_{k<l}\xi_k^2\xi_l^2/9$, which is no longer the same in every direction. The
-parabolas $x_i^2-h^2/3$ have their spectrum on their axes; each product $x_ix_j$ of two sawtooths has its
-spectrum on the lattice of the $(i,j)$ plane, at the points $(m,n)$, $m,n\neq0$, with weights
-$1/(m^2n^2)$, over which the averages of $u^2v^2$ and $u^4$ ($u$, $v$ the direction cosines) are
-$6G/\pi^2-\tfrac25$ and $\tfrac9{10}-6G/\pi^2$, $G$ being Catalan's constant, from the lattice sum
-$\sum_{m,n\neq0}(m^2+n^2)^{-2}=4\zeta(2)\beta(2)-4\zeta(4)$. For a radial profile
+\paragraph{Degree-one cells.} The residual is now the quadratic part of $f$ less its projection. The same two
+steps apply to it, with two differences: its transform at small wavenumbers,
+$h^4W(\boldsymbol\xi)\hat f$ with $W=\sum_k\xi_k^4/45+\sum_{k<l}\xi_k^2\xi_l^2/9$, is not the same in every
+direction, and its products $x_ix_j$ have their spectrum on the lattice of the $(i,j)$ plane and not on an axis.
+For a radial profile
 \begin{equation}\label{eq:F1}
   F_1=\frac{2\langle Wm\rangle-\tfrac1{225}\sum_im(\mathbf{e}_i)-\tfrac1{135}\sum_{i<j}M_{ij}}
             {\tfrac{8}{225}\,\bar m},
 \end{equation}
-with $\langle Wm\rangle$ the average of $Wm$ over directions and $M_{ij}$ the average of $m$ over the
-lattice of the $(i,j)$ plane. A constant $m$ gives $F_0=F_1=1$, and so does a layer.
+with $\langle Wm\rangle$ the average of $Wm$ over directions, $\mathbf{e}_i$ the axes of the cube and $M_{ij}$
+the average of $m$ over the lattice of the $(i,j)$ plane; the lattice sums are in
+Supplement~\S\ref{sec:twotermdetail}. A constant $m$ gives $F_0=F_1=1$, and so does a layer.
 
 \paragraph{Closed forms.} For an incident P wave and an outgoing SV wave the factors depend on the
-background alone, not on the contrast or the angle:
+background alone, not on the contrast or the angle. With $G$ Catalan's constant,
 \begin{equation}\label{eq:Fps}
   F_0^{\mathrm{PS}}=\frac{6\lambda+11\mu}{3\lambda+8\mu},\qquad
   F_1^{\mathrm{PS}}=\frac{5\bigl[(57\lambda+85\mu)\pi^2-315G(\lambda+\mu)\bigr]}{28\pi^2(3\lambda+8\mu)},
@@ -1556,93 +1535,129 @@ angle; for the contrast of the tests $F_0^{\mathrm{PP}}$ runs from $1.101$ near 
 scattering to $0.923$ at right angles, and $F_1^{\mathrm{PP}}$ from $1.066$ to $0.950$.
 
 \paragraph{The test.} The derivation is symbolic, in $31$ checks, from the Navier equation to the closed
-forms (\path{Mathematica/AdaptiveOctree_T2Factor.wl}). It is tested two ways on a sphere of radius
-$a=10$\,m whose contrast is uniform within $a/2$ and falls smoothly to zero at the surface, with a
-stiffness contrast, at $k_Sa=0.125$: by the scheme itself,
-whose $T_2$ is set against the exact one, angle by angle and wave by wave
-(\path{scripts/measure_t2_law_3d.py}); and by evaluating the two forms of Eq.~\eqref{eq:t2factor}
-directly, by fast Fourier transform on a grid finer than the cells (\path{scripts/measure_t2_quadratic_forms.py}); the details are in Appendix~\ref{app:experiments}.
+forms (\path{Mathematica/AdaptiveOctree_T2Factor.wl}). Table~\ref{tab:t2factor} sets them against the scheme,
+on a sphere of radius $a=10$\,m whose contrast, in stiffness alone, is uniform within $a/2$ and falls smoothly to
+zero at the surface, at $k_Sa=0.125$. Each entry comes from two solves, with the contrast multiplied by $+0.3$
+and by $-0.3$. Half the sum of the two far fields, divided by $0.3^2$, is the scheme's $T_2$, since the terms
+of odd order cancel; the exact $T_2$ is the same combination of the exact solution; and $F$ is their difference
+over the exact $T_2$ and over $\cE$, as Eq.~\eqref{eq:t2factor} defines it
+(\path{scripts/measure_t2_factor_fft.py}). The other parameters are in Appendix~\ref{app:experiments}.
 \begin{table}[htbp]
 \centering
-\caption{The factor $F$ of Eq.~\eqref{eq:t2factor}: the scheme on $8$ cells across, the direct
-evaluation on finer grids ($32$ cells for constant, $24$ for degree one), and the limit,
-Eqs.~\eqref{eq:F0}--\eqref{eq:Fps}.}\label{tab:t2factor}
+\caption{The factor $F$ of the error of $T_2$, Eq.~\eqref{eq:t2factor}, as the scheme delivers it on grids of
+$4$ to $64$ cells across a diameter, against the closed-form limits of Eqs.~\eqref{eq:F0} to \eqref{eq:Fps}: the
+sphere with a core of $a/2$, a stiffness contrast, $k_Sa=0.125$, an incident P wave. The angle is that between
+the incident and the outgoing wave. Degree-one cells were
+not run on $64$ across.}\label{tab:t2factor}
 \small
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
- & \multicolumn{3}{c}{constant cells} & \multicolumn{3}{c}{degree-one cells} \\
-outgoing wave & scheme & direct & limit & scheme & direct & limit \\
+cells & outgoing wave & $4$ & $8$ & $16$ & $32$ & $64$ & limit \\
 \midrule
-P at $0.2$\,rad & $1.074$ & $1.092$ & $1.101$ & $1.073$ & $1.067$ & $1.066$ \\
-P at $\pi/2$    & $0.944$ & $0.930$ & $0.923$ & $0.948$ & $0.949$ & $0.950$ \\
-SV at $0.2$\,rad & $1.376$ & $1.470$ & $1.516$ & $1.356$ & $1.342$ & $1.337$ \\
+constant & P at $0.2$\,rad  & $1.049$ & $1.073$ & $1.091$ & $1.097$ & $1.099$ & $1.101$ \\
+ & P at $\pi/2$     & $0.962$ & $0.944$ & $0.931$ & $0.925$ & $0.924$ & $0.923$ \\
+ & SV at $0.2$\,rad & $1.250$ & $1.375$ & $1.464$ & $1.499$ & $1.509$ & $1.516$ \\
+\midrule
+degree one & P at $0.2$\,rad & $1.037$ & $1.066$ & $1.067$ & $1.065$ & -- & $1.066$ \\
+ & P at $\pi/2$     & $0.971$ & $0.948$ & $0.946$ & $0.948$ & -- & $0.950$ \\
+ & SV at $0.2$\,rad & $1.192$ & $1.341$ & $1.350$ & $1.340$ & -- & $1.337$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-On $8$ cells the scheme and the direct evaluation agree to $1\%$ where both are computed on the same
-grid, which confirms Eq.~\eqref{eq:t2factor}. As the cells shrink both approach the limit: for constant
-cells $\langle g,Kg\rangle/(\bar m\lVert g\rVert^2)$ goes $0.926$, $0.909$, $0.902$ on $8$, $16$ and
-$32$ cells against its limit $m_{\mathrm{ax}}/\bar m=0.899$ (outgoing P at $0.2$\,rad), slowly, the
-distance falling as about $h^{1.7}$; for degree-one cells the factor is within $0.4\%$ of the limit by $24$
-cells. The scheme on $8$ cells is three quarters of the way to the limit
-for constant cells.
 
-\paragraph{The scheme carried to the limit.} The dense solver cannot go beyond $8$ cells here, so the
-approach of the scheme itself to the limit was left to the direct evaluation. The matrix-free solver
-removes that restriction (\path{scripts/measure_t2_factor_fft.py}). Table~\ref{tab:t2factorfft} gives the
-factor of the scheme with constant cells on grids of $4$ to $64$ cells across, the same body, contrast and
-frequency as Table~\ref{tab:t2factor}. Each entry is formed as follows: the scheme is solved twice, with
-the contrast multiplied by $+0.3$ and by $-0.3$; half the sum of the two far fields, divided by $0.3^2$, is
-the scheme's $T_2$, the terms of odd order cancelling; the exact $T_2$ is the same combination of the exact
-solution; and $F$ is their difference over the exact $T_2$ and over $\cE$, as Eq.~\eqref{eq:t2factor}
-defines it.
+Read the third row: for an outgoing SV wave the factor of constant cells is $1.250$ on $4$ cells across and
+$1.509$ on $64$, against a limit of $1.516$, and the distance to the limit falls by a factor of two to three for
+each halving of the cell. All three rows of constant cells approach their limits from the side of one, the value
+in a layer: a coarse grid does not yet see the cell's axes as distinct from the body's directions. This is the
+rise in the last column of Table~\ref{tab:twoterm}, seen there in the whole nonlinear part and here in its
+leading term alone. Degree-one cells do the same sooner, and are within $1\%$ of their
+limits from $8$ cells across. A separate evaluation
+of the two forms of Eq.~\eqref{eq:t2factor}, by fast Fourier transform and without the scheme, agrees with the
+scheme to $1\%$ on the same grid (Supplement~\S\ref{sec:twotermdetail}).
+
+\paragraph{The size of the factor.} For this background and contrast $F$ lies between $0.92$ and $1.52$ for
+constant cells and between $0.95$ and $1.34$ for degree-one cells. It depends on the background, on the
+direction and type of the outgoing wave, and on the cells through their axes; it does not depend on the grid.
+The constants of Table~\ref{tab:twoterm}, $0.97$ to $1.12$ times $\nu$ with every order above the first
+included, lie inside that range. So the size of the second term is known to within $F$ from $\nu$ and $\cE$
+alone, and more closely once the direction of observation is chosen.
+
+\paragraph{The terms of third and higher order.} The factor of the third term is derived in closed form too,
+for constant and for degree-one cells, Eqs.~\eqref{eq:F3} and \eqref{eq:F3lin}; those of the higher terms are
+not derived (Supplement~\S\ref{sec:higher}).
+
+\subsection{The nonlinear fraction, without a solve}\label{sec:nu}
+
+Of the three numbers in the second term only $\nu$ would need a solve: one on a coarse grid that resolves the
+medium, taking $\nu$ of that grid. That estimate is low, by up to a quarter for constant cells
+(Table~\ref{tab:nu}), and the reason is the second term itself: the coarse grid's nonlinear part is low by its
+own relative projection error. The law therefore corrects the estimate, and a series replaces the solve. The
+scheme's response in powers of the contrast is $\psi=\sum_n\psi_n$ with
+$M\psi_1=b$ and $M\psi_{n+1}=KE\,\psi_n$, $M$ the Gram matrices of the cells, $b$ the moments of the
+incident wave and $KE$ the coupling times the contrast (Eq.~\eqref{eq:system}). The first term is the
+Born term of \S\ref{sec:born}, and each further term costs one product with the matrix. Two products are enough:
+on the exact solutions of the three bodies of Table~\ref{tab:nu} the terms of second and third order
+carry the nonlinear fraction to $0.2\%$, because $\lvert T_3\rvert/\lvert T_2\rvert$ is $0.03$ to $0.04$. The
+estimate is
+\begin{equation}\label{eq:nuest}
+  \nu\approx\frac{\max\lvert T_2+T_3\rvert/(1-\cE)}{\max\bigl\lvert T_1+(T_2+T_3)/(1-\cE)\bigr\rvert},
+\end{equation}
+with $T_n$ the far fields of the scheme's terms on the coarse grid and the factor $F$ taken as one.
+
+Table~\ref{tab:nu} sets the estimates against the exact nonlinear fraction on three bodies. The first is the
+sphere of Table~\ref{tab:twoterm}, a thin shell round a uniform core. The other two have a weak contrast
+throughout and a compact feature at the centre, which falls to it across the range of radius named. The coarse
+grid resolves the medium: it starts from eight cells and is refined where a cell's share of the projection error
+exceeds $10^{-2}$ (\path{scripts/measure_octree_nu_estimate.py}; Appendix~\ref{app:experiments}).
 \begin{table}[htbp]
 \centering
-\caption{The factor $F$ of the scheme with constant cells, by the matrix-free solver, on grids of $4$ to
-$64$ cells across a diameter, against the closed-form limit of Eqs.~\eqref{eq:F0} and \eqref{eq:Fps}. The
-sphere of Table~\ref{tab:t2factor} at $k_Sa=0.125$.}\label{tab:t2factorfft}
+\caption{The nonlinear fraction estimated on a coarse grid, over its exact value. \emph{Number} is the number of
+cells and $\cE$ the relative projection error of the medium on them. \emph{Solve} takes $\nu$ from one dense
+solve on that grid; $T_2/(1-\cE)$ keeps the second-order term alone; Eq.~\eqref{eq:nuest} uses the second and
+the third, two products with the matrix.}\label{tab:nu}
 \small
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabular}{@{}llrccccc@{}}
 \toprule
-outgoing wave & $4$ & $8$ & $16$ & $32$ & $64$ & limit \\
+body & cells & number & $\cE$ & exact $\nu$ & solve & $T_2/(1-\cE)$ & Eq.~\eqref{eq:nuest} \\
 \midrule
-P at $0.2$\,rad  & $1.049$ & $1.073$ & $1.091$ & $1.097$ & $1.099$ & $1.101$ \\
-P at $\pi/2$     & $0.962$ & $0.944$ & $0.931$ & $0.925$ & $0.924$ & $0.923$ \\
-SV at $0.2$\,rad & $1.250$ & $1.375$ & $1.464$ & $1.499$ & $1.509$ & $1.516$ \\
+thin shell, $k_Sa=0.5$ & constant & $64$ & $0.264$ & $0.0151$ & $0.746$ & $1.047$ & $1.014$ \\
+ & degree one & $64$ & $0.061$ & & $0.940$ & $1.039$ & $1.000$ \\
+feature $0.2a$--$0.5a$, $k_Sa=1$ & constant & $120$ & $0.175$ & $0.0107$ & $0.816$ & $1.017$ & $0.990$ \\
+ & degree one & $120$ & $0.036$ & & $0.963$ & $1.028$ & $0.999$ \\
+feature $0.1a$--$0.3a$, $k_Sa=1$ & constant & $176$ & $0.145$ & $0.0059$ & $0.854$ & $1.025$ & $1.000$ \\
+ & degree one & $176$ & $0.015$ & & $0.985$ & $1.027$ & $0.999$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-Read the last row: for an outgoing SV wave the factor is $1.250$ on $4$ cells and $1.509$ on $64$, against
-a limit of $1.516$; the distance to the limit is $0.266$, $0.141$, $0.052$, $0.017$ and $0.007$, falling
-by a factor of two to three for each halving of the cell. All three rows approach their limits from the
-side of one, the value in a layer: a coarse grid does not yet see the cell's axes as distinct from the
-body's directions. This is the rise of the last column of Table~\ref{tab:twoterm}, seen there in the
-whole nonlinear part and here in its leading term alone. The $64$-cell grid holds $146\,864$ cells and
-its two solves took $18$ minutes.
+The estimate of Eq.~\eqref{eq:nuest} is within $1.4\%$ of the exact value in all six cases. The solve
+is $25\%$ low at worst, and the second-order term alone, corrected, is $2\%$ to $5\%$ high, which is
+the share of the third.
 
-\paragraph{What it means for the second term.} The second term of the error is the nonlinear part of the
-response times the relative projection error times $F$, a factor that depends on the
-background, the direction of scattering and the type of wave, and on the cells through their axes, not
-on the grid. For this background and contrast, and a body small against the wavelength, it lies between
-$0.92$ and $1.52$ for constant cells and
-between $0.95$ and $1.34$ for degree-one cells, and it is one in a layer, which is why the layer's law is an
-equality. The constant of Table~\ref{tab:twoterm}, formed from the largest error over the angles and
-with every order above the first included, is $0.97$ to $1.12$ times $\nu$, inside that range. The second term is therefore known before
-the solve to within $F$, and in closed form once the direction of observation is chosen. The closed forms
-hold for the term of second order, in the long-wave limit, for a body whose spectrum is isotropic; the
-terms of higher order are measured, not derived. What becomes of $F$ when the body is not small against
-the wavelength is the subject of \S\ref{sec:factorfreq}.
+\paragraph{The error before the solve.} For a grid that has not been solved, then, the procedure is this.
+\begin{enumerate}
+\item Pass once over the cells for $\delta T_1$, each cell holding the projections of the incident wave and of
+the contrast; where the contrast is uniform in the cells, Eq.~\eqref{eq:factor} gives it.
+\item Compute $\cE$ from the model and the grid, Eq.~\eqref{eq:proj}.
+\item Find $\nu$ once for the body and the frequency, by two products with the matrix of a coarse grid,
+Eq.~\eqref{eq:nuest}. It serves for every finer grid.
+\item Take $F$ as one for the size of the second term, or from Eqs.~\eqref{eq:F0} to \eqref{eq:Fps} for a chosen
+direction; for a body that is not small against the wavelength see \S\ref{sec:factorfreq}.
+\end{enumerate}
+Whichever term is the larger sets the grid. Which it is depends on the medium, the frequency and the degree, and
+\S\S\ref{sec:factorfreq} to \ref{sec:degree} take these in turn.
 
-\subsection{The factor at a finite frequency}\label{sec:factorfreq}
+\FloatBarrier
 
-\paragraph{The observation.} The closed forms of \S\ref{sec:factor3d} take the incident and the outgoing
-wave as uniform strains across the body. Measured at higher frequencies on the same sphere, with constant
-cells, the factor leaves those values: it stays within $2\%$ of them up to $k_Sa=0.25$, moves by up to a
-fifth at $k_Sa=1$, and at $k_Sa=4$, where the sphere is $1.3$ shear wavelengths across, it lies between
-$1.4$ and $4.2$ (Table~\ref{tab:factorfreq}). A factor that grows with the frequency is not a factor of
-order one, and the second term would not be known before the solve unless the growth is understood.
+\section{The second term at any frequency}\label{sec:factorfreq}
 
-\paragraph{The origin, in one formula.} A cell does not hold the medium; it holds the product of the
+The closed forms of \S\ref{sec:factor3d} take the incident and the outgoing wave as uniform strains across the
+body. Measured at higher frequencies on the same sphere, with constant cells, the factor $F$ leaves those
+values: it stays within $2\%$ of them up to $k_Sa=0.25$, moves by up to a fifth at $k_Sa=1$, and at $k_Sa=4$,
+where the sphere is $1.3$ shear wavelengths across, it lies between $1.4$ and $4.2$. Unless that growth is
+understood the second term is not known before the solve. It has one origin: a cell loses the variation of the
+medium and of the wave together.
+
+\paragraph{The origin.} A cell does not hold the medium; it holds the product of the
 medium and the wave that is passing through it. With $f$ the profile of the contrast and
 $w=\mathrm{e}^{\mathrm{i}\bk\cdot\bx}$ a plane wave, the source of scattering in a cell is $fw$, and a cell
 whose functions have degree $p$ loses, to leading order, the derivatives of order $p+1$ of that product.
@@ -1652,7 +1667,7 @@ Since $\nabla w=\mathrm{i}\bk w$,
   =w\sum_{j=0}^{p+1}\binom{p+1}{j}\,(\mathrm{i}\bk)^{j}\,\nabla^{p+1-j}f ,
 \end{equation}
 the products of vectors being symmetrised tensor products. The term $j=0$ is the derivative of the medium
-alone. It is the only one the relative projection error $\cE$ of Eq.~\eqref{eq:proj} measures, and the
+alone. It is the only one that $\cE$ measures, and the
 only one that survives in the long-wave limit, which is why \S\ref{sec:factor3d} found a factor that
 depends on nothing but the background and the directions. Every other term carries a power of the
 wavenumber. For constant cells ($p=0$) and for degree-one cells ($p=1$) Eq.~\eqref{eq:slope} reads
@@ -1661,7 +1676,7 @@ wavenumber. For constant cells ($p=0$) and for degree-one cells ($p=1$) Eq.~\eqr
   \nabla\nabla(fw)=w\,\bigl(\nabla\nabla f+\mathrm{i}\bk\,\nabla f+\mathrm{i}\,\nabla f\,\bk-\bk\bk f\bigr).
 \end{equation}
 The wave's own slope $\mathrm{i}\bk f$ stands beside the medium's slope $\nabla f$, and where the medium
-is uniform (the core of the sphere) the wave's slope is the only one. The relative size of the two is set
+is uniform, as in the core of the sphere, it is the only one. The relative size of the two is set
 by one length of the body,
 \begin{equation}\label{eq:L2}
   L^2=\frac{\int f^2\,\dd V}{\int\lvert\nabla f\rvert^2\,\dd V},\qquad
@@ -1669,53 +1684,7 @@ by one length of the body,
 \end{equation}
 the square of the length over which the profile varies ($L=0.27a$ for the sphere of the test). An error
 normalised by $\cE$ therefore carries terms in $(kL)^2$ for constant cells and in $(kL)^2$ and $(kL)^4$
-for degree-one cells. The factor $F$ is independent of the frequency only while $kL\ll1$.
-
-\paragraph{What a cell loses, as it acts on a smooth field.} The error of $T_2$ needs the part $g$ that a
-cell loses of $fw$, integrated against a smooth field $\phi$ (the field scattered once, or its adjoint).
-Summed over the cells of half-width $h$ this is an integral over the body,
-\begin{equation}\label{eq:lostdensity}
-  \sum_{\text{cells}}\int g\,\phi\,\dd V=h^{2p+2}\int w\,\mathcal{D}_p[f,\phi]\,\dd V+O\bigl(h^{2p+4}\bigr),
-\end{equation}
-and the density $\mathcal{D}_p$ is bilinear in the derivatives of $f$ and of $\phi$ at a point. It was
-derived symbolically, by expanding $f$, $w$ and $\phi$ about the centre of a cube and integrating
-(\path{scripts/derive_cell_residual_moments.py}). The results have one structure. Write $\Pi$ for the
-projection onto the cell's functions and split what the scheme loses on the side of the readout, where
-it projects the product of the wave and the projected medium:
-\begin{equation}\label{eq:lostsplit}
-  g=fw-\Pi\bigl(w\,\Pi f\bigr)=\underbrace{fw-\Pi(fw)}_{\text{the product, unresolved}}
-  +\underbrace{\Pi\bigl(w\,(f-\Pi f)\bigr)}_{\text{the medium's residual, carried by the wave}} .
-\end{equation}
-The first part is orthogonal to the cell's functions and sees the derivatives of order $p+1$ of $\phi$;
-the second is a cell function and sees $\phi$ through the wave. For constant cells, on both sides,
-\begin{equation}\label{eq:D0}
-  \mathcal{D}_0[f,\phi]=\tfrac13\Bigl[\bigl(\nabla f+\mathrm{i}\bk f\bigr)\cdot\nabla\phi
-  +\mathrm{i}\,(\bk\cdot\nabla f)\,\phi\Bigr].
-\end{equation}
-For degree-one cells let $\langle\mathbf{A},\mathbf{B}\rangle_{\mathrm{c}}=\tfrac1{45}\sum_iA_{ii}B_{ii}
-+\tfrac1{18}\sum_{i\ne j}A_{ij}B_{ij}$, the form that the second moments of a cube induce on symmetric
-tensors ($2h^4/45$ on the diagonal, $h^4/9$ off it), and $\mathbf{H}=\nabla\nabla f$. On the side of the
-readout
-\begin{equation}\label{eq:D1out}
-  \mathcal{D}_1^{\mathrm{out}}[f,\phi]
-  =\bigl\langle\mathbf{H}+\mathrm{i}\bk\,\nabla f+\mathrm{i}\,\nabla f\,\bk-\bk\bk f,\ \nabla\nabla\phi\bigr\rangle_{\mathrm{c}}
-  +\bigl\langle\mathbf{H},\ \mathrm{i}\bk\,\nabla\phi+\mathrm{i}\,\nabla\phi\,\bk-\bk\bk\,\phi\bigr\rangle_{\mathrm{c}} ,
-\end{equation}
-the two brackets being the two parts of Eq.~\eqref{eq:lostsplit}: the curvature of the product against
-the curvature of $\phi$, and the curvature of the medium against what the wave makes of the linear part
-of $\phi$. On the side of the source the scheme multiplies the two linear forms $\Pi f$ and $\Pi w$ and
-keeps the product whole, so it loses $fw-\Pi f\,\Pi w$, in which the cross term of the two slopes is not
-lost at all:
-\begin{equation}\label{eq:D1in}
-  \mathcal{D}_1^{\mathrm{in}}[f,\phi]
-  =\bigl\langle\mathbf{H},\ \nabla\nabla\phi+\mathrm{i}\bk\,\nabla\phi+\mathrm{i}\,\nabla\phi\,\bk-\bk\bk\,\phi\bigr\rangle_{\mathrm{c}}
-  -\bigl\langle\bk\bk,\ f\,\nabla\nabla\phi+\nabla f\,\nabla\phi+\nabla\phi\,\nabla f\bigr\rangle_{\mathrm{c}} .
-\end{equation}
-Here the first bracket is the medium's curvature against the curvature of $w\phi$, and the second is the
-wave's curvature, $-\bk\bk w$, against the curvature of $\phi$ times the linear part of $f$. In all three
-densities the terms without $\bk$ are the static ones of \S\ref{sec:factor3d}:
-$\tfrac13\nabla f\cdot\nabla\phi$ and $\langle\mathbf{H},\nabla\nabla\phi\rangle_{\mathrm{c}}$. Every other
-term is the frequency dependence, and each can be traced to a term $j\ge1$ of Eq.~\eqref{eq:slope}.
+for degree-one cells, and $F$ is independent of the frequency only while $kL\ll1$.
 
 \paragraph{The factor.} Write the second-order term as the bilinear form
 $T_2=\langle fw_{\mathrm{out}},K\,fw_{\mathrm{in}}\rangle$, with
@@ -1723,21 +1692,16 @@ $w_{\mathrm{in}}=\mathrm{e}^{\mathrm{i}\bk_{\mathrm{in}}\cdot\bx}$,
 $w_{\mathrm{out}}=\mathrm{e}^{-\mathrm{i}\bk_{\mathrm{out}}\cdot\bx}$ and $K$ now the operator of the
 background at the frequency of the wave, and write $T_2[A;B]$ for the same form with the profile $B$ in
 the first scattering and $A$ in the second, so that $T_2=T_2[f;f]$. With $g_{\mathrm{in}}$ and
-$g_{\mathrm{out}}$ the parts lost on the two sides, the error is, exactly,
+$g_{\mathrm{out}}$ the parts of the two products that the cells lose, the error is, exactly,
 \begin{equation}\label{eq:t2split}
   T_2-T_2^{\mathrm{scheme}}=\langle g_{\mathrm{out}},K\,fw_{\mathrm{in}}\rangle
   +\langle fw_{\mathrm{out}},K\,g_{\mathrm{in}}\rangle-\langle g_{\mathrm{out}},K\,g_{\mathrm{in}}\rangle .
 \end{equation}
-The first two terms are Eq.~\eqref{eq:lostdensity} with $\phi$ the field scattered once and its adjoint.
-The third is local: the lost parts oscillate from cell to cell, their spectrum lies on the axes of the
-cube (and, for degree-one cells, on the lattices of its coordinate planes) at wavenumbers of order $1/h$,
-far above $k$, and there $K$ is the static strain Green operator $\boldsymbol\Gamma$ whatever the
-frequency. So the third term is the static one of \S\ref{sec:factor3d} with the slopes of
-Eq.~\eqref{eq:slope01} in place of the medium's.
-
-For constant cells, integrating Eq.~\eqref{eq:D0} by parts onto the profile, the lost part acts as
-$(h^2/3)\,w\,\bigl(-\nabla^2f+k^2f\mp\mathrm{i}\bk\cdot\nabla f\bigr)$, the upper sign for the incident
-side, and the term $k^2f$ returns $T_2$ itself. Dividing by $\cE=(h^2/3)/L^2$,
+In the first two terms a lost part meets a smooth field, the field scattered once or its adjoint, and
+Appendix~\ref{app:lost} gives the result as an integral over the body. The third is local: the lost parts
+oscillate from cell to cell, at wavenumbers of order $1/h$, far above $k$, and there $K$ is the static operator
+$\boldsymbol\Gamma$ whatever the frequency. So the third term is that of \S\ref{sec:factor3d} with the slopes of
+Eq.~\eqref{eq:slope01} in place of the medium's. For constant cells the sum, divided by $\cE=(h^2/3)/L^2$, is
 \begin{equation}\label{eq:Fdyn}
 \begin{split}
   F={}&\bigl(k_{\mathrm{in}}^2+k_{\mathrm{out}}^2\bigr)L^2
@@ -1747,40 +1711,24 @@ side, and the term $k^2f$ returns $T_2$ itself. Dividing by $\cE=(h^2/3)/L^2$,
      \bigl(\partial_jf-\mathrm{i}k_{\mathrm{out},j}f\bigr)\bigl(\partial_jf+\mathrm{i}k_{\mathrm{in},j}f\bigr)\,\dd V ,
 \end{split}
 \end{equation}
-with $m(\mathbf{e}_j)$ the multiplier of Eq.~\eqref{eq:mfactor} along axis $j$. The three lines are
-called below the wave part, the profile part and the local part. $F$ does not depend on $h$: it is the
-limit of the scheme's factor as the cells shrink, at any frequency. At zero frequency the wave part
-vanishes, the profile part is $2$ for a body with an isotropic spectrum and the local part is
-$m_{\mathrm{ax}}/\bar m$, which is Eq.~\eqref{eq:F0}.
+with $m(\mathbf{e}_j)$ the multiplier of Eq.~\eqref{eq:mfactor} along axis $j$. Its first term is called below
+the wave part, the bracket the profile part and the sum over the axes the local part. $F$ does not depend on
+$h$: it is the limit of the scheme's factor as the cells shrink, at any frequency. At zero frequency the wave
+part vanishes, the profile part is $2$ for a body with an isotropic spectrum and the local part takes away
+$m_{\mathrm{ax}}/\bar m$, which is Eq.~\eqref{eq:F0}. The same three terms for degree-one cells are in
+Appendix~\ref{app:lost}.
 
-For degree-one cells the same three terms are formed from Eqs.~\eqref{eq:D1out} and \eqref{eq:D1in}, and
-the local term is
-\begin{equation}\label{eq:local1}
-  \langle g_{\mathrm{out}},K\,g_{\mathrm{in}}\rangle=h^4\int w_{\mathrm{out}}w_{\mathrm{in}}
-  \Bigl[\tfrac1{45}\sum_jm(\mathbf{e}_j)\,H^{\mathrm{out}}_{jj}H^{\mathrm{in}}_{jj}
-  +\tfrac19\sum_{i<j}M_{ij}\,H^{\mathrm{out}}_{ij}H^{\mathrm{in}}_{ij}\Bigr]\dd V,
-\end{equation}
-with $M_{ij}$ the lattice average of Eq.~\eqref{eq:F1} and the two curvatures different, as the two sides
-of the scheme are:
-$\mathbf{H}^{\mathrm{in}}=\mathbf{H}-\bk_{\mathrm{in}}\bk_{\mathrm{in}}f$ and
-$\mathbf{H}^{\mathrm{out}}=\mathbf{H}-\mathrm{i}\bk_{\mathrm{out}}\nabla f-\mathrm{i}\,\nabla f\,\bk_{\mathrm{out}}
--\bk_{\mathrm{out}}\bk_{\mathrm{out}}f$. Its relative projection error is
-$\cE=h^4\int\langle\mathbf{H},\mathbf{H}\rangle_{\mathrm{c}}\,\dd V/\int f^2\,\dd V$, by which the sum is
-divided.
-\paragraph{The wave part is the layer's constant.} In terms of the cell width $d=2h$ the wave part of the
-relative error of $T_2$ is $\bigl[(k_{\mathrm{in}}d)^2+(k_{\mathrm{out}}d)^2\bigr]/12$: the constant
-$c_0=1/12$ of the layer, Eq.~\eqref{eq:cp}, once for the wave that arrives and once for the wave that
-leaves. It does not involve the profile at all. For a body many wavelengths across it is the largest of
-the three parts, and the second term of the error is then governed by the number of cells in a
-wavelength, as the first term is, and not by the number of cells across the gradients of the medium.
+The wave part is the layer's constant. In terms of the cell width $d=2h$ it makes the relative error of $T_2$
+$\bigl[(k_{\mathrm{in}}d)^2+(k_{\mathrm{out}}d)^2\bigr]/12$: the $c_0=1/12$ of Eq.~\eqref{eq:cp}, once for the
+wave that arrives and once for the wave that leaves. It does not involve the profile at all. For a body many
+wavelengths across it is the largest of the three parts, and the second term is then governed by the number of
+cells in a wavelength, as the first term is, and not by the number of cells across the gradients of the medium.
 
-\paragraph{The test.} Equation~\eqref{eq:Fdyn} was evaluated and set against the factor of the scheme
-(\path{scripts/measure_t2_factor_dynamic.py}). The wave part is closed. The local part needs
-$\boldsymbol\Gamma(\mathbf{e}_j)$ in closed form and volume integrals of the profile. The profile part has
-no closed form at a finite frequency; it was evaluated on a fine grid of $48$ cells across, which plays
-the part of the continuum, with one application of the coupling operator for each first scattering and no
-solve. The exact $T_2$ is that of the radial reference. The scheme's factor is that of
-Table~\ref{tab:t2factorfft}, on $32$ cells across, at each frequency.
+\paragraph{The test.} Equation~\eqref{eq:Fdyn} was evaluated and set against the factor of the scheme on $32$
+cells across, measured as for Table~\ref{tab:t2factor} (\path{scripts/measure_t2_factor_dynamic.py}). The wave
+part is closed, and the local part needs volume integrals of the profile. The profile part has no closed form at
+a finite frequency; it was evaluated on a fine grid of $48$ cells across, which plays the part of the continuum,
+with one application of the coupling operator for each first scattering and no solve.
 \begin{table}[htbp]
 \centering
 \caption{The factor $F$ of the second term for constant cells against frequency: Eq.~\eqref{eq:Fdyn}
@@ -1804,45 +1752,33 @@ $4$     & $1.712$ & $1.725$ & $2.475$ & $2.484$ & $4.170$ & $4.192$ & $1.562$ & 
 \end{tabular}
 \end{table}
 
-\paragraph{How to read the table.} Take the row $k_Sa=4$ and the outgoing SV wave at $1.91$\,rad. The
-static closed form gives $1.516$ at every angle. The scheme shows $4.192$, and Eq.~\eqref{eq:Fdyn} gives
-$4.170$. In the row $k_Sa=2$ the same wave shows $0.915$ against a prediction of $0.913$: the factor falls
-before it rises, and the prediction follows it down as well as up. For the outgoing SV wave at $0.2$\,rad
-the last three columns show how: the wave part grows as the square of the frequency, from $0.002$ to
-$1.562$, and is $(k_{\mathrm{P}}^2+k_{\mathrm{S}}^2)L^2$ exactly; the profile part falls from its static
-value of $2$ to $1.6$; the local part, which is the cell's axes, changes least.
+Take the row $k_Sa=4$ of Table~\ref{tab:factorfreq} and the outgoing SV wave at $1.91$\,rad. The long-wave form
+gives $1.516$ at every angle; the scheme shows $4.192$, and Eq.~\eqref{eq:Fdyn} gives $4.170$. At $k_Sa=2$ the
+same wave shows $0.915$ against a prediction of $0.913$: the factor falls before it rises, and the prediction
+follows it down as well as up. The last three columns show how the parts share the work. The wave part grows as
+the square of the frequency, from $0.002$ to $1.562$; the profile part falls from near its static value of $2$ to
+$1.6$; the local part, which is that of the cell's axes, changes least.
 
-\paragraph{What it shows.} Over a range of $32$ in frequency and at every one of the nine angles, for
-both outgoing waves, the prediction and the scheme agree to between $0.2\%$ and $1.8\%$, apart from the SV
-wave at right angles, where its $T_2$ passes through zero and the ratio that defines $F$ is not
-meaningful. The agreement is within what the two computations allow. The scheme on $32$ cells is about
-$1\%$ short of its own limit (Table~\ref{tab:t2factorfft}: $1.499$ against $1.516$), and the fine grid
-leaves the profile part about $1\%$ short of its own (at $k_Sa=0.125$ it is $1.860$, $1.960$ and $1.980$
-on $16$, $32$ and $48$ cells against the exact $2$).
-
-At a finite frequency $F$ is complex: the error of $T_2$ has a part in phase with $T_2$, which the table
-gives, and a part in quadrature, which vanishes in the long-wave limit. The quadrature part is predicted
-by Eq.~\eqref{eq:Fdyn} as well. At $k_Sa=4$ it reaches $+0.920$ predicted against $+0.933$ in the scheme
-(outgoing P at $2.94$\,rad) and $-0.332$ against $-0.333$ (outgoing SV at $0.89$\,rad), and at $k_Sa=1$
-and $2$ the two agree to $0.004$ at every angle compared.
-
-\paragraph{What it means.} The second term of the error is known before the solve at any frequency, but
-not as a number of order one times $\nu\cE$. In absolute terms it is $h^2/3$ times three quantities, none
-of which needs a solve: the nonlinear part times $k_{\mathrm{in}}^2+k_{\mathrm{out}}^2$; two second-order
-terms with one profile replaced, each one application of the coupling operator on a grid that resolves
-the medium; and a sum of three integrals of the profile. The rule for choosing a grid changes with the
-size of the body. Where it is small against the wavelength the cells must resolve the gradients of the
-medium, and $F$ is the closed form of \S\ref{sec:factor3d}. Where it is large they must also resolve the
-wave, with the layer's constant.
+Over a range of $32$ in frequency, at every one of the nine angles and for both outgoing waves, the prediction and
+the scheme agree to $1.8\%$ or better, apart from the SV wave at right angles, where $T_2$ passes through zero and
+the ratio that defines $F$ has no meaning. That is within what the two computations allow, since each is about
+$1\%$ short of its own limit: the scheme at $32$ cells across (Table~\ref{tab:t2factor}), and the profile part on
+its fine grid ($1.860$, $1.960$ and $1.980$ on $16$, $32$ and $48$
+cells across at $k_Sa=0.125$, against the exact $2$). At a finite frequency $F$ is complex, and the table
+gives its real part, the error of $T_2$ in phase with $T_2$. Equation~\eqref{eq:Fdyn} predicts the part in
+quadrature as well: at $k_Sa=4$ it reaches $+0.920$ predicted against $+0.933$ in the scheme (outgoing P at
+$2.94$\,rad) and $-0.332$ against $-0.333$ (outgoing SV at $0.89$\,rad), and at
+$k_Sa=1$ and $2$ the two agree to $0.004$ at every angle compared.
 
 \paragraph{Density, degree-one cells and the whole response.} Three further tests are in
 Supplement~\S\ref{sec:freqtests}. With a density contrast added to the stiffness contrast
 Eq.~\eqref{eq:Fdyn} still follows the scheme, to $0.02$ or better in $F$ at all nine angles
 (Table~\ref{tab:factorfreqrho}). For degree-one cells the three terms of Eq.~\eqref{eq:t2split} follow it to
-$0.01$ or better at the median up to $k_Sa=2$ (Table~\ref{tab:factorfreq1} and Fig.~\ref{fig:factorfreq}). And
-in the practical form of the law, with every order in the contrast, the rest of the error is $0.94$ to $1.15$
-times $\nu\cE$ up to $k_Sa=2$ for both kinds of cell, while at $k_Sa=4$ the constant has grown to $1.6$ for
-constant cells and $2.2$ for degree-one cells (Fig.~\ref{fig:twotermlaw} and Table~\ref{tab:twotermfreq}).
+$0.01$ or better at the median up to $k_Sa=2$ (Table~\ref{tab:factorfreq1} and Fig.~\ref{fig:factorfreq}); at
+$k_Sa=4$ the grids limit the comparison. And in the practical form of the law, with every order in the contrast,
+the rest of the error is $0.94$ to $1.15$ times $\nu\cE$ up to $k_Sa=2$ for both kinds of cell, while at $k_Sa=4$
+the constant has grown to $1.6$ for constant cells and $2.2$ for degree-one cells
+(Fig.~\ref{fig:twotermlaw}(b,c) and Table~\ref{tab:twotermfreq}).
 
 \begin{figure}[t]
 \centering
@@ -1866,74 +1802,23 @@ panel (c), the same three lines lie between $0.94$ and $1.10$, and the line for 
 $2.2$.\par}
 \end{figure}
 
+\paragraph{What it means for a grid.} The second term is known before the solve at any frequency, but
+not as a number of order one times $\nu\cE$. Its absolute size is $h^2/3$ times three quantities, none
+of which needs a solve: $T_2$ times $k_{\mathrm{in}}^2+k_{\mathrm{out}}^2$; two second-order
+terms with one profile replaced, each one application of the coupling operator on a grid that resolves
+the medium; and a sum of three integrals of the profile. What the cells must resolve changes with the size of the
+body. Where it is small against the wavelength they must resolve the gradients of the medium, and the $F$ of
+\S\ref{sec:factor3d} applies. Where it is large they must also resolve the wave, with the layer's constant, and
+the low-frequency factor must not be carried to it: on this
+body $F$ has moved by a fifth at $k_Sa=1$ and by nearly a factor of three at $k_Sa=4$, where $k_SL$ is about one.
 
-\paragraph{Cautions.} The derivation and its tests are for the term of second order in the contrast, on
-one body with a radial profile, with an incident P wave. The practical table at four frequencies
-(Table~\ref{tab:twotermfreq}) includes every order. For degree-one cells the test is with a stiffness
-contrast only, and at $k_Sa=4$ it is limited by the grids (Supplement~\S\ref{sec:freqtests}).
+The limits are these. The derivation and its tests are for the term of second order in the contrast, on one body
+with a radial profile and an incident P wave, and the practical form at four frequencies is measured on one more
+such body.
 
-\subsection{The nonlinear fraction without a solve}\label{sec:nu}
+\FloatBarrier
 
-\paragraph{Why it is needed.} The second term of the error is $\nu\,\cE\,F$, and of its three factors
-only the nonlinear fraction $\nu=\max\lvert u-T_1\rvert/\max\lvert u\rvert$ (the maxima over the angles
-of observation) would need a solve: one solve on a coarse grid that resolves the medium, taking
-$\lvert u-T_1\rvert/\lvert u\rvert$ of that grid. That estimate is low, by up to a quarter for constant
-cells (Table~\ref{tab:nu}), and the reason is the second term itself: the coarse grid's nonlinear part is
-low by its own relative projection error.
-
-\paragraph{The method.} The scheme's response is a series in the contrast, $\psi=\sum_n\psi_n$ with
-$M\psi_1=b$ and $M\psi_{n+1}=KE\,\psi_n$, $M$ the Gram matrices of the cells, $b$ the moments of the
-incident wave and $KE$ the coupling times the contrast (Eq.~\eqref{eq:system}). The first term is the
-Born term of \S\ref{sec:born}; each further term costs one product with the assembled matrix and no
-solve. Two facts make a few terms enough. On the exact solutions the terms of second and third order
-carry the nonlinear fraction to $0.2\%$ (on the three bodies of Table~\ref{tab:nu}; $T_2$ alone to
-$4\%$), because $\lvert T_3\rvert/\lvert T_2\rvert$ is $0.03$ to $0.04$. And on the coarse grid the
-nonlinear part of the scheme is low by its relative projection error $\cE$, which is known before the
-solve (\S\ref{sec:rest}). The estimate is therefore
-\begin{equation}\label{eq:nuest}
-  \nu\approx\frac{\max\lvert T_2+T_3\rvert/(1-\cE)}{\max\bigl\lvert T_1+(T_2+T_3)/(1-\cE)\bigr\rvert},
-\end{equation}
-with $T_n$ the far fields of the scheme's terms on the coarse grid and the factor $F$ of
-\S\ref{sec:factor3d} taken as one.
-
-\paragraph{The result.} Table~\ref{tab:nu} sets the estimates against the exact nonlinear fraction on
-three bodies, for constant and degree-one cells. The coarse grid resolves the medium: it is refined
-where a cell's share of the projection error exceeds $10^{-2}$, starting from eight cells
-(\path{scripts/measure_octree_nu_estimate.py}; Appendix~\ref{app:experiments}).
-\begin{table}[htbp]
-\centering
-\caption{The nonlinear fraction estimated on a coarse grid, over its exact value. ``Solve'' is the
-earlier estimate (one dense solve); Eq.~\eqref{eq:nuest} uses two products with the matrix and the
-grid's projection error $\cE$.}\label{tab:nu}
-\small
-\begin{tabular}{@{}llrccccc@{}}
-\toprule
-body & cells & number & $\cE$ & exact $\nu$ & solve & $T_2/(1-\cE)$ & Eq.~\eqref{eq:nuest} \\
-\midrule
-thin shell, $k_Sa=0.5$ & constant & $64$ & $0.264$ & $0.0151$ & $0.746$ & $1.047$ & $1.014$ \\
- & degree one & $64$ & $0.061$ & & $0.940$ & $1.039$ & $1.000$ \\
-feature $0.2a$--$0.5a$, $k_Sa=1$ & constant & $120$ & $0.175$ & $0.0107$ & $0.816$ & $1.017$ & $0.990$ \\
- & degree one & $120$ & $0.036$ & & $0.963$ & $1.028$ & $0.999$ \\
-feature $0.1a$--$0.3a$, $k_Sa=1$ & constant & $176$ & $0.145$ & $0.0059$ & $0.854$ & $1.025$ & $1.000$ \\
- & degree one & $176$ & $0.015$ & & $0.985$ & $1.027$ & $0.999$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-The estimate of Eq.~\eqref{eq:nuest} is within $1.4\%$ of the exact value in all six cases; the solve
-is $25\%$ low at worst, and the second-order term alone, corrected, is $2\%$ to $5\%$ high, which is
-the share of the third-order term.
-
-\paragraph{What it means.} Both terms of the error are now known before the solve, without any solve:
-the first from one pass over the cells, the second from the relative projection error, the factor
-$F$ in closed form, and the nonlinear fraction from two products with the matrix of a coarse grid. The
-estimate rests on the law of \S\ref{sec:rest} applied to the coarse grid, and has been tested on three
-bodies at two frequencies.
-
-\paragraph{The terms of third and higher order.} The factor of the third term is derived in closed form too,
-for constant and for degree-one cells, Eqs.~\eqref{eq:F3} and \eqref{eq:F3lin}; those of the higher terms are
-not derived (Supplement~\S\ref{sec:higher}).
-
-\subsection{A body with a sharp surface}\label{sec:jump}
+\section{A body with a sharp surface}\label{sec:jump}
 
 Every body so far has a contrast that varies smoothly. The classical uniform sphere, whose contrast
 jumps at its surface, is the body on which the second term of the error matters most, and it is taken
@@ -2187,7 +2072,7 @@ overshoot by degree and grid, and what was not tested.
 Supplement~\S\ref{sec:trees} what an octree of small cells at the surface saves.
 
 
-\subsection{Degree or cell size, chosen before the solve}\label{sec:degree}
+\section{Degree or cell size, chosen before the solve}\label{sec:degree}
 
 A fixed number of unknowns can be spent in two ways: on more cells, or on more polynomials in each cell.
 A constant cell has $9$ unknowns, a cell of degree one $36$ and a cell of degree two $90$, so for the same
@@ -2699,14 +2584,15 @@ $r_2=0.5a$, or between $0.1a$ and $0.3a$ (\S\S\ref{sec:nu} and \ref{sec:which}).
 
 \paragraph{The terms of the series.} The scheme's terms are those of its Born series
 (\path{octree.born_series_octree}), each one product with the assembled matrix, on uniform grids of
-$4$, $6$ and $8$ cells across (\S\ref{sec:factor3d} uses the equivalent uniform solver of the voxel
-papers, with blocks by the cube's symmetry). The exact terms are read from the exact sphere at scaled
+$4$, $6$ and $8$ cells across (Table~\ref{tab:t2factor} uses the matrix-free solver, and
+Table~\ref{tab:t2direct} the uniform solver of the voxel papers, with blocks by the cube's symmetry). The exact terms are read from the exact sphere at scaled
 contrasts $\pm d$ and $\pm2d$:
 $T_1=[8(u_d-u_{-d})-(u_{2d}-u_{-2d})]/12d$,
 $T_2=[16(u_d+u_{-d})-(u_{2d}+u_{-2d})]/24d^2$ and
 $T_3=[(u_{2d}-u_{-2d})-2(u_d-u_{-d})]/12d^3$, $u_s$ the field at contrast $s$ times the full one
-(\S\ref{sec:factor3d} uses $T_2=(u_d+u_{-d})/2d^2$ at $d=10^{-3}$, whose error, of order $d^2T_4/T_2$, is
-negligible there). Each
+(for $T_2$ alone $(u_d+u_{-d})/2d^2$ is used, whose error is of order $d^2T_4/T_2$: at $d=10^{-2}$ for
+Table~\ref{tab:t2direct}, where it is negligible, and at $d=0.3$ for Table~\ref{tab:t2factor}, where the scheme and
+the exact solution carry it alike). Each
 carries a truncation error of order $d^2$ times the ratio of the next term of its parity, and a
 cancellation: $T_3$ is recovered from the odd part through a fraction $3d^2T_3/T_1$ of it, about
 $10^{-7}$ at $d=10^{-2}$. For constant cells, whose $\cE$ is about $0.06$ on $8$ cells, $d=10^{-2}$
@@ -2760,6 +2646,81 @@ arithmetic. The constant of the local kernel is $c=-\Delta M/M_P=-0.0640$, with 
 and $M_P=\lambda+2\mu$, and the cell-by-cell Galerkin solution is computed with the Gauss rule of the
 cells (\path{scripts/measure_layer_t3_law.py}).
 
+
+\section{What a cell loses at a finite frequency}\label{app:lost}
+
+This appendix carries Eq.~\eqref{eq:t2split}, the error of the second-order term, to Eq.~\eqref{eq:Fdyn} for
+constant cells and to its counterpart for degree-one cells. The notation is that of \S\ref{sec:factorfreq}: $f$ is
+the profile, $w$ a plane wave of wavevector $\bk$, and the source of scattering in a cell is $fw$.
+
+\paragraph{What a cell loses, as it acts on a smooth field.} The error of $T_2$ needs the part $g$ that a
+cell loses of $fw$, integrated against a smooth field $\phi$ (the field scattered once, or its adjoint).
+Summed over the cells of half-width $h$ this is an integral over the body,
+\begin{equation}\label{eq:lostdensity}
+  \sum_{\text{cells}}\int g\,\phi\,\dd V=h^{2p+2}\int w\,\mathcal{D}_p[f,\phi]\,\dd V+O\bigl(h^{2p+4}\bigr),
+\end{equation}
+and the density $\mathcal{D}_p$ is bilinear in the derivatives of $f$ and of $\phi$ at a point. It was
+derived symbolically, by expanding $f$, $w$ and $\phi$ about the centre of a cube and integrating
+(\path{scripts/derive_cell_residual_moments.py}). The results have one structure. Write $\Pi$ for the
+projection onto the cell's functions and split what the scheme loses on the side of the readout, where
+it projects the product of the wave and the projected medium:
+\begin{equation}\label{eq:lostsplit}
+  g=fw-\Pi\bigl(w\,\Pi f\bigr)=\underbrace{fw-\Pi(fw)}_{\text{the product, unresolved}}
+  +\underbrace{\Pi\bigl(w\,(f-\Pi f)\bigr)}_{\text{the medium's residual, carried by the wave}} .
+\end{equation}
+The first part is orthogonal to the cell's functions and sees the derivatives of order $p+1$ of $\phi$;
+the second is a cell function and sees $\phi$ through the wave. For constant cells, on both sides,
+\begin{equation}\label{eq:D0}
+  \mathcal{D}_0[f,\phi]=\tfrac13\Bigl[\bigl(\nabla f+\mathrm{i}\bk f\bigr)\cdot\nabla\phi
+  +\mathrm{i}\,(\bk\cdot\nabla f)\,\phi\Bigr].
+\end{equation}
+For degree-one cells let $\langle\mathbf{A},\mathbf{B}\rangle_{\mathrm{c}}=\tfrac1{45}\sum_iA_{ii}B_{ii}
++\tfrac1{18}\sum_{i\ne j}A_{ij}B_{ij}$, the form that the second moments of a cube induce on symmetric
+tensors ($2h^4/45$ on the diagonal, $h^4/9$ off it), and $\mathbf{H}=\nabla\nabla f$. On the side of the
+readout
+\begin{equation}\label{eq:D1out}
+  \mathcal{D}_1^{\mathrm{out}}[f,\phi]
+  =\bigl\langle\mathbf{H}+\mathrm{i}\bk\,\nabla f+\mathrm{i}\,\nabla f\,\bk-\bk\bk f,\ \nabla\nabla\phi\bigr\rangle_{\mathrm{c}}
+  +\bigl\langle\mathbf{H},\ \mathrm{i}\bk\,\nabla\phi+\mathrm{i}\,\nabla\phi\,\bk-\bk\bk\,\phi\bigr\rangle_{\mathrm{c}} ,
+\end{equation}
+the two brackets being the two parts of Eq.~\eqref{eq:lostsplit}: the curvature of the product against
+the curvature of $\phi$, and the curvature of the medium against what the wave makes of the linear part
+of $\phi$. On the side of the source the scheme multiplies the two linear forms $\Pi f$ and $\Pi w$ and
+keeps the product whole, so it loses $fw-\Pi f\,\Pi w$, in which the cross term of the two slopes is not
+lost at all:
+\begin{equation}\label{eq:D1in}
+  \mathcal{D}_1^{\mathrm{in}}[f,\phi]
+  =\bigl\langle\mathbf{H},\ \nabla\nabla\phi+\mathrm{i}\bk\,\nabla\phi+\mathrm{i}\,\nabla\phi\,\bk-\bk\bk\,\phi\bigr\rangle_{\mathrm{c}}
+  -\bigl\langle\bk\bk,\ f\,\nabla\nabla\phi+\nabla f\,\nabla\phi+\nabla\phi\,\nabla f\bigr\rangle_{\mathrm{c}} .
+\end{equation}
+Here the first bracket is the medium's curvature against the curvature of $w\phi$, and the second is the
+wave's curvature, $-\bk\bk w$, against the curvature of $\phi$ times the linear part of $f$. In all three
+densities the terms without $\bk$ are the static ones of \S\ref{sec:factor3d}:
+$\tfrac13\nabla f\cdot\nabla\phi$ and $\langle\mathbf{H},\nabla\nabla\phi\rangle_{\mathrm{c}}$. Every other
+term is the frequency dependence, and each can be traced to a term $j\ge1$ of Eq.~\eqref{eq:slope}.
+
+\paragraph{The factor for constant cells.} The first two terms of Eq.~\eqref{eq:t2split} are
+Eq.~\eqref{eq:lostdensity} with $\phi$ the field scattered once and its adjoint. Integrating Eq.~\eqref{eq:D0} by parts onto the profile, the lost part acts as
+$(h^2/3)\,w\,\bigl(-\nabla^2f+k^2f\mp\mathrm{i}\bk\cdot\nabla f\bigr)$, the upper sign for the incident
+side, and the term $k^2f$ returns $T_2$ itself. Dividing by $\cE=(h^2/3)/L^2$ gives the first two terms
+of Eq.~\eqref{eq:Fdyn}. The third term of Eq.~\eqref{eq:t2split} is local: the spectrum of the lost parts lies on the axes of the
+cube (and, for degree-one cells, on the lattices of its coordinate planes) at wavenumbers of order $1/h$, where $K$
+is the static strain Green operator $\boldsymbol\Gamma$ whatever the frequency.
+
+\paragraph{The factor for degree-one cells.} The same three terms are formed from Eqs.~\eqref{eq:D1out} and \eqref{eq:D1in}, and
+the local term is
+\begin{equation}\label{eq:local1}
+  \langle g_{\mathrm{out}},K\,g_{\mathrm{in}}\rangle=h^4\int w_{\mathrm{out}}w_{\mathrm{in}}
+  \Bigl[\tfrac1{45}\sum_jm(\mathbf{e}_j)\,H^{\mathrm{out}}_{jj}H^{\mathrm{in}}_{jj}
+  +\tfrac19\sum_{i<j}M_{ij}\,H^{\mathrm{out}}_{ij}H^{\mathrm{in}}_{ij}\Bigr]\dd V,
+\end{equation}
+with $M_{ij}$ the lattice average of Eq.~\eqref{eq:F1} and the two curvatures different, as the two sides
+of the scheme are:
+$\mathbf{H}^{\mathrm{in}}=\mathbf{H}-\bk_{\mathrm{in}}\bk_{\mathrm{in}}f$ and
+$\mathbf{H}^{\mathrm{out}}=\mathbf{H}-\mathrm{i}\bk_{\mathrm{out}}\nabla f-\mathrm{i}\,\nabla f\,\bk_{\mathrm{out}}
+-\bk_{\mathrm{out}}\bk_{\mathrm{out}}f$. Its relative projection error is
+$\cE=h^4\int\langle\mathbf{H},\mathbf{H}\rangle_{\mathrm{c}}\,\dd V/\int f^2\,\dd V$, by which the sum is
+divided.
 
 \section{The three-dimensional voxel solver}\label{app:solver}
 
