@@ -1007,9 +1007,9 @@ cells'. The section on trees (line 3337) says up to four, and up to nine at sixt
 | Claim | Limits that must be stated with it |
 |---|---|
 | The self block of the degree-one cell is exact at every power of the wavenumber, on six constants | A uniform contrast in the cell |
-| The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | Degree one and two |
+| The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | The static block, degree one and two, at corner and edge contact, against a forty-digit reference. Self and face contact are compared with quadrature only, for degree one: worst term 1.9e-15 and 8.3e-15 |
 | The two-centre series cannot supply them: it diverges at face contact and does not converge at edge contact | It does converge, algebraically, at corner contact |
-| A sweep costs 2.3 to 5.2 times less than quadrature over 256 frequencies, and 7.9 to 16.5 times less over 1,024 | The blocks alone, without the solve, and without the 3,802 s table computed once for every model. Stored in `scripts/measure_frequency_sweep_cost.json` |
+| A sweep costs 2.3 to 5.2 times less than quadrature over 256 frequencies, and 7.9 to 16.5 times less over 1,024 | Cells of degree one. The blocks alone, without the solve, and without the 3,802 s table computed once for every model. Stored in `scripts/measure_frequency_sweep_cost.json` |
 | The response of a whole model expands in powers of the frequency, one static solve per power | One body, the graded sphere: 8e-8 to 2e-7 at 12 cells across with degree-two cells |
 
 ### 17.4 Paper 1: where everything goes
@@ -1109,36 +1109,173 @@ of them were given from memory.
 
 ### 17.5 Paper 2: where everything goes
 
-Sources: `LegendreCellTMatrix.tex` (959 lines, 20 pages) and `ExactCouplingIntegrals.tex` (1,404 lines, 32
-pages). The Coupling paper's folder is the natural home, because two plotting scripts write to it and it
-holds more of the text.
+Sources: `LegendreCellTMatrix.tex` (959 lines, 20 pages) and `ExactCouplingIntegrals.tex` (1,407 lines, 32
+pages), called L and C below. Line numbers are those of commit `bd8f811`. The Coupling paper's folder is the
+home of the merged paper, because two plotting scripts write to it and it holds more of the text.
 
-| New section | Pages | From the Legendre paper | From the Coupling paper |
-|---|---|---|---|
-| Abstract (250 words) | | 501 words now | 529 words now |
-| 1. Introduction | 3 | Section 1 (75–168) | Section 1 (83–179) |
-| 2. The cells, the blocks and the series in the wavenumber | 4 | Sections 2 and 3 (169–355) | Section 2 (180–265) |
-| 3. Why the two-centre expansion cannot be used | 3 | | Section 3 (266–403), kept whole |
-| 4. One cell: six constants and the cube group | 6 | Sections 4 and 5 (356–659) | |
-| 5. Cells that touch: conditioning, and a stable evaluation | 5 | | Sections 4 and 5 (404–617) |
-| 6. Verification | 3 | Section 6 (660–703) | Section 6 (618–723) |
-| 7. Cells that do not touch, and the frequency sweep | 3 | Sweep and range of the series (706–761) | Section 7 (724–935) |
-| 8. A graded sphere, power by power, and its section in time and slowness | 5 | | Section 8 (936–1250) |
-| 9. Discussion | 2 | Rest of Section 7 (762–779) | Section 9 (1251–1347) |
-| **Main text** | **34** | | |
-| Appendix: the cube group and Schur's lemma | 4 | Appendix A (818 onwards) | |
+The main texts together now fill about 41 pages. The budget is 34, so about seven go. Most of them are
+said twice today: the two introductions, the two derivations, the two accounts of a sweep and the two
+discussions.
 
-- **The opening.** The introduction must say why double integrals are worth having: the 7.5 to 25 times
-  gain, cited from Paper 1 in one paragraph.
-- **One derivation, not two.** Both papers set out the governing equation, the independent strain and the
-  series of the Green's tensor. Write them once.
-- **Two sweeps, one account.** The single site (0.26 ms against 0.99 s) and the blocks (Table `tab:sweep`)
-  are parts of one cost. State both, and the one-off costs, together.
-- **Provenance.** Keep the Legendre paper's credit to the unpublished notebook of 2011 to 2012 for the
-  split by parity, the Schur complement and the static inverse (lines 490 and 769). The moments ordered by
-  power of the frequency also go back to 2011 (Section 6.2).
-- **Citations.** The Error paper cites the two papers 11 times and the Interface paper 14 times. All become
-  one entry in every bibliography.
+#### 17.5.1 New contents
+
+| New section | Pages | What it says |
+|---|---|---|
+| Abstract | | 250 words. The question, the exact series, the accuracy with its limits, the cost, the sphere |
+| 1. Introduction | 3 | Why double integrals are worth having; why cells that fill space cannot avoid the singular ones; the answer; what is new |
+| 2. The cells, the blocks and the series in the wavenumber | 4½ | One governing equation, one block, one series, and the master integrals that every later section uses |
+| 3. One cell | 6 | Six constants, the radiation, the cube group, the inverse, the static channels |
+| 4. Why the two-centre expansion cannot supply the neighbours | 3 | The condition, the test, the result |
+| 5. Cells that touch | 4½ | What the power basis costs, and the evaluation that avoids it |
+| 6. Verification | 3 | One section for the cell and the blocks |
+| 7. Cells that do not touch, and the cost of a sweep | 3 | The series for distant cells; one account of every cost |
+| 8. A graded sphere | 5 | Power by power, then as a section in time and slowness |
+| 9. Discussion | 2 | Closed forms or quadrature, the fast multipole method, limits |
+| **Main text** | **34** | |
+| Appendix A. The cube group and Schur's lemma | 4 | As it is |
+| Supplement | about 9 | See 17.5.2 |
+
+Three things differ from the outline of 26 December.
+
+- **One cell now comes before the two-centre expansion.** The argument about neighbours then runs without a
+  break: the expansion fails, the closed forms lose digits, the stable evaluation recovers them. In the earlier
+  order the single cell stood in the middle of it.
+- **The master integrals move to Section 2.** The self block and the touching blocks are both built from them.
+  At present L refers to C for them, and C introduces them only when it measures their conditioning.
+- **There is a supplement,** as Paper 1 has. Without one, those pages of method would have to be deleted. Its
+  length is an estimate.
+
+#### 17.5.2 The move list
+
+| Now | Label | Lines | Goes to | What happens |
+|---|---|---|---|---|
+| L abstract, C abstract | | L 32–64, C 35–70 | Abstract | Rewrite: about 1,030 words become 250 |
+| L 1 Introduction | `sec:intro` | L 77–114 | New 1 | What an integral equation offers and costs becomes one paragraph |
+| | | L 116–130 | New 2 | Two sentences: the strain is an unknown of its own, because a derived strain loses the order (cite Paper 1) |
+| | | L 132–148 | New 1 | Merge with C 85–98: one paragraph on the gain of 7.5 to 25 times |
+| | | L 150–167 | New 1 | Becomes one item in the list of what is new |
+| C 1 Introduction | `sec:intro` | C 98–108 | New 1 | Keep: closed forms once, against quadrature at each frequency |
+| | | C 110–129 | New 1 | Keep: cells that fill space touch 26 neighbours; the closest prior work |
+| | | C 131–147 | New 5 | Opens that section, with the boundary-element comparison of C 1271–1277 |
+| | | C 149–178 | New 1 | Five contributions, the first of them now the single cell. The paragraph on organisation goes |
+| L 2 The cell | `sec:cell` | L 171–235 | New 2 | Keep the equation, the nine-component form and Figure `fig:ls9` |
+| | | L 237–296 | Supplement | `tab:strainmodel`, `tab:strainlayer` and their text |
+| | | L 298–313 | New 3 | Keep: the 36 unknowns and `eq:t36` |
+| C 2 The blocks | `sec:blocks` | C 182–226 | New 2 | Keep, with Figure `fig:block` |
+| | | C 228–264 | New 2 | Keep: the series, the universal moments, moving derivatives |
+| L 3 The series | `sec:series`, `sec:moments` | L 317–354 | New 2 | Merge with C 228–246. `eq:kseries` and C's `eq:blockpowers` are the same formula: state it once |
+| C 4 (part) | `sec:conditioning` | C 432–451 | New 2 | The master integrals, `eq:boxI` to `eq:lineL` |
+| L 4 Six constants | `sec:constants` | L 358–396 | New 3 | Keep whole, with definitions of the static constants added (17.5.3) |
+| L 5 The cube group | `sec:group` | L 400–544 | New 3 | Keep, with Figure `fig:blocks` |
+| | | L 546–605 | New 3 | Keep the Schur complement and `tab:inverse` |
+| | | L 607–658 | New 3 | Keep whole: the Eshelby channels, the average of the shear channels, `tab:channels` |
+| C 3 Two-centre expansion | `sec:twocentre` | C 268–402 | New 4 | **Keep whole,** with both figures and `tab:twocentre` |
+| C 4 Conditioning | `sec:conditioning` | C 406–430 | New 5 | Keep the condition number, shortened |
+| | | C 453–467 | New 5 | Keep: what the power basis costs, and where |
+| | | C 469–502 | New 5 and supplement | One paragraph stays with the cause. The four-way experiment, A to D, goes to the supplement |
+| C 5 Stable evaluation | `sec:marching` | C 506–532 | Supplement | One sentence stays: marching the recurrences fails in a band next to the singular point |
+| | `sec:legendre`, `sec:far`, `sec:pyramids` | C 534–616 | New 5 | **Keep whole.** This is the method |
+| C 6 Verification | `sec:reference` | C 623–655 | New 6 | Keep the reference and its three checks |
+| | `sec:accuracy` | C 657–722 | New 6 | Keep `tab:accuracy`, self and face contact, the complete blocks and reciprocity. The term-by-term account (C 683–695) to the supplement, one sentence in the text |
+| L 6 Checks | `sec:checks` | L 662–702 | New 6 | Keep `tab:checks`, less the rows that check L against C |
+| C 7 Cells that do not touch | `sec:multipoles`, `sec:routes` | C 726–847 | New 7 and supplement | One paragraph stays: which route is used where, and why the order of a Gauss rule must grow with the frequency. The rest, with `tab:distant`, to the supplement |
+| | `sec:sweep` | C 849–937 | New 7 | Keep the series, the stopping rule in two sentences, the two tiers of one-off cost and `tab:sweep` |
+| L 7 Discussion | `sec:discussion` | L 706–723 | New 7 | Merge into the same account of cost |
+| | | L 725–748 | New 3 | What the closed inverse buys: one paragraph, with the plain statement that a library solver is faster (0.10 ms against 0.26 ms) |
+| | | L 750–760 | New 7 | Range of the truncated series: keep, shortened |
+| | | L 762–772 | New 3 | Merge with L 607–619, which says the same |
+| | | L 774–778 | New 9 | Limits: uniform contrast, degree one |
+| C 8 The graded sphere | `sec:sphereseries` | C 944–1095 | New 8 | Keep, with Figure `fig:sphere` and both tables |
+| | `sec:taup` | C 1097–1252 | New 8 and supplement | Keep the question, the plane-wave form, the sweep, Figure `fig:taup`, `tab:taup` and what the section shows. The continuation to complex directions and the cell moments (C 1124–1160) to the supplement |
+| C 9 Discussion | `sec:discussion` | C 1256–1277 | New 5 and 9 | Two sentences stay in 9 |
+| | | C 1279–1331 | New 9 | Keep the five properties, one or two sentences each. The adaptive cubature test (C 1299–1311) in full to the supplement |
+| | | C 1333–1349 | New 9 | One paragraph on the fast multipole method. The outlook on octrees goes: Paper 1 has the measured result |
+| L Appendix A | `app:group` | L 818–953 | Appendix A | Keep whole, with `tab:vectors` |
+| Data availability | | L 780, C 1351 | New | One table of result, script and data file, as in Paper 1 |
+| Acknowledgments, declaration | | L 790–814, C 1378–1402 | Keep | They differ in one sentence, the list of checks. Its wording is the author's to choose |
+
+#### 17.5.3 What reading the two papers side by side found
+
+**Errors and overstatements, to be put right in the merge**
+
+1. **Three constants are defined in no live paper.** L gives the static channels on χ₁, χ₀ and Λ 'of' C, but the
+   text that defined them left C on 9 October. From the stored exact blocks
+   (`ExactCouplingIntegrals/data/site_blocks_exact.txt`):
+   Λ = [ln(1+√2) − ½ ln(2+√3)]/π, χ₁ = (1 − 2√2 + √3)/π + 2Λ and χ₀ = (2 − 3√2 + √3)/(5π) + Λ.
+   These reproduce the stored coefficients of E_g, T_2g, A_2u and E_u exactly. For the same reason L's
+   references to C for the single-site equation and for the static entries now lead nowhere.
+2. **The accuracy claim is wider than its evidence.** C's abstract says that the touching blocks are accurate to
+   5.4e-16 to 3.6e-15. That is the static block at corner and edge contact, the only two the forty-digit
+   reference covers. Self and face contact are compared with quadrature, for degree one, with a worst term of
+   1.9e-15 and 8.3e-15.
+3. **The time and slowness section with degree-two cells does not come from stored coefficients alone.** The
+   abstract says that 'the same coefficients' give it, and the text that every block comes 'from the same
+   coefficients'. For degree two the four touching blocks were integrated by quadrature at each frequency.
+4. **The two papers put quadrature differently.** L says that ordinary quadrature 'cannot evaluate' the singular
+   integrals. C shows that quadrature with Duffy's transformation does, and is about three times the more accurate
+   at degree two. One paper must say both. The case for closed forms is that they are done once and need no
+   calibration.
+5. **Two costs for one block.** The text of `sec:sweep` gives 0.3 ms against 9 ms; `tab:distant` gives 0.8 to
+   1.1 ms against 12 to 28 ms. The first pair has no record and goes.
+6. **Figure `fig:taup` falls on the last page of C,** after the references.
+
+**Numbers with no stored record**
+
+| Result | Script | State |
+|---|---|---|
+| `tab:strainlayer` | `measure_derived_vs_independent_strain.py` | Prints only |
+| `tab:twocentre` | `measure_touching_multipole_series.py` | Prints only |
+| `tab:accuracy`, rows 2 and 3 | `gate_galerkin_corner_reference.py` | Prints only; the reference itself is stored |
+| Self and face contact | `audit_self_face_contact.py` | Prints only |
+| `tab:distant` and the degree-two routes | `measure_distant_cell_blocks.py` | Prints only |
+| `tab:accuracy`, row 1 (power basis) | None found | The package no longer evaluates in the power basis |
+| The four-way experiment A to D, and the marching errors | None found | Came in with the first draft, 4 October |
+| 998 s in the power basis; the factor of 2.3 | None | Known since step 1. Both go |
+
+The times of the time and slowness section (37 and 24 minutes) were taken on a different computer from those of
+`tab:sweep`: the paths in `scratch/taup/` show it. They are either timed again or left out.
+
+**Symbols that mean two things**
+
+| Symbol | Meanings |
+|---|---|
+| Λ | The static constant (L); the Legendre moments Λ[k] (C) |
+| **K**_ac | Tested against L_a with source L_c (L); with source monomial m_c (C). They agree for degree one with a uniform contrast |
+| W | The cross-correlation; the metric of reciprocity; the wavelet |
+| ρ | Density; the ratio 2√3 h/R; a distance from the singular point |
+| κ | The condition number; 2√3 k_S h |
+| γ | β/α; a multi-index; coefficients |
+| D, T, P | The contrast, the T-matrix and the propagator; representation matrices and reduced coefficients |
+
+The labels `sec:intro`, `sec:discussion` and `eq:umoment` occur in both papers. `eq:umoment` is one definition: L's
+is C's at zero offset.
+
+#### 17.5.4 What the merge touches outside the text
+
+- **Code.** No script, test or index cites a label of either paper, so no label can break the code.
+  `scripts/derive_legendre_cell_dynamic.py` writes into L's `data` folder and must write into C's;
+  `test_paper_citations.py` lists both papers by name.
+- **Bibliography.** The merged paper cites 41 works. Fourteen entries come over from L; the entries for Foldy
+  (1945) and Yurkin and Smunev (2023) differ between the two files and must be compared with the source.
+- **Citations.** The Error paper and its supplement cite the two papers ten times and the Interface paper fourteen.
+  All become one entry, `NestorIntegrals2026`. The Error paper says 'companion papers' twice.
+- **Literature to read first.** Box integrals (Bailey, Borwein and Crandall, 2006 and 2010) are the nearest
+  relatives of the six constants and neither paper cites them. Read at the source before citing.
+- **Provenance.** Keep L's credit to the unpublished notebook of 2011 to 2012 (L 488–496 and 768–770).
+- **The Legendre paper** is archived with its PDF as it stands, as the adaptive paper was.
+
+#### 17.5.5 Order of work for step 8
+
+Each part leaves every document building and is committed on its own.
+
+1. Store the records that are missing: make the five scripts that only print write a data file, and rerun them.
+   Write one script for the power basis, the four-way experiment and marching, or drop those numbers.
+2. Read the box-integral papers.
+3. Set up the merged file and its supplement, and move the text with no rewriting beyond labels, symbols and
+   the bibliography.
+4. Rewrite Sections 2 to 5, then 6 to 8.
+5. Rewrite the introduction, the discussion and the abstract.
+6. Change the Error paper's citations and archive the Legendre paper.
 
 ### 17.6 What leaves the papers
 
@@ -1214,7 +1351,8 @@ Each step leaves every document building, and is committed on its own.
    grid, but still converges at first order, where in electromagnetism the same kind of average gives second.
    `sec:overtaking` now reports both. The success hoped for in 10.2, an order rising from 1 towards 2, is
    therefore less likely than that section supposed. The paper is at 59 pages, and its main text ends on page 45.
-8. **Merge Paper 2** to the contents of Section 17.5.
+8. **Merge Paper 2** to the contents of Section 17.5. The outline and the move list were drawn up on
+   27 December from a full reading of both papers; the parts of the step are in 17.5.5.
 9. **Update the Interface paper's** citations, and nothing else in it.
 10. **Bring the index into line:** titles, dates and statuses.
 
@@ -1251,7 +1389,10 @@ Before either paper goes out:
    is confirmed for the papers in this form. Their current limits on length, abstract and supplementary
    files have not been checked.
 4. **The titles.** Paper 1 can keep its title. Paper 2 needs one that covers the single cell as well as the
-   coupling.
+   coupling. Proposed: 'The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and Computed Once
+   for Every Frequency'. Others: 'Polynomial Cubes for Elastic Waves: the Single Cell and Its Neighbours in Closed
+   Form'; or the Coupling paper's present title, 'The Coupling Integrals of Polynomial Cubes in Closed Form', if
+   the self block is counted as a coupling.
 
 Settled, and not to be reopened by this plan: mixed degrees are not to be built into the matrix-free
 product; a body without radial symmetry is dropped as a task; the sphere stays in Paper 1.
