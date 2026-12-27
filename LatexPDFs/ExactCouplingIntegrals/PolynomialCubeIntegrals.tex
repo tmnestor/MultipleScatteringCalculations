@@ -1175,145 +1175,87 @@ is stated by the next term, which is itself in closed form.
 
 \section{Cells that do not touch, and the cost of a sweep}\label{sec:distant}
 
-For two cells that do not touch the kernel is smooth over both cells, and the block can be obtained
-without a singular integral, either by the two-centre series of \S\ref{sec:twocentre}, which now converges,
-or by quadrature of the $s$-form. Supplement~\S\ref{sec:multipoles} and~\S\ref{sec:routes} derive the routes and compare
-them (Table~\ref{tab:distant}); this section says which is used where, and separates what is computed once from
-what each frequency costs.
+For two cells that do not touch the kernel is smooth over both, and the block needs no singular integral. The Gauss
+rule of the $s$-form, with its order tied to the distance and to the frequency, is accurate to round-off at every
+separation and frequency tested, at $8$ to $40$\,ms a block. The two-centre series of \S\ref{sec:twocentre}, which now
+converges, is far slower, but it shares nothing with the Gauss rule and confirms it. Supplement~\S\ref{sec:distantroutes}
+derives the routes and compares them (Table~\ref{tab:distant}). This section is about a third route, the series in the
+wavenumber, because it moves the cost out of the sweep.
 
-\paragraph{What the routes are for.} On a regular grid the distant blocks are needed once per offset
-orbit and frequency, and the Gauss rule of the $s$-form, with its order now tied to the frequency, is the
-practical route: it is accurate to round-off at every separation and frequency tested, at $8$ to
-$32$\,ms a block. An order set by the distance alone would leave the blocks wrong by $3\times10^{-11}$ at
-$k_Sh=2$ and by $10^{-6}$ at $k_Sh=4$. The series in $k$ is faster still, under a millisecond a block, wherever $k_Sr$ is
-small enough for it, which is the touching and near cells of a sweep at low frequency
-(\S\ref{sec:sweep}). The multipole series is the slowest, by one to four orders of magnitude, and it has
-one property the others lack: it is exact term by term, with no restriction on $k_SR$, so it is the
-independent check of the other two, and it is the form a fast multipole method would use for cells far
-apart (\S\ref{sec:discussion}).
-
-% TO REWRITE: 0.3 ms against 9 ms, 998 s and the factor of 2.3 have no stored record and go.
-\subsection{Frequency-independent coefficients, and the frequency sweep}\label{sec:sweep}
+\subsection{The frequency sweep}\label{sec:sweep}
 
 A synthetic seismogram needs the coupling blocks at every frequency of a sweep, at least $256$ of them.
 What can be computed once, for the geometry alone, and what must be computed again at each frequency,
-decides the cost. The universal moments of the touching blocks are of the first kind. The same structure
-serves the blocks between cells that do not touch.
+decides the cost.
 
-\paragraph{The series for cells that do not touch.} For two cells that do not touch, the kernel is smooth
-on every piece of $W$, and the series \eqref{eq:series} applies term by term with coefficients obtained by
-a Gauss rule on the unit cell, once for each offset:
-\begin{equation}\label{eq:farseries}
-  \bK_{ac}(\bR)=\sum_{t\ge0}\Bigl[c_1(t-1)\,\mathbf{S}^A_{ac}(t;h)+c_2(t-1)\,\mathbf{S}^B_{ac}(t;h)\Bigr],
-  \qquad\mathbf{S}(t;h)=h^{\,6+(t-1)-|\mathbf{a}|}\,\mathbf{S}(t;1),
-\end{equation}
-where $\mathbf{S}^A$ and $\mathbf{S}^B$ are the $s$-form integrals \eqref{eq:sform} of the propagator built
-from $\delta_{ij}r^{t-1}$ and from $\partial_i\partial_jr^{t-1}$, and $|\mathbf{a}|$ is the number of
-derivatives on $r^{t-1}$ in each of the $81$ entries (two more for the second family). Because quadrature is
-linear in the kernel, the series summed with these coefficients equals the Gauss block exactly, up to the
-truncation of the series. It agrees with the Gauss block to $10^{-15}$ to $10^{-13}$ for offsets from two
-to five cells and $k_Sh$ from $10^{-6}$ to $0.5$, and costs $0.3$\,ms per block and frequency against
-$9$\,ms for the Gauss block.
+\paragraph{One series for every block.} Equation~\eqref{eq:kseries} holds at any offset. For cells that touch, its
+coefficients $\mathbf A_n$ and $\mathbf B_n$ are the universal moments. For cells that do not, they are obtained
+by a Gauss rule on the unit cell, once for each offset. Quadrature is linear in the kernel, so the series summed with
+these coefficients equals the Gauss block up to its own truncation: for offsets up to $(4,3,2)$ and $k_Sh$ up to $0.5$
+the two agree to $3\times10^{-14}$ or better, at under a millisecond a block. The terms grow like $(k_Sr)^n/n!$ before
+they fall, so the series loses digits as $k_Sr$ grows, and beyond about $k_Sr=14$ the Gauss rule takes over.
 
-\paragraph{The stopping rule.} The weight $c_2$ carries $k_S^{-2}$: its term $t$ is of order $k^{t-2}$, as
-large as the $c_1$ term $t-2$, and the radiation (imaginary) part at order $k$ comes from $t=1$ of the first
-family and $t=3$ of the second together. Each series is therefore summed through $t=4$ at least, and until
-$(k_Sr_{\max})^{t-2}/(t-2)!$ falls below the tolerance, $r_{\max}$ the largest separation of two points of
-the cells. A rule that bounds term $t$ by $(k_Sr_{\max})^t/t!$, ignoring the $k_S^{-2}$, stops two powers
-early at low frequency: the touching blocks' imaginary part is then wrong by $7\times10^{-9}$ at
-$k_Sh=10^{-4}$, and the whole block by $10^{-12}$, and the imaginary part violates its low-frequency law,
-$O(k)$ with an $O(k^3)$ correction, which the rule above preserves.
+\paragraph{The stopping rule.} The sum is taken by powers of $k_S$, both families together, until $(k_Sr_{\max})^n/n!$
+falls below the tolerance, $r_{\max}$ the largest separation of two points of the cells. Stopping both families at the
+same power of $r$ instead would end the second one two powers of $k_S$ early, and leave the radiation, the imaginary
+part of the touching blocks, wrong by $7\times10^{-9}$ at $k_Sh=10^{-4}$.
 
-\paragraph{The cost of the touching blocks.} The universal moments are computed once for each contact geometry and cell degree: they
-depend on neither the frequency nor the cell size. For all four geometries and both degrees, with the
-series carried to the powers that $k_Sh=0.0625$ needs, that one-off step took $3802$\,s on one machine
-(\path{scripts/measure_galerkin_near_blocks.py}, its results stored beside it), for $2320$ moments in closed
-form and the even powers of $r$, which a Gauss rule integrates exactly. An earlier measurement in the power
-basis took $998$\,s: stability has a price, and it is paid once. Each block thereafter costs the assembly of the
-series alone, at this frequency $3$\,ms for the degree-one field and $12$\,ms for the degree-two one, against
-$0.4$ to $14$\,s for a quadrature block at the number of points (14 to 20 per axis) that reaches
-$5\times10^{-16}$ to $4\times10^{-15}$. One frequency needs all eight blocks: $15.5$\,s by quadrature at $14$
-points ($2.4$\,s for the degree-one field, $13.0$\,s for the degree-two field), $0.06$\,s by the series. The
-one-off cost is therefore recovered after about $250$ frequencies: charged to a single synthetic of $256$
-frequencies the two routes cost about the same, and every later one is cheaper by the series. Two choices keep the one-off cost down, by a factor of $2.3$, without changing any
-block beyond round-off: a truncation margin of $8$ Legendre degrees (the blocks are the same to the digits
-shown for margins from $4$ to $16$), and one truncation shared by every term of a cell degree, so that the
-sparse systems are solved once and reused.
+\paragraph{What is paid once, and what at each frequency.} The cost has three parts (all times on one machine; the
+scripts and their results are listed in the Data availability section).
+\begin{itemize}
+\item \emph{Once for every model.} The universal moments of the touching blocks depend on nothing but the contact
+geometry and the cell degree. For the four geometries, to the powers that $k_Sh=0.0625$ needs, they took $251$\,s at
+degree one and $3552$\,s at degree two.
+\item \emph{Once for each grid.} The coefficients of every offset that does not touch, $94$ to $523$\,s on the grids
+of Table~\ref{tab:sweep}.
+\item \emph{At each frequency.} The assembly of the series. For a touching block this takes about $3$\,ms at degree
+one and $12$\,ms at degree two. Quadrature takes $0.4$ to $0.9$\,s and $1.9$ to $5.2$\,s for the same blocks at $14$ points per
+axis, where it reaches round-off.
+\end{itemize}
 
 \paragraph{The sweep.} On the grid of the graded sphere of \citet{NestorError2026} ($n$ cells across a
-sphere of radius $a$), all the blocks of one frequency were formed for the Legendre cell with a field and a contrast of degree
-one, at $256$
-frequencies $k_Sa=0.5\,j/256$. The cost per frequency was timed at $j=1$, $64$, $160$ and $256$, and the
-total is the one-off cost plus $256$ times their mean, on one machine with eight threads
-(\path{scripts/measure_frequency_sweep_cost.py}, its results stored beside it).
+sphere of radius $a$), all the blocks of one frequency were formed for the degree-one Legendre cell with a contrast of
+degree one. The sweep is of equally spaced frequencies up to $k_Sa=0.5$. The cost per frequency is the mean of four
+timings across it.
 
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{rcc}
+\begin{tabular}{rccccccc}
 \toprule
-$n$ & quadrature & series \\
+ & \multicolumn{2}{c}{per frequency (s)} & once (s) & \multicolumn{2}{c}{$256$ frequencies (min)}
+ & \multicolumn{2}{c}{$1024$ frequencies (min)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+$n$ & quadrature & series & series & quadrature & series & quadrature & series \\
 \midrule
-$6$  & $9.1$  & $1.7$ \\
-$10$ & $13.7$ & $4.3$ \\
-$14$ & $21.7$ & $9.3$ \\
+$6$  & $2.13$ & $0.037$ & $94$  & $9.1$  & $1.7$ & $36$ & $2.2$ \\
+$10$ & $3.21$ & $0.056$ & $243$ & $13.7$ & $4.3$ & $55$ & $5.0$ \\
+$14$ & $5.08$ & $0.130$ & $523$ & $21.7$ & $9.3$ & $87$ & $10.9$ \\
 \bottomrule
 \end{tabular}
-\caption{Minutes for the blocks of $256$ frequencies, the one-off cost of the model included. The series costs
-$94$, $243$ and $523$\,s once for the model (the coefficients of every offset that does not touch) and $0.037$,
-$0.056$ and $0.130$\,s per frequency; quadrature $2.13$, $3.21$ and $5.08$\,s per frequency. The universal
-moments of the touching blocks are read from a table computed once, for every contact geometry and both cell
-degrees, in $3802$\,s (\S\ref{sec:sweep}, above), and are not charged to any one model.}
+\caption{The cost of the coupling blocks over a frequency sweep, by quadrature at each frequency and by the series in
+the wavenumber. The totals of the series include its cost once for the grid (fourth column). The universal moments of
+the touching blocks are read from the stored table, and their cost is not charged to any one model. The solve, repeated
+at each frequency, is not included.}
 \label{tab:sweep}
 \end{table}
 
-Over the sweep the series is the cheaper route by a factor of $5.2$, $3.2$ and $2.3$, and it agrees with the
-quadrature blocks to round-off. Its one-off cost is in two tiers. The universal moments of the touching blocks
-depend on nothing but the contact geometry and the cell degree, so they are computed once and stored for every
-model, every cell size and every frequency; the coefficients of the offsets that do not touch are computed
-once for each grid. A model pays the second tier alone, recovered after $45$, $77$ and $106$ frequencies. Were
-the stored table computed for this one model, the series would cost more than quadrature over $256$
-frequencies, and would recover both tiers only after $870$ to $1860$; the table is what makes the series
-cheap, and it is paid once. The comparison is of the blocks alone: the solve, repeated at each frequency, is
-not included.
+The series gives the quadrature blocks to $4\times10^{-15}$ or better. It is the cheaper route by a factor of $5.3$,
+$3.2$ and $2.3$ over $256$ frequencies, and by $16.5$, $11.0$ and $7.9$ over $1024$; its cost for the grid is recovered
+after $45$, $77$ and $106$ frequencies. Charged to one model as well, the degree-one moments of the touching blocks
+would put the recovery at about $160$ frequencies.
 
-\paragraph{Longer sweeps.} With the costs of Table~\ref{tab:sweep}, $1024$ frequencies cost
-the Legendre cell $2.2$, $5.0$ and $10.9$\,min by its series in the wavenumber, the model's one-off cost
-included, against $36$, $55$ and $87$\,min for quadrature at each frequency ($n=6$, $10$ and $14$): $16.5$, $11$
-and $7.9$ times less. The gain is the series'; the closed forms are what make the series exact for the touching
-blocks, and its coefficients universal, so that their cost is paid once for every model.
+\paragraph{The single cell.} For one degree-one cell the coefficients are closed forms, reduced to the irreducible
+representations, and a frequency takes two steps: evaluate each $\bN_\Gamma$ as a polynomial in $k_Sh$, and
+each block's $T$-matrix from its closed-form inverse, Eqs.~\eqref{eq:tgamma} and~\eqref{eq:schurcomplement}. Nothing is
+integrated and nothing larger than $4\times4$ is inverted. One frequency costs $0.26$\,ms, against $0.99$\,s by
+quadrature of the singular self integrals. The exact moments and their reduction through $(k_Sh)^6$ take $14$\,s once,
+which is recovered after fourteen frequencies.
 
-% TO REWRITE: one account of the cost, with the paragraphs above.
-\paragraph{A frequency sweep with no integral at any frequency.} The single-site $T$-matrix of the degree-one
-Legendre cell is now known in closed form at every power of the frequency, and what that buys is a sweep. The
-coefficients $\bK_n$ depend on neither the frequency, the cell size nor the medium: they are computed once,
-in exact arithmetic, and stored. Each frequency then takes two steps: evaluate each block $\bN_\Gamma$ as a
-polynomial in $k_Sh$ with stored coefficients (Eq.~\eqref{eq:kseries} reduced to the representation); then evaluate each block's $T$-matrix
-from its closed-form inverse, Eqs.~\eqref{eq:tgamma} and~\eqref{eq:schurcomplement}. Nothing singular is
-integrated and nothing larger than $4\times4$ is inverted at any frequency. Measured on one machine
-(\path{scripts/measure_legendre_cell_sweep.py}), one frequency costs $0.26$\,ms by the eight block formulas,
-each the Schur complement on its displacement unknown with the complement inverted by Cramer's rule,
-against $0.99$\,s by quadrature of the singular self integrals, a factor of about $3800$, and against
-$5.4$\,ms by the package's numerical series of the same moments. The one-off cost of the closed form, the
-$223$ exact moments and their assembly and reduction through $(k_Sh)^6$, is $14$\,s on four processes, paid
-once for every cell, frequency and medium; against quadrature it is recovered after fourteen
-frequencies, and a sweep of a thousand frequencies that quadrature would take $17$ minutes to tabulate
-costs a quarter of a minute in all. The coupling between cells has
-the same structure: its coefficients too are universal and computed once, and over
-$1024$ frequencies its series costs $2.2$ to $10.9$\,min against $36$ to $87$\,min by quadrature on the grids
-of Table~\ref{tab:sweep}. With both, a model of cells is assembled at any frequency from stored numbers.
-
-\paragraph{The range of the truncated series.} The series converges for every $k_Sh$, but a sweep
-evaluates it truncated. The figures that follow are for the single-site $T$-matrix of one cell, compared entry
-by entry (largest difference relative to the largest entry) with the same $T$-matrix built on the self block
-by quadrature. The cell's interaction with its own field is summed exactly by the inverse in
-Eq.~\eqref{eq:t36}, and no other cell is involved: the truncation is only that of the series in the frequency
-of the self block. Through $(k_Sh)^6$ the $T$-matrix is accurate to $3.5\times10^{-9}$ at $k_Sh=0.2$,
-$5.9\times10^{-8}$ at $0.3$, $2.1\times10^{-6}$ at $0.5$ and $2.6\times10^{-4}$ at $1$, against quadrature
-that agrees with the package's series to $10^{-16}$; stopping at $(k_Sh)^4$ instead loses three orders of
-magnitude at $k_Sh=0.05$ and less than one at $k_Sh=1$. A discretisation with ten cells to the shear
-wavelength has $k_Sh=\pi/10\approx0.31$, where the truncation through $(k_Sh)^6$ leaves $8.2\times10^{-8}$. Beyond that, the next powers are in closed form like the
-first, from the same derivation, at a one-off cost that grows with the number of moments.
+A sweep evaluates that series truncated. Through $(k_Sh)^6$, the largest error of an entry of $\bT_{36}$ relative to
+its largest entry is $3.5\times10^{-9}$ at $k_Sh=0.2$, $5.9\times10^{-8}$ at $0.3$, $2.1\times10^{-6}$ at $0.5$ and
+$2.6\times10^{-4}$ at $1$. Ten cells to the shear wavelength is $k_Sh=0.31$. Higher powers are in closed form too, from
+the same derivation.
 
 \section{A graded sphere}\label{sec:applications}
 
@@ -1363,7 +1305,7 @@ from $h_n(z)\sim(-\mathrm{i})^{n+1}\mathrm{e}^{\mathrm{i}z}/z$ and the plane wav
 \paragraph{The cell model as a series.} Every coupling block is a power series in $k_S$ with the
 frequency-independent coefficients of \S\ref{sec:sweep}. By Eq.~\eqref{eq:kseries} the coefficient of
 $k_S^j$ is $h^j\bK_j$, built from the
-universal moments for cells that touch and from the coefficients of Eq.~\eqref{eq:farseries} for the others. The
+universal moments for cells that touch and from the Gauss coefficients of \S\ref{sec:sweep} for the others. The
 contrast is $\bD=\bD_0+\beta^2k_S^2\bD_1$, the density entering through $\omega^2\Delta\rho$, and the incident
 wave's Legendre moments are a power series in $k_P=\gamma k_S$. The Galerkin system
 $(\mathbf M-\bK\bD)\psi=\psi^0$ of the cells, Eq.~\eqref{eq:sitels} with the blocks between cells added, is therefore a power series in $k_S$,
@@ -1435,8 +1377,9 @@ would show. At $12$ cells the degree-two cell is $43$ to $54$ times more accurat
 degree-one cell for every coefficient but $(ka)^6$, and $8100$ times for that one. It is also the better
 cell per unknown: on $10$ cells across, with $69{,}120$ unknowns, its leading coefficient is accurate to
 $2.4\times10^{-7}$, where the degree-one cell needs $20$ cells and $189{,}216$ unknowns for
-$5.7\times10^{-7}$. The degree-two blocks cost more once: their near coefficients took $66$\,min, against
-three for degree one, and are then reused for every grid and frequency.
+$5.7\times10^{-7}$. The degree-two blocks cost more once: their universal moments
+take about fourteen times as long as those of degree one (\S\ref{sec:sweep}), and are then reused for every grid
+and frequency.
 
 \begin{table}[h]
 \centering
@@ -1470,12 +1413,28 @@ coupling coefficients are exact and independent of the frequency.
 \subsection{A \texorpdfstring{$\tau$--$p$}{tau-p} section of the graded sphere}\label{sec:taup}
 
 The coefficients give the blocks at any frequency for the price of a weighted sum, so a broadband response
-costs one solve per frequency. We use this to compute a seismogram with no far-field approximation: the
+costs little more than one solve per frequency. We use this to compute a seismogram with no far-field approximation: the
 $\tau$--$p$ section of the graded sphere of \S\ref{sec:sphereseries}, recorded on a plane close to the body,
 near field and evanescent waves included, from cells of degree one and of degree two, beside the exact
 sphere's. It shows the coupling integrals of this paper at work in the time domain. The geometry follows
 seismic practice (Figure~\ref{fig:sphere}): $z$ is depth, the receivers lie on the plane $z=0$, the sphere's
 centre is at depth $z_c=1.5a$, and a plane P wave travels down onto it. The section is built in four steps.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_taup.pdf}
+\caption{The $\tau$--$p$ section of the graded sphere (Figure~\ref{fig:sphere}): plane P wave incident from
+above, receivers on the plane $z=0$, the centre at depth $1.5a$; vertical ($u_z$, top) and horizontal ($u_x$,
+bottom) displacement. From the left: the exact sphere; the cell model of $8$ Legendre cells of degree one
+across; the difference of the cells of degree one and of degree two from the exact section, each magnified as
+marked; and the $60$ traces of the section, one per slowness (exact in black with positive lobes filled,
+cells of degree one dashed over them). Variable density on one grey scale per row, white negative and black
+positive, the displacement divided by the peak of the exact section and clipped at half of it. Time runs
+from the incident wave's crossing of the receiver plane, with the wavelet delayed by $t_d=21$\,ms to be causal. The dashed verticals are the branch points
+$p=1/\alpha$ and $1/\beta$; the curves on the exact panels are the two-way times of P (dotted) and converted
+S (dash-dot) from the centre, $t_d+z_c(1/\alpha+\eta)$.}
+\label{fig:taup}
+\end{figure}
 
 \paragraph{1. The plane-wave spectrum, and the exact reference.} Above the body the scattered displacement is a
 superposition of upgoing plane waves (the Weyl representation),
@@ -1533,36 +1492,16 @@ $k_Sa=\omega_0a/\beta=1$ ($48$\,Hz), and the integral sampled at $128$ frequenci
 the section has $60$ slownesses up to $1.5/\beta$, centred in equal intervals so that none falls on a branch
 point, where $k_z=0$ and the $1/k_z$ of Eq.~\eqref{eq:weylamp} is singular.
 
-% TO REWRITE: with degree-two cells the four touching blocks are integrated at each frequency, so 'the same
-% coefficients' is true of degree one only; the 37 and 24 minutes were timed on another computer.
 \paragraph{4. The frequency sweep.} Each frequency is one solve. The cell model is $8$ Legendre cells across
 the sphere, $408$ cells, of degree one ($14{,}688$ unknowns) or degree two ($36{,}720$), with the profile and
 contrast of \S\ref{sec:sphereseries}. For cells of degree one every block at every frequency is summed from
-the stored coefficients: the touching ones from the universal moments, the others from those of
-Eq.~\eqref{eq:farseries}, the Gauss block standing in only where the far series would need more terms than
-it holds. For cells of degree two the far blocks are summed the same way, and the four touching orbits are
-integrated at each frequency: the universal moments to the order that $k_Sa=3$ needs would cost hours once,
-the integration of those four blocks $13$\,s per frequency. The system is solved by GMRES to $10^{-11}$, with
-the blocks applied by fast Fourier transforms (\S\ref{sec:sphereseries}). For degree one the sweep took $37$\,min, the exact sphere included; for degree two,
-at $32$ of the same frequencies (every fourth, which the section's $60$\,ms of signal allows, its period in
-time being then $0.22$\,s), it took $24$\,min, $5$\,min of it once for the far coefficients and $37$\,s per
-frequency after that.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_taup.pdf}
-\caption{The $\tau$--$p$ section of the graded sphere (Figure~\ref{fig:sphere}): plane P wave incident from
-above, receivers on the plane $z=0$, the centre at depth $1.5a$; vertical ($u_z$, top) and horizontal ($u_x$,
-bottom) displacement. From the left: the exact sphere; the cell model of $8$ Legendre cells of degree one
-across; the difference of the cells of degree one and of degree two from the exact section, each magnified as
-marked; and the $60$ traces of the section, one per slowness (exact in black with positive lobes filled,
-cells of degree one dashed over them). Variable density on one grey scale per row, white negative and black
-positive, the displacement divided by the peak of the exact section and clipped at half of it. Time runs
-from the incident wave's crossing of the receiver plane, with the wavelet delayed by $t_d=21$\,ms to be causal. The dashed verticals are the branch points
-$p=1/\alpha$ and $1/\beta$; the curves on the exact panels are the two-way times of P (dotted) and converted
-S (dash-dot) from the centre, $t_d+z_c(1/\alpha+\eta)$.}
-\label{fig:taup}
-\end{figure}
+the stored coefficients: the touching ones from the universal moments, the others from the Gauss coefficients of
+\S\ref{sec:sweep}, the Gauss block standing in only where that series would need more terms than it holds. For cells of
+degree two the blocks of cells that do not touch are summed the same way, but the four touching ones are integrated by
+quadrature at each frequency, because the universal moments of degree two, to the powers that $k_Sa=3$ needs, would
+take longer to compute than the hour of \S\ref{sec:sweep}. The system is solved by GMRES to $10^{-11}$, with the blocks applied by fast Fourier transforms
+(\S\ref{sec:sphereseries}). The cells of degree two were run at every fourth of the $128$ frequencies. The period in
+time is then $0.22$\,s, long enough for the section's $60$\,ms of signal.
 
 \begin{table}[h]
 \centering
@@ -1596,8 +1535,10 @@ $4.6\times10^{-4}$ at $k_Sa=3$, where a cell is an eighth of an S wavelength acr
 that upper band small in the section. The sphere has no staircase in this cell model
 (\S\ref{sec:sphereseries}): the cells carry the smooth profile as a polynomial, and the error is that of the
 cells' polynomials, with no quadrature error in the blocks. The evanescent band, which only a plane in the
-near field records, tests the cells' sources and the coupling blocks at every frequency of the sweep, all of
-them from the same coefficients. The cells of degree two do far better. Their section differs from the exact one by $1.5\times10^{-7}$ to
+near field records, tests the cells' sources and the coupling blocks at every frequency of the sweep, which for the
+cells of degree one all come from the same coefficients.
+
+The cells of degree two do far better. Their section differs from the exact one by $1.5\times10^{-7}$ to
 $1.7\times10^{-6}$ of the peak, $40$ to $220$ times less than the cells of degree one, band by band. Their
 error in $c_P$ is $1.3\times10^{-6}$ to $1.8\times10^{-6}$ up to $k_Sa\approx2.3$ and $2.6\times10^{-6}$ at
 $k_Sa=3$: flat across the band, where that of the cells of degree one grows tenfold.
@@ -1689,7 +1630,10 @@ monomials to degree four, which the same derivation provides.
 The Mathematica notebooks and Python scripts that derive and check every result, and the package they
 test, are available at \url{https://github.com/tmnestor/MultipleScatteringCalculations}: the reference
 \path{Mathematica/GradedVoxel_CornerReference.wl} and its results, the comparison
-\path{scripts/gate_galerkin_corner_reference.py}, the moments
+\path{scripts/gate_galerkin_corner_reference.py}, the same at self and face contact
+\path{scripts/audit_self_face_contact.py}, the loss of digits in the power basis
+\path{scripts/measure_power_basis_conditioning.py}, the published box integrals
+\path{scripts/check_box_integral_literature.py}, the moments
 \path{cubic_scattering/graded_voxel/legendre_moments.py}, the blocks
 \path{cubic_scattering/graded_voxel/blocks.py}, and the tests
 \path{cubic_scattering/tests/test_legendre_moments.py} and

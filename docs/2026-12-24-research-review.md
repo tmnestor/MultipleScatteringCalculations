@@ -1354,7 +1354,7 @@ Each part leaves every document building and is committed on its own.
      Crossref, and Yurkin and Smunev (2023) at the source: pages 67–71 of the Bremen Zoom Workshop.
    - *Orders.* Those of `tab:strainlayer` are now computed, and equal the typed ones.
    - *The declaration.* Its list of checks is the two papers' lists joined. The wording is the author's to confirm.
-4. Rewrite Sections 2 to 5, then 6 to 8. Sections 2 to 6 done on 28 December (44 pages).
+4. Rewrite Sections 2 to 5, then 6 to 8. Done on 28 December (42 pages, the discussion ending at the top of page 35).
    - *Section 2.* The kernel at a point is **P** throughout, as in the Error paper. The Green’s tensor is written as a
      series in the wavenumber, so one equation, `eq:kseries`, serves one cell, touching cells and distant ones. The
      reductions are credited to the box-integral papers, with what is added to them.
@@ -1364,6 +1364,15 @@ Each part leaves every document building and is committed on its own.
    - *Section 5.* The cause of the lost digits is a table of four sums of magnitudes with the errors they predict.
    - *Section 6, Supplement S2 to S4.* Every number is now that of the stored records. Self and face contact are
      reported at degree two as well.
+   - *Section 7.* One account of the cost, in three parts: once for every model, once for each grid, at each frequency.
+     The separate series for distant cells was `eq:kseries` over again and is gone. The recovery of the whole cost was
+     put at 870 to 1860 frequencies because the degree-one model was charged with the degree-two moments; with its own
+     251 s it is about 160. Times with no record are out (0.3 ms against 9 ms, 998 s, the factor 2.3).
+   - *Section 8.* The times taken on another computer are out (37, 24 and 66 minutes, 13 and 37 s). The text says that
+     cells of degree two integrate their four touching blocks at each frequency. The results are unchanged.
+   - *Supplement S5.* Errors and times are those of the rerun of 27 December.
+   - *Left for part 5.* The introduction and the discussion still have the old numbers in places: the digits lost in the
+     power basis, and the 3802 s.
 5. Rewrite the introduction, the discussion and the abstract.
 6. Change the Error paper's citations and archive the Legendre paper.
 
