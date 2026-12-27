@@ -1371,9 +1371,16 @@ Each part leaves every document building and is committed on its own.
    - *Section 8.* The times taken on another computer are out (37, 24 and 66 minutes, 13 and 37 s). The text says that
      cells of degree two integrate their four touching blocks at each frequency. The results are unchanged.
    - *Supplement S5.* Errors and times are those of the rerun of 27 December.
-   - *Left for part 5.* The introduction and the discussion still have the old numbers in places: the digits lost in the
-     power basis, and the 3802 s.
-5. Rewrite the introduction, the discussion and the abstract.
+5. Rewrite the introduction, the discussion and the abstract. Done on 28 December (40 pages, the main text ending on
+   page 32, inside the budget of 34).
+   - *Abstract and introduction.* One of each in place of two. Quadrature with Duffy’s transformation is said to evaluate
+     the singular integrals well; the case against it is that it is repeated at every frequency and that its order must be
+     calibrated. A paragraph on what was known names the box integrals, the cuboid inclusion and the electromagnetic work.
+   - *The digits lost* in the power basis are two to four, by the stored records, and not four to five.
+   - *Discussion.* It says first what the closed forms do not offer, accuracy beyond that of quadrature, then the four
+     properties that recommend them. Five limits are stated. The two exact values of the face example agree to eight
+     digits in the stored record, not to 1e-13.
+   - *Data availability* is one table of results, scripts and stored files.
 6. Change the Error paper's citations and archive the Legendre paper.
 
 ### 17.6 What leaves the papers

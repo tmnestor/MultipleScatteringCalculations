@@ -13,219 +13,105 @@
 \title{\bfseries The Singular Integrals of Polynomial Cubes for Elastic Waves\\[4pt]
 \large Exact, and Computed Once for Every Frequency}
 \author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
-\date{Draft, 27 December 2026}
+\date{Draft, 28 December 2026}
 
 \begin{document}
 \maketitle
 
-% =====================================================================================================
-% DRAFT STATUS (27 December 2026). The text of two papers, the single-site T-matrix of a Legendre cell and the
-% coupling integrals of polynomial cubes, moved into one order. Labels, symbols and the bibliography are
-% settled; the text is not rewritten, so it is longer than it will be and says some things twice.
-% A comment that begins with TO REWRITE marks what the rewriting has to change.
-% =====================================================================================================
-
-% TO REWRITE: the abstracts of the two papers, one after the other; 250 words in the end.
 \begin{abstract}
 \noindent
-A volume-integral method for elastic waves divides a heterogeneous medium into cells, each with a
-single-site $T$-matrix that maps the field incident on it to the sources it radiates when it is alone in the background medium. The governing
-equation is written in displacement; how the strain inside a cell is represented is a modelling
-decision. The classical approximation, of Eshelby's equivalent-inclusion method and of the coupled-dipole
-method for elastic waves, takes it as uniform in the cell. We expand the displacement and the strain
-independently in Legendre polynomials over the cube and test against the same polynomials: a Galerkin
-cell. We choose it because its order is cheap: it is no more accurate than a point-matching cell of the same
-size and degree, but raising its degree raises its order at small cost in unknowns, so that, given
-the same information about the medium, it needs fewer unknowns than point matching for a given accuracy,
-which imposes the equation at the cell's centre and
-treats the receiving cell as a point. The price is that its interactions are double integrals over both
-cells, singular where cells touch. For the degree-one Legendre cell, whose expansions hold the constant and the three linear
-polynomials ($36$ unknowns), with a uniform contrast we give the single-site
-$T$-matrix in closed form at every power of the wavenumber. Its self-interaction is a power series,
-$\mathbf K=\sum_n(k_Sh)^n\mathbf K_n$ with $k_S=\omega/\beta$ the shear wavenumber of the background ($\omega$ the angular frequency, $\beta$ the shear-wave speed) and $h$ the half-width of the cubic cell, whose coefficients $\mathbf K_n$ are moments of
-powers of the distance over the cell and depend on neither the frequency, the cell size nor the medium.
-Every coefficient is exact: an even power of $k_Sh$ is a combination with rational coefficients of six constants,
-$1$, $\pi$, $\sqrt2$, $\sqrt3$, $\ln(1+\sqrt2)$ and $\ln(2+\sqrt3)$, the logarithms coming from the
-diagonals of the cube's faces and of the cube itself, and an odd power,
-which carries the radiation, is rational. The first of these is the radiation damping of a point force,
-recovered exactly. On the irreducible representations of the cube group the $36$ unknowns of the cell
-separate into blocks of at most four, each inverted in closed form: the $T$-matrix is an explicit
-rational function of the contrast and of $k_Sh$, whose poles are written down. In the static limit the
-cell separates into independent scalar channels, each of Eshelby's form $MD/(1-ND)$ with one closed-form
-constant $N$ per channel; the dilatational channel is Eshelby's sphere exactly, and the two shear channels
-average to the sphere's. Through $(k_Sh)^6$ the closed form reproduces the $T$-matrix computed by quadrature to
-$3.5\times10^{-9}$ at $k_Sh=0.2$, falling as $(k_Sh)^7$ as the next term predicts, and each of its $223$
-moments to $1.7\times10^{-15}$. Because the coefficients depend on neither the frequency, the cell size nor
-the medium, a frequency sweep integrates nothing at any frequency: the $T$-matrix costs $0.26$\,ms per frequency
-against $0.99$\,s by quadrature, after a one-off derivation of $14$\,s.
-
-Volume-integral methods for elastic waves divide a heterogeneous medium into cubic cells and couple every
-pair of cells through the integral of the elastodynamic Green's tensor against the polynomials that the two
-cells carry. We obtain these coupling blocks in closed form, exact for elastic waves and accurate to
-round-off in double precision. The expansion about the two cell centres that couples separated scatterers is
-assured to converge only when the cells' circumscribing spheres do not overlap, a sufficient condition that
-every pair of touching cells violates, and at face and edge contact it fails. Evaluated in closed form, the
-coupling integrals need no such condition. They are singular for cells that touch, and their closed
-forms are a power series in the wavenumber whose coefficients are universal numbers, independent of the
-frequency, the cell size and the medium, each built from elementary master integrals. Written in powers
-of the coordinates about the singular point, as the master integrals naturally are, they inherit the
-classical ill-conditioning of power moments and lose four to five digits in double precision: against a
-forty-digit reference, the block of a cell carrying a degree-two field and its corner neighbour is then
-wrong by $1.7\times10^{-11}$, where quadrature reaches $1.1\times10^{-15}$. We evaluate the same exact
-integrals in a Legendre basis instead, accurate to round-off: the pieces of the
-integration domain away from the singular point are expanded in Legendre polynomials of their own
-coordinates, whose moments follow from a banded relation posed as a truncated boundary-value problem, with
-no transcendental function evaluated; the pieces at the singular point are split into Duffy pyramids. The
-touching blocks are then accurate to $5.4\times10^{-16}$ to $3.6\times10^{-15}$ for fields of degree one and
-two. Cells that do not touch are coupled by the same series with coefficients computed once per offset, and
-distant cells also by a two-centre multipole series where it converges. Every block at every frequency is
-then a weighted sum of stored numbers, and over $256$ frequencies the series costs $2.3$ to $5.2$ times less
-than quadrature, the one-off cost of the model included (the universal moments of the touching blocks are
-computed once for every model). Because the coefficients are exact, the response of a whole
-cell model can be expanded in powers of the frequency, each power by one solve with the static operator.
-For a graded sphere modelled by Legendre cells of degree two, every coefficient of the far field from
-$(ka)^2$ to $(ka)^7$ is accurate to $8\times10^{-8}$ to $2\times10^{-7}$ at $12$ cells across, with apparent
-orders of \ordrange[1]{sphereseries-p2-finest} in the cell size. Cells of degree one converge at fourth order, the apparent orders
-reaching \ordrange{sphereseries-p1-finest} at $20$ cells across, and at $12$ cells are $43$ to $8100$ times less accurate.
-Both reproduce the exact zero of the $(ka)^3$ coefficient to round-off. Summed at each frequency of a
-sweep, the same coefficients give the $\tau$--$p$ section of the sphere on a plane at $1.5$ radii from its
-centre, evanescent waves included, with no far-field approximation: the largest difference from the exact
-section, relative to its peak, is $1.7\times10^{-6}$ with cells of degree two and $1.2\times10^{-4}$ with
-cells of degree one.
+Galerkin cells, which carry the elastic wavefield as polynomials, raise the order of a volume-integral method at
+little cost in unknowns. Their price is that every coupling is a double integral of the Green's tensor over two cells,
+singular where cells touch, and usually repeated at every frequency. We evaluate these integrals for cubes in closed
+form, once. Every coupling block is a power series in the wavenumber, built from pure numbers that are the same for every
+frequency, cell size and medium. For one cell of degree one they lie on six constants, and the symmetry of the cube
+makes its $T$-matrix an explicit function of the contrast and the frequency. For cells that touch, the expansion about
+the two cell centres that couples separated scatterers fails at face and edge contact, however many digits are carried.
+The closed forms need no such condition, but written in powers of the coordinates they lose two to four digits. A
+relation for their Legendre moments removes the loss: against a forty-digit reference the static blocks at edge and
+corner contact are accurate to $4\times10^{-15}$, and at self and face contact they agree with quadrature term by term to
+$6\times10^{-14}$. With the pure numbers tabulated, the blocks of $1024$ frequencies cost $7.9$ to $16.5$ times less than
+by quadrature. For a graded sphere each power of the frequency is compared with the exact one on its own: with $12$
+cells of degree two across it, every coefficient from the second power to the seventh is accurate to $2\times10^{-7}$. A
+near-field section in time and slowness, evanescent waves included, agrees with the exact one to
+$1.7\times10^{-6}$ of its peak.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-% TO REWRITE: the two introductions, one after the other. Quadrature with Duffy's transformation does evaluate the
-% singular integrals; the next paragraph but one says that ordinary quadrature cannot.
-A volume-integral method for elastic scattering replaces a heterogeneous medium by cells, here cubes, and
-couples them through the Green's tensor of the background. Each cell is characterised by its single-site
-$T$-matrix: the map from the field incident on it to the sources it radiates when it is alone in the background medium. The coupled
-system is then the multiple-scattering problem of the cells
-\citep{Foldy1945,Lax1951,Waterman1976,MishchenkoTravisLacis2002}, and everything that a cell contributes to
-the solution, beyond its coupling to the others, is in its $T$-matrix.
-
-\paragraph{Why an integral equation.} The volume-integral equation (the Lippmann--Schwinger equation of
-elastodynamics) does not solve for the wave in the heterogeneous medium directly. It treats the
-heterogeneity as a set of secondary sources radiating into a background whose response is known: a
-density contrast acts as a body force proportional to the local displacement, a stiffness contrast as a
-stress source proportional to the local strain, and the scattered field is the background's response to
-these sources \citep{Gubernatis1977,WuAki1985}. Each step of a solution then has a physical reading. The
-first term in the contrast is single scattering, the Born approximation; the following terms count the
-interactions between parts of the body; and a cell's $T$-matrix is its equivalent source, a force and a
-moment tensor of the kind used to describe earthquakes \citep{Aki2002}, so the cell's scattering can be
-read channel by channel, as \S\ref{sec:group} does. The radiation condition is built into the Green's
-tensor, so only the heterogeneous region is discretised, with no absorbing boundary to tune; and the
-transition operator that results is the natural object for inversion, where the contrast is the unknown
+\paragraph{The problem.} A volume-integral method for elastic scattering divides a heterogeneous medium into cells, here
+cubes, and couples them through the Green's tensor of a background \citep{Gubernatis1977}. Only the heterogeneous region
+is discretised, and the radiation condition is built into the Green's tensor. Each cell is characterised by its
+single-site $T$-matrix, the map from the field incident on it to the sources it radiates when it is alone in the
+background, and the coupled system is the multiple-scattering problem of the cells
+\citep{Foldy1945,Lax1951,Waterman1976,MishchenkoTravisLacis2002}. The sources are a force and a moment tensor of the kind
+used to describe earthquakes \citep{WuAki1985,Aki2002}, so the scattering of a cell can be read channel by channel, and
+the operator that results is the natural object for inversion, where the contrast is the unknown
 \citep{Jakobsen2012,Jakobsen2020}.
 
-\paragraph{What it costs.} The same formulation has difficulties of its own, and they shape this series
-of papers. The Green's tensor is singular where source and receiver meet, and its second derivatives,
-which carry the strain, are strongly singular, as $r^{-3}$ in three dimensions, integrable only as a principal
-value with a delta term: the interaction of a cell with itself and with its neighbours
-is a singular integral that ordinary quadrature cannot evaluate \citep{Duffy1982}, and it is the largest
-entry of the system. Every cell interacts with every other, so the system is dense, and its cost grows as
-the square of the number of cells unless a fast method is used: fast Fourier transforms on regular grids
-\citep{Yang2008,Touhei2011}, their corrected and adaptive forms \citep{Phillips1997,Bleszynski1996}, or
-fast multipoles \citep{Chaillat2008}. The discretisation of a strongly singular operator is not
-automatically stable \citep{Costabel2023}, and at high contrast the multiple-scattering series diverges,
-so the equation must be solved rather than expanded. The background must have a Green's tensor in usable
-form, which in practice means a homogeneous or layered medium. Cubes represent curved boundaries by
-staircases. And the method works at one frequency at a time, so a broadband calculation repeats the
-singular integrals at every frequency. This paper removes the first and the last of these: the interaction of a cell with
-itself and with the others is obtained in closed form, at every power of the frequency, once.
-\citet{NestorError2026} treats the error of the discretisation.
+The cells of this paper are Galerkin cells: each carries the displacement and the strain as polynomials, and the
+equation is tested against the same polynomials. Their merit is cheap order. Cell for cell they are no more accurate
+than point-matching cells of the same degree, which impose the equation at the centre of the cell, but raising their
+degree raises their order at small cost in unknowns. On a graded sphere, given the same cell means of the medium, the
+cell of degree one needs $7.5$ to $25$ times fewer unknowns than the classical point-matching cell, a factor that grows
+with the accuracy asked \citep{NestorError2026}. The price is in the coupling. Point matching needs a single integral
+for each pair of cells; a Galerkin cell needs a double integral, over both. This paper is about that price.
 
-This paper takes the Galerkin cell whose strain is an independent unknown expanded in
-Legendre polynomials. The reason to prefer a Galerkin cell is not that it is more accurate cell for cell: a
-point-matching cell of the same degree, which imposes the equation at its centre and treats the receiving
-cell as a point, has an error of the same order with a different constant \citep{NestorError2026}. It is
-that its order is cheap. Raising the degree of its polynomials raises its order at small cost in unknowns,
-whereas point matching raises its order only by imposing the gradients of the equation at the centre as
-well: fourth order costs the Galerkin cell $36$ unknowns and point matching $60$. On a graded sphere, with
-both cells given the cell mean of the medium, the classical uniform point cell, its single site exact,
-needs $7.5$ to $25$ times the unknowns of the Galerkin cell of degree one for the same accuracy, a factor
-that grows as the three-quarters power of the accuracy asked; sampling the medium at the cell centres
-narrows it to a crossover, by a cancellation the point cell has on smooth bodies
-\citep{NestorError2026}. The price is in the integrals. The interactions of a Galerkin
-cell are double integrals over both cells, singular where cells touch, which is where numerical integration
-is weakest; here they are exact, and evaluated to round-off even for cells
-that touch. And a Galerkin cell holds the
-projection of the field and of the medium, which is what makes its error a projection error, known before
-the solve \citep{NestorError2026}.
+\paragraph{Why the integrals are hard.} The Green's tensor is singular where source and receiver meet, and its second
+derivatives, which carry the strain, are singular as $r^{-3}$, integrable only as a principal value with a local term.
+So the interactions of a cell with itself and with the cells it touches are singular integrals, and they are the largest
+entries of the system. They must also be accurate: refining the grid does not reduce an error made in them, and the gain
+of a high order is lost below it. Quadrature with Duffy's transformation at the singular vertex \citep{Duffy1982}
+evaluates them well (\S\ref{sec:accuracy}). But the method works at one frequency at a time, so the quadrature is
+repeated at every frequency, hundreds or thousands of times for a synthetic seismogram; and its order must be
+established case by case, for nothing warns when it is too low (\S\ref{sec:discussion}). The other costs of the method
+are not our subject: the system is dense, and needs a fast product, by Fourier transforms on a regular grid
+\citep{Yang2008,Touhei2011}, by their corrected and adaptive forms \citep{Phillips1997,Bleszynski1996} or by fast
+multipoles \citep{Chaillat2008}; and the stability of its discretisation is a question of its own
+\citep{Costabel2023}.
 
-A volume-integral method for elastic scattering represents a heterogeneous medium by cells, here cubes,
-each carrying a polynomial field, and couples every pair of cells through the integral of the
-elastodynamic Green's tensor against the two cells' polynomials. Such Galerkin cells, tested against their
-own polynomials, earn their place by cheap order: they are no more accurate than point-matching cells of the
-same size and degree, but raising their degree raises their order at small cost in unknowns. On a graded
-sphere, given the same cell mean of the medium, the cell of degree one needs $7.5$ to $25$ times fewer
-unknowns than the classical point-matching cell, its single site exact, a factor that grows as the
-three-quarters power of the accuracy asked, and about $1.4$ times fewer than point matching carried to the
-same order \citep{NestorError2026}. Their price is the coupling. Point matching imposes the equation at each cell's
-centre and needs single integrals; a Galerkin cell needs a double integral over two cells for every block,
-and this paper is about that price. Higher-order cells are worth having only
-if these coupling integrals are accurate: a cell whose field converges at fourth order in the cell size
-\citep{NestorError2026} needs couplings correct to a matching tolerance, and in practice to
-round-off, because errors in the touching blocks are not reduced by refinement. For cells that touch, the
-integrand is singular. Quadrature with Duffy's transformation \citep{Duffy1982} at the singular vertex
-handles it, but it must be repeated for every frequency, and its accuracy has to be established case by
-case. Closed forms avoid both: the singular integrals are a power series in the wavenumber whose
-coefficients are universal numbers, independent of the frequency, the cell size and the medium, each a
-finite sum of elementary master integrals reduced from volume to faces to edges. They are computed once and
-reused at every frequency, which in multi-frequency modelling, where a synthetic seismogram needs hundreds to
-thousands of frequencies, makes the blocks of $1024$ frequencies $7.9$ to $16.5$ times cheaper than quadrature
-at each frequency, the one-off cost included (\S\ref{sec:sweep}). And quadrature on touching cells can fail
-without warning: \S\ref{sec:discussion} measures a Gauss rule whose steps shrink with its order as if it
-were converging, while its value is $3.4$ times too large.
+\paragraph{Why they cannot be avoided.} Methods that leave gaps between their scatterers never meet these integrals.
+They couple the scatterers through expansions about each one's own centre, or replace each by a point
+\citep{Foldy1945,BendaliCocquetTordeux2016}. The expansions are assured to converge when the circumscribing spheres of
+the scatterers do not overlap \citep{GumerovDuraiswami2004,MishchenkoTravisLacis2002}. The cells here fill space, as a
+continuous medium requires. Every cell touches $26$ neighbours, and the condition fails for all of them. The coupling of
+adjacent material then needs the integrals themselves.
 
-The cells here fill space. That choice is what makes the touching integrals unavoidable. Methods that
-leave gaps between their scatterers couple them through expansions about each scatterer's own centre,
-which are assured to converge when the scatterers are far enough apart: the circumscribing spheres must
-not overlap, a sufficient condition for the convergence of the translation series
-\citep{GumerovDuraiswami2004} that superposition $T$-matrix methods adopt \citep{MishchenkoTravisLacis2002}, and
-point-scatterer models of the Foldy type approximate each small obstacle by a point scatterer
-\citep{Foldy1945,BendaliCocquetTordeux2016}. In a space-filling tessellation every cell touches $26$
-neighbours, and the condition fails for all of them; the expansion itself fails at face and edge contact
-(\S\ref{sec:twocentre}). The interaction between neighbours, which in a continuous medium is the coupling of
-adjacent material, therefore needs the integrals themselves. Evaluated in closed form they need no
-condition on the geometry, so the condition, sufficient for the expansion, is not necessary for coupling
-the cells. The interaction between cells is obtained here in the same way as the single-site $T$-matrix of one
-cell: in closed form, at every power of the frequency. With both in closed form and
-accurate to round-off, the errors that \citet{NestorError2026} measures are those of the discretisation
-alone, with no quadrature error mixed into them. The closest prior work we know is the
-analytical integration of the Green's tensor over cuboids for the electromagnetic discrete dipole
-approximation \citep{YurkinSmunev2023}, which neglects terms of fourth order in $kd$; the integrals here
-are elastic, exact at every order through a series in the wavenumber, and over cells that carry
-polynomials.
-
-The contributions are the following.
+\paragraph{The answer.} The integrals can be done once, in closed form, for every frequency. Expanded in powers of the
+wavenumber, the kernel is a sum of powers of the distance, and the integral of each over two cubes that carry
+polynomials is a finite sum of elementary integrals: a pure number, which depends on neither the frequency, the cell size nor
+the medium. What follows from this is new in five respects.
 \begin{enumerate}
-  \item The self-interaction of the degree-one Legendre cell, the only part of its $T$-matrix that is an
-  integral, is a power series in the wavenumber with exact coefficients: each even power is a combination
-  with rational coefficients of the same six constants, and each odd power, which carries the radiation, is
-  rational (\S\ref{sec:constants}). The cube group reduces the $36$ unknowns to blocks of at most four
-  (\S\ref{sec:group}, Figure~\ref{fig:blocks}), each inverted in closed form; in the static limit the cell
-  is a set of independent channels of Eshelby's form, one constant each (Table~\ref{tab:channels}).
-  \item For cells that touch, the two-centre expansion that couples separated scatterers diverges at face
-  contact, stalls at edge contact and converges only algebraically at corner contact, whatever the
-  precision of the arithmetic; and no subdivision of the cells can restore it (\S\ref{sec:twocentre}).
-  \item The touching blocks are a power series in the wavenumber with universal coefficients, each a finite
-  sum of elementary master integrals; assembled in powers about the singular point they lose four to five
-  digits, and the loss is located in the pieces away from the singular point and traced to the power basis
-  (\S\ref{sec:conditioning}).
-  \item A banded relation for the Legendre moments of a power of the distance over a box in any dimension,
-  solved as a truncated boundary-value problem, together with a Duffy decomposition of the pieces at the
-  singular point, evaluates the same exact integrals to round-off (\S\ref{sec:stable}); the blocks agree
-  with an independent forty-digit reference to $10^{-15}$ (\S\ref{sec:results}).
-  \item Cells that do not touch are coupled to round-off by the same series with coefficients computed once
-  per offset, and the whole operator over a frequency sweep costs less than quadrature at every frequency
-  (\S\ref{sec:distant}).
-  \item Because the coefficients are exact and independent of the frequency, the response of a cell model
-  can be expanded in powers of the frequency, each power by one solve; for a graded sphere every power is
-  compared with the exact one, and summed over a sweep the same coefficients give a $\tau$--$p$ section
-  in the near field (\S\ref{sec:applications}).
+  \item \emph{One cell} (\S\ref{sec:onecell}). For the cell of degree one, every even power of the wavenumber is a
+  combination with rational coefficients of the same six constants, and every odd power, which carries the radiation, is
+  rational. The symmetry of the cube reduces the $36$ unknowns to blocks of at most four, each inverted in closed form.
+  In the static limit the cell is a set of independent channels of Eshelby's form, apart from one block of three.
+  \item \emph{Cells that touch: the expansion fails} (\S\ref{sec:twocentre}). The expansion about the two cell centres
+  diverges at face contact, stalls at edge contact and converges only algebraically at corner contact, whatever the
+  precision of the arithmetic, and no subdivision of the cells restores it.
+  \item \emph{Cells that touch: the closed forms, made stable} (\S\S\ref{sec:touching}, \ref{sec:results}). Written in
+  powers of the coordinates, the closed forms lose two to four digits, and we trace the loss to that basis. A banded
+  relation for Legendre moments, solved as a boundary-value problem, evaluates the same integrals to round-off, or
+  within a small multiple of it.
+  \item \emph{The sweep} (\S\ref{sec:distant}). Cells that do not touch follow the same series, with
+  coefficients computed once for each offset. A block at any frequency is then a weighted sum of stored numbers.
+  \item \emph{A body, power by power} (\S\ref{sec:applications}). The response of a whole cell model is expanded in
+  powers of the frequency, one solve for each, and each power is set against the exact one for a graded sphere. Summed
+  over a sweep, the same series gives a section of the near field in time and slowness.
 \end{enumerate}
+
+\paragraph{What was known.} The mean of a power of the distance between two points of a cube is a \emph{box integral},
+known in closed form on the six constants above \citep{Anderssen1976,Bailey2007,Bailey2010}. The static field of a
+uniform eigenstrain in a cuboid is known point by point \citep{Chiu1977,Nozaki2001}. For electromagnetic waves the
+Green's tensor has been integrated over cuboids for the discrete dipole approximation, neglecting terms of fourth order
+in the product of wavenumber and cell size \citep{YurkinSmunev2023}; this is the closest work we know. What is added here
+is the elastic tensor, cells that carry polynomials, both cells integrated, touching ones included, every order of the
+series, and an evaluation that keeps the digits.
+
+\paragraph{This paper.} \S\ref{sec:blocks} sets out the equation, the blocks and the series, and the sections that
+follow take the five points in turn. \citet{NestorError2026} treats the error of the discretisation. With the couplings
+evaluated as they are here, the errors measured there are those of the discretisation alone. Sections, equations and
+tables whose numbers begin with an S are in the Supplement.
 
 \section{The cells, the blocks and the series in the wavenumber}\label{sec:blocks}
 
@@ -1546,123 +1432,105 @@ $k_Sa=3$: flat across the band, where that of the cells of degree one grows tenf
 \FloatBarrier
 \section{Discussion}\label{sec:discussion}
 
-The closed forms of the touching blocks are exact: evaluated at forty digits they agree with the
-reference. Their accuracy in double precision is set by the basis in which the polynomial weight meets the
-kernel, and the classical results on moments \citep{Gautschi1970} and on minimal solutions of recurrences
-\citep{Gautschi1967,Olver1967} say which basis and how to obtain it: use moments of orthogonal polynomials, and obtain them from their recurrence posed as a
-boundary-value problem rather than marched. The relation \eqref{eq:relation} makes this possible for a
-power of the distance over a box in any dimension, and the pyramids of \S\ref{sec:pyramids} reduce the
-pieces at the singular point to faces where it applies. Two consequences are worth stating. The evaluation
-uses no transcendental function, only corner values and a sparse solve, so it is as easy to carry to
-other kernels homogeneous about a point as the closed forms were. And the accuracy is now close to that of
-quadrature, equal to it for the degree-one field and within a factor of three for the degree-two one, so the
-closed forms can be the default for the touching blocks, with their one advantage over quadrature intact:
-coefficients computed once, for every frequency. Both routes depend for their last digit on accurate Gauss
-weights: the weights of standard library routines carry relative errors that grow with the order, and
-limited the quadrature compared here to $10^{-14}$ until they were replaced.
-
-\paragraph{Closed forms or quadrature.} The integrals in question are those a Galerkin cell needs: each coupling
-is a double integral over two cells, and in a tessellation that fills space the cells touch, so the integrand
-is singular on a shared face, edge or corner. That is where numerical integration is weakest. Coefficients
-computed by Gauss rules are as independent of the frequency as the closed forms, and over a sweep they cost as
-little per frequency, so the series in the wavenumber does not by itself justify the closed forms. Five
-properties do.
+\paragraph{Closed forms or quadrature.} The case for the closed forms is not that they are more accurate. At degree one
+they and quadrature with $20$ points per axis are both at round-off, and at degree two quadrature is the better by up to
+a factor of two (Table~\ref{tab:accuracy}). Nor is it the series in the wavenumber, whose coefficients could be computed
+by Gauss rules once and used as often. It rests on four other properties.
 \begin{itemize}
-\item \emph{Quadrature fails silently outside its calibration.} A Gauss rule is accurate where its order was
-chosen by measurement, and nothing warns when it is used outside that range. Two cases show it. A Gauss
-order for the blocks of distant cells set by distance alone leaves them wrong by $3\times10^{-11}$ at
-$k_Sh=2$ and by $10^{-6}$ at $k_Sh=4$ (Supplement~\S\ref{sec:routes}). And for the face block of the static strain coupling of two uniform cells, a tensor
-Gauss rule whose two cells share one set of lateral nodes moved monotonically through $8.45$, $9.20$,
-$9.59$, $9.85$, $10.02$, $10.14$ and $10.23\times10^{-12}$ as its order rose from $4$ to $16$, each step smaller
-than the last (from $7.4\times10^{-13}$ to $9.4\times10^{-14}$) as if it were converging; the exact value is
-$3.009\times10^{-12}$, obtained by a subdivision fixed point and by a reduction to smooth integrals that agree
-to $10^{-13}$, so the rule's value is $3.4$ times too large and still drifting away. The rule shares its
-lateral nodes between the two cells, so it samples the singular ray of the kernel at contact with a weight
-that does not vanish as the order rises. Refinement does not reveal such a limit; an independent exact value
-does.
-
-\item \emph{A warning is not an error estimate either.} Adaptive cubature warned on nine integrals that it had
-right and gave no warning on others that it had wrong (Supplement~\S\ref{sec:adaptive}).
-
-\item \emph{Each coefficient carries its own error estimate.} A closed form is a sum whose terms are known,
-so the magnitude $M$ on which its rounding acts can be carried through every step of the evaluation, as
-in a running error analysis \citep{Higham2002}, and $\varepsilon M$ is then an estimate of the error of each
-coefficient, and $M/|U|$ its condition number \eqref{eq:kappa}. Quadrature gives no such estimate without a convergence
-study, and the last case above is one in which a convergence study misleads.
-
-\item \emph{An independent check.} The closed forms share no step with quadrature, so the agreement of the
-two checks each, and exposes errors that either alone would hide: the cancellation of the two radial
-scalars in the multipole blocks at low frequency, up to $9\times10^{-5}$ (Supplement~\S\ref{sec:multipoles}
-and~\S\ref{sec:routes}); a Gauss order that ignores the frequency, above; and, in the other direction, the four
-to five digits that the closed forms lose in the power basis (\S\ref{sec:conditioning}).
-
-\item \emph{Universal tables.} The coefficients depend on neither the frequency, the cell size nor the
-medium. Computed in closed form and checked once, they can be tabulated and reused for every model, with no
-rule to choose and no calibration to trust for each new one. The universal moments of the touching blocks
-are computed once, in $3802$\,s, for every contact geometry, both cell degrees, every model and every
-frequency; the coefficients of the offsets that do not touch then cost a grid $1.6$ to $8.7$ minutes on the
-grids of Table~\ref{tab:sweep}.
+\item \emph{There is no order to choose.} A Gauss rule is accurate where its order was chosen by measurement, and it
+fails silently elsewhere. For the static strain coupling of two uniform cells in face contact, a tensor Gauss rule that
+uses the same lateral nodes in both cells gives $8.5$, $9.2$, $9.6$, $9.8$, $10.0$, $10.1$ and $10.2\times10^{-12}$ as
+its order rises from $4$ to $16$. Each step is smaller than the last, as if it were converging. The exact value is
+$3.0\times10^{-12}$, by two routes free of singular quadrature that agree to eight digits. The rule samples the singular
+ray of the kernel at contact, with a weight that does not vanish as the order rises. The error estimate of an adaptive
+rule is no safer (Supplement~\S\ref{sec:adaptive}).
+\item \emph{Each coefficient carries an estimate of its own error.} A closed form is a sum of known terms. The sum of
+their magnitudes times the unit round-off bounds the error of the sum, as in a running error analysis \citep{Higham2002},
+with no convergence study. In Table~\ref{tab:cause} the errors lie below it by factors of $2$ to $14$.
+\item \emph{They are an independent check.} The two methods integrate the kernel in different ways, so their agreement
+checks both. Comparing them exposed the digits that the closed forms lose in the power basis, a Gauss order that ignored
+the frequency, and a cancellation in the multipole series at low frequency (Supplement~\S\ref{sec:routes}).
+\item \emph{They can be tabulated.} The coefficients of the touching blocks are universal. Computed and checked once,
+they serve every model, with no calibration to trust for each new one.
 \end{itemize}
 
-\paragraph{Relation to the fast multipole method.} The fast multipole method and this paper answer different
-questions. The method accelerates the
-application of the whole operator to a chosen tolerance without forming its entries: it groups sources
-in a hierarchy of boxes, represents each group by a truncated multipole expansion, converts it to a local
-(Taylor) expansion about a distant box, and evaluates interactions by expansions only between sets that
-are well separated \citep{CarrierGreengardRokhlin1988}. Its elastodynamic form writes the Green's tensor
-through an addition theorem truncated at an order adjusted to the level of the tree, uses the expansions
-only between non-adjacent cells, and leaves adjacent cells to direct boundary-element integration
-\citep{ChaillatBonnetSemblat2007,Chaillat2008}. This paper computes the entries themselves, and the
-entries it is most concerned with, those of touching cells, are exactly the ones a fast multipole method
-leaves to direct integration. The two are therefore complementary: on an irregular or very large body the
-closed forms of \S\ref{sec:stable} could supply the near field of such a method. On a regular grid of
-cubes the operator is a convolution, and the fast Fourier transform applies it in $O(N\log N)$
-operations, so the expansions of Supplement~\S\ref{sec:multipoles} are needed for exact entries, not for speed.
+\paragraph{What carries over.} The evaluation of \S\ref{sec:stable} uses only that the kernel is a power of the distance
+and that the domain is a box. It evaluates no transcendental function: the data are corner values, and the rest is a
+sparse solve. It should therefore serve other kernels that are homogeneous about a point, integrated against polynomials
+over boxes, though we have tried it on the elastic one alone.
 
-\paragraph{What is not yet covered.} Two things. The contrast here is uniform in the cell; a graded contrast couples the
-even and odd unknowns and leaves only the operations that fix its gradient, so the reduction is weaker, though the moments are the same and the closed
-form carries over. And the cell is of degree one; the degree-two cell, whose expansions add the six quadratic Legendre polynomials, $P_2(\xi_i)$ and $\xi_i\xi_j$ ($i<j$), to the four of degree one ($10$ functions, $90$ unknowns), needs the moments of
-monomials to degree four, which the same derivation provides.
+\paragraph{Relation to the fast multipole method.} The two answer different questions. A fast multipole method applies the
+whole operator to a chosen tolerance without forming its entries, by expansions between groups of sources that are well
+separated \citep{CarrierGreengardRokhlin1988}. Its elastodynamic form leaves adjacent cells to direct integration
+\citep{ChaillatBonnetSemblat2007,Chaillat2008}. Those are the entries that this paper computes, so on an irregular or
+very large body the closed forms could supply the near field of such a method. On a regular grid of cubes the operator is a
+convolution, and the fast Fourier transform applies it with exact entries.
 
-% TO REWRITE: one table of result, script and data file.
+\paragraph{Limits.} Five should be stated.
+\begin{itemize}
+\item The $T$-matrix in closed form is that of the degree-one cell with a uniform contrast. A graded contrast couples
+the even and odd unknowns and keeps only the symmetries that fix its gradient, so the reduction is weaker. A cell of
+degree two has $90$ unknowns and needs moments of higher degree. The same derivation provides them, but we have not
+carried it out.
+\item The forty-digit reference covers edge and corner contact. At self and face contact the evidence is agreement with
+quadrature.
+\item The moments of the touching blocks are costly at degree two, and more so for the higher powers that a higher
+frequency needs. In \S\ref{sec:taup} the touching blocks of degree two were integrated at each frequency for that reason.
+\item The series in the wavenumber loses digits as $k_Sr$ grows. Cells many wavelengths apart are coupled by the Gauss rule,
+at each frequency.
+\item The background is homogeneous. In a stratified one the part of its Green's tensor that is singular within a layer is
+the one treated here. The part reflected at an interface is another matter \citep{NestorInterface2026}.
+\end{itemize}
+
 \section*{Data availability}
-{\sloppy
-The Mathematica notebooks and Python scripts that derive and check every result, and the package they
-test, are available at \url{https://github.com/tmnestor/MultipleScatteringCalculations}: the reference
-\path{Mathematica/GradedVoxel_CornerReference.wl} and its results, the comparison
-\path{scripts/gate_galerkin_corner_reference.py}, the same at self and face contact
-\path{scripts/audit_self_face_contact.py}, the loss of digits in the power basis
-\path{scripts/measure_power_basis_conditioning.py}, the published box integrals
-\path{scripts/check_box_integral_literature.py}, the moments
-\path{cubic_scattering/graded_voxel/legendre_moments.py}, the blocks
-\path{cubic_scattering/graded_voxel/blocks.py}, and the tests
-\path{cubic_scattering/tests/test_legendre_moments.py} and
-\path{cubic_scattering/tests/test_graded_voxel_closed_reference.py}; the near blocks and their cost, \path{scripts/measure_galerkin_near_blocks.py}; the two-centre series at contact,
-\path{scripts/measure_touching_multipole_series.py}; a face block checked by an exact reduction,
-\path{scripts/face_s_rederivation.py}, and the bias of the tensor Gauss rule at face contact,
-\path{scripts/measure_face_contact_gauss_bias.py}; adaptive cubature at the corner of the octant against the
-closed forms, \path{Mathematica/CubeMomentCornerQuadrature.wl}; the distant blocks,
-\path{cubic_scattering/graded_voxel/multipole.py} and \path{scripts/measure_distant_cell_blocks.py}; the
-sweep, \path{scripts/measure_frequency_sweep_cost.py}; and the graded sphere power by power,
-\path{scripts/measure_graded_sphere_legendre_series.py}, with the exact series
-\path{Mathematica/GradedSphere_LowFrequency.wl} and the outputs of the runs reported in
-\path{scratch/legendre_sphere_series/}; the errors of Tables~\ref{tab:sphereseries}
-and~\ref{tab:sphereseriesquad} are stored at full precision in
-\path{scripts/measure_graded_sphere_legendre_series.json}, and the apparent orders are computed from them by
-\path{scripts/compute_convergence_orders.py} and read from its record
-(\path{scripts/compute_convergence_orders.json}); the diagram of the sphere, \path{scripts/plot_graded_sphere_diagram.py}; and the $\tau$--$p$ section,
-\path{scripts/taup_graded_sphere.py} and \path{scripts/plot_taup_paper.py}, with the closed-form moments
-\path{cubic_scattering/graded_voxel/farfield.py} and the exact plane-wave spectrum
-\path{scripts/gate_sphere_plane_wave_spectrum.py} and the outputs in \path{scratch/taup/}.\par}
+The scripts and notebooks that derive and check every result, the package they test and the stored results are available
+at \url{https://github.com/tmnestor/MultipleScatteringCalculations}. Table~\ref{tab:data} lists them by result.
 
-{\sloppy
-The derivation of the single cell and its checks are \path{scripts/derive_legendre_cell_dynamic.py}, which writes
-\path{LatexPDFs/LegendreCellTMatrix/data/self_moments_exact.pkl} (every moment, exact) and \path{self_blocks_irreps.txt} in the same folder (every
-reduced entry, on the six constants). The cost of a sweep and the range of the
-truncated series are measured by \path{scripts/measure_legendre_cell_sweep.py}. The apparent orders of
-Table~\ref{tab:checks} are computed from the stored errors by \path{scripts/compute_convergence_orders.py}
-and read from its record (\path{scripts/compute_convergence_orders.json}). The static blocks are
-\path{scripts/derive_graded_voxel_site_blocks.py}.\par}
+\begin{table}[htbp]
+\centering
+\caption{Where each result comes from. A dagger marks a script that writes its results to a file of the same name, with
+the extension \texttt{.json}, beside itself. The blocks, the Legendre moments, the multipole series and the far field are
+the modules \texttt{blocks}, \texttt{legendre\_moments}, \texttt{multipole} and \texttt{farfield} of the package
+\texttt{cubic\_scattering/graded\_voxel}, with tests in \texttt{cubic\_scattering/tests}. Every order of convergence is
+computed from the stored errors by \texttt{scripts/compute\_convergence\_orders.py}$^\dagger$.}\label{tab:data}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+\toprule
+result & script or notebook, and stored results \\
+\midrule
+Published box integrals, Eq.~\eqref{eq:delta3} & \path{scripts/check_box_integral_literature.py}$^\dagger$ \\
+Moments and blocks of the single cell, \S\ref{sec:onecell}, Table~\ref{tab:checks} &
+\path{scripts/derive_legendre_cell_dynamic.py}$^\dagger$; every moment and reduced entry, exact, in
+\path{self_moments_exact.pkl} and \path{self_blocks_irreps.txt} of \path{LatexPDFs/LegendreCellTMatrix/data} \\
+Static blocks of the single cell & \path{scripts/derive_graded_voxel_site_blocks.py} \\
+Two-centre series, Table~\ref{tab:twocentre} & \path{scripts/measure_touching_multipole_series.py}$^\dagger$ \\
+Loss of digits, Table~\ref{tab:cause}, Supplement~\S\S\ref{sec:fourways}, \ref{sec:marching} &
+\path{scripts/measure_power_basis_conditioning.py}$^\dagger$ \\
+Forty-digit reference, \S\ref{sec:reference} & \path{Mathematica/GradedVoxel_CornerReference.wl}, with
+\path{GradedVoxel_corner_reference_linear.json} and \path{GradedVoxel_corner_reference_quadratic.json} beside it \\
+Accuracy, Table~\ref{tab:accuracy}, Supplement~\S\ref{sec:termbyterm} &
+\path{scripts/gate_galerkin_corner_reference.py}$^\dagger$ \\
+Self and face contact, \S\ref{sec:accuracy} & \path{scripts/audit_self_face_contact.py}$^\dagger$ \\
+Complete touching blocks and their cost & \path{scripts/measure_galerkin_near_blocks.py}$^\dagger$ \\
+Cost of a sweep, Table~\ref{tab:sweep} & \path{scripts/measure_frequency_sweep_cost.py}$^\dagger$ \\
+Cost and range of the single cell, \S\S\ref{sec:closedinverse}, \ref{sec:sweep} &
+\path{scripts/measure_legendre_cell_sweep.py}$^\dagger$ \\
+Distant cells, Supplement Table~\ref{tab:distant} & \path{scripts/measure_distant_cell_blocks.py}$^\dagger$ \\
+Strain of a cell, Supplement Table~\ref{tab:strainlayer} &
+\path{scripts/measure_derived_vs_independent_strain.py}$^\dagger$ \\
+Graded sphere by powers, Tables~\ref{tab:sphereseries}, \ref{tab:sphereseriesquad} &
+\path{scripts/measure_graded_sphere_legendre_series.py}$^\dagger$; the exact series,
+\path{Mathematica/GradedSphere_LowFrequency.wl}; the runs, \path{scratch/legendre_sphere_series} \\
+Section of the sphere, Table~\ref{tab:taup}, Fig.~\ref{fig:taup} & \path{scripts/taup_graded_sphere.py},
+\path{scripts/gate_sphere_plane_wave_spectrum.py}, \path{scripts/plot_taup_paper.py}; the runs, \path{scratch/taup} \\
+Diagram of the sphere, Fig.~\ref{fig:sphere} & \path{scripts/plot_graded_sphere_diagram.py} \\
+Gauss rule at face contact, \S\ref{sec:discussion} & \path{scripts/measure_face_contact_gauss_bias.py},
+\path{scripts/face_s_rederivation.py}; \path{scripts/data/face_contact_gauss_bias.json} \\
+Adaptive cubature, Supplement~\S\ref{sec:adaptive} & \path{Mathematica/CubeMomentCornerQuadrature.wl} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
 
 \section*{Acknowledgments}
 This work began thirty years ago in the author's doctoral research at the Research School of Earth
