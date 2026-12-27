@@ -1354,7 +1354,16 @@ Each part leaves every document building and is committed on its own.
      Crossref, and Yurkin and Smunev (2023) at the source: pages 67–71 of the Bremen Zoom Workshop.
    - *Orders.* Those of `tab:strainlayer` are now computed, and equal the typed ones.
    - *The declaration.* Its list of checks is the two papers' lists joined. The wording is the author's to confirm.
-4. Rewrite Sections 2 to 5, then 6 to 8.
+4. Rewrite Sections 2 to 5, then 6 to 8. Sections 2 to 6 done on 28 December (44 pages).
+   - *Section 2.* The kernel at a point is **P** throughout, as in the Error paper. The Green’s tensor is written as a
+     series in the wavenumber, so one equation, `eq:kseries`, serves one cell, touching cells and distant ones. The
+     reductions are credited to the box-integral papers, with what is added to them.
+   - *Section 3.* The section on the six constants opens with the published value 32 Δ₃(−1) and says what the elastic
+     cell adds. The two paragraphs on Eshelby’s form are one, as are the two lists of what the inverse buys.
+   - *Section 4.* Kept, but the test is described as the mildest case, 1/r, and not as the behaviour of every block.
+   - *Section 5.* The cause of the lost digits is a table of four sums of magnitudes with the errors they predict.
+   - *Section 6, Supplement S2 to S4.* Every number is now that of the stored records. Self and face contact are
+     reported at degree two as well.
 5. Rewrite the introduction, the discussion and the abstract.
 6. Change the Error paper's citations and archive the Legendre paper.
 

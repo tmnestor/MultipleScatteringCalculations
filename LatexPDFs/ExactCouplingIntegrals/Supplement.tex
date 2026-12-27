@@ -94,34 +94,31 @@ functional of its solution \citep{NestorError2026}.
 
 \section{Where the power basis loses its digits}\label{sec:fourways}
 
-% TO REWRITE: rerun on 27 December (scripts/measure_power_basis_conditioning.json). It is the moments that cost the
-% digits, not the weights: rounding the weights alone gives 1.1e-15, the moments alone 8.0e-14. The largest moment
-% that carries a weight on this piece is 1.4e3, not 2e19.
-The inclusion-exclusion of anchored boxes and the power basis about a point outside the piece act together
-(\S\ref{sec:conditioning}).
-They can be separated. On the far
-piece of the corner contact, for the term $m=1$ with $\biota=(0,2,2)$, the integral was computed four ways, each compared with
-the same piece at forty digits with exact rational weights:
+Two things act together on a piece away from the singular point: the signed sum of anchored boxes, and the power
+basis about a point outside the piece (\S\ref{sec:conditioning}). They can be separated. On the far piece of the corner
+contact, the box $\bt\in[2,4]^3$, the integral for the term $m=1$ with $\biota=(0,2,2)$ and a degree-one field was
+computed four ways, each compared with the same piece at forty digits. Errors are relative to the largest entry of the
+piece.
 \begin{itemize}
-  \item[A] the power basis about the singular point: anchored master integrals rounded to double precision, inclusion-exclusion and
-  contraction in double precision. Error $2.6\times10^{-13}$.
-  \item[B] the moments of the far box itself, $\int_{\text{box}}\bt^{\mathbf{e}}|\bt|^n$, exact
-  (inclusion-exclusion at forty digits) and then rounded; the contraction with the power-basis weights in
-  double precision. Error $6.7\times10^{-14}$.
-  \item[C] as B, with the contraction at forty digits too, the weights still rounded to double
-  precision. Error $8.6\times10^{-15}$.
-  \item[D] the weight re-expanded about the piece's own corner, in the local variable
+  \item[A] The power basis about the singular point: anchored master integrals and weights rounded to double
+  precision, the signed sum of the eight boxes and the contraction in double precision. Error $1.1\times10^{-12}$.
+  \item[B] The moments of the piece itself, $\int_{\text{box}}\bt^{\mathbf{e}}|\bt|^n$, exact and then rounded; the
+  contraction with the same weights in double precision. Error $6.7\times10^{-14}$.
+  \item[C] As B, with only one of the two factors rounded and everything after the rounding at forty digits. Error
+  $1.1\times10^{-15}$ with the weights rounded, and $8.0\times10^{-14}$ with the moments rounded.
+  \item[D] The weight expanded about the piece's own corner, in the local variable
   $\boldsymbol\tau=\bt-\mathbf{l}\in[0,2]^3$, with the local moments $\int\boldsymbol\tau^{\mathbf{j}}
-  \bt^{\balpha}|\bt|^n$ exact and rounded, and a double-precision contraction. Error $6.8\times10^{-16}$.
+  \bt^{\balpha}|\bt|^n$ exact and rounded, and a contraction in double precision. Error $5.2\times10^{-16}$.
 \end{itemize}
-Inclusion-exclusion accounts for a factor of four (A against B). The rest is the power basis about the
-singular point: the moments reach $2\times10^{19}$ against a piece of order one, so that the rounding of
-the weights alone (C) costs three digits. A basis local to the piece removes the loss entirely (D).
+The signed sum of boxes costs a factor of seventeen (A against B). The rest is the power basis about the singular
+point, and it enters through the rounding of the moments, not that of the weights (C). The moments are not large: the
+largest that carries a weight on this piece is $1.4\times10^3$. What loses the digits is that the terms cancel. Their
+magnitudes add up to $1.0\times10^5$ times the piece in A and $7.8\times10^3$ times in B, against $65$ times in D, and
+$2.0$ times in the Legendre polynomials of the local coordinate, where the error is $1.3\times10^{-16}$. A basis local to
+the piece removes the loss (D).
 
 \section{Marching the recurrences}\label{sec:marching}
 
-% TO REWRITE: in the rerun of 27 December backward marching on a face is at round-off only from two side lengths, not
-% from 1.73, and forward marching loses up to 2e-12 by degree 8 (scripts/measure_power_basis_conditioning.json).
 The reductions of \S\ref{sec:blocks} can be re-anchored at the corner of each piece, so that the
 weights are local. In one dimension the edge moments $E[r]=\int_l^{l+L}u^r(A^2+t^2)^{n/2}\dd t$, with
 $t=u+l$, satisfy at fixed $n$ the three-term recurrence
@@ -133,32 +130,39 @@ solutions grow like $d_0^{\,r}$, with $d_0=\sqrt{A^2+l^2}$ the distance from the
 end of the edge, while the wanted moments grow like $L^r$. Away from the singular point ($d_0>L$) the
 wanted solution is the minimal one, forward recursion amplifies the rounding errors, and backward
 recursion from zero values at a high degree converges to it, the error falling like $(L/d_0)^{R-r}$
-\citep{Gautschi1967,Olver1967}. Against forty-digit quadrature, forward recursion loses up to
-$10^{-7}$ by degree $20$ when $d_0/L=2.45$, and backward recursion is at round-off ($2\times10^{-16}$) for
-every $d_0/L$ tested, from $1.41$ to $2.45$, including $n=-3$, where the forward recursion fails at once on a zero
-divisor. Backward recursion needs no transcendental starting value, only the end terms of
-Eq.~\eqref{eq:edgerec}. For $d_0\le L$, near the singular point, forward recursion is the stable direction.
+\citep{Gautschi1967,Olver1967}. Against exact moments to degree $20$, forward recursion loses more the farther the edge: its error is at most
+$7\times10^{-16}$ at $d_0/L=1$, $4\times10^{-13}$ at $1.41$ and $8\times10^{-9}$ at $2.45$. Backward recursion from
+degree $140$ is at round-off, at most $6\times10^{-16}$, for every $d_0/L$ tested from $1.41$ to $2.45$, including
+$n=-3$, where the forward recursion fails at once on a zero divisor. It needs no transcendental starting value, only the
+end terms of Eq.~\eqref{eq:edgerec}. At $d_0=L$ it fails, and forward recursion is the stable direction.
 
 In two dimensions the same identity along one axis acquires cross terms in the other, since
 $(c^2+t_y^2+t_z^2)$ involves both, and running it backwards requires a back-substitution in the other index
-at every level. This works to round-off (at most $10^{-15}$) on every face tested whose near corner is at
-least $1.73$ side lengths from the singular point, but it diverges, to errors of $10^2$ to $10^{97}$, on the
-faces at $\sqrt2$ side lengths; forward recursion there reaches only $10^{-9}$ to $2\times10^{-8}$ at
-degree $8$, and $4\times10^{-13}$ to $3\times10^{-11}$ at a distance of one side length. There is a band of
-geometries next to the singular point in which neither direction is stable, and the faces of the pieces
-adjacent to the singular point fall in it. Marching does not give a complete scheme.
+at every level. The error was measured on ten faces, for $n=-1$ and $n=1$, to degree $8$, with the backward recursion
+started at degrees $40$ and $70$. Let $d$ be the distance of the face's near corner from the singular point, in side
+lengths.
+\begin{itemize}
+  \item From $d=2$ the backward recursion is at round-off, at most $6\times10^{-16}$ from degree $70$.
+  \item At $d=1.73$ it is still wrong by $4\times10^{-3}$ or more from degree $70$, and falls only slowly as the
+  starting degree rises.
+  \item At $d=1.41$ and $d=1$ it diverges: the higher the starting degree, the larger the error.
+  \item Forward recursion is at round-off on one face only, at $d=1$. Its largest error to degree $8$ is
+  $1\times10^{-13}$ at $d=1$, $5\times10^{-13}$ at $1.41$ and $2\times10^{-12}$ at $2.45$.
+\end{itemize}
+At $1.41$ and $1.73$ side lengths, then, neither direction reaches round-off, and faces of the pieces next to
+the singular point lie at those distances. Marching does not give a complete scheme.
 
 \section{The error term by term}\label{sec:termbyterm}
 
 This section takes the blocks of Table~\ref{tab:accuracy} term by term.
-The stable evaluation's
-worst moments are in error by up to $4\times10^{-14}$ relative to the largest entry of the term, quadrature's
-by up to $1.3\times10^{-14}$, with medians of $4\times10^{-15}$ and $8\times10^{-16}$. The worst terms are those
+The stable evaluation's worst moments are in error by up to $4.1\times10^{-14}$ relative to the largest entry of the
+term, and quadrature's by up to $1.9\times10^{-14}$; the medians over the terms of a block are at most
+$3.9\times10^{-15}$ and $1.1\times10^{-15}$. The worst terms are those
 with two derivatives moved onto $W$ (Eq.~\eqref{eq:monomials}): their pieces, the plane-delta faces among
 them, are of order one where the moment is of order $10^{-2}$, and cancel by a factor of about $600$, so that
 an error of $10^{-15}$ in a piece becomes $10^{-13}$ in the moment. The Legendre moments themselves are not the
 cause: against an extended-precision Gauss rule those of Eq.~\eqref{eq:lam} are accurate to
-$7\times10^{-17}$ to $5\times10^{-16}$ of their largest value, and forming the weights in exact rational
+$5\times10^{-16}$ of their largest value or better, and forming the weights in exact rational
 arithmetic changes nothing. The two routes rest on the same decomposition, and quadrature, whose errors on
 the pieces are smaller and of random sign, is the less affected. The Gauss rules here are taken from a
 $30$-digit table: with the weights of standard library routines, whose relative errors grow with the

@@ -229,60 +229,59 @@ The contributions are the following.
 
 \section{The cells, the blocks and the series in the wavenumber}\label{sec:blocks}
 
+This section sets out what the rest of the paper evaluates: one integral equation, the blocks that couple its
+cells, the series of a block in powers of the wavenumber, and the elementary integrals from which every
+coefficient of that series is built.
+
 \paragraph{The governing equation.} With time dependence $\mathrm e^{-\mathrm i\omega t}$, split the
 density and the stiffness into the background and the contrast, $\rho=\rho_0+\Delta\rho$ and
 $c=c^0+\delta c$, $\delta c_{bcde}=\Delta\lambda\,\delta_{bc}\delta_{de}
 +\Delta\mu(\delta_{bd}\delta_{ce}+\delta_{be}\delta_{cd})$. The contrast acts on the background as a body
-force, $\omega^2\Delta\rho\,u_b+\partial_cm_{bc}$ with $m_{bc}=\delta c_{bcde}\varepsilon_{de}$, and with
+force, $\omega^2\Delta\rho\,u_b+\partial_cm_{bc}$ with $m_{bc}=\delta c_{bcde}\varepsilon_{de}$ the moment, and with
 $\bG$ the background's Green's tensor the displacement is
 \begin{equation}\label{eq:ls}
   u_a(\bx)=u^0_a(\bx)+\int G_{ab}(\bx-\by)\,\omega^2\Delta\rho\,u_b(\by)\,\dd^3y
-  +\int\frac{\partial G_{ab}}{\partial x_c}(\bx-\by)\,m_{bc}(\by)\,\dd^3y ,
+  +\int\frac{\partial G_{ab}}{\partial x_c}(\bx-\by)\,m_{bc}(\by)\,\dd^3y .
 \end{equation}
-the moment radiating through the receiver derivative of $\bG$ \citep{NestorError2026}. The strain
-enters only through $m$. Differentiating Eq.~\eqref{eq:ls} gives the strain at $\bx$, and the pair
+The moment radiates through the receiver derivative of $\bG$, with a plus sign \citep{NestorError2026}. The strain
+enters only through $m$. Differentiating Eq.~\eqref{eq:ls} gives the strain at $\bx$, and the state
 $\psi=(\mathbf u,\boldsymbol\varepsilon)$, nine components with the strain in engineering Voigt form
 (the three normal strains, then the three shears), satisfies one Lippmann--Schwinger equation
-\citep{NestorError2026}:
+(Figure~\ref{fig:ls9}),
 \begin{equation}\label{eq:ls9}
   \underbrace{\begin{pmatrix}\mathbf u\\[1pt]\boldsymbol\varepsilon\end{pmatrix}\!(\bx)}_{\psi,\ 3+6}
   =\begin{pmatrix}\mathbf u^0\\[1pt]\boldsymbol\varepsilon^0\end{pmatrix}\!(\bx)
   +\int_V
-  \underbrace{\begin{pmatrix}\mathcal G_{uu}&\mathcal G_{u\varepsilon}\\[1pt]
-    \mathcal G_{\varepsilon u}&\mathcal G_{\varepsilon\varepsilon}\end{pmatrix}\!(\bx-\by)}_{\text{kernel},\ 9\times9}
+  \underbrace{\begin{pmatrix}\bP_{uu}&\bP_{u\varepsilon}\\[1pt]
+    \bP_{\varepsilon u}&\bP_{\varepsilon\varepsilon}\end{pmatrix}\!(\bx-\by)}_{\bP,\ 9\times9}
   \underbrace{\begin{pmatrix}\omega^2\Delta\rho\,\bI_3&\mathbf 0\\[1pt]
     \mathbf 0&\Delta\mathcal C\end{pmatrix}}_{\bD,\ 9\times9}
-  \begin{pmatrix}\mathbf u\\[1pt]\boldsymbol\varepsilon\end{pmatrix}\!(\by)\,\dd^3y ,
+  \begin{pmatrix}\mathbf u\\[1pt]\boldsymbol\varepsilon\end{pmatrix}\!(\by)\,\dd^3y .
 \end{equation}
+The contrast $\bD$ turns the state into the sources it induces, a force from the displacement and a moment from the
+strain. Its lower block,
 \begin{equation}\label{eq:voigtcontrast}
   \Delta\mathcal C=\Delta\lambda\begin{pmatrix}\mathbf 1\mathbf 1^{\mathsf T}&\mathbf 0\\
     \mathbf 0&\mathbf 0\end{pmatrix}+2\Delta\mu\,\bI_6,\qquad
   \mathbf 1=(1,1,1)^{\mathsf T},
 \end{equation}
-the Voigt form of $\delta c$ in the convention of \citet{NestorError2026}, with $2\Delta\mu$ on the
-whole diagonal; the factor $\tfrac12$ that engineering shear needs is carried by the kernel.
-Figure~\ref{fig:ls9} shows the structure. The contrast is block diagonal and turns the state into the
-sources it induces: a force $\omega^2\Delta\rho\,\mathbf u$ from the displacement and a moment
-$\Delta\mathcal C\boldsymbol\varepsilon$ from the strain. The kernel's four blocks are the background's
-response to them, read as displacement or as strain. The moment radiates through the receiver derivative
-of $\bG$, with a plus sign (the last term of Eq.~\eqref{eq:ls}), and the strain is the symmetrised receiver
-derivative of the displacement. With $\partial_c=\partial/\partial x_c$, a Voigt row index $I$ standing for
-the pair $(a,d)$ of strain components and a Voigt column index $J$ for the pair $(b,c)$ of moment
-components (equal indices for a normal component, unequal for a shear), the blocks are
+is the Voigt form of $\delta c$ with $2\Delta\mu$ on the whole diagonal; the factor $\tfrac12$ that engineering
+shear needs is carried by the kernel. The kernel $\bP$, the \emph{point propagator}, is the background's response to a
+force and to a moment, read as displacement and as strain. With $\partial_c=\partial/\partial x_c$, a row index $I$
+standing for the pair $(a,d)$ of strain components and a column index $J$ for the pair $(b,c)$ of moment components,
+its blocks are
 \begin{equation}\label{eq:kernelblocks}
 \begin{aligned}
-  \mathcal G_{uu,ab}&=G_{ab}, &
-  \mathcal G_{u\varepsilon,aJ}&=\tfrac12\bigl(\partial_cG_{ab}+\partial_bG_{ac}\bigr),\\
-  \mathcal G_{\varepsilon u,Ib}&=\tfrac{\eta_I}2\bigl(\partial_dG_{ab}+\partial_aG_{db}\bigr), &
-  \mathcal G_{\varepsilon\varepsilon,IJ}&=\tfrac{\eta_I}4\bigl(\partial_d\partial_cG_{ab}+\partial_d\partial_bG_{ac}
+  P_{uu,ab}&=G_{ab}, &
+  P_{u\varepsilon,aJ}&=\tfrac12\bigl(\partial_cG_{ab}+\partial_bG_{ac}\bigr),\\
+  P_{\varepsilon u,Ib}&=\tfrac{\eta_I}2\bigl(\partial_dG_{ab}+\partial_aG_{db}\bigr), &
+  P_{\varepsilon\varepsilon,IJ}&=\tfrac{\eta_I}4\bigl(\partial_d\partial_cG_{ab}+\partial_d\partial_bG_{ac}
     +\partial_a\partial_cG_{db}+\partial_a\partial_bG_{dc}\bigr),
 \end{aligned}
 \end{equation}
-with $\eta_I=1$ on a normal row and $2$ on a shear row, which makes the strain the engineering strain; all
-are evaluated at $\bx-\by$. They are $3\times3$, $3\times6$, $6\times3$ and $6\times6$, and carry zero,
-one, one and two derivatives of $\bG$. Each derivative raises the singularity at $\bx=\by$ by one power of
-$1/r$, from $1/r$ to $1/r^3$; the last is integrable only as a principal value with a local term, and it
-is why the self-interaction of a cell needs the care of \S\ref{sec:moments}.
+with $\eta_I=1$ on a normal row and $2$ on a shear row, which makes the strain the engineering strain. Each
+derivative raises the singularity at $\bx=\by$ by one power, from $1/r$ to $1/r^3$; the last is integrable only as a
+principal value with a local term.
 
 \begin{figure}[t]
 \centering
@@ -295,37 +294,25 @@ block diagonal, so the density acts only through the displacement and the stiffn
 strain.}\label{fig:ls9}
 \end{figure}
 
-% TO REWRITE: two sentences in the end; the table is in the supplement.
-\paragraph{The strain is an unknown of its own.} How the field inside a cell is represented decides what its $T$-matrix is. The governing equation is
-written in displacement, and the strain enters it only through the stiffness contrast; how the strain is
-represented within a cell is therefore a modelling decision. The classical approximation, of the
-equivalent-inclusion method \citep{Eshelby1957,Mura1987} and of the coupled-dipole method for elastic
-waves \citep{Nestor1996}, takes it as uniform. That approximation is relaxed here by expanding the field in
-each cell in Legendre polynomials and testing the equation against the same polynomials (a Galerkin cell).
-The strain can then be represented in two ways: as the derivative of each cell's displacement polynomial,
-or as an unknown in its own right, with its own Legendre expansion over the cell. Which strain a tiling of
-cells needs is measured on a layer, which has an exact
-solution (Supplement~\S\ref{sec:strainmodel}, Table~\ref{tab:strainlayer}). Both schemes there are Galerkin, with the displacement a polynomial
-of degree $p$ in each cell; they differ only in the strain. The error in the reflected wave is followed as
-the cells are refined, and its order is the power of the cell size $h$ at which it falls. With the strain
-an independent polynomial of degree $p$, the error falls as $h^{2p+2}$: as $h^4$, $h^6$ and $h^8$ for
-$p=1$, $2$ and $3$. With the strain taken as the derivative of each cell's displacement polynomial, it falls
-only as $h^2$, $h^2$ and $h^4$, so that raising the degree from one to two gains nothing. This paper takes the second way.
+\paragraph{The strain is an unknown of its own.} The strain enters Eq.~\eqref{eq:ls} only through the stiffness
+contrast, so its form within a cell is a choice. We give it a polynomial of its own, tested like the
+displacement's. On a layer with an exact solution, cells of degree $p=1$, $2$ and $3$ so built converge at order
+$2p+2$, but only at second, second and fourth order when their strain is the derivative of their displacement
+(Supplement~\S\ref{sec:strainmodel}, Table~\ref{tab:strainlayer}).
 
-\paragraph{Cells and fields.} A cell is a cube $[-h,h]^3$ of half-width $h$ centred at $\mathbf{x}_c$, with
-local coordinates $\bxi=(\mathbf{x}-\mathbf{x}_c)/h\in[-1,1]^3$. It carries the nine-component state, the
-displacement and an independent engineering strain, as a polynomial in $\bxi$: its Legendre moments of
-degree at most one (four functions: the degree-one cell) or two (ten: the degree-two cell). The source density, the contrast times the state, is a polynomial in the
-source cell's coordinates $\bxi'$, written in the monomials $m_c(\bxi')=\xi_0'^{\,e_0}\xi_1'^{\,e_1}
-\xi_2'^{\,e_2}$ of degree at most two or four ($10$ or $35$ of them). With $\bP$ the $9\times9$ point
-propagator, the kernel of Eq.~\eqref{eq:ls9}, built from the Green's tensor and up to two of its derivatives, the cells $m$ and $n$ couple
-through the blocks
+\paragraph{Cells and blocks.} A cell is a cube of half-width $h$ centred at $\mathbf{x}_c$, with
+local coordinates $\bxi=(\mathbf{x}-\mathbf{x}_c)/h\in[-1,1]^3$. It carries the state as a polynomial in $\bxi$, by its
+Legendre moments of degree at most one (four functions: the degree-one cell) or two (ten: the degree-two cell), and
+the equation is tested against the same functions: a Galerkin cell. The source density, the contrast times the
+state, is written in the monomials $m_c(\bxi')=\xi_0'^{\,e_0}\xi_1'^{\,e_1}\xi_2'^{\,e_2}$ of the source cell's
+coordinates. With a contrast of the same degree as the field these have degree at most two or four, $10$ or $35$ of
+them. The cells $m$ and $n$ couple through the blocks
 \begin{equation}\label{eq:block}
   \bK_{ac}(\bR)=\int_{V_m}\!\int_{V_n}L_a(\bxi)\,\bP(\mathbf{x}-\mathbf{x}')\,m_c(\bxi')\,
   \dd^3x\,\dd^3x',\qquad \bR=\mathbf{x}_m-\mathbf{x}_n,
 \end{equation}
 $L_a$ a test function of the field cell (Figure~\ref{fig:block}). They are computed with test monomials and
-recombined into the orthogonal $L_a$. The integer offset between the cells is $\bo=\bR/2h$; the cells touch when
+recombined into the orthogonal $L_a$. The integer offset between the cells is $\bo=\bR/2h$. The cells touch when
 $\max_i|o_i|\le1$, and the self cell and its $26$ neighbours fall into four geometries up to the
 symmetries of the cube: self, face, edge and corner contact.
 
@@ -344,8 +331,9 @@ vertex, and the self block has $\mathbf x=\mathbf x'$ throughout the cell.}
 \label{fig:block}
 \end{figure}
 
-\paragraph{The $s$-form.} With $\mathbf{x}=\mathbf{x}_m+\bu$ and $\mathbf{x}'=\mathbf{x}_n+\bu'$ the kernel
-sees $\bR+\bs$, $\bs=\bu-\bu'\in[-2h,2h]^3$, and
+\paragraph{One integral over the separation.} With $\mathbf{x}=\mathbf{x}_m+\bu$ and $\mathbf{x}'=\mathbf{x}_n+\bu'$
+the kernel sees only $\bR+\bs$, $\bs=\bu-\bu'\in[-2h,2h]^3$, and the six-fold integral becomes three-fold, the
+\emph{$s$-form}
 \begin{equation}\label{eq:sform}
   \bK_{ac}(\bR)=\int W_{ac}(\bs)\,\bP(\bR+\bs)\,\dd^3s,\qquad W_{ac}(\bs)=\prod_iw_{e_{a,i}e_{c,i}}(s_i),
 \end{equation}
@@ -355,43 +343,43 @@ zero at $\pm2h$, and kinked at $0$ and $\pm2h$. In units of $h$, $\sigma=s/h$, t
 Eq.~\eqref{eq:sform} is cut into $8$ boxes on which $W_{ac}$ is a polynomial, whose corners lie on the
 breakpoints $\sigma_i\in\{-2,0,2\}$. The kernel is singular at $\bs=-\bR$, that is at
 $\boldsymbol\sigma^*=-2\bo$, which for touching cells is always a breakpoint: a vertex of some of the boxes,
-and at a distance of at least $2$ (in units of $h$) from the others.
+and at a distance of at least $2$ from the others.
 
-\paragraph{The series in the wavenumber.} With $g_k=\mathrm{e}^{\mathrm{i}kr}/r=\sum_{t\ge0}
-(\mathrm{i}k)^tr^{t-1}/t!$, the Green's tensor is a sum over powers $r^m$, $m=t-1\ge-1$, of two families,
+\paragraph{The series in the wavenumber.} A spherical wave is a series of powers of the distance,
+$\mathrm e^{\mathrm ikr}/r=\sum_n(\mathrm ik)^nr^{n-1}/n!$. The Green's tensor is therefore a series in $k_S$ on two
+families, $\delta_{ij}r^m$ and $\partial_i\partial_jr^m$,
 \begin{equation}\label{eq:series}
-  \bG_{ij}=\frac{1}{4\pi\mu}\sum_{m\ge-1}\Bigl[c_1(m)\,\delta_{ij}\,r^m+c_2(m)\,\partial_i\partial_jr^m\Bigr],
-  \qquad c_1=\frac{(\mathrm{i}k_S)^{m+1}}{(m+1)!},\quad
-  c_2=\frac{\mathrm{i}^{m+1}\bigl(k_S^{m+1}-k_P^{m+1}\bigr)}{k_S^2\,(m+1)!},
+  G_{ij}=\frac1{4\pi\mu}\sum_{n\ge0}(\mathrm ik_S)^n\Bigl[\frac{\delta_{ij}\,r^{n-1}}{n!}
+  -\bigl(1-\gamma^{n+2}\bigr)\frac{\partial_i\partial_jr^{n+1}}{(n+2)!}\Bigr],\qquad
+  \gamma=\frac{k_P}{k_S}=\frac\beta\alpha ,
 \end{equation}
-with $\mu$ the shear modulus and $k_P$, $k_S$ the compressional and shear wavenumbers of the background.
-The static (Kelvin) tensor is $c_1$ at $m=-1$ and $c_2$ at $m=1$. Since $\bP$ adds up to two derivatives,
-every entry of every block is a combination, with $9\times9$ coefficient tables $\mathsf{TA}_{\biota}$ and
-$\mathsf{TB}_{\biota}$, one for each family, fixed by the propagator's structure, of the scalar moments
+with $\mu$ the shear modulus, $\alpha$ and $\beta$ the speeds of compressional and shear waves and $k_P=\omega/\alpha$,
+$k_S=\omega/\beta$ their wavenumbers, all of the background. The term $n=0$ is the static (Kelvin) tensor. Since
+$\bP$ adds up to two derivatives, every entry of every block is a combination of the scalar moments
 \begin{equation}\label{eq:umoment}
-  \int_{V}\!\int_{V'}L_a(\bxi)\,\partial^{\biota}r^m\,m_c(\bxi')\,\dd^3x\,\dd^3x'
+  \int_{V_m}\!\int_{V_n}L_a(\bxi)\,\partial^{\biota}r^m\,m_c(\bxi')\,\dd^3x\,\dd^3x'
   =h^{\,6+m-|\biota|}\,U_{ac}(m,\biota;\bo),\qquad|\biota|\le4,
 \end{equation}
-where $\biota$ is the multi-index of derivatives with respect to $\mathbf{x}$. The $U$ are pure numbers:
-they depend on neither the frequency, the cell size nor the medium. For the self cell, $\bo=0$, we write $U(m,\biota)$. For even $m$, $r^m$ is a polynomial
-and the moment is an integral of polynomials over the boxes, exact by a Gauss rule of sufficient order.
-The odd $m$ carry the singularity, and they are the subject of this paper.
-
-\paragraph{The powers of the wavenumber.} Collecting the powers of the wavenumber,
+$\biota$ the multi-index of derivatives with respect to $\mathbf{x}$. The $U$ are pure numbers: they depend on
+neither the frequency, the cell size nor the medium. With $9\times9$ tables $\mathsf{TA}_{\biota}$ and
+$\mathsf{TB}_{\biota}$, fixed by Eq.~\eqref{eq:kernelblocks}, that say which derivatives of the two families enter
+which entry, the block is
 \begin{equation}\label{eq:kseries}
   \bK(\bR)=\sum_{n\ge0}(k_Sh)^n\bK_n(\bR),\qquad
   4\pi\mu\,\bK_n(\bR)=\mathrm i^n\Bigl[\frac{\mathbf A_n}{n!}-\bigl(1-\gamma^{n+2}\bigr)\frac{\mathbf B_n}{(n+2)!}\Bigr],
-  \qquad \gamma=\frac{k_P}{k_S}=\frac{\beta}{\alpha},
 \end{equation}
 \begin{equation}\label{eq:anbn}
   \mathbf A_n=\sum_{\biota}\mathsf{TA}_{\biota}\,h^{5-|\biota|}\,U(n-1,\biota;\bo),\qquad
   \mathbf B_n=\sum_{\biota}\mathsf{TB}_{\biota}\,h^{7-|\biota|}\,U(n+1,\biota;\bo).
 \end{equation}
-The term $n=0$ is the static (Kelvin) block. The series is that of $\mathrm e^{\mathrm ikr}$ and converges
-for every $k$; at $k_Sh\le0.2$ seven terms of the self block leave less than $4\times10^{-9}$ of the $T$-matrix
-(\S\ref{sec:checks}).
-An entry of row type $r$ and column type $c$ ($0$ for displacement or force, $1$ for strain or moment)
-scales as $h^{5-r-c}$, so the coefficients need be computed once, at $h=1$.
+This one series serves the whole paper: one cell ($\bo=0$) in \S\ref{sec:onecell}, cells that touch in
+\S\ref{sec:touching} and cells that do not in \S\ref{sec:distant}. It is the series of $\mathrm e^{\mathrm ikr}$ and
+converges for every $k$. An entry of row type $r$ and column type $c$ ($0$ for displacement or force, $1$ for strain
+or moment) scales as $h^{5-r-c}$, so the coefficients need be computed once, at $h=1$.
+
+An odd power of the wavenumber draws on even $m$, for which $r^m$ is a polynomial and the moment is exact by a Gauss
+rule of sufficient order. An even power draws on odd $m$, which carry the singularity. They are the subject of this
+paper.
 
 \paragraph{Moving derivatives.} For $m=-1$ and $m=1$ with enough derivatives the kernel
 $\partial^{\biota} r^m$ is a distribution at the singular point. Of the derivatives in $\biota$,
@@ -424,22 +412,25 @@ faces, the faces through the singular point carrying no flux; on a face, the der
 $y^{q-1}(a^2+y^2+z^2)^{(n+2)/2}$ lowers the power of $y$ by two and leaves edge integrals; on an edge the
 same step ends in a power, a square root or an inverse hyperbolic sine. One transcendental base case is
 left on the faces, $J[0,0;a;b,c;-3]=a^{-1}\arctan\bigl(bc/(a\sqrt{a^2+b^2+c^2})\bigr)$, $1/a$ times the
-solid angle the rectangle subtends at the singular point. The recursions divide by small integers only,
-and they were evaluated at forty digits. To use them for a box that is not anchored at the singular point,
-two steps are needed. On each axis an integral from $l$ to $u$ is the difference of two integrals from the
-origin (the singular point), so a box at a distance becomes a signed sum of eight anchored boxes of sides
-$2$ and $4$. And the polynomial weight is expanded in powers of $\bt$, so that each term is a master
-integral. Evaluated in this power basis, the master integrals are rounded to double precision and
-contracted with the expanded weights in double precision.
+solid angle the rectangle subtends at the singular point. For the plain powers of the distance in a cube these
+reductions are known: \citet{Bailey2007,Bailey2010} pass from the volume to the faces by the same theorem, and on a
+square face lower the power of the distance, and first powers of $y$ and $z$, by the same recurrences. Here they are
+carried to monomials of any degree and to boxes of unequal sides, which the weights and the derivatives of the elastic
+kernel need.
+
+A box that is not anchored at the singular point takes two more steps. On each axis an integral from $l$ to $u$ is the
+difference of two integrals from the origin, so the box becomes a signed sum of eight anchored boxes; and the
+polynomial weight is expanded in powers of $\bt$, so that each term is a master integral. In exact arithmetic this
+completes the closed form of every block. In double precision it is where the digits go (\S\ref{sec:touching}).
 
 \section{One cell}\label{sec:onecell}
 
 \subsection{The single-site matrix}\label{sec:cell}
 
-\paragraph{The degree-one Legendre cell.} A cube $[-h,h]^3$ with local coordinates $\bxi=(\bx-\bx_c)/h$ carries
+\paragraph{The degree-one Legendre cell.} The cell carries
 $\psi(\bx)=\sum_b\psi_bL_b(\bxi)$ over the four functions $L_b\in\{1,\xi_0,\xi_1,\xi_2\}$, each $\psi_b$ a
 nine-component vector: $36$ unknowns. With the contrast uniform in the cell the source density
-$\bD\psi$ is a polynomial on the same four functions. Testing Eq.~\eqref{eq:ls} and its derivative against
+$\bD\psi$ is a polynomial on the same four functions. Testing Eq.~\eqref{eq:ls9} against
 each $L_a$ gives the single-site equation
 \begin{equation}\label{eq:sitels}
   \bigl(\bM-\bK\bD\bigr)\psi=\langle L,\psi^0\rangle,\qquad \bM_{ab}=\langle L_a,L_b\rangle\,\bI_9,
@@ -456,45 +447,39 @@ Everything specific to the cube is in $\bN$; the contrast enters only through $\
 
 \subsection{Six constants, and a rational radiation}\label{sec:constants}
 
-% TO REWRITE: open with the box integrals, and say what is added to them.
-\paragraph{The moments, exactly.}\label{sec:moments} For odd $m$ the kernel $r^m$ is singular or not smooth
-at $\bs=0$, which for the self cell is the centre of the support. The integral of Eq.~\eqref{eq:umoment}
-is then reduced, exactly as for two cells that touch (\S\ref{sec:blocks}): the derivatives that make
-the kernel a distribution are moved onto $W$, whose second derivative carries plane deltas at its kinks;
-$W$ is a polynomial on each of the eight boxes $[0,\pm2]^3$ that meet at the singular point; and each
-piece is a box or face integral of a monomial times a power of the distance, reduced from volume to faces to
-edges by recurrences whose base cases are elementary. Carried out in exact arithmetic, every such moment is
-a closed form. For even $m$ the kernel is a polynomial, $\partial^{\biota}r^m=0$ for $|\biota|>m$, and the
-box integrals are rational. Through $(k_Sh)^6$ the self block needs $223$ moments, $m=-1$ to $7$; each is
-derived symbolically (\path{scripts/derive_legendre_cell_dynamic.py}).
-
-The moments of Eq.~\eqref{eq:umoment} for odd $m$ are built from the master integrals of the self cell's
-boxes, whose sides are $2$ and whose corners lie at $0$ and $\pm2$. Their recurrences only multiply powers
-of $\sqrt{a^2+b^2+c^2}$ with $a,b,c\in\{0,2\}$, which gives $\sqrt2$ and $\sqrt3$, and end in three base
-cases: $\operatorname{arsinh}(c/\sqrt{a^2+b^2})$, which gives $\operatorname{arsinh}1=\ln(1+\sqrt2)$ and
-\begin{equation}\label{eq:arsinh}
-  \operatorname{arsinh}\frac1{\sqrt2}=\ln\frac{1+\sqrt3}{\sqrt2}=\tfrac12\ln\bigl(2+\sqrt3\bigr),
+\paragraph{What is known, and what is added.} The simplest moment of the self cell, that of $1/r$ between two uniform
+densities, is a box integral with a published value. On the cell of side $2$ it is $32\,\Delta_3(-1)$, where
+\begin{equation}\label{eq:delta3}
+  \Delta_3(-1)=\tfrac1{15}\bigl[6-10\pi+6\sqrt2-12\sqrt3+30\ln(1+\sqrt2)+30\ln(2+\sqrt3)\bigr]=1.88231\ldots
 \end{equation}
-since $(1+\sqrt3)^2/2=2+\sqrt3$, and $\arctan\bigl(bc/a\sqrt{a^2+b^2+c^2}\bigr)=\pi/6$. So for every
-odd $m$, and for every derivative, $U(m,\biota)$ is a combination with rational coefficients of
+is the mean of $1/r$ between two points of the unit cube \citep{Bailey2010}. The means of the other odd powers of the
+distance are on the same six constants, and those of the even powers are rational \citep{Bailey2007,Bailey2010}, in a
+subject that began with \citet{Anderssen1976}. What is added here is the elastic cell. The same six constants suffice
+for every polynomial weight of degree one and for every derivative of the distance, to the fourth, taken as a
+distribution, and we have derived every moment that the self block needs through the sixth power of the frequency:
+$223$ of them, $m=-1$ to $7$, in exact arithmetic (\path{scripts/derive_legendre_cell_dynamic.py}).
+
+\paragraph{Why six.} For the self cell the singular point is the centre of the support of $W$, and the eight boxes on
+which $W$ is a polynomial meet there, so each moment $U(m,\biota)$ of odd $m$ is a sum of master integrals whose sides
+are all $2$. Their recurrences only multiply powers of $\sqrt{a^2+b^2+c^2}$ with $a,b,c\in\{0,2\}$, which gives
+$\sqrt2$ and $\sqrt3$, and end in three base cases, $\arctan\bigl(bc/a\sqrt{a^2+b^2+c^2}\bigr)=\pi/6$,
+$\operatorname{arsinh}1=\ln(1+\sqrt2)$ and
+\begin{equation}\label{eq:arsinh}
+  \operatorname{arsinh}\frac1{\sqrt2}=\ln\frac{1+\sqrt3}{\sqrt2}=\tfrac12\ln\bigl(2+\sqrt3\bigr).
+\end{equation}
+So for every odd $m$, and for every derivative, $U(m,\biota)$ is a combination with rational coefficients of
 \begin{equation}\label{eq:sixconstants}
   1,\qquad \pi,\qquad \sqrt2,\qquad \sqrt3,\qquad \ln\bigl(1+\sqrt2\bigr),\qquad \ln\bigl(2+\sqrt3\bigr).
 \end{equation}
-The means of the powers of the distance in a cube are known on the same constants
-\citep{Bailey2007,Bailey2010}, a subject that began with \citet{Anderssen1976}.
-The two logarithms come from the geometry of the cube: $\ln(1+\sqrt2)=\operatorname{arsinh}1$ from its faces,
-whose diagonal is $\sqrt2$ times the side, and $\ln(2+\sqrt3)=2\operatorname{arsinh}(1/\sqrt2)$ from the cube
-itself, whose body diagonal is $\sqrt3$ times the side. It appears elsewhere as $-\ln(2-\sqrt3)$, the same number.
-We write it as $\ln(2+\sqrt3)$, which avoids the cancellation in $2-\sqrt3$ and is the better conditioned in
-floating point.
-By Eq.~\eqref{eq:anbn}, $\bK_n$ draws on $m=n-1$ and $n+1$. An even power of $k_Sh$ therefore uses odd
-$m$ and is a combination of the six constants; an odd power uses even $m$, polynomial kernels, and is
-rational. Divided by the $4\pi$ of Eq.~\eqref{eq:kseries}, an even power is a rational combination of
-$1/\pi$, $1$, $\sqrt2/\pi$, $\sqrt3/\pi$, $\ln(1+\sqrt2)/\pi$ and $\ln(2+\sqrt3)/\pi$, and an
-odd power a rational multiple of $1/\pi$. The derivation confirms both through the highest power computed:
-the constants that occur in $\bK_0$, $\bK_2$, $\bK_4$ and $\bK_6$ are exactly the six, and every entry of
-$\bK_1$, $\bK_3$ and $\bK_5$ is rational. In the static strain blocks the two logarithms occur only in the combination
-$\chi_2$ of the three static constants
+The first logarithm comes from the faces of the cube, whose diagonal is $\sqrt2$ times the side, and the second from
+the cube itself, whose diagonal is $\sqrt3$ times the side. For even $m$ the kernel is a polynomial and the moments are
+rational.
+
+By Eq.~\eqref{eq:anbn}, $\bK_n$ draws on $m=n-1$ and $n+1$. Up to the factor $1/4\pi\mu$ of Eq.~\eqref{eq:kseries}, an
+even power of $k_Sh$ is therefore a rational combination of the six constants and an odd power is rational. The
+derivation confirms both through the highest power computed: the constants that occur in $\bK_0$, $\bK_2$, $\bK_4$
+and $\bK_6$ are exactly the six, and every entry of $\bK_1$, $\bK_3$ and $\bK_5$ is rational. In the static strain
+blocks the two logarithms occur only in the combination $\chi_2$ of the three static constants
 \begin{equation}\label{eq:staticconstants}
   \chi_2=\frac{\ln(1+\sqrt2)-\tfrac12\ln(2+\sqrt3)}{\pi},\qquad
   \chi_1=\frac{1-2\sqrt2+\sqrt3}{\pi}+2\chi_2,\qquad
@@ -511,8 +496,8 @@ of \S\ref{sec:group} it is
 \end{equation}
 so that the term $k_Sh\,h^2N_{T_{1u},1}$ of $\bM^{-1}\bK$ is $8h^3$ times
 $\mathrm i\,k_S(2+\gamma^3)/(12\pi\mu)$, the imaginary part of $\bG(0)$: the radiation damping of a point
-force carrying the cell's total force, as it must be at lowest order. The next odd power, $n=3$, is
-again rational; it enters $A_{1g}$, $E_g$, $T_{1g}$, $T_{2g}$ and $T_{1u}$, and vanishes on $T_{2u}$,
+force carrying the cell's total force, as it must be at lowest order. The third power
+enters $A_{1g}$, $E_g$, $T_{1g}$, $T_{2g}$ and $T_{1u}$, and vanishes on $T_{2u}$,
 $A_{2u}$ and $E_u$; the fifth enters every representation.
 
 \subsection{The cube group}\label{sec:group}
@@ -549,13 +534,10 @@ vectors (Appendix~\ref{app:group}),
 \end{aligned}
 \end{equation}
 each block given by Eq.~\eqref{eq:tgamma} below and $\bI_d$ repeating it once for each row of its
-representation. The reduction does not make the matrix hold fewer numbers: in the natural ordering the
-$180$ non-zero entries of $\bM-\bK\bD$ take only $25$ distinct values up to sign, the symmetry of the cube
-repeating them within and between the blocks of the four functions, while the eight blocks hold $35$
-entries, combinations of those values in the partner basis. What it changes is the coupling: the $36$
-unknowns, coupled through those entries in one $36\times36$ system, separate into independent systems of at
-most four unknowns (Figure~\ref{fig:blocks}), each inverted on its own, which is what lets $\bT_{36}$ be
-written out in closed form.
+representation. The $36$ unknowns, coupled in one $36\times36$ system, separate into independent systems of at
+most four (Figure~\ref{fig:blocks}), which is what lets $\bT_{36}$ be written out in closed form.
+Appendix~\ref{app:group} gives the group's action on the unknowns, why the commutation holds, Schur's lemma and what
+it requires, and the vectors that span one row of each block (Table~\ref{tab:vectors}).
 
 \begin{figure}[t]
 \centering
@@ -571,10 +553,7 @@ to the $21$ odd (lighter). Within a block, the lighter row and column are its si
 coupled to the strain only through $\omega^2\Delta\rho$ (Eq.~\eqref{eq:schurcomplement}). The same structure holds at every frequency and for every power of $k_Sh$, and
 for $\bT_{36}$.}
 \label{fig:blocks}
-\end{figure} Appendix~\ref{app:group} gives the group's action on the unknowns,
-why the commutation holds, Schur's lemma and what it requires, and the vectors that span one row of each
-block (Table~\ref{tab:vectors}); the reduction is exact, with no residual at any power computed
-(\S\ref{sec:checks}).
+\end{figure}
 
 On each representation
 \begin{equation}\label{eq:tgamma}
@@ -586,10 +565,10 @@ with $\bD_\Gamma$ the contrast on the vectors of $\Gamma$, which is $\omega^2\De
 vector and a combination of $\Delta\lambda$ and $\Delta\mu$ on a strain vector, and $\widehat{\mathbf A}_{\Gamma,n}$,
 $\widehat{\mathbf B}_{\Gamma,n}$ the reduced forms of $\mathbf A_n$ and $\mathbf B_n$ divided by $4\pi M_\Gamma$. Each
 of their entries is a rational vector on the six constants (\S\ref{sec:constants}); all of them, through
-the highest power computed, are in the data file of the Data availability section, as $P_n$ and $Q_n$. As an example, the uniform
-dilatation ($A_{1g}$, the strain vector) has $\widehat A_{0}=-\tfrac13$ and $\widehat B_{0}=-\tfrac23$, so that its static
-entry is $\mu N=-\tfrac13+\tfrac12(1-\gamma^2)\tfrac23=-\gamma^2/3$, that is
-$N=-1/[3(\lambda+2\mu)]$, the value for every shape. Its first
+the highest power computed, are in the data file of the Data availability section, as $P_n$ and $Q_n$. The uniform
+dilatation ($A_{1g}$, the strain vector), for example, has $\widehat A_{0}=-\tfrac13$ and
+$\widehat B_{0}=-\tfrac23$, so that its static entry is $\mu N=-\tfrac13+\tfrac12(1-\gamma^2)\tfrac23=-\gamma^2/3$,
+that is $N=-1/[3(\lambda+2\mu)]$, the value for every shape. Its first
 dynamic correction is
 \begin{equation}\label{eq:a1gdyn}
   \mu N_{A_{1g},2}[\varepsilon,\varepsilon]=-\frac{1}{2}\Bigl[\widehat A_2-\frac{1-\gamma^4}{12}\widehat B_2\Bigr],\qquad
@@ -599,72 +578,10 @@ dynamic correction is
 and likewise for $\widehat B_2$ (the data file); $(k_Sh)^2$ times this is the leading change with frequency of
 the cell's dilatational self-interaction.
 
-\paragraph{Inversion in closed form.} The reduction matters because of what it does to the inverse in
-Eq.~\eqref{eq:t36}. On the irreducible representations the $36\times36$ matrix to be inverted becomes eight
-blocks of order at most four, and each block's inverse is an explicit formula in the contrast and in
-$k_Sh$: the $T$-matrix is a closed-form function of the material and the frequency, not a number obtained
-for one contrast and one frequency at a time. The structure is not peculiar to the Galerkin cell. The author first found it, with a closed-form
-inverse and the physical reading that follows, for the cell with derived strain, the displacement expanded
-about the centre to its second gradients (Supplement~\S\ref{sec:strainmodel}), in an unpublished notebook
-\citep{NestorNotebooks2012}. There too the system splits by parity: the first gradients form a block of
-their own, while the displacement couples only to the second gradients; the displacement follows from a
-Schur complement, $\mathbf u=(\mathbf A_{11}-\mathbf A_{13}\mathbf A_{33}^{-1}\mathbf A_{31})^{-1}(\cdots)$,
-the counterpart of Eq.~\eqref{eq:schurcomplement}; and in the static limit the strain is
-$(\bI-\mathsf M\,\delta c)^{-1}$ times the incident strain, with $\mathsf M$ the integral of the second
-derivatives of $\bG$ over the cell: Eshelby's form. It is derived here for the
-Legendre cell, whose strain is an unknown of its own, at every power of $k_Sh$, with each step checked. On each representation the contrast is the same simple
-matrix whatever the cell's material, from Table~\ref{tab:vectors} and the contrast operator of
-Eq.~\eqref{eq:ls9}:
-\begin{equation}\label{eq:deltagamma}
-\begin{gathered}
-  \bD_{T_{1g}}=\omega^2\Delta\rho,\qquad \bD_{A_{2u}}=\bD_{E_u}=2\Delta\mu,\qquad
-  \bD_{T_{2u}}=2\Delta\mu\,\bI_2,\\
-  \bD_{A_{1g}}=\operatorname{diag}\bigl(\omega^2\Delta\rho,\;3\Delta\lambda+2\Delta\mu\bigr),\qquad
-  \bD_{E_g}=\bD_{T_{2g}}=\operatorname{diag}\bigl(\omega^2\Delta\rho,\;2\Delta\mu\bigr),\\
-  \bD_{T_{1u}}=\omega^2\Delta\rho\oplus
-  \begin{pmatrix}\Delta\lambda+2\Delta\mu&2\Delta\lambda\\ \Delta\lambda&2\Delta\lambda+2\Delta\mu\end{pmatrix}
-  \oplus2\Delta\mu .
-\end{gathered}
-\end{equation}
-With $\mathbf X_\Gamma=\bN_\Gamma\bD_\Gamma$, Eq.~\eqref{eq:tgamma} is inverted by Cramer's rule,
-\begin{equation}\label{eq:cramer}
-\begin{gathered}
-  \bT_\Gamma=\frac{M_\Gamma\bD_\Gamma\operatorname{adj}(\bI-\mathbf X_\Gamma)}{\det(\bI-\mathbf X_\Gamma)},
-  \qquad\text{for instance}\\[4pt]
-  (\bI-\mathbf X)^{-1}=\frac{1}{(1-X_{11})(1-X_{22})-X_{12}X_{21}}
-  \begin{pmatrix}1-X_{22}&X_{12}\\X_{21}&1-X_{11}\end{pmatrix}
-\end{gathered}
-\end{equation}
-for a block of order two, and $M\Delta/(1-N\Delta)$ for a block of order one; the block of order four,
-$T_{1u}$, has a determinant of degree four in the contrast. Three things follow, none of which a numerical
-inverse gives.
-
-\emph{The $T$-matrix is an explicit function of the contrast.} Each entry of $\bT_\Gamma$ is a ratio of
-polynomials in $\Delta\lambda$, $\Delta\mu$ and $\omega^2\Delta\rho$, of degree at most $n_\Gamma$, with
-coefficients the entries of $\bN_\Gamma$, which carry the frequency through Eq.~\eqref{eq:tgamma} and nothing
-else of the material. A new contrast needs no new solve, and the derivatives of $\bT$ with respect to the
-contrast, which an inversion for the medium needs, are those of explicit rational functions.
-
-\emph{Its poles are written down.} $\bT_\Gamma$ is singular where $\det(\bI-\bN_\Gamma\bD_\Gamma)=0$, one
-condition per representation, explicit in the contrast; and the expansion of $(\bI-\mathbf X_\Gamma)^{-1}$
-in powers of the contrast, the Born series of the cell, converges exactly when the eigenvalues of the at most
-$4\times4$ matrix $\mathbf X_\Gamma$ lie inside the unit circle.
-
-\emph{Classical results appear as special cases.} In the static limit the uniform dilatation decouples
-($\omega^2\Delta\rho\to0$ removes the displacement row of $A_{1g}$), $N=-1/[3(\lambda+2\mu)]$, and with
-$D=3\Delta\lambda+2\Delta\mu=3\Delta K$, $K=\lambda+\tfrac23\mu$ the bulk modulus and $K'=K+\Delta K$,
-\begin{equation}\label{eq:eshelby}
-  T_{A_{1g}}=\frac{8h^3D}{1+D/[3(\lambda+2\mu)]}
-  =8h^3\,3\Delta K\,\frac{K+\tfrac43\mu}{K'+\tfrac43\mu},
-\end{equation}
-Eshelby's dilatational result for a sphere \citep{Eshelby1957}, with its pole at $K'=-\tfrac43\mu$; the
-closed form agrees with the numerical $\bT_{36}$ to $1.1\times10^{-15}$ (\S\ref{sec:checks}). The two shear channels $E_g$ and $T_{2g}$
-take the same form with the cube's constants of Table~\ref{tab:channels} in place of the sphere's.
-
-\paragraph{Each block is simpler still.} Every block holds at most one displacement vector
-(Table~\ref{tab:vectors}), and the contrast on it is $\omega^2\Delta\rho=(k_Sh)^2\beta^2\Delta\rho/h^2$, which
-vanishes in the static limit. Ordering a block as its displacement vector $u$ and its strain vectors
-$\varepsilon$, the inverse follows from the Schur complement on that single unknown:
+\paragraph{Inversion in closed form.} What is left to invert is $\bI-\mathbf X_\Gamma$, with
+$\mathbf X_\Gamma=\bN_\Gamma\bD_\Gamma$, of order at most four. It is simpler still, because every block holds at most
+one displacement vector (Table~\ref{tab:vectors}). Ordering a block as its displacement vector $u$ and its strain
+vectors $\varepsilon$, the inverse follows from the Schur complement on that single unknown:
 \begin{equation}\label{eq:schurcomplement}
   (\bI-\mathbf X)^{-1}=
   \begin{pmatrix}
@@ -673,19 +590,22 @@ $\varepsilon$, the inverse follows from the Schur complement on that single unkn
   \end{pmatrix},\qquad
   \begin{aligned}
     a&=1-X_{uu},\quad \mathbf b=-\mathbf X_{u\varepsilon},\quad \mathbf c=-\mathbf X_{\varepsilon u},\\
-    \mathbf S&=\bI-\mathbf X_{\varepsilon\varepsilon}-\mathbf c\,\mathbf b/a ,
+    \mathbf S&=\bI-\mathbf X_{\varepsilon\varepsilon}-\mathbf c\,\mathbf b/a .
   \end{aligned}
 \end{equation}
-where $a$ is a number and $\mathbf X_{\varepsilon u}=\bN_{\varepsilon u}\,\omega^2\Delta\rho$, the only route by
-which the displacement reaches the strain, is of order $(k_Sh)^2$. What remains to invert is the strain
-matrix $\mathbf S$: a number for $A_{1g}$, $E_g$, $T_{2g}$, $A_{2u}$ and $E_u$, a $2\times2$ matrix for
-$T_{2u}$ and a $3\times3$ one for $T_{1u}$, while $T_{1g}$ is the displacement alone
-(Table~\ref{tab:inverse}).
+Here $a$ is a number, and $\mathbf X_{\varepsilon u}=\bN_{\varepsilon u}\,\omega^2\Delta\rho$, the only route by
+which the displacement reaches the strain, is of order $(k_Sh)^2$. What remains is the strain
+matrix $\mathbf S$, a number in five of the eight blocks (Table~\ref{tab:inverse}). The contrast of a block is diagonal
+except on the two normal-strain vectors of $T_{1u}$, where it is
+\begin{equation}\label{eq:deltagamma}
+  \begin{pmatrix}\Delta\lambda+2\Delta\mu&2\Delta\lambda\\ \Delta\lambda&2\Delta\lambda+2\Delta\mu\end{pmatrix}.
+\end{equation}
 
 \begin{table}[htbp]
 \centering
 \caption{What each block leaves to invert. A block of size $n_\Gamma\times n_\Gamma$ is repeated $d_\Gamma$
-times (Eq.~\eqref{eq:t36blocks}); $\bD_\Gamma$ is its contrast, Eq.~\eqref{eq:deltagamma}; $a=1-X_{uu}$ is
+times (Eq.~\eqref{eq:t36blocks}); $\bD_\Gamma$ is its contrast, with the matrix of Eq.~\eqref{eq:deltagamma} as the
+$2\times2$ part of $T_{1u}$; $a=1-X_{uu}$ is
 the number of Eq.~\eqref{eq:schurcomplement} for its displacement vector, and $\mathbf S$ the strain matrix.
 In the static limit ($k_Sh\to0$, $\omega^2\Delta\rho\to0$) every displacement drops out.}\label{tab:inverse}
 \small
@@ -694,47 +614,51 @@ In the static limit ($k_Sh\to0$, $\omega^2\Delta\rho\to0$) every displacement dr
 $\Gamma$ & block ($\times d_\Gamma$) & contrast $\bD_\Gamma$ & left to invert & static limit \\
 \midrule
 $A_{1g}$ & $2\times2$ & $\operatorname{diag}(\omega^2\Delta\rho,\,3\Delta\lambda+2\Delta\mu)$ & $a$; $\mathbf S$ a number &
-Eq.~\eqref{eq:scalarchannel}, Eshelby's sphere \\
+one channel, Eshelby's sphere \\
 $E_g$ & $2\times2$ ($\times2$) & $\operatorname{diag}(\omega^2\Delta\rho,\,2\Delta\mu)$ & $a$; $\mathbf S$ a number &
-Eq.~\eqref{eq:scalarchannel} \\
+one channel \\
 $T_{1g}$ & $1\times1$ ($\times3$) & $\omega^2\Delta\rho$ & $a$ alone & vanishes (rotation) \\
 $T_{2g}$ & $2\times2$ ($\times3$) & $\operatorname{diag}(\omega^2\Delta\rho,\,2\Delta\mu)$ & $a$; $\mathbf S$ a number &
-Eq.~\eqref{eq:scalarchannel} \\
+one channel \\
 $T_{1u}$ & $4\times4$ ($\times3$) & $\omega^2\Delta\rho\oplus(2\times2)\oplus2\Delta\mu$ & $a$; $\mathbf S$ $3\times3$ &
 the $3\times3$ strain block \\
-$T_{2u}$ & $2\times2$ ($\times3$) & $2\Delta\mu\,\bI_2$ & $2\times2$: two scalar channels &
-two channels of Eq.~\eqref{eq:scalarchannel}'s form \\
-$A_{2u}$ & $1\times1$ & $2\Delta\mu$ & a number & Eq.~\eqref{eq:scalarchannel} \\
-$E_u$ & $1\times1$ ($\times2$) & $2\Delta\mu$ & a number & Eq.~\eqref{eq:scalarchannel} \\
+$T_{2u}$ & $2\times2$ ($\times3$) & $2\Delta\mu\,\bI_2$ & $\mathbf S$ $2\times2$ & two channels \\
+$A_{2u}$ & $1\times1$ & $2\Delta\mu$ & $\mathbf S$ a number & one channel \\
+$E_u$ & $1\times1$ ($\times2$) & $2\Delta\mu$ & $\mathbf S$ a number & one channel \\
 \bottomrule
 \end{tabular}
-\end{table} In the static limit
-$\mathbf c=0$, the displacement drops out, and the five uniform-strain and scalar channels are each of the
-form of Eq.~\eqref{eq:eshelby},
-\begin{equation}\label{eq:scalarchannel}
-  T_\Gamma=\frac{M_\Gamma D_\Gamma}{1-N_\Gamma D_\Gamma},\qquad
-  D_\Gamma=3\Delta\lambda+2\Delta\mu\ (A_{1g}),\quad 2\Delta\mu\ (E_g,\ T_{2g},\ A_{2u},\ E_u),
-\end{equation}
-one number $N_\Gamma$ per channel. For $T_{2u}$ the contrast is a multiple of the identity, $2\Delta\mu\,\bI_2$,
-so the two eigenvectors of $\bN_{T_{2u}}$ split it into two channels of the same form. Only the strain's
-first moments in $T_{1u}$, three unknowns coupled by the $2\times2$ normal-stress part of the contrast,
-need a $3\times3$ inverse. The structure is exact: the displacement column of $\mathbf X$ vanishes to
-round-off as $k_Sh\to0$, and Eq.~\eqref{eq:schurcomplement} reproduces the numerical inverse of every block
-to $4.4\times10^{-16}$ for $k_Sh$ up to $0.3$.
+\end{table}
 
-\paragraph{The static cell is a set of Eshelby channels.} Put together, the static single-site
-$T$-matrix of the cube is, apart from the three coupled strain moments of $T_{1u}$, a set of independent
-scalar channels,
+\paragraph{Where the structure comes from.} The structure is not peculiar to the Galerkin cell. The author first found
+it, with a closed-form inverse and the physical reading that follows, for the cell with derived strain, the
+displacement expanded about the centre to its second gradients (Supplement~\S\ref{sec:strainmodel}), in an unpublished
+notebook \citep{NestorNotebooks2012}. There too the system splits by parity: the first gradients form a block of their
+own, while the displacement couples only to the second gradients and follows from a Schur complement, the counterpart
+of Eq.~\eqref{eq:schurcomplement}; and in the static limit the strain takes Eshelby's form. It is derived here for the
+Legendre cell, whose strain is an unknown of its own, at every power of $k_Sh$.
+
+\paragraph{The static cell is a set of Eshelby channels.} In the static limit $\omega^2\Delta\rho$ vanishes, and
+$\mathbf c$ with it, so the displacement drops out. What is left is, apart from the three coupled strain moments of
+$T_{1u}$, a set of independent scalar channels,
 \begin{equation}\label{eq:eshelbychannels}
   \boxed{\;T_\Gamma=\frac{M_\Gamma D_\Gamma}{1-N_\Gamma D_\Gamma}\;}
 \end{equation}
 each with the contrast $D_\Gamma$ that acts on it and one constant $N_\Gamma$, the cube's counterpart of
-Eshelby's tensor for that channel (Table~\ref{tab:channels}). This is the form Eshelby found for an
-ellipsoid \citep{Eshelby1957}, where the self-interaction of a uniform eigenstrain is uniform; the cube's
-is not, and it has more channels, but each keeps the form, with its constant in closed form. For the
-dilatation the constant is the sphere's, as it is for every shape. The strain's first moments add the
-channels $A_{2u}$, $E_u$ and the two of $T_{2u}$, the cube's counterparts of the linear eigenstrains of an
-ellipsoid \citep{Mura1987}.
+Eshelby's tensor for that channel (Table~\ref{tab:channels}). On $T_{2u}$ the contrast is a multiple of the identity,
+so the two eigenvectors of $\bN_{T_{2u}}$ give two channels.
+
+This is the form Eshelby found for an ellipsoid \citep{Eshelby1957}, in which a uniform eigenstrain makes a uniform
+field. In a cuboid the field is not uniform. It is known in closed form point by point \citep{Chiu1977,Nozaki2001}, so
+a uniform-strain closure for the cube depends on the point where it is imposed. The Galerkin cell imposes it on
+average over the cell, and its constants are those averages, exact, channel by channel. The strain's first moments add
+the channels $A_{2u}$, $E_u$ and $T_{2u}$, the counterparts of the linear eigenstrains of an ellipsoid
+\citep{Mura1987}. For the dilatation the constant is the sphere's, as it is for every shape, and with
+$D=3\Delta\lambda+2\Delta\mu=3\Delta K$, $K=\lambda+\tfrac23\mu$ the bulk modulus and $K'=K+\Delta K$ the channel is
+\begin{equation}\label{eq:eshelby}
+  T_{A_{1g}}=\frac{8h^3D}{1+D/[3(\lambda+2\mu)]}
+  =8h^3\,3\Delta K\,\frac{K+\tfrac43\mu}{K'+\tfrac43\mu},
+\end{equation}
+Eshelby's result for a sphere, with its pole at $K'=-\tfrac43\mu$.
 
 \paragraph{The cube's two shear channels average to the sphere's.} A sphere has one uniform-shear channel,
 five-dimensional. The cube splits it into $E_g$ (two dimensions) and $T_{2g}$ (three), with different
@@ -775,44 +699,27 @@ $T_{2u}$ & first moments, two channels & $2\Delta\mu$ & eigenvalues of $\mu\bN_{
 \end{tabular}
 \end{table}
 
-% TO REWRITE: merge with the paragraph on the static channels, which says the same.
-\paragraph{Eshelby's form, extended to the cube.} The static cell is a set of independent channels of
-Eshelby's form, Eq.~\eqref{eq:eshelbychannels}, with one closed-form constant each (Table~\ref{tab:channels}).
-The static self-interaction of a cuboid inclusion is known in closed form point by point
-\citep{Chiu1977,Nozaki2001}; it is not uniform, so a uniform-strain closure for the cube depends on where it is
-imposed. The Galerkin cell imposes it on average over the cell, and its constants are those averages, exact,
-channel by channel; the strain's first moments add channels of the same form. The dynamic $T$-matrix keeps the structure, with the displacement entering each
-channel through the single number $a$ of Eq.~\eqref{eq:schurcomplement}. The closed-form inverse makes the physics
-visible, as it did for the derived-strain cell in the author's earlier notebook \citep{NestorNotebooks2012},
-which has the same block structure.
-The Legendre cell scatters through a
-few independent channels, each with one constant and one resonance, $1-N_\Gamma D_\Gamma=0$.
-
 \subsection{A function, not a number}\label{sec:closedinverse}
 
-\paragraph{What the closed-form inverse buys.} The block formulas are not the fastest way to a number:
-assembling $\bK$ and handing the $36\times36$ system to a library solver takes $0.10$\,ms, two fifths of their
-cost, because at this size the time goes to the interpreter, not the arithmetic. They cost more code as
-well: the partner vectors of Table~\ref{tab:vectors}, the reduction of each $\bK_n$, and one inverse
-formula per representation. What that code buys is that $\bT$ stops being a number and becomes a function,
-with three consequences that a solver cannot supply (\S\ref{sec:group}).
+The block formulas are not the fastest way to a number: assembling $\bK$ and handing the $36\times36$ system to a
+library solver takes $0.10$\,ms against their $0.26$\,ms, because at this size the time goes to the interpreter, not
+the arithmetic. They cost more code as well. What they buy is that $\bT$ stops being a number and becomes an explicit
+function of the contrast and the frequency, with three consequences that a solver cannot supply.
 \begin{itemize}
-\item \emph{The material enters last and cheaply.} $\bN_\Gamma$ depends only on the background and the
-frequency. In an inversion for the medium, where the contrast changes at every iteration and the background
-and frequencies do not, $\bN_\Gamma$ is evaluated once per frequency and every later $\bT$ is a handful of
-scalar operations on the new contrast; its derivatives with respect to $\Delta\lambda$, $\Delta\mu$ and
-$\Delta\rho$, the cell's sensitivities, are those of explicit rational functions, with no finite differences
-and no adjoint solve.
+\item \emph{The material enters last and cheaply.} Each entry of $\bT_\Gamma$ is a ratio of polynomials in
+$\Delta\lambda$, $\Delta\mu$ and $\omega^2\Delta\rho$, of degree at most $n_\Gamma$, whose coefficients, the entries of
+$\bN_\Gamma$, depend only on the background and the frequency. In an inversion for the medium the contrast changes at
+every iteration and they do not: every later $\bT$ is a handful of scalar operations, and its derivatives with respect
+to the contrast, the cell's sensitivities, are those of explicit rational functions.
 \item \emph{Each channel says what it sees.} The uniform dilatation ($A_{1g}$) responds to the bulk
 contrast only; $E_g$, $T_{2g}$, $A_{2u}$, $E_u$ and $T_{2u}$ to the shear contrast only; $T_{1u}$ alone
 mixes the two. The density enters only the blocks that hold a displacement unknown, and there through the
-single number $a$ of Eq.~\eqref{eq:schurcomplement}. Which elastic parameter is visible in which scattering channel is read from
-the formula, not inferred from computed patterns.
-\item \emph{Resonance and convergence are written down.} Each block's poles are the zeros of
-$\det(\bI-\mathbf X_\Gamma)=a\det\mathbf S$, explicit in the contrast and the frequency, and the cell's Born series converges exactly
-when the eigenvalues of a matrix of order at most four lie inside the unit circle. Near a resonance the
-ill-conditioning sits in these scalar denominators, where it can be monitored, rather than spread through a
-$36\times36$ solve.
+single number $a$ of Eq.~\eqref{eq:schurcomplement}.
+\item \emph{Resonance and convergence are written down.} The poles of a block are the zeros of
+$\det(\bI-\mathbf X_\Gamma)=a\det\mathbf S$, explicit in the contrast and the frequency, and the cell's Born series, the
+expansion of the inverse in powers of the contrast, converges exactly when the eigenvalues of a matrix of order at
+most four lie inside the unit circle. Near a resonance the ill-conditioning sits in these scalar denominators, where it
+can be monitored.
 \end{itemize}
 
 \section{Why the two-centre expansion cannot supply the neighbours}\label{sec:twocentre}
@@ -887,9 +794,9 @@ under which the two-centre series is assured to converge (Table~\ref{tab:twocent
 
 \paragraph{The test.} We test the series on the coupling moment of the kernel $1/r$,
 $U_{ac}(\bo)=\int\!\int\bxi^{\mathbf e_a}\,|\mathbf x-\mathbf x'|^{-1}\,\bxi'^{\,\mathbf e_c}$, for cells
-of half-width $h=1$ carrying a degree-one field (four test monomials and ten source monomials). The kernel
-$1/r$ is the static singular part that every family of the propagator shares (the term $m=-1$ of
-Eq.~\eqref{eq:series}), so its behaviour is the behaviour of the series for every block. The exact value
+of half-width $h=1$ carrying a degree-one field (four test monomials and ten source monomials). It is the mildest
+case. The kernel $1/r$ is the least singular part of the static propagator, whose derivatives are singular at the
+same point, so the blocks can be expected to do no better. The exact value
 is, for cells that touch, the stable closed form of \S\ref{sec:stable}, accurate to round-off against the
 forty-digit reference of \S\ref{sec:reference}; for cells apart, Gauss rules of $32$ points per axis on
 each of the eight pieces of the $s$-form, which reach round-off because the integrand is then smooth. The
@@ -939,56 +846,37 @@ For cells that touch it cannot: a box whose closure holds the singular point $\b
 one half-diagonal of it, so its own ratio is at least one, however finely the support is cut, and such a box
 always exists because $\bs^*$ lies on the boundary of the support. The interaction of a cell with its
 neighbours, which carries the singular part of the coupling in a space-filling medium, is therefore out of
-reach of the expansion that methods leaving gaps between their scatterers rely on. In a homogeneous
-reference medium it is also where the coupling is strongest. In a stratified one, reflections and guided
-waves couple distant cells as strongly, but the singular part of the Green's tensor is still that of a
-homogeneous medium with the local properties, so the touching blocks need these integrals whatever the
-reference; next to an interface the reflected part is singular as well, and is treated separately
-\citep{NestorInterface2026}. Two statements
-should be kept apart. For the series, the condition is not necessary but it is not idle either: the series
-converges at corner contact, where the spheres just touch, and fails at face and edge contact however its
-terms are evaluated, since here the pair moments are exact and the sums carried to $60$ digits. For the
-coupling, the condition is not necessary at all: the closed forms of the rest of this paper give the
-block at every contact to round-off, against the forty-digit reference at edge and corner contact and
-against quadrature at face contact (\S\ref{sec:results}). The condition belongs to
+reach of the expansion that methods leaving gaps between their scatterers rely on. A stratified background does not
+change this: the singular part of its Green's tensor is that of a homogeneous medium with the local properties.
+Next to an interface the reflected part is singular as well, and is treated separately \citep{NestorInterface2026}.
+
+Two statements should be kept apart. For the series, the condition is not necessary but it is not idle either: the
+series for $1/r$ converges at corner contact, where the spheres just touch, and fails at face and edge contact however
+its terms are evaluated. For the coupling, the condition is not necessary at all: the closed forms give the
+block at every contact, and need no condition on the geometry. The condition belongs to
 the expansion, not to the problem.
 
 \section{Cells that touch}\label{sec:touching}
 
-This section evaluates the closed forms to round-off. Written in powers of the coordinates
-about the singular point, as the master integrals naturally are, they inherit the known ill-conditioning of
-power moments \citep{Gautschi1970}, and in double precision they are much less accurate than quadrature
-(\S\ref{sec:conditioning}). We measure by how much against a reference computed at forty digits by a route
-that shares nothing with them (\S\ref{sec:reference}), locate where the digits go, and evaluate the same
-exact integrals in a Legendre basis that is accurate to round-off (\S\ref{sec:stable}). The loss is a known
-phenomenon in another setting: in boundary-element methods the analytic integration of layer potentials
+The touching blocks are finite sums of the master integrals of \S\ref{sec:blocks}. The sums are exact, but written in
+powers of the coordinates about the singular point, as the master integrals naturally are, they are much less accurate
+in double precision than quadrature. This section measures the loss, finds where it arises, and evaluates the same
+integrals in a Legendre basis that is accurate to round-off.
+
+The loss is known in another setting. In boundary-element methods the analytic integration of layer potentials
 over flat elements loses accuracy away from the singularity and with the order of the element, and the
 remedy adopted there is to switch to quadrature beyond some distance
 \citep{KanekoGumerovDuraiswami2024,GumerovKanekoDuraiswami2024}. Here the closed forms are kept
-everywhere and made stable instead, by changing the basis in which they are assembled. The underlying
-facts are classical: moments in powers of a variable are progressively ill-conditioned while moments in
-orthogonal polynomials are well conditioned \citep{Gautschi1970}, and a recurrence whose wanted solution
-is dominated by another solution cannot be marched, but can be solved as a truncated boundary-value
-problem \citep{Gautschi1967,Olver1967}. What is new is the relation that gives the Legendre moments of a
-power of the distance over a box in any dimension, and the decomposition that brings every piece of a
-touching coupling block within its reach.
+everywhere, and made stable by a change of basis. The facts behind the change are classical. Moments in powers of a
+variable are progressively ill-conditioned while moments in orthogonal polynomials are well conditioned
+\citep{Gautschi1970}; and a recurrence whose wanted solution is dominated by another cannot be marched, but can be
+solved as a truncated boundary-value problem \citep{Gautschi1967,Olver1967}. What is new is the relation,
+Eq.~\eqref{eq:relation}, that gives the Legendre moments of a power of the distance over a box in any dimension, and
+the decomposition that brings every piece of a touching block within its reach. We have not found that relation, or
+its solution as a boundary-value problem for integrals over boxes, in the literature we searched; the search was
+limited, and this is a statement of what we did not find.
 
-The boundary-element literature reached a different conclusion for the analytic integration of layer
-potentials, switching to quadrature away from the singularity
-\citep{KanekoGumerovDuraiswami2024,GumerovKanekoDuraiswami2024}. For the integrals of this paper that
-switch is not enough at degree two (\S\ref{sec:conditioning}). Whether the Legendre relation would serve
-those integrals too we have not examined. We have not found the relation \eqref{eq:relation}, or the
-use of Legendre moments by a truncated boundary-value problem for integrals over boxes, in the literature
-we searched; the search was limited, and this is a statement of what we did not find.
-
-\subsection{The conditioning of power moments}\label{sec:conditioning}
-
-The closed forms reduce every moment to master integrals of monomials against a power of the distance,
-anchored at the singular point. Written so, a moment is a sum over power moments of the polynomial weight,
-and that power (ordinary) moments are ill-conditioned while moments of orthogonal polynomials (modified
-moments) are well conditioned is classical \citep{Gautschi1970}. This section measures what the power basis
-costs for the coupling integrals, and where the cost arises, so that the evaluation of \S\ref{sec:stable}
-can be judged against it.
+\subsection{What the power basis costs, and why}\label{sec:conditioning}
 
 \paragraph{Measuring the conditioning.} Every evaluation below ends in a sum, $S=\sum_na_n$, of terms computed to
 a relative accuracy near the unit round-off $\varepsilon$. Its rounding error is then at most about
@@ -996,56 +884,65 @@ $\varepsilon\sum_n|a_n|$, so that the sum loses about $\log_{10}\kappa$ signific
 \begin{equation}\label{eq:kappa}
   \kappa=\frac{\sum_n|a_n|}{\bigl|\sum_na_n\bigr|}
 \end{equation}
-its condition number \citep{Higham2002}; $\kappa=10^{8}$ leaves about eight good digits in double
-precision. An integral has a condition number of its own,
-$\kappa_{\mathord{\int}}(f)=\int|f|\,\big/\,\bigl|\int f\bigr|$, and it is the floor below which no method that works from
-the values of the integrand can be expected to go. If the integrand is perturbed by $\delta f$ with
-$|\delta f|\le\varepsilon|f|$ at every point, then $|\int\delta f|\le\varepsilon\int|f|$, so the relative
-change of the integral is at most $\varepsilon\,\kappa_{\mathord{\int}}(f)$, and the perturbation
-$\delta f=\varepsilon|f|\operatorname{sgn}\int f$ attains it. A Gauss rule with positive weights computes
-$\sum_iw_if(\mathbf x_i)$, whose condition number tends to $\kappa_{\mathord{\int}}(f)$ as the rule converges, because
-the same weights integrate $|f|$; quadrature therefore loses about as many digits as the problem itself
-forces. A closed form instead writes the integral as a sum in a basis of its own choosing, and its condition
-number $\kappa$ can be far larger than $\kappa_{\mathord{\int}}$: that excess, and nothing else, is what the
-choice of basis decides. The rest of this section measures that excess for the power basis.
+its condition number \citep{Higham2002}. An integral has a condition number of its own,
+$\kappa_{\mathord{\int}}(f)=\int|f|\,\big/\,\bigl|\int f\bigr|$, below which no method that works from the values of the
+integrand can be expected to go: a relative perturbation $\varepsilon$ of the integrand can change the integral by
+$\varepsilon\,\kappa_{\mathord{\int}}(f)$. A Gauss rule with positive weights comes close to that floor, because the
+same weights integrate $|f|$, so quadrature loses about as many digits as the problem itself forces. A closed form
+writes the integral as a sum in a basis of its own choosing, and its $\kappa$ can be far larger. That excess is what
+the choice of basis decides.
 
-\paragraph{What the power basis costs.} Against the forty-digit reference of \S\ref{sec:reference}, the static
-coupling block assembled this way is wrong by $2.3\times10^{-13}$ (degree-one field, corner contact),
-$9.4\times10^{-14}$ (degree one, edge), $1.7\times10^{-11}$ (degree two, corner) and $5.5\times10^{-12}$
-(degree two, edge), relative error in the Frobenius norm over all entries of the block. Quadrature of the
+\paragraph{The loss.} In the power basis the master integrals are evaluated at forty digits, rounded to double
+precision, and contracted in double precision with the weights expanded about the singular point. Against the
+forty-digit reference of \S\ref{sec:reference} the static block is then wrong by $2.8\times10^{-13}$ (degree-one field,
+corner contact), $1.1\times10^{-13}$ (degree one, edge), $3.0\times10^{-11}$ (degree two, corner) and
+$4.1\times10^{-12}$ (degree two, edge), in the Frobenius norm over all entries of the block. Quadrature of the
 same block (Duffy pyramids at the singular vertex and tensor Gauss rules of $20$ points per axis on the
-pieces) is accurate to $5.4\times10^{-16}$, $6.6\times10^{-16}$, $1.1\times10^{-15}$ and $1.3\times10^{-15}$.
-In the power basis the closed forms, exact as they are, are less accurate than quadrature by two orders
-of magnitude for a degree-one field and four for a degree-two one.
+pieces) is accurate to $8.6\times10^{-16}$ to $2.5\times10^{-15}$. The closed forms, exact as they are, are less
+accurate than quadrature by about two orders of magnitude for a degree-one field and three to four for a degree-two
+one.
 
-\paragraph{Where the cost arises.} Each block is a sum over the pieces of $W$. Taking one term, $m=1$ with
-$\biota=(0,2,2)$, at corner contact with a degree-one field, and evaluating the same algorithm once in double
-precision and once with every step at forty digits, the difference piece by piece is $2.1\times10^{-12}$
-(relative to the largest entry of the term) on the piece farthest from the singular point, the box
-$\bt\in[2,4]^3$, and at most $1.2\times10^{-15}$ on the piece that has the singular point as a vertex.
-The loss is in the pieces away from the singular point.
+\paragraph{Where it arises.} Each block is a sum over the pieces of $W$. We take one term, $m=1$ with
+$\biota=(0,2,2)$, at corner contact with a degree-one field, and evaluate it once in double precision and once with
+every step at forty digits. The two differ by $2.1\times10^{-12}$ of the largest entry of the term on the piece farthest
+from the singular point, the box $\bt\in[2,4]^3$, and by $1.1\times10^{-15}$ on the piece that has the singular point as
+a vertex. The loss is in the pieces away from the singular point.
 
-% TO REWRITE: put the cause as four sums of magnitudes (1.0e5, 7.8e3, 65 and 2 times the piece), from
-% scripts/measure_power_basis_conditioning.json.
-\paragraph{The cause.} On such a piece two cancellations act together: the inclusion-exclusion of
-anchored boxes, and the power basis about a point outside the piece.
-Supplement~\S\ref{sec:fourways} separates them, on the far piece of the corner contact.
-A basis local to the piece removes the loss entirely. At
-degree two the local power basis is itself not quite enough: with exact moments the far piece is
-accurate to $4.9\times10^{-15}$ in local powers and to $1.9\times10^{-16}$ in Legendre polynomials of the
-local coordinate, and the piece at the singular point to $4.0\times10^{-15}$ and $2.4\times10^{-16}$. The
-basis the evaluation needs is therefore the Legendre basis of each piece, as the classical contrast between
-power and modified moments leads one to expect \citep{Gautschi1970}.
+\paragraph{The cause.} On such a piece two cancellations act together: the signed sum of anchored boxes, and the power
+basis about a point outside the piece. The magnitudes of the terms that are summed tell them apart
+(Table~\ref{tab:cause}). Anchored at the singular point they add up to $10^5$ times the piece. With the piece's own
+moments, taken exactly, there is no signed sum of boxes and they still add up to $8\times10^3$ times the piece. In
+powers of a coordinate local to the piece they add up to $65$ times, and in the Legendre polynomials of that coordinate
+to twice. The errors follow the sums. It is the rounding of the moments that costs the digits, not that of the weights
+(Supplement~\S\ref{sec:fourways}).
 
-\paragraph{Quadrature on the smooth pieces is not enough.} A natural alternative keeps the closed forms only
-on the pieces that hold the singular point and integrates the others, which are smooth, by Gauss rules.
-It cures the degree-one field but not the degree-two one, because at degree two the pieces at the singular
-point lose digits too, to the power basis on $[0,2]$: with exact moments, $4.0\times10^{-15}$ against
-$2.4\times10^{-16}$ in Legendre polynomials (above), a floor that no Gauss rule on the other pieces can
-lower. The same switch is the remedy adopted for analytic boundary-element integrals
-\citep{KanekoGumerovDuraiswami2024,GumerovKanekoDuraiswami2024}; here it does not reach round-off, and
-it gives up the frequency-independent coefficients only on part of the domain while keeping the
-ill-conditioned basis on the rest.
+\begin{table}[htbp]
+\centering
+\caption{The far piece $\bt\in[2,4]^3$ of the corner contact, for the term $m=1$, $\biota=(0,2,2)$, in four bases. The
+first column is the sum of the magnitudes of the terms and the second the error in double precision, both relative to
+the piece (its largest entry). The first row is the power basis as the master integrals give it. In the other rows the
+moments are exact and then rounded, so that only the basis is tested. The local power basis falls short at degree two,
+in the last two columns.}\label{tab:cause}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{degree one} & \multicolumn{2}{c}{degree two} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+basis & sum & error & sum & error \\
+\midrule
+powers about the singular point, anchored boxes & $1.0\times10^5$ & $1.1\times10^{-12}$ & & \\
+powers about the singular point, moments of the piece & $7.8\times10^3$ & $6.7\times10^{-14}$ & & \\
+powers of the local coordinate & $65$ & $5.2\times10^{-16}$ & $430$ & $8.5\times10^{-15}$ \\
+Legendre polynomials of the local coordinate & $2.0$ & $1.3\times10^{-16}$ & $2.0$ & $1.3\times10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A local power basis is almost enough at degree one, but not at degree two, where the piece at the singular point also
+loses digits: with exact moments its error is $4.1\times10^{-15}$ in local powers and $4\times10^{-17}$ in Legendre
+polynomials. That is also why the boundary-element remedy does not suffice here. Closed forms on the pieces that hold
+the singular point, with Gauss rules on the others, would keep that error whatever the rules. The basis the evaluation
+needs is the Legendre basis of each piece.
 
 \subsection{A stable evaluation}\label{sec:stable}
 
@@ -1140,8 +1037,9 @@ and $\mathbf{l}=0$.
 
 \section{Verification and accuracy}\label{sec:results}
 
-The closed forms are judged against a reference that shares no step with them, and where no such
-reference exists, against quadrature that the reference has shown to be accurate.
+The closed forms are judged against a reference that shares no step with them, for cells in corner and edge
+contact. No such reference exists at self and face contact; there they are judged against quadrature that the
+reference has shown to be accurate.
 
 \subsection{A forty-digit reference}\label{sec:reference}
 
@@ -1192,9 +1090,9 @@ reference as in Table~\ref{tab:accuracy} (relative error in the Frobenius norm).
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
  & corner & edge & corner & edge \\
 \midrule
-power basis (\S\ref{sec:conditioning}) & $2.3\times10^{-13}$ & $9.4\times10^{-14}$ & $1.7\times10^{-11}$ & $5.5\times10^{-12}$\\
-Legendre basis (\S\ref{sec:stable}) & $5.4\times10^{-16}$ & $6.3\times10^{-16}$ & $3.1\times10^{-15}$ & $3.6\times10^{-15}$\\
-quadrature, $20$ points & $5.4\times10^{-16}$ & $6.6\times10^{-16}$ & $1.1\times10^{-15}$ & $1.3\times10^{-15}$\\
+power basis (\S\ref{sec:conditioning}) & $2.8\times10^{-13}$ & $1.1\times10^{-13}$ & $3.0\times10^{-11}$ & $4.1\times10^{-12}$\\
+Legendre basis (\S\ref{sec:stable}) & $5.7\times10^{-16}$ & $6.2\times10^{-16}$ & $3.1\times10^{-15}$ & $3.6\times10^{-15}$\\
+quadrature, $20$ points & $8.6\times10^{-16}$ & $1.6\times10^{-15}$ & $1.6\times10^{-15}$ & $2.5\times10^{-15}$\\
 \bottomrule
 \end{tabular}
 \caption{The static coupling block against the forty-digit reference. A degree-one field has $4$ test
@@ -1203,24 +1101,23 @@ functions and $10$ source monomials, a degree-two one $10$ and $35$; each block 
 \end{table}
 
 For the degree-one field the stable evaluation and quadrature are both at round-off. For the degree-two
-field quadrature is the more accurate, by a factor of about three. Term by term, the worst are those with two
+field quadrature is the more accurate, by a factor of less than two. Term by term, the worst are those with two
 derivatives moved onto $W$ (Supplement~\S\ref{sec:termbyterm}).
 
-\paragraph{Self and face contact.} The reference does not cover self and face contact, where the static
-terms are distributions. There the stable evaluation is compared with quadrature, which the reference
-shows to be accurate at corner and edge contact. At $h=1.25$, for all $41$ static terms and all pairs of
-the degree-one field, the two agree to a worst term of $1.9\times10^{-15}$ (self), $8.3\times10^{-15}$ (face),
-$1.3\times10^{-14}$ (edge) and $1.4\times10^{-14}$ (corner), with medians of $5$ to $9\times10^{-16}$; the worst
-terms are again those with two derivatives moved onto $W$.
-These comparisons are made at $h\ne1$ on purpose: they also check the physical scaling of each piece by
-powers of $h$, which a reference at $h=1$ cannot see.
+\paragraph{Self and face contact.} The forty-digit reference covers corner and edge contact only. At self and face
+contact the static terms are distributions, and there the stable evaluation is compared with quadrature, which the
+reference shows to be accurate at the other two. Over all $41$ static terms and all pairs of functions, the two agree
+to a worst term of $2.0\times10^{-15}$ (self) and $1.7\times10^{-14}$ (face) for the degree-one field, and
+$1.2\times10^{-14}$ and $5.5\times10^{-14}$ for the degree-two one, relative to the largest entry of the term; the
+medians are $8\times10^{-16}$ to $3\times10^{-15}$. The same comparison for the degree-one field gives a worst term of
+$2.5\times10^{-14}$ at edge and $1.4\times10^{-14}$ at corner contact, so self and face contact are no worse than the
+geometries the reference covers. The comparison is made at $h=1.25$ on purpose: it also checks the scaling of each
+piece by powers of $h$, which a reference at $h=1$ cannot see.
 
-\paragraph{The complete blocks.} With the dynamic terms of the series \eqref{eq:series} added, the
-whole touching block, static and dynamic, is the series summed term by term, each term a universal moment
-times $h^{\,6+m-|\biota|}$ and the weights $c_1$, $c_2$. At $k_Sh=0.0625$ it agrees with the quadrature
-block at $20$ points per axis to about $10^{-15}$ for the degree-one field at all four contact geometries, and
-to $2$ to $4\times10^{-15}$ for the degree-two field; in the power basis the degree-two field's
-blocks stall at $9\times10^{-15}$ to $2\times10^{-11}$.
+\paragraph{The complete blocks.} With the dynamic terms added, the whole touching block is the series of
+Eq.~\eqref{eq:kseries}. At $k_Sh=0.0625$ and at $0.5$ it agrees with the block by quadrature at $20$ points per axis to
+$1.3\times10^{-15}$ or better for the degree-one field, at all four contact geometries, and to $3.7\times10^{-15}$ or
+better for the degree-two one.
 
 \paragraph{Reciprocity.} Two further symmetries hold for every touching block, not only the self block.
 The propagator satisfies $\mathbf{H}\bP(\mathbf{r})$ symmetric at every $\mathbf{r}$, with
