@@ -1293,7 +1293,11 @@ What follows for the merge:
   digits in the power basis with its cure, and the coefficients used over a sweep.
 - **Cite the 2010 paper for Δ values.** It repairs the 2007 value of Δ₂(−1). The 2007 paper appeared in 2007, not
   2006. Both name Anderssen and co-authors (1976) as the origin of the subject and Robbins (1978) for the mean
-  distance in a box. Those two, and Borwein, Chan and Crandall's paper on higher dimensions (2010), were not read.
+  distance in a box. The 1976 paper has since been read in full. It gives the mean distance from a corner in closed
+  form for one, two and three dimensions, the last as √3/4 + ln((1+√3)/√2) − π/24, and the mean distance between
+  two points for one and two dimensions only; for the cube it has a number, 0.66167. Robbins (1978), which gives the
+  closed form for the cube, is held by JSTOR alone and was not read, so the merged paper does not cite it. Nor was
+  Borwein, Chan and Crandall's paper on higher dimensions (2010) read.
 
 **Symbols that mean two things**
 
@@ -1332,7 +1336,24 @@ Each part leaves every document building and is committed on its own.
    typed; they go into the registry when the table moves.
 2. Read the box-integral papers. Done on 27 December (17.5.3).
 3. Set up the merged file and its supplement, and move the text with no rewriting beyond labels, symbols and
-   the bibliography.
+   the bibliography. Done on 27 December: `PolynomialCubeIntegrals.tex` (46 pages, 38 of them before the declarations and appendix) and `Supplement.tex` (7), both
+   in the Coupling paper's folder; the two old papers are unchanged. A script assembled them from the line ranges
+   of 17.5.2 and checked that every line of both papers is either moved or on the list of what goes.
+   - *Not where the list put them.* L 345–354 (the moments of the self cell) opens the section on the six
+     constants, not New 2. C 1124–1131 stays in New 8, because three later passages rest on `eq:weylamp`. C
+     1256–1269 stands whole in New 9 until part 5.
+   - *Left for parts 4 and 5.* The two abstracts and the two introductions follow one another; Data availability
+     is still two lists; and the statements that the reruns contradict are unchanged. Comments that begin with
+     TO REWRITE mark each such place in the source.
+   - *Symbols.* The static constant Λ is now χ₂, defined with χ₁ and χ₀ in `eq:staticconstants`; the ratio ρ of
+     17.5.3 is ζ, and the distance from the singular point is |**t**| or d₀; the multi-index γ is **n**; the metric
+     of reciprocity is **H** and the wavelet φ; 2√3 k_S h is x_S; the representation matrices are calligraphic, and
+     the reduced coefficients P and Q are **Â** and **B̂** (still P and Q in the data file). `eq:kseries` is stated
+     once, for any offset, and the sphere's series uses it.
+   - *Bibliography.* `PolynomialCubeIntegrals.bib` holds the 44 works cited. Foldy (1945) was checked with
+     Crossref, and Yurkin and Smunev (2023) at the source: pages 67–71 of the Bremen Zoom Workshop.
+   - *Orders.* Those of `tab:strainlayer` are now computed, and equal the typed ones.
+   - *The declaration.* Its list of checks is the two papers' lists joined. The wording is the author's to confirm.
 4. Rewrite Sections 2 to 5, then 6 to 8.
 5. Rewrite the introduction, the discussion and the abstract.
 6. Change the Error paper's citations and archive the Legendre paper.

@@ -16,8 +16,9 @@ Statuses:
 
 Equations, sections and tables of the live papers are cited by the label they carry in the `.tex` file, such as
 `eq:errorR`, because a number changes when something is moved. A label of the Error paper may be in the paper or
-in its supplement, `PolynomialVoxelError/Supplement.tex`. The two read each other's numbers, so build the paper,
-then the supplement, then both again.
+in its supplement, `PolynomialVoxelError/Supplement.tex`, and a label of the Integrals paper in
+`ExactCouplingIntegrals/PolynomialCubeIntegrals.tex` or in the `Supplement.tex` beside it. A paper and its supplement
+read each other's numbers, so build the paper, then the supplement, then both again.
 
 ## Withdrawn or corrected results
 
@@ -86,6 +87,7 @@ Read these before relying on any number from an older document.
 | `PolynomialVoxelError/` | The Error of Polynomial Voxels for Elastic Waves | 11 Nov 2026 | Order min(2p+2, 2r+2) on a layer, with closed-form constants; the collocation error for any pair of incident and scattered waves in closed form, and its reciprocal reading (`eq:pairlaw` and `eq:pairsym`, met by a lattice of cubes to one part in a thousand), and the reading that removes it (`eq:firstorder`); in 3-D a two-term error known before the solve; the gain over point matching (7.5 to 25 times fewer unknowns like for like, growing as the three-quarters power of the accuracy asked); the point cell in closed form (`app:pointcell`). Its supplement, `Supplement.pdf`, holds the derivations, tests and records that support the paper, among them the law for any pair of waves (`sec:pairlaw`), the third-order term (`sec:higher`), the trees (`sec:trees`) and the list of scripts (`sec:scripts`) |
 | `LegendreCellTMatrix/` | The Single-Site T-Matrix of a Legendre Cell in Closed Form | 31 Oct 2026 | The degree-one Legendre cell's T-matrix, every power of the frequency on six constants |
 | `ExactCouplingIntegrals/` | The Coupling Integrals of Polynomial Cubes in Closed Form | 31 Oct 2026 | Coupling blocks exact and accurate to round-off, touching cells included; frequency-independent coefficients, 7.9 to 16.5 times cheaper than quadrature over 1024 frequencies |
+| `ExactCouplingIntegrals/`, `PolynomialCubeIntegrals.tex` | The Singular Integrals of Polynomial Cubes for Elastic Waves (working title) | 27 Dec 2026 | The Integrals paper: the text of the Legendre-cell and coupling papers in one order, with a supplement. Being rewritten; until that is done the two papers above are the ones to cite |
 | `InterfaceCouplingIntegrals/` | Coupling Integrals of Polynomial Cubes at a Welded Elastic Interface | 31 Oct 2026 | The static image in closed form and plane waves for the rest; the static and order-omega^2 parts computed once for every frequency |
 
 ## `archive/`

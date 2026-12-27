@@ -8,6 +8,8 @@
 % away so that the cell shows; the block they fill is outlined dashed.
 \documentclass[border=2pt]{standalone}
 \input{fig_preamble}
+% the ratio 2 sqrt(3) h / |R|: rho here, zeta in the merged paper (fig_neighbours_zeta.tex)
+\providecommand{\ratiosymbol}{\rho}
 % projection of the cube corner (x, y, z): x to the right, y receding to the upper right, z up
 \newcommand{\pt}[3]{({#1 + 0.45*(#2)}, {#3 + 0.32*(#2)})}
 % \cube{x}{y}{z}{fill}: the unit cube with its lowest corner at (x, y, z)
@@ -55,14 +57,14 @@
   % legend
   \begin{scope}[xshift=6.6cm, yshift=3.4cm]
     \foreach \col/\lab [count=\r] in {centre/{the cell},
-        face/{6 face neighbours, $\rho=\sqrt3$},
-        edge/{12 edge neighbours, $\rho=\sqrt{3/2}$},
-        corner/{8 corner neighbours, $\rho=1$}}{
+        face/{6 face neighbours, $\ratiosymbol=\sqrt3$},
+        edge/{12 edge neighbours, $\ratiosymbol=\sqrt{3/2}$},
+        corner/{8 corner neighbours, $\ratiosymbol=1$}}{
       \filldraw[fill=\col, draw=black, thin] (0,-0.75*\r) rectangle ++(0.42,0.42);
       \node[right, inner sep=3pt] at (0.42,-0.75*\r+0.21) {\lab};
     }
-    \node[right, align=left, inner sep=3pt] at (0,-3.75) {$\rho=2\sqrt3\,h/|\mathbf R|$: the two-centre\\
-      series needs $\rho<1$ to be assured\\ of converging};
+    \node[right, align=left, inner sep=3pt] at (0,-3.75) {$\ratiosymbol=2\sqrt3\,h/|\mathbf R|$: the two-centre\\
+      series needs $\ratiosymbol<1$ to be assured\\ of converging};
   \end{scope}
 \end{tikzpicture}
 \end{document}

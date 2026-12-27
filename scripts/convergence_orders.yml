@@ -469,6 +469,19 @@ sequences:
       omega: [10, 60]
       remainder: {full: Y, static: Y_less_Y0, omega2: Y_less_Y0_Y1}
 
+  # ---- Integrals paper, supplement, Table tab:strainlayer: the strain independent of the displacement or derived from it ----
+  strainlayer-{strain}-p{p}:
+    description: Reflected displacement of a layer, Legendre cells of degree {p}, strain {strain}
+    produced_by: scripts/measure_derived_vs_independent_strain.py
+    source: scripts/measure_derived_vs_independent_strain.json
+    n: cells
+    error: "rows[?degree={p}&strain={strain}].errors"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {strain: {independent: independent, derived: derived, faces: "derived, with faces"}, p: [1, 2, 3]}
+
   # ---- Legendre-cell paper, Table tab:checks: the exact series of the self block truncated at (k_S h)^nmax ----
   # the refinement is n = 1 / (k_S h), so the order is the power of k_S h
   legendrecell-n{nmax}-{quantity}:

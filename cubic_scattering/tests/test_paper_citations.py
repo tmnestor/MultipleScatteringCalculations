@@ -2,7 +2,8 @@
 
 An equation or section number changes whenever something is moved in a paper; its label does not. A citation
 names the paper and then the labels, for example "Error paper, sec:gain and app:pointcell", or the paper's
-folder and a label. The label may be in the paper or in its supplement, which share a folder and no label.
+folder and a label, which may then be in any paper of that folder. The label may be in the paper or in its
+supplement, which share a folder and no label.
 Archived papers are frozen, so their numbers are left alone.
 """
 
@@ -13,12 +14,15 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-PAPERS = {
-    "Error": "PolynomialVoxelError",
-    "Legendre": "LegendreCellTMatrix",
-    "Coupling": "ExactCouplingIntegrals",
-    "Interface": "InterfaceCouplingIntegrals",
+# Each live paper: its folder, then the paper and, where it has one, its supplement.
+FILES = {
+    "Error": ("PolynomialVoxelError", ["PolynomialVoxelError.tex", "Supplement.tex"]),
+    "Integrals": ("ExactCouplingIntegrals", ["PolynomialCubeIntegrals.tex", "Supplement.tex"]),
+    "Legendre": ("LegendreCellTMatrix", ["LegendreCellTMatrix.tex"]),
+    "Coupling": ("ExactCouplingIntegrals", ["ExactCouplingIntegrals.tex"]),
+    "Interface": ("InterfaceCouplingIntegrals", ["InterfaceCouplingIntegrals.tex"]),
 }
+PAPERS = {name: folder for name, (folder, _) in FILES.items()}
 LABEL = r"(?:sec|eq|app|tab|fig):[A-Za-z][A-Za-z0-9_]*"
 NUMBER = (
     r"(?:(?:Eqs?\.|[Ee]quations?|[Ss]ections?|Tables?|Appendix|Fig(?:ure)?s?\.?)\s*\(?|§\s*)(?:\d+|[A-J]\b)"
@@ -38,9 +42,9 @@ def unwrapped(text: str) -> str:
 
 
 def cited(text: str) -> list[tuple[str, str]]:
-    """(folder of the paper, label) for every label cited after a live paper's name."""
+    """(name of the paper, or its folder where that is what is cited, and label) for every label cited."""
     return [
-        (m["folder"] or PAPERS[m["name"]], label)
+        (m["folder"] or m["name"], label)
         for m in CITATION.finditer(unwrapped(text))
         for label in re.findall(LABEL, m["labels"])
     ]
@@ -77,11 +81,12 @@ def test_the_patterns_find_wrapped_citations() -> None:
     assert numbered("LatexPDFs/InterfaceCouplingIntegrals, Table 1") == [
         "LatexPDFs/InterfaceCouplingIntegrals, Table 1"
     ]
-    assert cited("(Error paper, Table tab:deg2)") == [("PolynomialVoxelError", "tab:deg2")]
+    assert cited("(Error paper, Table tab:deg2)") == [("Error", "tab:deg2")]
+    assert cited("LatexPDFs/ExactCouplingIntegrals, sec:sweep") == [("ExactCouplingIntegrals", "sec:sweep")]
     assert numbered("the continuum-limit paper (section 6)") == []
     assert cited("(Error paper, `sec:gain` and\n  `app:pointcell`)") == [
-        ("PolynomialVoxelError", "sec:gain"),
-        ("PolynomialVoxelError", "app:pointcell"),
+        ("Error", "sec:gain"),
+        ("Error", "app:pointcell"),
     ]
 
 
@@ -90,17 +95,20 @@ def test_no_live_paper_is_cited_by_number(sources: dict[str, str]) -> None:
     assert not found, f"cite the label instead of the number, e.g. 'Error paper, sec:gain': {found}"
 
 
-def labels_of(folder: str) -> list[str]:
+def labels_of(name: str) -> list[str]:
     """Every label in the paper and, where it has one, its supplement."""
-    paper = ROOT / "LatexPDFs" / folder / f"{folder}.tex"
-    supplement = paper.with_name("Supplement.tex")
-    files = [paper, supplement] if supplement.exists() else [paper]
-    return [label for f in files for label in re.findall(r"\\label\{([^}]+)\}", f.read_text())]
+    folder, files = FILES[name]
+    texts = [(ROOT / "LatexPDFs" / folder / f).read_text() for f in files]
+    return [label for text in texts for label in re.findall(r"\\label\{([^}]+)\}", text)]
 
 
-def test_paper_and_supplement_share_no_label() -> None:
-    labels = labels_of(PAPERS["Error"])
-    assert {"eq:errorR", "eq:firstorder"} <= set(labels), "one from the paper, one from its supplement"
+@pytest.mark.parametrize(
+    ("name", "one_of_each"),
+    [("Error", {"eq:errorR", "eq:firstorder"}), ("Integrals", {"eq:kseries", "eq:edgerec"})],
+)
+def test_paper_and_supplement_share_no_label(name: str, one_of_each: set[str]) -> None:
+    labels = labels_of(name)
+    assert one_of_each <= set(labels), "one from the paper, one from its supplement"
     repeated = sorted({label for label in labels if labels.count(label) > 1})
     assert not repeated, (
         f"each file reads the other's numbers, so a repeated label is ambiguous: {repeated}"
@@ -108,8 +116,10 @@ def test_paper_and_supplement_share_no_label() -> None:
 
 
 def test_every_cited_label_exists(sources: dict[str, str]) -> None:
-    labels = {folder: set(labels_of(folder)) for folder in PAPERS.values()}
-    found = [(f, folder, label) for f, text in sources.items() for folder, label in cited(text)]
+    labels: dict[str, set[str]] = {name: set(labels_of(name)) for name in FILES}
+    for name, folder in PAPERS.items():
+        labels.setdefault(folder, set()).update(labels[name])
+    found = [(f, paper, label) for f, text in sources.items() for paper, label in cited(text)]
     assert len(found) >= 20, "the pattern no longer finds the citations"
     missing = [c for c in found if c[2] not in labels[c[1]]]
     assert not missing, f"labels that are in neither the paper nor its supplement: {missing}"

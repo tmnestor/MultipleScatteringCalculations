@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+
+% Numbers without an S are the paper's, read from its .aux file: build the paper, this file, then both again.
+\usepackage{xr-hyper}
+\input{../shared/preamble}
+\externaldocument[][nocite]{PolynomialCubeIntegrals}
+\input{../shared/convergence_orders}
+\fancyhead[L]{\small\itshape The Singular Integrals of Polynomial Cubes: Supplement}
+\fancyhead[R]{\small\itshape Nestor (2026), draft}
+
+\input{macros}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thepage}{S\arabic{page}}
+
+\title{\bfseries Supplement to\\[4pt]
+The Singular Integrals of Polynomial Cubes for Elastic Waves}
+\author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
+\date{Draft, 27 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+This supplement holds the experiments and derivations that support the paper and are not needed to follow its
+argument. Sections, equations and tables whose numbers begin with an S are here; every other number, and the
+appendix with a letter, is the paper's. The notation is the paper's.
+
+\section{Which strain a tiling of cells needs}\label{sec:strainmodel}
+
+\paragraph{The strain model.} Table~\ref{tab:strainmodel} sets out the three representations of the strain
+that this paper and its companion on the error \citep{NestorError2026} meet. They differ in the unknowns, and the test of the equation follows from the
+unknowns: derivatives at a point are fixed by imposing the equation and its derivatives there, moments over
+a cell by testing against the cell's own polynomials. This paper is about the third.
+
+\begin{table}[htbp]
+\centering
+\caption{How the strain is represented within a cell, and the test that follows. The words
+\emph{collocation} and \emph{Galerkin} describe only the test.}\label{tab:strainmodel}
+\small
+\begin{tabular}{@{}p{3.1cm}p{4.3cm}p{3.9cm}p{3.2cm}@{}}
+\toprule
+strain model & unknowns of a cell & strain and displacement & test \\
+\midrule
+uniform (the classical approximation) & displacement and strain at the centre & strain uniform & at the
+centre \\
+derived & Legendre moments of displacement to degree $p$ & strain the derivative of each cell's
+displacement polynomial, degree $p-1$ & against the cell's polynomials (Galerkin) \\
+independent (this paper) & Legendre moments of displacement and strain to degree $p$ & independent, both
+degree $p$ & against the cell's polynomials (Galerkin) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Derived against independent strain, on a layer of thickness $D$ with an exact solution (P wave at
+normal incidence, $k_PD=0.6$, $\Delta(\lambda+2\mu)=4$\,GPa, $\Delta\rho=100$\,kg\,m$^{-3}$): relative error of
+the reflected displacement with $16$ and $32$ cells, and the order between them. All three schemes use
+Legendre polynomials of degree $p$ in each cell, tested against the same. \emph{Independent}: displacement
+and strain each of degree $p$. \emph{Derived}: displacement of degree $p$, strain its derivative in each cell.
+\emph{Derived, with faces}: the same, with the jumps of the displacement across the faces between cells added
+to the stiffness source as plane deltas, which makes the derivative that of a distribution.}\label{tab:strainlayer}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{independent} & \multicolumn{3}{c}{derived} & \multicolumn{3}{c}{derived, with faces} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+$p$ & $n=16$ & $32$ & order & $16$ & $32$ & order & $16$ & $32$ & order \\
+\midrule
+$1$ & $2.6\times10^{-9}$ & $1.6\times10^{-10}$ & $\ord{strainlayer-independent-p1:16-32}$ & $9.0\times10^{-5}$ & $2.2\times10^{-5}$ & $\ord{strainlayer-derived-p1:16-32}$ &
+$1.4\times10^{-4}$ & $3.6\times10^{-5}$ & $\ord{strainlayer-faces-p1:16-32}$ \\
+$2$ & $2.6\times10^{-14}$ & round-off & $\ord{strainlayer-independent-p2:4-8}^{\,a}$ & $1.4\times10^{-5}$ & $3.5\times10^{-6}$ & $\ord{strainlayer-derived-p2:16-32}$ &
+$7.7\times10^{-7}$ & $9.5\times10^{-8}$ & $\ord{strainlayer-faces-p2:16-32}$ \\
+$3$ & round-off & round-off & $\ord{strainlayer-independent-p3:2-4}^{\,b}$ & $8.2\times10^{-10}$ & $5.1\times10^{-11}$ & $\ord{strainlayer-derived-p3:16-32}$ &
+$1.4\times10^{-9}$ & $8.8\times10^{-11}$ & $\ord{strainlayer-faces-p3:16-32}$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^a$ from $4$ to $8$ cells. $^b$ from $2$ to $4$ cells; finer grids are at round-off.}
+\end{table}
+
+The derived strain loses most of the order: at $16$ cells its errors are $3\times10^4$ times those of the
+independent strain for $p=1$ and $5\times10^8$ times for $p=2$
+(\path{scripts/measure_derived_vs_independent_strain.py}, its results stored beside it). Restoring the jumps of the cellwise displacement across the faces does not recover
+it, so the loss is not the faces' alone; with the strain an unknown of its own, tested against the same
+polynomials as the displacement, the scheme reaches the order $2p+2$ that a Galerkin scheme gives a
+functional of its solution \citep{NestorError2026}.
+
+\section{Where the power basis loses its digits}\label{sec:fourways}
+
+% TO REWRITE: rerun on 27 December (scripts/measure_power_basis_conditioning.json). It is the moments that cost the
+% digits, not the weights: rounding the weights alone gives 1.1e-15, the moments alone 8.0e-14. The largest moment
+% that carries a weight on this piece is 1.4e3, not 2e19.
+The inclusion-exclusion of anchored boxes and the power basis about a point outside the piece act together
+(\S\ref{sec:conditioning}).
+They can be separated. On the far
+piece of the corner contact, for the term $m=1$ with $\biota=(0,2,2)$, the integral was computed four ways, each compared with
+the same piece at forty digits with exact rational weights:
+\begin{itemize}
+  \item[A] the power basis about the singular point: anchored master integrals rounded to double precision, inclusion-exclusion and
+  contraction in double precision. Error $2.6\times10^{-13}$.
+  \item[B] the moments of the far box itself, $\int_{\text{box}}\bt^{\mathbf{e}}|\bt|^n$, exact
+  (inclusion-exclusion at forty digits) and then rounded; the contraction with the power-basis weights in
+  double precision. Error $6.7\times10^{-14}$.
+  \item[C] as B, with the contraction at forty digits too, the weights still rounded to double
+  precision. Error $8.6\times10^{-15}$.
+  \item[D] the weight re-expanded about the piece's own corner, in the local variable
+  $\boldsymbol\tau=\bt-\mathbf{l}\in[0,2]^3$, with the local moments $\int\boldsymbol\tau^{\mathbf{j}}
+  \bt^{\balpha}|\bt|^n$ exact and rounded, and a double-precision contraction. Error $6.8\times10^{-16}$.
+\end{itemize}
+Inclusion-exclusion accounts for a factor of four (A against B). The rest is the power basis about the
+singular point: the moments reach $2\times10^{19}$ against a piece of order one, so that the rounding of
+the weights alone (C) costs three digits. A basis local to the piece removes the loss entirely (D).
+
+\section{Marching the recurrences}\label{sec:marching}
+
+% TO REWRITE: in the rerun of 27 December backward marching on a face is at round-off only from two side lengths, not
+% from 1.73, and forward marching loses up to 2e-12 by degree 8 (scripts/measure_power_basis_conditioning.json).
+The reductions of \S\ref{sec:blocks} can be re-anchored at the corner of each piece, so that the
+weights are local. In one dimension the edge moments $E[r]=\int_l^{l+L}u^r(A^2+t^2)^{n/2}\dd t$, with
+$t=u+l$, satisfy at fixed $n$ the three-term recurrence
+\begin{equation}\label{eq:edgerec}
+  (r+n+2)\,E[r+1]+l\,(2r+n+2)\,E[r]+r\,(A^2+l^2)\,E[r-1]=\bigl[u^r(A^2+t^2)^{(n+2)/2}\bigr]_{t=l}^{t=l+L},
+\end{equation}
+from $\frac{\dd}{\dd t}\bigl(u^r(A^2+t^2)^{(n+2)/2}\bigr)$ with $(A^2+t^2)=(A^2+l^2)+2lu+u^2$. Its homogeneous
+solutions grow like $d_0^{\,r}$, with $d_0=\sqrt{A^2+l^2}$ the distance from the singular point to the near
+end of the edge, while the wanted moments grow like $L^r$. Away from the singular point ($d_0>L$) the
+wanted solution is the minimal one, forward recursion amplifies the rounding errors, and backward
+recursion from zero values at a high degree converges to it, the error falling like $(L/d_0)^{R-r}$
+\citep{Gautschi1967,Olver1967}. Against forty-digit quadrature, forward recursion loses up to
+$10^{-7}$ by degree $20$ when $d_0/L=2.45$, and backward recursion is at round-off ($2\times10^{-16}$) for
+every $d_0/L$ tested, from $1.41$ to $2.45$, including $n=-3$, where the forward recursion fails at once on a zero
+divisor. Backward recursion needs no transcendental starting value, only the end terms of
+Eq.~\eqref{eq:edgerec}. For $d_0\le L$, near the singular point, forward recursion is the stable direction.
+
+In two dimensions the same identity along one axis acquires cross terms in the other, since
+$(c^2+t_y^2+t_z^2)$ involves both, and running it backwards requires a back-substitution in the other index
+at every level. This works to round-off (at most $10^{-15}$) on every face tested whose near corner is at
+least $1.73$ side lengths from the singular point, but it diverges, to errors of $10^2$ to $10^{97}$, on the
+faces at $\sqrt2$ side lengths; forward recursion there reaches only $10^{-9}$ to $2\times10^{-8}$ at
+degree $8$, and $4\times10^{-13}$ to $3\times10^{-11}$ at a distance of one side length. There is a band of
+geometries next to the singular point in which neither direction is stable, and the faces of the pieces
+adjacent to the singular point fall in it. Marching does not give a complete scheme.
+
+\section{The error term by term}\label{sec:termbyterm}
+
+This section takes the blocks of Table~\ref{tab:accuracy} term by term.
+The stable evaluation's
+worst moments are in error by up to $4\times10^{-14}$ relative to the largest entry of the term, quadrature's
+by up to $1.3\times10^{-14}$, with medians of $4\times10^{-15}$ and $8\times10^{-16}$. The worst terms are those
+with two derivatives moved onto $W$ (Eq.~\eqref{eq:monomials}): their pieces, the plane-delta faces among
+them, are of order one where the moment is of order $10^{-2}$, and cancel by a factor of about $600$, so that
+an error of $10^{-15}$ in a piece becomes $10^{-13}$ in the moment. The Legendre moments themselves are not the
+cause: against an extended-precision Gauss rule those of Eq.~\eqref{eq:lam} are accurate to
+$7\times10^{-17}$ to $5\times10^{-16}$ of their largest value, and forming the weights in exact rational
+arithmetic changes nothing. The two routes rest on the same decomposition, and quadrature, whose errors on
+the pieces are smaller and of random sign, is the less affected. The Gauss rules here are taken from a
+$30$-digit table: with the weights of standard library routines, whose relative errors grow with the
+order to $10^{-14}$ at $20$ to $24$ points, quadrature stalls at $3.5$ to $3.7\times10^{-15}$ for the
+degree-one field and $10^{-14}$ for the degree-two field.
+
+\section{Cells that do not touch}\label{sec:distantroutes}
+
+For two cells that do not touch the block can be obtained without a singular integral, by the two-centre series or
+by quadrature of the $s$-form (\S\ref{sec:distant}). This section derives the series for elastic waves and compares the
+routes.
+
+\subsection{The two-centre series for elastic waves}\label{sec:multipoles}
+
+The word multipole is used in two senses in what follows, and the difference matters. In the first, a
+source is resolved into its polynomial moments while the Green's tensor is integrated exactly: the
+coupling blocks of the cells (\S\ref{sec:blocks}), which are exact at every separation. In the second, the usual one, the kernel itself is
+expanded about a centre and truncated, which converges only when the cells are far enough apart: the
+series for distant cells of \S\ref{sec:routes}. The second is what the fast multipole method rests on
+\citep{CarrierGreengardRokhlin1988}; four things make it different for elastic waves and polynomial cubes.
+
+\paragraph{Two wave speeds.} The Green's tensor \eqref{eq:series} is a shear term plus the gradient of a
+difference of a shear and a compressional term divided by $k_S^2$ \citep{WuAki1985}, and that difference is finite at
+small distance only by cancellation. No single addition theorem serves, and the cancellation has to be
+removed analytically rather than numerically: evaluated as the difference of the two spherical-Hankel
+forms, the derivatives of $(g_S-g_P)/k_S^2$ lose accuracy as $\varepsilon/(kR)^2$, $\varepsilon$ the
+machine precision. The blocks of cells $3$ to $64$ cells apart at $k_Sh=10^{-4}$ are then wrong by
+$3\times10^{-9}$ to $10^{-12}$, as that law predicts; with the derivatives taken from the power series of
+the difference for $k_Sr\le1$, they are accurate to $10^{-15}$ to $8\times10^{-15}$.
+
+\paragraph{A nine-component state.} The state carries an independent strain, so the propagator $\bP$
+carries up to two more derivatives than the Green's tensor, and the sources are forces and stresses
+rather than charges. The derivatives of every order are combinations of the radial functions
+$F_q=(r^{-1}\dd/\dd r)^q f$ of two scalars, $g_S$ and $(g_S-g_P)/k_S^2$, through fixed tables.
+
+\paragraph{Cubes carrying polynomials.} The natural multipoles are not spherical moments of a point
+source but Cartesian moments of two cells at once,
+$\mu^{\mathbf n}_{ac}=\int\!\!\int\bxi^{\mathbf e_a}(\bxi-\bxi')^{\mathbf n}\bxi'^{\,\mathbf e_c}
+\dd\bxi\,\dd\bxi'$, products of one-dimensional integrals of monomials, rational numbers.
+
+\paragraph{The radius of convergence.} The separation $\bs$ of two points of the cells ranges over
+$|\bs|\le2\sqrt3\,h$, so the expansion about the centre separation $\bR$ converges geometrically in
+$\zeta=2\sqrt3\,h/R$, the extent of both cells over their distance, and the wavenumber enters only through
+the derivatives at $\bR$: the term of order $n$ is bounded by $\sum_j\zeta^{\,n-j}x_S^{\,j}/j!$ with
+$x_S=2\sqrt3\,k_Sh$. There is no restriction on $k_SR$, but the series needs $\zeta<1$.
+
+% TO REWRITE: the errors of the rerun (scripts/measure_distant_cell_blocks.json) are 4.1e-15 (Gauss), 1.4e-14
+% (multipole), 9.4e-15 (piecewise) and 5.1e-13 (series in k) at degree one, and 4.7e-14 (series in k) at degree two.
+\subsection{Routes for cells that do not touch}\label{sec:routes}
+
+The two-centre series \eqref{eq:twocentre} converges when the circumscribing spheres of the two cells do
+not overlap. It is built from the two cells' moments $\mu^{\mathbf n}_{ac}$ of \S\ref{sec:multipoles} and the derivatives
+of the propagator at $\bR$ from those of the two radial scalars. The derivatives of $g_k$ are spherical
+Hankel functions, $F_q=\mathrm{i}(-1)^qk^{q+1}h_q(kr)/r^q$; those of $(g_S-g_P)/k_S^2$ come from its power
+series for $k_Sr\le1$ and from the difference of the two Hankel forms beyond
+(\S\ref{sec:multipoles}). The series converges geometrically in $\zeta=2\sqrt3\,h/R$ and is refused for
+$\zeta>0.6$, about three cells apart; it is truncated at the order where the bound of
+\S\ref{sec:multipoles} falls below the tolerance.
+
+\paragraph{Every pair that does not touch.} Close to contact the series about the cell centres converges
+too slowly: at two cells apart $\zeta=0.87$. The cross-correlation $W_{ac}$ is a polynomial on each of the
+eight boxes of its support, so each box can be expanded about its own centre $\bs_B$, the moments being
+those of a polynomial over a box, exact, and the ratio becoming the box's half-diagonal over
+$|\bR+\bs_B|$: $0.52$ at two cells apart, and $0.33$ after one bisection of the boxes, each bisection
+halving it. The order is chosen with the bisection level to
+minimise the cost, subject to one constraint: at the offset $(2,1,1)$ a plan of order $48$ to $56$
+without bisection stalls at $6\times10^{-13}$ to $2\times10^{-12}$, while one bisection at order $36$ to $40$
+reaches $10^{-15}$ to $4\times10^{-15}$. The rounding of a series that long grows
+with its order, so the order is capped at $40$ and a plan that needs more bisects instead.
+
+\paragraph{Comparison.} For a degree-one field, at offsets from two to sixty-four cells and at
+$k_Sh=10^{-4}$, $0.0625$, $0.5$ and $2$, every route was compared with the $s$-form integrated by Gauss
+rules of $32$ points per axis on each of its eight pieces; that reference agrees with $24$ points to
+$2\times10^{-15}$ (to $10^{-14}$ at $k_Sh=2$). Four routes were timed per block, warm, the one-off
+moments and coefficients excluded: the $s$-form with a Gauss rule, the series
+\eqref{eq:twocentre}, its piecewise form, and the frequency-independent series in $k$ of
+\S\ref{sec:sweep}.
+
+\paragraph{Accuracy.} With the two choices below, every route is at round-off wherever it applies: the
+largest relative error over the offsets and frequencies is $10^{-15}$ for the Gauss rule, $8\times10^{-15}$
+for the multipole series and $3\times10^{-15}$ for its piecewise form, against a reference that agrees with
+itself between $24$ and $32$ points to $2\times10^{-16}$ to $2\times10^{-15}$ (with Gauss weights correct to
+double precision; see \S\ref{sec:accuracy}). The series in $k$ is at round-off where it converges, and loses
+accuracy as $k_Sr$ grows, $2\times10^{-13}$ at sixty-four cells for $k_Sh=0.0625$, because its terms grow like $(k_Sr)^t/t!$ before
+they fall; beyond about $k_Sr=14$ it refuses. Two choices are needed for this. The derivatives of
+$(g_S-g_P)/k_S^2$ are taken from its power series for $k_Sr\le1$ (\S\ref{sec:multipoles}): as a difference
+of Hankel forms they cancel, and the multipole blocks at $k_Sh=10^{-4}$ would be wrong by $3\times10^{-9}$
+to $10^{-12}$, the piecewise form near contact by up to $9\times10^{-5}$. And the order of the Gauss rule
+must grow with the frequency: an order set by distance alone, eight points per axis beyond four cells,
+leaves the blocks wrong by $3\times10^{-11}$ at $k_Sh=2$ and by $10^{-6}$ at $k_Sh=4$. Against
+forty points, the order that reaches about $10^{-14}$ is the larger of the distance rule and
+$8+2\lceil k_Sh-1\rceil$, for offsets from two to thirty-two cells and $k_Sh$ up to $4$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rcccc}
+\toprule
+offset & Gauss & multipole series & piecewise series & series in $k$ \\
+\midrule
+$(2,0,0)$ & $28$\,ms & refused & $15.8$\,s & $0.8$\,ms \\
+$(2,1,1)$ & $26$\,ms & refused & $15.7$\,s & $0.8$\,ms \\
+$(3,0,0)$ & $13$\,ms & $9.6$\,s & $2.2$\,s & $0.9$\,ms \\
+$(4,3,2)$ & $12$\,ms & $0.62$\,s & $0.73$\,s & $1.1$\,ms \\
+$(8,0,0)$ & $8$\,ms & $0.29$\,s & $0.49$\,s & refused \\
+$(64,0,0)$ & $8$\,ms & $0.12$\,s & $0.38$\,s & refused \\
+\bottomrule
+\end{tabular}
+\caption{Cost per block for a degree-one field at $k_Sh=0.5$, every route accurate to round-off. At
+$k_Sh=2$ the Gauss rule costs $11$ to $32$\,ms, the two multipole forms $1.5$ to $50$\,s, and the series
+in $k$ is refused at every offset; at $k_Sh=10^{-4}$ the multipole series falls to $15$\,ms at sixty-four
+cells.}
+\label{tab:distant}
+\end{table}
+
+\paragraph{A degree-two field.} The same comparison for a degree-two field ($10$ test functions, $35$
+source monomials), at offsets $(2,0,0)$, $(2,1,1)$, $(4,3,2)$ and $(16,0,0)$ and at $k_Sh=10^{-4}$,
+$0.5$ and $2$, puts every route at round-off again: the largest error is $2\times10^{-14}$, the Gauss
+rule at sixteen cells and $k_Sh=2$. The costs rise with the block: $25$ to $93$\,ms for the Gauss rule,
+$53$\,ms to $3.1$\,s for the multipole series, $1$ to $172$\,s for its piecewise form, and $1.8$ to
+$5.5$\,ms for the series in $k$ where it converges. The ranking of the routes is unchanged.
+
+\section{The radiation pattern of a cell in complex directions}\label{sec:complexdirections}
+
+In Eq.~\eqref{eq:weylamp}, $\mathcal A_P$ and
+$\mathcal A_{SV}$ are the radiation patterns of the P and SV waves: along a real unit vector $\uvec{r}$,
+\[
+  \mathcal A_P(\uvec{r})=\lim_{r\to\infty}r\,\mathrm e^{-\mathrm ik_Pr}\,\uvec{r}\cdot\bu,\qquad
+  \mathcal A_{SV}(\uvec{r})=\lim_{r\to\infty}r\,\mathrm e^{-\mathrm ik_Sr}\,\mathbf e_{SV}\cdot\bu,
+\]
+with $\mathbf e_{SV}$ the SV polarisation, perpendicular to $\uvec{r}$ in the plane of incidence
+(Eq.~\eqref{eq:taup}): each wave projected on its own polarisation, since the two carry different phases. For a propagating wave
+$\uvec{k}$ is a real unit vector and $\mathcal A(\uvec{k})$ is the far-field amplitude in that direction. For an
+evanescent wave $k_z$ is imaginary and $\uvec{k}$ is complex. It is then not a unit vector,
+$|\mathbf k|^2+|k_z|^2>k^2$, and no limit $r\to\infty$ defines $\mathcal A$ there; only
+$\uvec{k}\cdot\uvec{k}=(|\mathbf k|^2+k_z^2)/k^2=1$ survives. The pattern is the analytic continuation from
+real directions. For a bounded source it is an entire function of the components of $\uvec{k}$, so the
+continuation is unique, and it is the same expression evaluated at the complex vector. The cells take it
+directly. Their pattern is a sum over cells of the moments of each
+cell's polynomial source $\mathbf s$ against the plane wave,
+\begin{equation}\label{eq:cellmoment}
+  \int_{\text{cell}}\mathbf s(\mathbf y)\,\mathrm e^{-\mathrm ik\uvec{k}\cdot\mathbf y}\,\dd^3y
+  =\mathrm e^{-\mathrm ik\uvec{k}\cdot\mathbf y_c}\,h^3\sum_c\mathbf s_c\prod_{i=1}^3F_{e_{ci}}(-k\uhat{k}_ih),\qquad
+  F_n(q)=\int_{-1}^1\xi^n\mathrm e^{\mathrm iq\xi}\,\dd\xi=\sum_{l\le n}a_{nl}\,2\,\mathrm i^l j_l(q),
+\end{equation}
+with $\mathbf y_c$ the cell's centre, $\mathbf s_c$ the coefficients of its monomials $\xi^{\mathbf e_c}$, and
+$a_{nl}$ the Legendre coefficients of $\xi^n$. The master functions are the sinc, $j_0(q)=\sin q/q$, and its
+relatives $j_l$, which hold for complex $q$, and are evaluated as spherical Bessel functions rather than in
+elementary form, which cancels as $q\to0$. A far-field routine therefore needs only one change, a complex
+unit direction. The closed form agrees
+with a $40$-digit quadrature of $F_n$ to $2\times10^{-15}$, and on a solved cell model with a ten-point Gauss
+rule per cell to $3\times10^{-15}$.
+
+\section{Adaptive cubature and its warnings}\label{sec:adaptive}
+
+Adaptive cubature reports when it cannot meet its goal,
+but its warnings point neither way. The scalar moments of the cube with fewer than two derivatives on the
+kernel, $E[-1;\mathbf d;\mathbf w]$ with $|\mathbf d|\le1$, are ordinary integrals whose integrand is bounded at
+the singular point but not smooth there; integrated over the octant whose corner is that point, by global
+adaptive cubature (\texttt{NIntegrate} in Mathematica, ten digits asked), every one of the nine index classes
+of the grade $(1,3)$ warned that its error estimate kept increasing, while the value agreed with the closed form
+to $1.7\times10^{-12}$; none of the $24$ classes of the grades $(0,4)$ and $(1,5)$ warned. Resolving the corner
+in Duffy coordinates removed every warning and agreed to $8.9\times10^{-14}$ in a third of the time; allowing
+more increases of the error estimate removed six of the nine warnings and replaced the other three by another,
+that the integration converged too slowly, at nearly three times the time. Conversely, in the integrals of a
+welded interface, adaptive three-dimensional cubature applied directly with the singular point at a corner
+reported convergence while in error by as much as $5\times10^{-7}$ \citep{NestorInterface2026}. A warning on a correct value and silence on a wrong one are the two failures of
+an error estimate that the integrator computes from its own samples.
+
+\bibliographystyle{unsrtnat}
+\bibliography{PolynomialCubeIntegrals}
+
+\end{document}
