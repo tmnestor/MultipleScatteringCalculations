@@ -182,7 +182,7 @@ tensor archive.
 | `LatexPDFs/` | The papers and reports. `LatexPDFs/README.md` is the index, with the status of each document and a list headed 'Withdrawn or corrected results' that should be read before any older number is relied on |
 | `LatexPDFs/PolynomialVoxelError/` | The Error paper: the error of polynomial voxels, and its supplement |
 | `LatexPDFs/archive/LegendreCellTMatrix/` (archived 28 December) | The Legendre paper: the single-site T-matrix of a Legendre cell in closed form |
-| `LatexPDFs/ExactCouplingIntegrals/` | The Coupling paper: the coupling integrals of polynomial cubes in closed form |
+| `LatexPDFs/archive/ExactCouplingIntegrals/` (archived 28 December) | The Coupling paper: the coupling integrals of polynomial cubes in closed form |
 | `LatexPDFs/InterfaceCouplingIntegrals/` | The Interface paper: coupling integrals at a welded elastic interface |
 | `LatexPDFs/reports/` | Thirteen technical reports of the stratified-background work |
 | `LatexPDFs/archive/` | Material taken out of papers and kept as a record |
@@ -1385,8 +1385,8 @@ Each part leaves every document building and is committed on its own.
    supplement cite `NestorIntegrals2026` and speak of one companion paper. The Legendre paper is in
    `LatexPDFs/archive/LegendreCellTMatrix`, its text and PDF unchanged; its three data files are in the Integrals
    paper's folder, where `derive_legendre_cell_dynamic.py` now writes them, and a rerun to the sixth power
-   reproduces them byte for byte. The Coupling paper stays in place until the Interface paper, which cites it, is
-   changed (step 9 of 17.7).
+   reproduces them byte for byte. The Coupling paper followed it the same day,
+   once the Interface paper no longer cited it (step 9 of 17.7).
 
 ### 17.6 What leaves the papers
 
@@ -1464,8 +1464,11 @@ Each step leaves every document building, and is committed on its own.
    therefore less likely than that section supposed. The paper is at 59 pages, and its main text ends on page 45.
 8. **Merge Paper 2** to the contents of Section 17.5. The outline and the move list were drawn up on
    27 December from a full reading of both papers; the parts of the step are in 17.5.5. Done on 28 December.
-9. **Update the Interface paper's** citations, and nothing else in it.
-10. **Bring the index into line:** titles, dates and statuses.
+9. **Update the Interface paper's** citations, and nothing else in it. Done on 28 December: thirteen places,
+   each checked against the text of the Integrals paper, which has what is cited. The Coupling paper is now in
+   `LatexPDFs/archive/ExactCouplingIntegrals`, its text and PDF unchanged.
+10. **Bring the index into line:** titles, dates and statuses. Done on 28 December. The note on measuring an
+    order of convergence was missing from the index and is now in it.
 
 ### 17.8 Checks
 

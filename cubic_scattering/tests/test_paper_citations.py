@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parents[2]
 FILES = {
     "Error": ("PolynomialVoxelError", ["PolynomialVoxelError.tex", "Supplement.tex"]),
     "Integrals": ("ExactCouplingIntegrals", ["PolynomialCubeIntegrals.tex", "Supplement.tex"]),
-    "Coupling": ("ExactCouplingIntegrals", ["ExactCouplingIntegrals.tex"]),
     "Interface": ("InterfaceCouplingIntegrals", ["InterfaceCouplingIntegrals.tex"]),
 }
 PAPERS = {name: folder for name, (folder, _) in FILES.items()}

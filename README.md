@@ -15,7 +15,8 @@ one symbolic and one numerical.
 |---|---|
 | The singular integrals of polynomial cubes: one cell, and cells coupled to each other | `LatexPDFs/ExactCouplingIntegrals/PolynomialCubeIntegrals.pdf`, with `Supplement.pdf` beside it |
 | The error of polynomial voxels: the law on a layer, and in three dimensions | `LatexPDFs/PolynomialVoxelError/PolynomialVoxelError.pdf`, with `Supplement.pdf` beside it |
-| Single-site T-matrix of a Legendre cell (archived, merged into the paper on the integrals) | `LatexPDFs/archive/LegendreCellTMatrix/LegendreCellTMatrix.pdf` |
+| Coupling integrals at a welded elastic interface | `LatexPDFs/InterfaceCouplingIntegrals/InterfaceCouplingIntegrals.pdf` |
+| Single-site T-matrix of a Legendre cell, and coupling integrals of polynomial cubes (archived, merged into the paper on the integrals) | `LatexPDFs/archive/LegendreCellTMatrix/LegendreCellTMatrix.pdf`, `LatexPDFs/archive/ExactCouplingIntegrals/ExactCouplingIntegrals.pdf` |
 | Octree refinement (archived, not a paper) | `LatexPDFs/archive/OctreeRefinementArchive/OctreeRefinementArchive.pdf` |
 | Cartesian multipole hierarchy, superseded by the Legendre expansion (archived, not a paper) | `LatexPDFs/archive/CartesianMultipoleHierarchyArchive/CartesianMultipoleHierarchyArchive.pdf` |
 | Earlier combined version, as submitted to JCP | `LatexPDFs/archive/CartesianMultipoleHierarchyArchive/JCP/ContinuumLimit_JCP.pdf` |

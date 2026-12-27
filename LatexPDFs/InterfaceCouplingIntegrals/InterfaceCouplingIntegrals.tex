@@ -64,9 +64,8 @@ $4\times10^{-10}$ at $\omega h/\beta=1/6$.
 \end{abstract}
 
 % =====================================================================================================
-% Paper 4 of the series: 1. the single-site T-matrix of a Legendre cell (LegendreCellTMatrix), 2. the
-% coupling between cells in a homogeneous reference (ExactCouplingIntegrals), 3. the error of polynomial
-% voxels (PolynomialVoxelError), 4. this paper, split out of Paper 2 (its former section 11) on 11 October 2026.
+% Paper 3 of the series: 1. the error of polynomial voxels (PolynomialVoxelError), 2. the integrals of one cell
+% and between cells in a homogeneous reference (ExactCouplingIntegrals/PolynomialCubeIntegrals), 3. this paper.
 % =====================================================================================================
 
 \section{Introduction}\label{sec:intro}
@@ -74,7 +73,7 @@ $4\times10^{-10}$ at $\omega h/\beta=1/6$.
 A volume-integral method for elastic waves represents a heterogeneous body as a contrast with a reference
 medium, divides the contrast into cells, and couples every pair of cells through the Green's tensor of the
 reference. When the reference is homogeneous the coupling of cubic cells carrying polynomial fields can be
-obtained in closed form and evaluated to round-off \citep{NestorCoupling2026}. In seismology the natural
+obtained in closed form and evaluated to round-off \citep{NestorIntegrals2026}. In seismology the natural
 reference is stratified, and its Green's tensor is that of a homogeneous medium plus waves reflected and
 transmitted at the interfaces. The stratified Green's tensor is rarely tabulated: it is computed through its
 plane-wave representation, in which, at each lateral wavenumber, waves travel up and down through the layers
@@ -86,7 +85,7 @@ storage quadratic in the number of depth planes, where the plane waves need only
 For cells in different planes that do not touch, the plane-wave representation with the cells' moments in
 closed form is exact, and its integral over the lateral wavenumber converges exponentially because the
 evanescent waves decay between the planes. For cells in touching planes it diverges, and those blocks
-are the closed forms of the homogeneous medium \citep{NestorCoupling2026}. At an interface the same failure
+are the closed forms of the homogeneous medium \citep{NestorIntegrals2026}. At an interface the same failure
 reaches further. The reflection of a cell's field is the field of its mirror image, and the image of a cell
 that touches the interface touches the cell itself and its neighbours along the interface. The reflected
 coupling of every such cell is therefore singular, and its plane-wave integral converges only
@@ -128,7 +127,7 @@ describes how they carry it through a stack of layers.
 
 \paragraph{Cells and blocks.} A cell is a cube of half-width $h$ centred at $\bx_c$, with local coordinates
 $\bxi=(\bx-\bx_c)/h\in[-1,1]^3$. It carries a nine-component state, the displacement and an independent
-engineering strain, as a polynomial in $\bxi$ \citep{NestorLegendre2026}; the field is tested against products
+engineering strain, as a polynomial in $\bxi$ \citep{NestorIntegrals2026}; the field is tested against products
 of Legendre polynomials $L_a(\bxi)=\prod_iP_{l_{a,i}}(\xi_i)$, and the source density, the contrast times the
 state, is written in the monomials $m_c(\bxi')=\prod_i\xi_i'^{\,e_{c,i}}$. With $\bP(\bx,\bx')$ the
 $9\times9$ point propagator of the reference medium, which maps a point source of force and engineering
@@ -141,7 +140,7 @@ In a homogeneous medium $\bP$ depends on $\bx-\bx'$ only, and with $\bx=\bx_m+h\
 block becomes an integral over the separation $\bs=h(\bxi-\bxi')\in[-2h,2h]^3$ against the weight
 $W_{ac}(\bs)=\prod_iw_{l_{a,i}e_{c,i}}(s_i)$, with $w_{\alpha\beta}(s)=h\int v^\alpha(v-s/h)^\beta\,\dd v$ the
 cross-correlation of the two cells' one-dimensional factors, a piecewise polynomial on eight boxes
-\citep{NestorCoupling2026}. The kernel is singular at $\bs=-(\bx_m-\bx_n)$, which for touching cells is a
+\citep{NestorIntegrals2026}. The kernel is singular at $\bs=-(\bx_m-\bx_n)$, which for touching cells is a
 vertex of some of the boxes.
 
 \paragraph{The plane-wave representation.} Take coordinates in the order $(z,x,y)$, $z$ the depth, and a
@@ -179,7 +178,7 @@ Eq.~\eqref{eq:block} then becomes
   \bd_\nu^\sigma\,\bd_\nu^{\sigma\mathsf T}\bM\,
   \ee^{\ii\bk_\nu^\sigma\cdot(\bx_m-\bx_n)}\,\dd^2k,
 \end{equation}
-with the scalar moments of the two cells, both in closed form for complex arguments \citep{NestorCoupling2026},
+with the scalar moments of the two cells, both in closed form for complex arguments \citep{NestorIntegrals2026},
 \begin{align}
   \Lambda_a(\bkappa)&=h^3\!\int_{[-1,1]^3}\!L_a(\bxi)\,\ee^{\ii h\bkappa\cdot\bxi}\,\dd^3\xi
   =h^3\prod_{i}2\,\ii^{\,l_{a,i}}j_{l_{a,i}}(h\kappa_i),\label{eq:Lambda}\\
@@ -429,7 +428,7 @@ integrals
 here for odd $n$ down to $-9$. The integrand is homogeneous of degree $p+q+r+n$ about the singular point,
 and Euler's identity with the divergence theorem reduces the box to its three far faces, the faces through
 the singular point carrying no flux; on a face the same step in two dimensions reduces to edges, and on an
-edge the integral is elementary \citep{NestorCoupling2026}. One transcendental function enters, through the
+edge the integral is elementary \citep{NestorIntegrals2026}. One transcendental function enters, through the
 face integral of $R^{-3}$: $\int_0^b\!\int_0^cR^{-3}\,\dd z\,\dd y=a^{-1}\arctan\bigl(bc/(a\sqrt{a^2+b^2+c^2})\bigr)$
 on the face $x=a$, which is continued to lower $n$ by differentiation with respect to $a$.
 
@@ -480,7 +479,7 @@ of them are universal numbers, computed once and stored.
 
 \paragraph{A well-conditioned evaluation.} The corner moments are monomial moments about the singular corner,
 and contracting them with the weights expanded in powers about that corner is ill-conditioned in the way the
-power moments of a homogeneous medium are \citep{NestorCoupling2026}: at degree two it loses about a digit
+power moments of a homogeneous medium are \citep{NestorIntegrals2026}: at degree two it loses about a digit
 (Table~\ref{tab:bases}). The blocks are therefore evaluated in a well-conditioned basis, and the corner
 moments serve as an independent check. On a box away from the singular point the weights are written,
 exactly, in Legendre polynomials of the box's own coordinates and contracted with the Legendre moments of
@@ -741,7 +740,7 @@ the cells' lateral moments against nine harmonics.
 
 Assembled in this way, with the plane-wave integral below $Q_0$ in double precision, the split reproduces the reference values to the size of the remainder it drops. For
 identical media the transmitted block must be the touching block of the homogeneous medium, which
-\citet{NestorCoupling2026} obtains in closed form with no plane waves; over every field function and source
+\citet{NestorIntegrals2026} obtains in closed form with no plane waves; over every field function and source
 monomial ($4\times10\times9\times9$ entries), for cells touching across the interface face to face, along an
 edge and at a corner, and with the source above or below, the two agree to $0.8$ to $3.2\times10^{-10}$ at
 $\omega h/\beta=1/6$ with $Q_0h=10$ and to $1.7\times10^{-12}$ to $5.4\times10^{-11}$ at $\omega h/\beta=1$ with
@@ -881,7 +880,7 @@ estimate is therefore no certificate at a singular corner, which is why the refe
 coordinate exactly, and why the closed forms are checked against routes that share no step with them. The blocks of cells away from
 the singular point were compared with a tensor Gauss rule over both cells of the canonical kernel, which
 shares neither the separation form nor the exact weights. Two limits close the chain: for identical media
-the transmitted blocks must be the touching blocks of the homogeneous medium \citep{NestorCoupling2026},
+the transmitted blocks must be the touching blocks of the homogeneous medium \citep{NestorIntegrals2026},
 computed by an unrelated method, and the image must vanish; and the touching block of a cell with its own
 image must be the limit of the plane-wave integral \eqref{eq:reflected} of the static spectrum as the
 cutoff grows.
@@ -906,7 +905,7 @@ quantity & compared with & agreement \\
 \endlastfoot
 \multicolumn{3}{l}{\emph{Plane-wave representation}}\\
 integrand of Eq.~\eqref{eq:modeprop} & residue form of the plane-to-plane kernel & $3\times10^{-15}$ \\
-blocks \eqref{eq:modeblock}, planes not touching & closed-form blocks \citep{NestorCoupling2026} & $2$--$6\times10^{-13}$ \\
+blocks \eqref{eq:modeblock}, planes not touching & closed-form blocks \citep{NestorIntegrals2026} & $2$--$6\times10^{-13}$ \\
 \midrule
 \multicolumn{3}{l}{\emph{Static image}}\\
 reflected spectral tensor & second computer-algebra derivation & $5\times10^{-16}$ \\
@@ -934,14 +933,14 @@ cell with its own image & static plane-wave integral, $Qh=320$ to $20\,480$ & $7
 transmitted spectral tensor & second computer-algebra derivation & $4.2\times10^{-16}$ \\
 spatial form & Fourier integral of the spectrum & $3.9\times10^{-16}$ \\
 canonical terms, different media & Fourier integral of the spectrum & $6.6$--$7.8\times10^{-13}$ \\
-identical media: face, edge, corner contact; mirrored; degree two & homogeneous-medium blocks \citep{NestorCoupling2026} & $1.9$--$7.6\times10^{-15}$ \\
+identical media: face, edge, corner contact; mirrored; degree two & homogeneous-medium blocks \citep{NestorIntegrals2026} & $1.9$--$7.6\times10^{-15}$ \\
 different media, cells not touching & tensor Gauss rule over both cells & $1.7$--$5.0\times10^{-13}$ \\
 \midrule
 \multicolumn{3}{l}{\emph{Order $\omega^2$ and the split \eqref{eq:omega2split}}}\\
 $\mathbf G^{R}_1$, $\mathbf G^{T}_1$ & exact kernels at $50$ digits, $\omega$ halved & residual falls $16$-fold \\
 $\mathbf G^{R}_1$, $\mathbf G^{T}_1$ & second computer-algebra derivation & $5\times10^{-51}$ \\
 frame integrands $\mathbf Y_0$, $\mathbf Y_1$ in double precision, $qh=0.5$--$160$ & $40$-digit kernels & $2\times10^{-14}$, $1.2\times10^{-12}$ \\
-identical media, touching across the interface, $3$ contacts, mirrored & homogeneous-medium blocks \citep{NestorCoupling2026} & $1.7\times10^{-12}$--$3.2\times10^{-10}$ \\
+identical media, touching across the interface, $3$ contacts, mirrored & homogeneous-medium blocks \citep{NestorIntegrals2026} & $1.7\times10^{-12}$--$3.2\times10^{-10}$ \\
 different media, reflected and transmitted touching blocks & $40$-digit plane-wave integrals & $3.9\times10^{-11}$--$3.6\times10^{-10}$ \\
 $\omega^2$ terms \eqref{eq:imageterms}, $744$ and $582$, reflected and transmitted & transform of each term against the rotated, differentiated spectrum, $30$ digits & exact \\
 finite-part kernels: Eq.~\eqref{eq:loghomogeneous}, $16$ families & direct evaluation, $30$ digits & exact \\
@@ -1082,7 +1081,7 @@ families. Degree one: $4$ field functions and $10$ source monomials; degree two:
 
 \paragraph{The blocks in a solve.} The blocks enter the Galerkin system of the homogeneous medium unchanged in
 form, $(\mathbf M-\bK\mathbf E)\boldsymbol\psi=\langle\mathbf Q,\mathbf u_{\mathrm{ref}}\rangle$
-\citep{NestorLegendre2026,NestorCoupling2026}, with the coupling of the two half-spaces: for cells on one side the
+\citep{NestorIntegrals2026}, with the coupling of the two half-spaces: for cells on one side the
 whole-space block of that side's medium plus the reflected block, for cells on opposite sides the transmitted block
 alone. Each cell's contrast is taken against its own side's medium, and the right-hand side is the field of the
 two half-spaces for an incident plane wave, the incident and reflected waves above the interface and the
