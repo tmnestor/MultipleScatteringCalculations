@@ -123,3 +123,15 @@ def test_distant_block_record_holds_every_route() -> None:
     for row in itertools.chain(*record["fields"].values()):
         assert set(row["routes"]) == {"gauss", "multipole", "piecewise", "kseries"}
         assert row["routes"]["gauss"]["error"] < 1e-12
+
+
+def test_box_integral_literature_agrees_and_needs_six_constants() -> None:
+    record = stored("check_box_integral_literature")
+    assert max(record["closed_forms"].values()) < 1e-34
+    assert record["self_moment"] < 1e-34
+    assert max(record["recurrences_2010"].values()) < 1e-34
+    assert [r["s"] for r in record["six_constants"]] == [-1, 1, 3, 5]
+    assert max(r["residual"] for r in record["six_constants"]) < 1e-34
+    first = record["six_constants"][0]
+    assert first["denominator"] == 15
+    assert list(first["numerators"].values()) == [6, -10, 6, -12, 30, 30]

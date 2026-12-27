@@ -404,7 +404,7 @@ gone before 2026.
 | Contribution | Dates | Standing | Basis |
 | --- | --- | --- | --- |
 | The scattering equations written out in three Cartesian dimensions | 2007 | The step from the thesis's 2½-D model towards a fully three-dimensional one | checked |
-| The integrals of the elastic Green's tensor over a cube in closed form, on π, √3 and logarithms | 2011 | Integrals of this family are classical (box integrals; Eshelby's problem for a cuboid; the electromagnetic Green's tensor integrated over a cuboid). The elastic tensor and the complete set of moments are the author's working | checked; memory |
+| The integrals of the elastic Green's tensor over a cube in closed form, on π, √3 and logarithms | 2011 | Integrals of this family are classical (box integrals, compared in 17.5.3; Eshelby's problem for a cuboid; the electromagnetic Green's tensor integrated over a cuboid). The elastic tensor and the complete set of moments are the author's working | checked; read; memory |
 | A self-consistent cell: displacement, first gradients and second gradients at the centre, in one block system that splits by parity | 2011 to 2012 | The origin of the nine-component and 27-component cells of 2026, and of the Legendre paper's structure | checked |
 | The closed-form inverse by symmetry | January 2013 | The origin of the Legendre paper's blocks of at most four | checked |
 | The moments as a series in the frequency | 2011, 2015 | The origin of idea 5 | checked |
@@ -722,7 +722,7 @@ except where the table says otherwise. Entries marked 'memory' must be verified 
 | Adjoint error estimation | Pierce and Giles (2000); Giles and Süli (2002) | Direction 10.3 | memory |
 | Integral equations with FFT in a layered host | Malovichko and co-authors (2017, 2018) | Direction 10.1; the thesis's architecture | search |
 | Sweeping and sparsifying preconditioners | Engquist and Ying (2011); Ying (2015); Liu and Ying (2018); Zepeda-Núñez and Zhao (2016) | The thesis's preconditioner; the sweep report cites part of this literature | memory |
-| Box integrals | Bailey, Borwein and Crandall (2006, 2010) | The constants of the Legendre and Coupling papers | search |
+| Box integrals | Bailey, Borwein and Crandall (2007, 2010) | The constants of the Legendre and Coupling papers, and part of the reductions (17.5.3) | read |
 | Static images in layered-media Green's functions | Michalski and Mosig (1997) and the discrete complex image literature | The Interface paper, which cites none of it | memory |
 | The conjugate-gradient FFT method | Zwamborn and van den Berg (1992) | The lineage of FFT volume integral solvers | memory |
 
@@ -811,8 +811,8 @@ are given.
 
 - Backus, G. E. (1962). Long-wave elastic anisotropy produced by horizontal layering. *J. Geophys. Res.*
   67, 4427–4440. (memory)
-- Bailey, D. H., Borwein, J. M. and Crandall, R. E. (2006). Box integrals. *J. Comput. Appl. Math.* 206,
-  196–208; (2010). Advances in the theory of box integrals. *Math. Comp.* 79, 1839–1866. (search)
+- Bailey, D. H., Borwein, J. M. and Crandall, R. E. (2007). Box integrals. *J. Comput. Appl. Math.* 206,
+  196–208; (2010). Advances in the theory of box integrals. *Math. Comp.* 79, 1839–1866. (read)
 - Bannister, J., Hewett, D. P. and Gibbs, A. (2026). Acoustic scattering by fractal inhomogeneities via
   geometry-conforming Galerkin methods for the Lippmann–Schwinger equation. arXiv:2602.05005. (bib)
 - Brisard, S., Dormieux, L. and Sab, K. (2014). A variational form of the equivalent inclusion method
@@ -1259,6 +1259,42 @@ of any route; the series in k reaches 4.7e-14 at offset (4,3,2) and k_S h = 0.5.
 The times of the time and slowness section (37 and 24 minutes) were taken on a different computer from those of
 `tab:sweep`: the paths in `scratch/taup/` show it. They are either timed again or left out.
 
+**What the box-integral papers already contain**
+
+Both papers were read in full on 27 December, in the authors' own copies of March 2020; the second of these corrects
+three printed equations, (10), (14) and (15). They work on the unit cube, with two means: B_n(s), of the power s of
+the distance from a corner, and Δ_n(s), of the power s of the distance between two points of the cube, in n
+dimensions. The comparisons below were computed at 38 digits (`scripts/check_box_integral_literature.py`).
+
+| Ours | Theirs | Verdict |
+|---|---|---|
+| The simplest moment of the self cell, the mean of 1/r between two points of it | Δ₃(−1), closed form in 2010, Eq. (17) and Table 6; ours is 32 Δ₃(−1) on the cell of side 2 | Published |
+| The six constants 1, π, √2, √3, ln(1+√2), ln(2+√3) | Δ₃(−1), Δ₃(1) and Δ₃(3) are printed on them. Their formula (55) with Theorem 4 implies them for every odd power from −1, though the papers do not single the six out | Published in substance, for plain powers of the distance |
+| The even powers of the distance are rational | Stated in both papers | Published |
+| Volume to faces by the divergence theorem | 2007, Eqs. (7) and (8), by the same theorem | Published |
+| The face recurrence in the power of the distance, down to the arctangent | 2010, Eq. (37), with the starting value (42) | The same, for a square face |
+| The step that takes one power of y and z off a face | 2010, Eq. (38) | The same, for first powers only |
+| Monomials of any degree, and boxes of unequal sides | Not there: their weights are products of distinct coordinates, each to the first power | Not in these papers |
+| Derivatives of the distance up to the fourth, taken as distributions: the elastic tensor | Not there | Not in these papers |
+| Two cells that touch | Not there. The 2007 paper lists other offsets of the fixed point as an open problem, and refers elsewhere for points on distinct sides of a cube | Not in these papers |
+| Rounding of the closed forms in double precision, and the Legendre basis | Not there: they evaluate at 500 digits | Not in these papers |
+
+What follows for the merge:
+
+- **The six constants cannot be presented as a discovery.** The section should open with these papers and then say
+  what is added: that the same six suffice for every polynomial weight of degree one and every derivative the
+  elastic tensor needs, through the sixth power of the frequency. The abstract may keep its sentence, since it
+  states what the coefficients are and not that the constants are new.
+- **Our first static entry gives the reader a check.** Δ₃(−1) = [6 − 10π + 6√2 − 12√3 + 30 ln(1+√2) +
+  30 ln(2+√3)]/15 = 1.88231... is their published value, written on our constants.
+- **The reductions are credited, not claimed.** Euler's identity on a homogeneous function is their divergence
+  theorem. Ours extend their recurrences to all monomials and to unequal sides.
+- **The claims that carry the paper stand against these two:** the touching cells, the elastic tensor, the loss of
+  digits in the power basis with its cure, and the coefficients used over a sweep.
+- **Cite the 2010 paper for Δ values.** It repairs the 2007 value of Δ₂(−1). The 2007 paper appeared in 2007, not
+  2006. Both name Anderssen and co-authors (1976) as the origin of the subject and Robbins (1978) for the mean
+  distance in a box. Those two, and Borwein, Chan and Crandall's paper on higher dimensions (2010), were not read.
+
 **Symbols that mean two things**
 
 | Symbol | Meanings |
@@ -1283,8 +1319,8 @@ is C's at zero offset.
   (1945) and Yurkin and Smunev (2023) differ between the two files and must be compared with the source.
 - **Citations.** The Error paper and its supplement cite the two papers ten times and the Interface paper fourteen.
   All become one entry, `NestorIntegrals2026`. The Error paper says 'companion papers' twice.
-- **Literature to read first.** Box integrals (Bailey, Borwein and Crandall, 2006 and 2010) are the nearest
-  relatives of the six constants and neither paper cites them. Read at the source before citing.
+- **Literature to add.** Box integrals (Bailey, Borwein and Crandall, 2007 and 2010) are the nearest relatives of
+  the six constants and neither paper cites them. Read on 27 December; what they contain is in 17.5.3.
 - **Provenance.** Keep L's credit to the unpublished notebook of 2011 to 2012 (L 488–496 and 768–770).
 - **The Legendre paper** is archived with its PDF as it stands, as the adaptive paper was.
 
@@ -1294,7 +1330,7 @@ Each part leaves every document building and is committed on its own.
 
 1. Store the records that are missing. Done on 27 December (17.5.3). The orders of `tab:strainlayer` are still
    typed; they go into the registry when the table moves.
-2. Read the box-integral papers.
+2. Read the box-integral papers. Done on 27 December (17.5.3).
 3. Set up the merged file and its supplement, and move the text with no rewriting beyond labels, symbols and
    the bibliography.
 4. Rewrite Sections 2 to 5, then 6 to 8.
