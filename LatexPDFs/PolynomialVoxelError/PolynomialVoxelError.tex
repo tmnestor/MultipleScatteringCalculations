@@ -139,7 +139,7 @@ strong contrasts (\S\ref{sec:jump}), the choice between degree and cell size
 (\S\ref{sec:degree}), and what the Galerkin cell gains (\S\ref{sec:gain}). \S\ref{sec:discussion}
 discusses what the results imply and what is established, and
 \S\ref{sec:summary} concludes. The singular double integrals over cells that touch are evaluated in closed form
-by the companion papers \citep{NestorLegendre2026,NestorCoupling2026}, so the errors measured here are those of the
+by a companion paper \citep{NestorIntegrals2026}, so the errors measured here are those of the
 discretisation alone. Sections, equations, tables and figures whose numbers begin with an S are in
 the Supplement. Every result is derived symbolically in Mathematica and checked against an
 independent Python/Fortran implementation or an exact solution.
@@ -197,12 +197,12 @@ layer for the linear and quadratic parts.
 with $\psi_\ell$ the coefficients of the state in cell $\ell$, $M_\ell$ the Gram matrix of its
 functions, $E_m$ the projected contrast of cell $m$ acting on its field and
 $\bK(\ell,m)$ the block that couples the two cells: the kernel integrated against the functions
-of both \citep{NestorCoupling2026}. These are Galerkin cells: each holds the $L^2$ projection of the field and
+of both \citep{NestorIntegrals2026}. These are Galerkin cells: each holds the $L^2$ projection of the field and
 of the contrast onto its own polynomials. Two of the results below rest on that. The term of first order needs
 no solve because a Galerkin cell holds the projection of the incident wave (\S\ref{sec:born}); and the second
 term is governed by the projection error of the medium because the cells hold its $L^2$ projection
 (\S\S\ref{sec:rest}, \ref{sec:factor3d} and \ref{sec:higher}). Their single site is that of
-\citet{NestorLegendre2026}, and Appendix~\ref{app:solver} describes the solver.
+\citet{NestorIntegrals2026}, and Appendix~\ref{app:solver} describes the solver.
 
 The same equations can be written for the field that \emph{excites} a cell, the incident field and what the
 other cells radiate, in place of the field inside it. Each cell's coupling to itself is then absorbed into its
@@ -295,7 +295,7 @@ incidence the lattice kernel is in closed form with no lattice sum (\S\ref{sec:t
 polarisability to choose.} The polarisability, a modelling choice in the coupled-dipole method, is here a
 derived object: the integrals of the Green's tensor over the cube, taken as distributions, are in closed form,
 single integrals for the point cell (Supplement~\S\ref{app:pointcell}) and double ones for the Galerkin cells
-\citep{NestorLegendre2026}, and the self term the single site carries is the one the averaged kernel omits, so
+\citep{NestorIntegrals2026}, and the self term the single site carries is the one the averaged kernel omits, so
 the discrete system is a collocation of the continuum equation. (c) \emph{The elastic state.} A voxel carries a
 force (through its density contrast) and a moment (through its stiffness contrast), so its state has nine
 components, displacement and strain, the coupling is a $9\times9$ tensor, and the single site's
@@ -1959,7 +1959,7 @@ out in Supplement~\S\ref{sec:trees}.
 
 A Galerkin cell pays for its formulation. Every block of Eq.~\eqref{eq:system} is a double integral of
 the Green's tensor over two cells, and in a space-filling grid neighbouring cells touch, so the
-integrand is singular on the faces, edges and corners they share \citep{NestorCoupling2026}. Point
+integrand is singular on the faces, edges and corners they share \citep{NestorIntegrals2026}. Point
 matching, or collocation, imposes the integral equation at a point of each cell instead, its centre, so
 that a coupling is a single integral over one cell of a kernel whose other point lies outside it, at
 least half a cell from its nearest face; only the cell's coupling to itself is singular, and that is in
@@ -2037,7 +2037,7 @@ cell of the same size and degree. What it gains is that its order is cheap: four
 cell, where point matching needs either many more cells at second order or the third gradients of the hierarchy at
 $60$ a cell. The price is
 the double integral over touching cells, where quadrature is weakest; it is paid once, exactly and for
-every frequency, by the closed forms of the companion papers \citep{NestorLegendre2026,NestorCoupling2026}.
+every frequency, by the closed forms of the companion paper \citep{NestorIntegrals2026}.
 
 \FloatBarrier
 
@@ -2175,7 +2175,7 @@ media that do not exist, and only constant cells can hold it.
 The Galerkin cell is not more accurate than a point-matching cell of the same size and degree. What it gains is cheap
 order: given the same cell mean of the medium, the cell of degree one needs $7.5$ to $25$ times fewer unknowns than the
 classical point cell on a graded sphere, a factor that grows as the three-quarters power of the accuracy asked. The
-price is the double integral over cells that touch, which the closed forms of the companion papers pay once and
+price is the double integral over cells that touch, which the closed forms of the companion paper pay once and
 exactly.
 
 The error of such a scheme, then, need not be discovered by refining until the answer stops changing. A refinement
@@ -2367,7 +2367,7 @@ products of degree at most $p$ in the cell's local coordinates $\boldsymbol\xi\i
 contrast operator $\bD$ in those of degree at most $r$, its coefficients the $L^2$ projection of the
 medium; $p=r=1$ gives the first-moment voxel of $36$ weights. The linear part of the contrast is odd about the cell's
 centre, so it couples the uniform-field and first-moment blocks of the single site, which parity keeps apart in a
-homogeneous cube \citep{NestorLegendre2026}: a cell whose medium varies needs at least the first moments. The source $\bD\psi$ is then a polynomial
+homogeneous cube \citep{NestorIntegrals2026}: a cell whose medium varies needs at least the first moments. The source $\bD\psi$ is then a polynomial
 of degree $p+r$, expanded in monomials $m_c$. The Lippmann--Schwinger equation is tested with each basis
 function over each cell (Galerkin), and cells $m$ and $n$ couple through the blocks
 \begin{equation}\label{eq:block3d}

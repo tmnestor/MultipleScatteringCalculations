@@ -181,7 +181,7 @@ tensor archive.
 | --- | --- |
 | `LatexPDFs/` | The papers and reports. `LatexPDFs/README.md` is the index, with the status of each document and a list headed 'Withdrawn or corrected results' that should be read before any older number is relied on |
 | `LatexPDFs/PolynomialVoxelError/` | The Error paper: the error of polynomial voxels, and its supplement |
-| `LatexPDFs/LegendreCellTMatrix/` | The Legendre paper: the single-site T-matrix of a Legendre cell in closed form |
+| `LatexPDFs/archive/LegendreCellTMatrix/` (archived 28 December) | The Legendre paper: the single-site T-matrix of a Legendre cell in closed form |
 | `LatexPDFs/ExactCouplingIntegrals/` | The Coupling paper: the coupling integrals of polynomial cubes in closed form |
 | `LatexPDFs/InterfaceCouplingIntegrals/` | The Interface paper: coupling integrals at a welded elastic interface |
 | `LatexPDFs/reports/` | Thirteen technical reports of the stratified-background work |
@@ -1353,7 +1353,7 @@ Each part leaves every document building and is committed on its own.
    - *Bibliography.* `PolynomialCubeIntegrals.bib` holds the 44 works cited. Foldy (1945) was checked with
      Crossref, and Yurkin and Smunev (2023) at the source: pages 67–71 of the Bremen Zoom Workshop.
    - *Orders.* Those of `tab:strainlayer` are now computed, and equal the typed ones.
-   - *The declaration.* Its list of checks is the two papers' lists joined. The wording is the author's to confirm.
+   - *The declaration.* Its list of checks is the two papers' lists joined. The author confirmed the wording on 28 December.
 4. Rewrite Sections 2 to 5, then 6 to 8. Done on 28 December (42 pages, the discussion ending at the top of page 35).
    - *Section 2.* The kernel at a point is **P** throughout, as in the Error paper. The Green’s tensor is written as a
      series in the wavenumber, so one equation, `eq:kseries`, serves one cell, touching cells and distant ones. The
@@ -1381,7 +1381,12 @@ Each part leaves every document building and is committed on its own.
      properties that recommend them. Five limits are stated. The two exact values of the face example agree to eight
      digits in the stored record, not to 1e-13.
    - *Data availability* is one table of results, scripts and stored files.
-6. Change the Error paper's citations and archive the Legendre paper.
+6. Change the Error paper's citations and archive the Legendre paper. Done on 28 December. The Error paper and its
+   supplement cite `NestorIntegrals2026` and speak of one companion paper. The Legendre paper is in
+   `LatexPDFs/archive/LegendreCellTMatrix`, its text and PDF unchanged; its three data files are in the Integrals
+   paper's folder, where `derive_legendre_cell_dynamic.py` now writes them, and a rerun to the sixth power
+   reproduces them byte for byte. The Coupling paper stays in place until the Interface paper, which cites it, is
+   changed (step 9 of 17.7).
 
 ### 17.6 What leaves the papers
 
@@ -1458,7 +1463,7 @@ Each step leaves every document building, and is committed on its own.
    `sec:overtaking` now reports both. The success hoped for in 10.2, an order rising from 1 towards 2, is
    therefore less likely than that section supposed. The paper is at 59 pages, and its main text ends on page 45.
 8. **Merge Paper 2** to the contents of Section 17.5. The outline and the move list were drawn up on
-   27 December from a full reading of both papers; the parts of the step are in 17.5.5.
+   27 December from a full reading of both papers; the parts of the step are in 17.5.5. Done on 28 December.
 9. **Update the Interface paper's** citations, and nothing else in it.
 10. **Bring the index into line:** titles, dates and statuses.
 
@@ -1495,8 +1500,8 @@ Before either paper goes out:
    is confirmed for the papers in this form. Their current limits on length, abstract and supplementary
    files have not been checked.
 4. **The titles.** Paper 1 can keep its title. Paper 2 needs one that covers the single cell as well as the
-   coupling. Proposed: 'The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and Computed Once
-   for Every Frequency'. Others: 'Polynomial Cubes for Elastic Waves: the Single Cell and Its Neighbours in Closed
+   coupling. Decided on 28 December: 'The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and
+   Computed Once for Every Frequency'. The others considered: 'Polynomial Cubes for Elastic Waves: the Single Cell and Its Neighbours in Closed
    Form'; or the Coupling paper's present title, 'The Coupling Integrals of Polynomial Cubes in Closed Form', if
    the self block is counted as a coupling.
 

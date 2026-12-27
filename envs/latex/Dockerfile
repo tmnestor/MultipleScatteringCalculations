@@ -2,7 +2,7 @@
 # LaTeX for the papers (LatexPDFs/): the whole of TeX Live 2026 and the fonts of LatexPDFs/shared/fonts.tex.  Apart from
 # the project's image (../../Dockerfile), so that the machines that run the code need not download it.
 #
-#   envs/latex-run.sh LatexPDFs/LegendreCellTMatrix/LegendreCellTMatrix.tex
+#   envs/latex-run.sh LatexPDFs/ExactCouplingIntegrals/ExactCouplingIntegrals.tex
 #
 # The base is fixed by digest (the multi-platform index: amd64 and arm64), texlive/texlive:latest-full as of 2026-12-22.
 # To move to a newer one:  docker buildx imagetools inspect texlive/texlive:latest-full   and put its Digest here.

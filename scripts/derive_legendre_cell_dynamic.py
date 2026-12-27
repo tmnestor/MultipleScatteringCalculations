@@ -28,7 +28,7 @@ script checks:
   5. the reduced blocks of the dynamic T36 on the irreducible representations of the cube group.
 
 Run:  python -u scripts/derive_legendre_cell_dynamic.py [N]     (N = highest power of k_S h, default 4)
-Writes, in LatexPDFs/LegendreCellTMatrix/data: self_moments_exact.pkl (every U, exact; reused on later runs),
+Writes, in LatexPDFs/ExactCouplingIntegrals/data: self_moments_exact.pkl (every U, exact; reused on later runs),
 series_blocks.pkl (A_n and B_n, exact) and self_blocks_irreps.txt (the reduced blocks on the six constants)
 """
 
@@ -56,7 +56,7 @@ from cubic_scattering.graded_voxel.blocks import (  # noqa: E402
     universal_moment,
 )
 
-OUT = ROOT / "LatexPDFs" / "LegendreCellTMatrix" / "data"
+OUT = ROOT / "LatexPDFs" / "ExactCouplingIntegrals" / "data"
 CACHE = OUT / "self_moments_exact.pkl"
 REF = ReferenceMedium(5000.0, 3000.0, 2500.0)
 

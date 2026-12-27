@@ -18,7 +18,6 @@ ROOT = Path(__file__).resolve().parents[2]
 FILES = {
     "Error": ("PolynomialVoxelError", ["PolynomialVoxelError.tex", "Supplement.tex"]),
     "Integrals": ("ExactCouplingIntegrals", ["PolynomialCubeIntegrals.tex", "Supplement.tex"]),
-    "Legendre": ("LegendreCellTMatrix", ["LegendreCellTMatrix.tex"]),
     "Coupling": ("ExactCouplingIntegrals", ["ExactCouplingIntegrals.tex"]),
     "Interface": ("InterfaceCouplingIntegrals", ["InterfaceCouplingIntegrals.tex"]),
 }

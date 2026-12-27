@@ -1,4 +1,4 @@
-"""The costs the Legendre and Coupling papers quote: how they are totalled, and that their records are complete.
+"""The costs the Integrals paper quotes: how they are totalled, and that their records are complete.
 
 No timing is asserted, since it belongs to the machine; what is checked is the arithmetic of the totals, that
 the one-off cost of the touching blocks is measured with the stored moments set aside, and that each stored
