@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the compiled kernels of cubic_scattering/fortran when they are missing for this interpreter, or older than
-# their sources.  Used by the Docker image (at build and at start), the dev container and the cloud SessionStart hook.
+# their sources.  Used by the Docker image (at build and at start) and the cloud SessionStart hook.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

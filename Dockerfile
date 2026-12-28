@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# The Multiple Scattering project's environment: Python 3.12, the pinned packages of envs/requirements-cloud.txt
+# The Multiple Scattering project's environment: Python 3.14, the pinned packages of envs/requirements-cloud.txt
 # (the cloud sessions' set, kept in step with envs/seismic.yml), gfortran, the compiled Fortran kernels, and
 # torch (CPU build unless told otherwise).
 #
@@ -16,24 +16,24 @@
 #
 # For AWS (aws/README.md; aws/msc_aws.py push-image builds these):
 #   CPU, arm64 (Graviton):   --platform linux/arm64 --build-arg WITH_TORCH=1
-#   GPU, amd64 (CUDA 12.8):  --platform linux/amd64 --build-arg WITH_TORCH=1 \
+#   GPU, amd64 (CUDA 13.2):  --platform linux/amd64 --build-arg WITH_TORCH=1 \
 #                            --build-arg TORCH_INDEX_URL=https://pypi.org/simple
-# PyPI's x86-64 wheel of torch 2.10.0 is the CUDA 12.8 build (its nvidia-* dependencies bring the CUDA libraries;
+# PyPI's x86-64 wheel of torch 2.16.0 is the CUDA 13.2 build (its nvidia-* dependencies bring the CUDA libraries;
 # the host supplies only the driver, through the NVIDIA container toolkit); its aarch64 wheel is the CPU build.
 #
 # Behind a TLS-intercepting proxy, pass its CA bundle as a build secret (and the proxy as build args):
 #   docker build --secret id=ca,src=/path/to/ca-bundle.crt --build-arg https_proxy=... -t msc .
 #
-# The base is fixed by digest (the multi-platform index, so amd64 and arm64 alike), as of 2026-12-22.  To move to a
-# newer one:  docker buildx imagetools inspect ubuntu:24.04   and put its Digest here.  The apt packages below are
-# not pinned: they are whatever Ubuntu 24.04 offers when their layer is built.
-FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+# The base is fixed by digest (the multi-platform index, so amd64 and arm64 alike), as of 2026-12-28.  To move to a
+# newer one:  docker buildx imagetools inspect ubuntu:26.04   and put its Digest here.  The apt packages below are
+# not pinned: they are whatever Ubuntu 26.04 offers when their layer is built.
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 # Only the GPU solvers use torch (imported lazily; their tests are skipped without it); WITH_TORCH=0 leaves it out.
 # It comes from the CPU-only index: the PyPI wheel for x86-64 pulls ~4 GB of CUDA libraries, and a
-# container on a Mac has no MPS.  The version is envs/seismic.yml's.
+# container on a Mac has no MPS.  Newer than envs/seismic.yml's: conda-forge has no 2.16 for the Mac yet.
 ARG WITH_TORCH=1
-ARG TORCH_VERSION=2.10.0
+ARG TORCH_VERSION=2.16.0
 ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
 # Set by BuildKit from --platform (amd64, arm64).  PyPI has no Linux arm64 wheel of finufft, so on arm64 pip builds it
 # from source, with g++ and Ubuntu's FFTW (double, single and OpenMP variants; finufft would otherwise download and
@@ -56,9 +56,9 @@ RUN --mount=type=secret,id=ca,mode=0444 \
     fi \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
-        python3.12 python3.12-venv python3.12-dev gfortran g++ libfftw3-dev ninja-build git ca-certificates \
+        python3.14 python3.14-venv python3.14-dev gfortran g++ libfftw3-dev ninja-build git ca-certificates \
     && rm -rf /var/lib/apt/lists/* /etc/apt/apt.conf.d/99ca \
-    && python3.12 -m venv "$VIRTUAL_ENV"
+    && python3.14 -m venv "$VIRTUAL_ENV"
 
 COPY envs/requirements-cloud.txt /tmp/requirements.txt
 COPY envs/constraints-cloud.txt /tmp/constraints.txt

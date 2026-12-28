@@ -20,4 +20,5 @@ mypy==1.19.1
 types-pyyaml==6.0.12.20250915  # so that mypy can check code that imports yaml
 finufft==2.5.1  # non-uniform FFTs: the low band of the interface operator (S5)
 boto3==1.43.122  # S3 from Python: aws/job.py in the images, and results from scripts and notebooks
+threadpoolctl==3.7.0  # scripts/timing_record.py records the BLAS thread count with it
 meson==1.12.1  # with gfortran (apt) and ninja, builds cubic_scattering/fortran

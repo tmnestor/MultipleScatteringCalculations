@@ -23,7 +23,7 @@ by T. M. Nestor. It is assembled from the author's research repository by
     conda activate continuum-limit
     python -m cubic_scattering.fortran.build
 
-Python 3.12 with numpy, scipy, matplotlib, sympy, mpmath and PyTorch (the package's optional GPU
+Python 3.14 with numpy, scipy, matplotlib, sympy, mpmath and PyTorch (the package's optional GPU
 solvers import it; the CPU build is enough and nothing here uses a GPU), and gfortran, Meson and Ninja
 for the compiled kernels.
 
