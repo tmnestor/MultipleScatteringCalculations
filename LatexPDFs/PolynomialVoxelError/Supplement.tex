@@ -788,6 +788,12 @@ readout is for the far field
 \texttt{graded\_field} of the package, tested against the propagator of a point source, against the
 gradient of its own displacement, and against the far-field readout at great distance).
 
+\paragraph{The far field, grid by grid.} Table~\ref{tab:spheregraded} gives the far-field errors behind the
+mean-only orders of \S\ref{sec:sphere}, with the number of unknowns of each grid. The apparent order starts above
+two, on the grid whose voxels are as wide as the graded shell, and settles: between the two finest grids it is
+$\ord{sphere-mean-ka0.5:20-24}$ at $k_Sa=0.5$ and $\ord{sphere-mean-ka1:20-24}$ at $k_Sa=1$. On every grid the
+error at the higher frequency is $4.2$ to $4.7$ times that at the lower.
+
 \begin{table}[htbp]
 \centering
 \caption{The smoothly graded sphere, voxelised with the mean-only voxel on grids of $n_{\mathrm{sub}}$
@@ -1645,7 +1651,7 @@ SV at $0.2$\,rad & $1.341$ & $1.79$ & $1.874$ & $1.892$ & $-0.021$ & $1.332$ \\
 \bottomrule
 \end{tabular}
 \end{table}
-The direct evaluation converges as the cells shrink ($1.62$, $1.58$, $1.59$ on $8$, $16$ and $32$
+Table~\ref{tab:higher} sets these factors side by side. The direct evaluation converges as the cells shrink ($1.62$, $1.58$, $1.59$ on $8$, $16$ and $32$
 cells, outgoing P at $0.2$\,rad) to the closed form, $1.594$, and agrees with it to $0.5\%$ at both
 angles. The scheme on $8$ cells is three quarters of the way to it for the SV wave, as it is for the
 second term. The nonlinear part's factor is the mean of the terms' factors

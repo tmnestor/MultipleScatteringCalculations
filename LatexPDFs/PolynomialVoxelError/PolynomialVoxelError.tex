@@ -814,8 +814,8 @@ high-precision solution of $(M(z)u')'+\omega^2\rho(z)u=0$, the order of converge
 \begin{equation}\label{eq:graded}
   \min(2p+2,\ 2r+2),
 \end{equation}
-or $2p+2$ when degree $r$ represents the profile exactly (Table~\ref{tab:graded};
-\nb{ContinuumLimit\_GradedContrast.wl}). A contrast that is constant in each cell therefore caps every
+or $2p+2$ when degree $r$ represents the profile exactly (Table~\ref{tab:graded}). The derivation is in
+\nb{ContinuumLimit\_GradedContrast.wl}. A contrast that is constant in each cell therefore caps every
 voxel at second order, however rich its field basis, and for the smooth profile the voxel of degree
 $2$ with a linear contrast has the error of the voxel of degree $1$ to within $0.06\%$. At first order in
 the contrast this is what one expects: the contrast's projection error is orthogonal to the polynomials
@@ -2587,8 +2587,7 @@ symbolically for all nine pairs, and the projection errors are computed exactly
 \section{The evidence for each result, and where to reproduce it}\label{app:evidence}
 
 Table~\ref{tab:evidence} lists each result with the evidence for it. The notebooks and scripts that reproduce
-every numerical value are listed in Supplement~\S\ref{sec:scripts}. All are available at
-\url{https://github.com/tmnestor/MultipleScatteringCalculations}.
+every numerical value are listed in Supplement~\S\ref{sec:scripts}.
 
 \begin{table}[htbp]
 \centering
@@ -2634,6 +2633,11 @@ Voxels against the impedance march, Table~\ref{tab:march} & same planes, one fre
 
 \FloatBarrier
 
+
+\section*{Data availability}
+The scripts and notebooks that derive and check every result, the package they test and the stored results are
+available at \url{https://github.com/tmnestor/MultipleScatteringCalculations}. Supplement~\S\ref{sec:scripts} lists
+them by result.
 
 \section*{Acknowledgments}
 This work began thirty years ago in the author's doctoral research at the Research School of Earth

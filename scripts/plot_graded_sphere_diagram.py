@@ -35,7 +35,8 @@ def profile(r):
 
 
 def main() -> int:
-    plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK2, "xtick.color": INK2,
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.edgecolor": MUTED,
+                         "axes.labelcolor": INK2, "xtick.color": INK2,
                          "ytick.color": INK2, "axes.linewidth": 0.6, "pdf.fonttype": 42})  # fmt: skip
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.1, 3.3), gridspec_kw={"width_ratios": [1.15, 1]},
                                  constrained_layout=True)  # fmt: skip
@@ -75,11 +76,11 @@ def main() -> int:
     ax.annotate("", xy=(np.cos(np.pi / 4) * A, ZC - np.sin(np.pi / 4) * A), xytext=(0, ZC),
                 arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 0.6, "mutation_scale": 6})  # fmt: skip
     ax.text(0.42, ZC - 0.28, "$a$", color=INK, fontsize=8)
-    ax.annotate("core, $a/10$", xy=(0.06, ZC + 0.08), xytext=(0.55, ZC + 0.75), fontsize=7, color=INK,
+    ax.annotate("core, $a/10$", xy=(0.09, ZC + 0.05), xytext=(1.15, ZC + 0.6), fontsize=7, color=INK, va="center",
                 arrowprops={"arrowstyle": "-", "color": INK, "lw": 0.5})  # fmt: skip
     ax.annotate("", xy=(-1.45, ZC), xytext=(-1.45, 0.0),
                 arrowprops={"arrowstyle": "<|-|>", "color": INK2, "lw": 0.6, "mutation_scale": 6})  # fmt: skip
-    ax.text(-1.5, 0.75, "$1.5a$", color=INK2, ha="right", va="center", fontsize=7)
+    ax.text(-1.38, 0.3, "$1.5a$", color=INK2, ha="left", va="center", fontsize=7)
     ax.plot([-1.5, 0], [ZC, ZC], color=MUTED, lw=0.4, ls=(0, (2, 2)))
     ax.set_xlim(-1.7, 2.6)
     ax.set_ylim(2.65, -0.85)
@@ -94,8 +95,8 @@ def main() -> int:
     r = np.linspace(0, 1.15, 600)
     bx.fill_between(r, profile(r), color="#d9d9d9", lw=0)
     bx.plot(r, profile(r), color=INK, lw=1.2)
-    bx.axvline(CORE, color=MUTED, lw=0.6, ls=(0, (2, 1.5)))
-    bx.axvline(A, color=MUTED, lw=0.6, ls=(0, (2, 1.5)))
+    for edge in (CORE, A):  # up to the full contrast, clear of the values printed above it
+        bx.plot([edge, edge], [0, 1], color=MUTED, lw=0.6, ls=(0, (2, 1.5)))
     bx.text(CORE + 0.02, 0.5, "core", color=INK2, rotation=90, va="center", fontsize=7)
     bx.text(0.55, 0.62, "smoothstep shell\n$10x^3-15x^4+6x^5$", color=INK, fontsize=7, ha="left")
     bx.text(0.03, 1.07, "$\\Delta\\lambda=2$ GPa, $\\Delta\\mu=1$ GPa, $\\Delta\\rho=100$ kg m$^{-3}$", color=INK,

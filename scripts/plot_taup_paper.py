@@ -49,7 +49,8 @@ def main() -> int:
     tag1 = sys.argv[1] if len(sys.argv) > 1 else "p1_n8"
     tag2 = sys.argv[2] if len(sys.argv) > 2 else "p2_n8"
     have2 = (ROOT / "scratch" / "taup" / f"taup_{tag2}.npz").exists()
-    plt.rcParams.update({"font.size": 7, "axes.edgecolor": MUTED, "axes.labelcolor": INK2, "xtick.color": INK2,
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7, "axes.edgecolor": MUTED,
+                         "axes.labelcolor": INK2, "xtick.color": INK2,
                          "ytick.color": INK2, "axes.titlecolor": INK, "axes.linewidth": 0.6,
                          "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42})  # fmt: skip
     ncol = 5 if have2 else 4

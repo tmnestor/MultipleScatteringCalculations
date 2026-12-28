@@ -21,20 +21,18 @@
 \begin{abstract}
 \noindent
 Galerkin cells, which carry the elastic wavefield as polynomials, raise the order of a volume-integral method at
-little cost in unknowns. Their price is that every coupling is a double integral of the Green's tensor over two cells,
-singular where cells touch, and usually repeated at every frequency. We evaluate these integrals for cubes in closed
-form, once. Every coupling block is a power series in the wavenumber, built from pure numbers that are the same for every
-frequency, cell size and medium. For one cell of degree one they lie on six constants, and the symmetry of the cube
-makes its $T$-matrix an explicit function of the contrast and the frequency. For cells that touch, the expansion about
-the two cell centres that couples separated scatterers fails at face and edge contact, however many digits are carried.
-The closed forms need no such condition, but written in powers of the coordinates they lose two to four digits. A
-relation for their Legendre moments removes the loss: against a forty-digit reference the static blocks at edge and
-corner contact are accurate to $4\times10^{-15}$, and at self and face contact they agree with quadrature term by term to
-$6\times10^{-14}$. With the pure numbers tabulated, the blocks of $1024$ frequencies cost $7.9$ to $16.5$ times less than
-by quadrature. For a graded sphere each power of the frequency is compared with the exact one on its own: with $12$
-cells of degree two across it, every coefficient from the second power to the seventh is accurate to $2\times10^{-7}$. A
-near-field section in time and slowness, evanescent waves included, agrees with the exact one to
-$1.7\times10^{-6}$ of its peak.
+little cost in unknowns. But every coupling is a double integral of the Green's tensor over two cells, singular where
+they touch, and usually repeated at every frequency. We evaluate these integrals for cubes in closed form, once. Each
+block is a power series in the wavenumber, built from pure numbers, the same for every frequency, cell size and medium.
+For one cell of degree one they lie on six constants, and the symmetry of the cube makes its $T$-matrix an explicit
+function of contrast and frequency. For cells that touch, the two-centre expansion that couples separated scatterers
+fails at face and edge contact, at any precision. The closed forms do not, but in powers of the coordinates they lose two
+to four digits. A relation for their Legendre moments removes the loss: static blocks at edge and corner contact match a
+forty-digit reference to $4\times10^{-15}$, and at self and face contact they agree with quadrature term by term to
+$6\times10^{-14}$. With these numbers tabulated, the blocks of $1024$ frequencies, for cells of degree one, cost $7.9$ to
+$16.5$ times less than by quadrature. For a graded sphere, $12$ cells of degree two across give every coefficient from the
+second power of the frequency to the seventh to $2\times10^{-7}$. With $8$ across, a near-field section in time and
+slowness, evanescent waves included, agrees with the exact one to $1.7\times10^{-6}$ of its peak.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}

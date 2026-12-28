@@ -1488,6 +1488,23 @@ Before either paper goes out:
 - figures are legible in greyscale;
 - the orders of convergence are still read from the registry.
 
+**Run on 28 December, on the Error and Integrals papers.** What passed: both build with no undefined reference; every
+measured number in the two abstracts was traced to its table and, where it has one, its stored record; the claims carry the
+limits of Section 17.3; the orders come from the registry; every figure was drawn in grey and read. What was put right:
+
+- *The Integrals abstract* had 277 words and did not say that its cost figures are for cells of degree one. It has 250
+  and says so.
+- *Four tables of the two supplements* were mentioned nowhere in the text around them: `tab:spheregraded`, `tab:higher`,
+  `tab:strainlayer` and `tab:distant`. Each now has its explanation, and the cost of the routes for distant cells, which
+  only the table gave, is stated.
+- *Two figures.* The legend of `fig:convergence`(d) ran across the frame, and three labels of the sphere diagram lay on
+  lines. The scripts of the sphere diagram and of the section in time and slowness now name their font; before, it
+  depended on the machine they were run on.
+- *The Error paper* referred its reader to a Data availability section that it did not have. It has one.
+
+`test_abstracts.py` and `test_paper_figures.py` hold all but the last. What does not pass: the main text of the Error paper
+ends on page 45, against a budget of 42. That of the Integrals paper ends on page 32, against 34.
+
 ### 17.9 Decisions still open
 
 1. **What becomes of the adaptive paper.** Decided on 26 December: archived, as the record of the tree
@@ -1500,8 +1517,15 @@ Before either paper goes out:
    checked.
 3. **Journals.** Proposed: Paper 1 to the Journal of Computational Physics and Paper 2 to Wave Motion,
    Paper 1 first because Paper 2 cites it for its motive. Both have been considered before; neither choice
-   is confirmed for the papers in this form. Their current limits on length, abstract and supplementary
-   files have not been checked.
+   is confirmed for the papers in this form. Looked up on 28 December, but only
+   through a search engine's summaries of the two guides for authors: the publisher's site refuses automated reading,
+   so each point must be read in a browser before anything is sent.
+   - *Wave Motion*: an abstract of at most 250 words; 1 to 7 keywords; highlights required, 3 to 5 of at most 85 characters
+     each with the spaces. A third-party page says that there is no limit on the length of a research article.
+   - *Journal of Computational Physics*: 1 to 7 keywords; highlights, 3 to 5 of at most 85 characters, encouraged. The guide
+     was not seen to give a limit for the abstract; a third-party page suggests about 250 words.
+   - *Not found for either*: a page limit in the guide itself, the rules for supplementary files, the statement on data
+     and the wording asked for in the declaration of AI assistance. Neither paper has keywords or highlights yet.
 4. **The titles.** Paper 1 can keep its title. Paper 2 needs one that covers the single cell as well as the
    coupling. Decided on 28 December: 'The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and
    Computed Once for Every Frequency'. The others considered: 'Polynomial Cubes for Elastic Waves: the Single Cell and Its Neighbours in Closed

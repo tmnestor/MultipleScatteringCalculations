@@ -110,9 +110,11 @@ def style(
     legend: str = "lower left",
     top: float = 0,
     bottom: float = 0,
+    legend_size: float = 7,
 ) -> None:
     """Log-log axes, integer refinement ticks and the legend; ``top`` > 0 raises the upper y-limit, or
-    ``bottom`` > 0 lowers the lower one, to make room for the legend, with no ticks in that room."""
+    ``bottom`` > 0 lowers the lower one, to make room for the legend, with no ticks in that room;
+    ``legend_size`` is the size of its type in points."""
     ax.set_xscale("log")
     ax.set_yscale("log")
     if top or bottom:
@@ -129,7 +131,7 @@ def style(
     ax.set_ylabel("relative error")
     ax.set_title(title, loc="left")
     ax.grid(True, which="major", lw=0.3, alpha=0.5)
-    ax.legend(loc=legend, frameon=False, handlelength=2.4)
+    ax.legend(loc=legend, frameon=False, handlelength=2.4, fontsize=legend_size)
 
 
 def main() -> int:
@@ -201,7 +203,16 @@ def main() -> int:
             )
     ticks = [4, 6, 8, 12, 16, 24, 32]
     title = "(d) smoothly graded sphere"
-    style(ax, "voxels across the sphere $n_{\\rm sub}$", title, ticks, "upper right", top=1e5, bottom=2e-6)
+    style(
+        ax,
+        "voxels across the sphere $n_{\\rm sub}$",
+        title,
+        ticks,
+        "upper right",
+        top=1e5,
+        bottom=2e-6,
+        legend_size=6.4,
+    )
 
     fig.savefig(OUT)
     for k, v in orders.items():

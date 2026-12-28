@@ -85,7 +85,8 @@ $1.4\times10^{-9}$ & $8.8\times10^{-11}$ & $\ord{strainlayer-faces-p3:16-32}$ \\
 {\footnotesize $^a$ from $4$ to $8$ cells. $^b$ from $2$ to $4$ cells; finer grids are at round-off.}
 \end{table}
 
-The derived strain loses most of the order: at $16$ cells its errors are $3\times10^4$ times those of the
+Table~\ref{tab:strainlayer} compares the last two on a layer, with a third scheme that restores to the derived
+strain the jumps between cells. The derived strain loses most of the order: at $16$ cells its errors are $3\times10^4$ times those of the
 independent strain for $p=1$ and $5\times10^8$ times for $p=2$
 (\path{scripts/measure_derived_vs_independent_strain.py}, its results stored beside it). Restoring the jumps of the cellwise displacement across the faces does not recover
 it, so the loss is not the faces' alone; with the strain an unknown of its own, tested against the same
@@ -252,6 +253,12 @@ must grow with the frequency: an order set by distance alone, eight points per a
 leaves the blocks wrong by $3\times10^{-11}$ at $k_Sh=2$ and by $10^{-6}$ at $k_Sh=4$. Against
 forty points, the order that reaches about $10^{-14}$ is the larger of the distance rule and
 $8+2\lceil k_Sh-1\rceil$, for offsets from two to thirty-two cells and $k_Sh$ up to $4$.
+
+\paragraph{Cost.} Table~\ref{tab:distant} gives the time of one block by each route, the offsets being counted in
+cells. The series in $k$ is the cheapest wherever it converges, by a factor of $14$ to $56$ against the Gauss rule,
+but at this frequency it stops short of eight cells. The Gauss rule is never refused, and beyond that reach it is
+the cheapest, by a factor of $13$ or more. The multipole series is refused at the two nearest offsets, where its
+ratio is too close to one; its piecewise form reaches them, at about $15$\,s a block. Both serve here as checks.
 
 \begin{table}[h]
 \centering

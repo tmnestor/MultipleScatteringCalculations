@@ -1,0 +1,102 @@
+"""The two papers' abstracts: at most 250 words, and every measured number in them is that of a stored record.
+
+Every table and figure of either paper or its supplement is also mentioned in the text around it.
+"""
+
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = ROOT / "scripts"
+PAPERS = {
+    "Error": ROOT / "LatexPDFs" / "PolynomialVoxelError" / "PolynomialVoxelError.tex",
+    "Integrals": ROOT / "LatexPDFs" / "ExactCouplingIntegrals" / "PolynomialCubeIntegrals.tex",
+}
+WORDS = 250
+
+
+def source(path: Path) -> str:
+    """The TeX source without its comments."""
+    return re.sub(r"(?<!\\)%.*", "", path.read_text())
+
+
+def abstract(name: str) -> str:
+    found = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", source(PAPERS[name]), re.S)
+    assert found, f"{name}: no abstract"
+    return " ".join(found.group(1).replace("\\noindent", "").split())
+
+
+def record(name: str):
+    return json.loads((SCRIPTS / name).read_text())
+
+
+def floats_not_mentioned(text: str) -> list[str]:
+    """The labels of the tables and figures that the text outside every table and figure does not cite."""
+    pattern = r"\\begin\{(figure|table)\}.*?\\end\{\1\}"
+    outside = re.sub(pattern, "", text, flags=re.S)
+    labels = [
+        label
+        for m in re.finditer(pattern, text, re.S)
+        for label in re.findall(r"\\label\{((?:tab|fig):[^}]+)\}", m.group())
+    ]
+    assert labels, "no labelled table or figure found"
+    return [label for label in labels if f"{{{label}}}" not in outside]
+
+
+@pytest.mark.parametrize("name", PAPERS)
+def test_an_abstract_has_at_most_250_words(name: str) -> None:
+    text = re.sub(r"\$[^$]*\$", "formula", abstract(name))  # a formula counts as one word
+    assert 150 < len(text.split()) <= WORDS
+
+
+@pytest.mark.parametrize("name", PAPERS)
+def test_every_table_and_figure_is_mentioned_in_its_own_text(name: str) -> None:
+    for path in (PAPERS[name], PAPERS[name].with_name("Supplement.tex")):
+        assert floats_not_mentioned(source(path)) == [], path.name
+
+
+def test_a_table_that_only_a_caption_cites_is_found() -> None:
+    table = r"\begin{table}\caption{See \ref{tab:a}}\label{tab:a}\end{table}"
+    assert floats_not_mentioned(table) == ["tab:a"]
+    assert floats_not_mentioned(table + r" Table~\ref{tab:a} shows") == []
+
+
+def test_integrals_abstract_accuracy() -> None:
+    text = abstract("Integrals")
+    assert r"$4\times10^{-15}$" in text and r"$6\times10^{-14}$" in text
+    rows = record("gate_galerkin_corner_reference.json")["rows"]
+    assert {r["contact"] for r in rows} == {"corner", "edge"}
+    assert 3e-15 < max(r["routes"]["series"]["error"] for r in rows) <= 4e-15
+    rows = record("audit_self_face_contact.json")["rows"]
+    worst = max(r["worst"] for r in rows if r["contact"] in ("self", "face"))
+    assert 5e-14 < worst <= 6e-14
+
+
+def test_integrals_abstract_sphere() -> None:
+    assert r"$12$ cells of degree two" in abstract("Integrals")
+    assert r"$2\times10^{-7}$" in abstract("Integrals")
+    powers = record("measure_graded_sphere_legendre_series.json")["sequences"]["p2r2"]
+    assert sorted(powers) == [f"ka{q}" for q in range(2, 8)]
+    errors = [s["error"][s["n"].index(12)] for s in powers.values()]
+    assert 1.5e-7 < max(errors) <= 2e-7
+
+
+def test_integrals_abstract_sweep() -> None:
+    assert "$1024$ frequencies, for cells of degree one, cost $7.9$ to $16.5$ times less" in abstract(
+        "Integrals"
+    )
+    gains = [
+        g["routes"]["legendre_quadrature"]["total_1024_s"] / g["routes"]["legendre_series"]["total_1024_s"]
+        for g in record("measure_frequency_sweep_cost.json")["grids"]
+    ]
+    assert (round(min(gains), 1), round(max(gains), 1)) == (7.9, 16.5)
+
+
+def test_error_abstract_choice_of_degree() -> None:
+    assert "the best of three degrees at equal unknowns in $44$ of $45$ comparisons" in abstract("Error")
+    budgets = [b for body in record("analyse_degree_vs_size.json") for b in body["budgets"]]
+    named = sum(b["winner_solved"] == b["winner_predicted"] for b in budgets)
+    assert (named, len(budgets)) == (44, 45)
