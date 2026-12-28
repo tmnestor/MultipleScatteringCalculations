@@ -1,0 +1,5 @@
+The leading error of polynomial voxels on a uniform layer is in closed form
+The order is min(2p+2, 2r+2) for wavefield degree p and medium degree r
+In 3-D the far-field error is two terms, found without solving the grid in question
+With one small solve, the law picks the best of three degrees in 44 of 45 cases
+Given the same cell means, Galerkin cells need 7.5 to 25 times fewer unknowns

@@ -1525,7 +1525,8 @@ ends on page 45, against a budget of 42. That of the Integrals paper ends on pag
    - *Journal of Computational Physics*: 1 to 7 keywords; highlights, 3 to 5 of at most 85 characters, encouraged. The guide
      was not seen to give a limit for the abstract; a third-party page suggests about 250 words.
    - *Not found for either*: a page limit in the guide itself, the rules for supplementary files, the statement on data
-     and the wording asked for in the declaration of AI assistance. Neither paper has keywords or highlights yet.
+     and the wording asked for in the declaration of AI assistance. Both papers have keywords, and
+     highlights in a file `highlights.txt` beside each, since 28 December.
 4. **The titles.** Paper 1 can keep its title. Paper 2 needs one that covers the single cell as well as the
    coupling. Decided on 28 December: 'The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and
    Computed Once for Every Frequency'. The others considered: 'Polynomial Cubes for Elastic Waves: the Single Cell and Its Neighbours in Closed

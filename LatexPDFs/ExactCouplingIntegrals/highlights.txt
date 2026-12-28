@@ -1,0 +1,5 @@
+The singular coupling integrals of polynomial cubes are evaluated in closed form
+One set of pure numbers serves every frequency, cell size and medium
+The two-centre expansion fails at face and edge contact; the closed forms do not
+Static blocks at edge and corner contact match a 40-digit reference to 4e-15
+Once tabulated, degree-one blocks for 1024 frequencies cost 7.9 to 16.5 times less

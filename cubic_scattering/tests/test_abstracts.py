@@ -53,6 +53,17 @@ def test_an_abstract_has_at_most_250_words(name: str) -> None:
 
 
 @pytest.mark.parametrize("name", PAPERS)
+def test_keywords_and_highlights_fit_the_journals(name: str) -> None:
+    """One to seven keywords; three to five highlights of at most 85 characters each, spaces included."""
+    found = re.search(r"\\textbf\{Keywords:\}(.*?)\n\n", source(PAPERS[name]), re.S)
+    assert found, f"{name}: no keywords"
+    assert 1 <= len(found.group(1).split(";")) <= 7
+    highlights = PAPERS[name].with_name("highlights.txt").read_text().splitlines()
+    assert 3 <= len(highlights) <= 5
+    assert [h for h in highlights if not 0 < len(h) <= 85] == []
+
+
+@pytest.mark.parametrize("name", PAPERS)
 def test_every_table_and_figure_is_mentioned_in_its_own_text(name: str) -> None:
     for path in (PAPERS[name], PAPERS[name].with_name("Supplement.tex")):
         assert floats_not_mentioned(source(path)) == [], path.name
