@@ -339,8 +339,8 @@ def check_against_manifest(config: Config, manifest: list[str]) -> None:
             config.path,
             "notebooks.<name>.release",
             ENTRY_EXAMPLE,
-            "mark release: true exactly the Wolfram files in NOTEBOOKS of scripts/assemble_paper_repo.py, "
-            "or correct that list",
+            "mark release: true exactly the Wolfram files the papers' deposits hold: those the papers cite, and what "
+            "these load (scripts/assemble_paper_repo.py)",
         )
 
 
@@ -351,7 +351,7 @@ def reproduction_manifest() -> list[str]:
         import assemble_paper_repo
     finally:
         sys.path.pop(0)
-    return list(assemble_paper_repo.NOTEBOOKS)
+    return assemble_paper_repo.wolfram_files()
 
 
 # --- reads ---------------------------------------------------------------------------------------------

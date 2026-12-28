@@ -89,7 +89,9 @@ def test_t27_eigenvalues_match_irrep():
     expected.extend([np.real(g.sigma_T2g)] * 3)  # d=3
     expected = np.sort(expected)
 
-    np.testing.assert_allclose(eigs_T27, expected, rtol=1e-10)
+    # an eigenvalue is computed to round-off of the matrix, not of itself: the smallest here is 1e-6 of the largest
+    roundoff = len(expected) * np.finfo(float).eps * np.abs(expected).max()
+    np.testing.assert_allclose(eigs_T27, expected, rtol=1e-10, atol=roundoff)
 
 
 def test_t27_born_limit():

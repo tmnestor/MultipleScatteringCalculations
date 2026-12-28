@@ -99,7 +99,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "PhD_fortran_code"))
-sys.path.insert(0, "/Users/tod/Desktop/SeismicInversion")
+# a checkout of https://github.com/tmnestor/SeismicInversion beside this one
+sys.path.insert(0, str(ROOT.parent / "SeismicInversion"))
 
 import cubic_scattering.layered_correction as LC  # noqa: E402
 from cubic_scattering.effective_contrasts import ReferenceMedium  # noqa: E402

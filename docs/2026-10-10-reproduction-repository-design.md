@@ -1,8 +1,21 @@
 # Standalone reproduction repositories, one per paper: design
 
-**Status:** design only. Build it as the **last step before each paper is submitted**, from that paper's
-final `.tex`. Until then `scripts/assemble_paper_repo.py` and `scripts/paper_repo/` are left as they are
-(out of date: they describe the old combined continuum-limit paper).
+**Status:** built on 28 December 2026, for the two papers that go out: `scripts/assemble_paper_repo.py`, with the
+configuration and templates in `scripts/paper_repo/`. It departs from the design below in five points.
+
+- *Papers.* There are two, the Error paper and the Integrals paper (Section 3 lists the three of October).
+- *The manuscript stays out* (Section 4, item 1, and check 3 of Section 8). A paper is published by its journal, under the
+  journal's licence, and a deposit is permanent. The sources and data of the figures are in it.
+- *The quick checks and a line for each notebook* are written in `releases.yml` and not derived, because a script's running
+  time and a notebook's purpose cannot be read off it reliably. The build stops if either list and the paper disagree.
+- *No `full` tier* in `reproduce.sh`. The README gives the command of every script the paper cites.
+- *Tests of the package that need a file outside the deposit* are left out and listed in the README.
+
+Checked on 28 December in an environment made from the deposit's own `environment.yml`: the kernels compile, the tests of
+the package pass and the quick checks run to the end, for both papers.
+
+Order of work at submission: commit; `python scripts/assemble_paper_repo.py all <folder> --zip`; upload each zip to the
+data repository; put its DOI in the paper's Data availability section and build the paper again.
 
 ## 1. Why the current script is wrong
 

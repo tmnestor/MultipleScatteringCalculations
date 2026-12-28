@@ -1533,12 +1533,13 @@ assistance. What was put right, and is now held by `test_journal_rules.py`:
    Physics says that its editors may ask for a shorter version. Both ask for an abstract of at most 250 words, 1 to 7
    keywords and 3 to 5 highlights of at most 85 characters each. Still to be settled or prepared before sending:
    - *Title page*: the corresponding author's email and full postal address, which the journal publishes.
-   - *Funding*: a statement, in the guide's own sentence where there was none.
-   - *Figures drawn with an AI tool*: the guides ask for a disclosure in each caption as well as in the declaration.
-   - *Data*: the guides ask for a deposit in a data repository with a link, or the reason why there is none. The papers
-     point to the GitHub repository.
+   - *Data*: a deposit for each paper is built by `scripts/assemble_paper_repo.py` and was tested in a clean environment on
+     28 December. Still to do: choose the data repository, upload, and put the DOI in each paper's Data availability
+     section, which now points to the GitHub repository.
    - *Files*: the declaration of competing interests, made with the publisher's own tool; each figure as a separate file;
      a caption for each supplement; the sources with the PDF. Neither guide mentions LuaLaTeX, which both papers need.
+   - *Settled on 28 December*: both papers state that there was no funding, in the guides' own sentence. The use of an AI
+     tool for the diagrams stays in the declaration and is not repeated in the captions, though the guides ask for it.
    - *Wave Motion only*: a cover letter of under a page, a biography of at most 100 words and a photograph.
 4. **The titles.** Paper 1 can keep its title. Paper 2 needs one that covers the single cell as well as the
    coupling. Decided on 28 December: 'The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and

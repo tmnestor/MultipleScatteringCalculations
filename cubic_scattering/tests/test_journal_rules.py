@@ -71,12 +71,13 @@ def test_the_end_matter_stands_between_the_appendices_and_the_references(name: s
         "\\appendix",
         "\\section*{Data availability}",
         "\\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}",
+        "\\section*{Funding}",
         "\\section*{Acknowledgments}",
         "\\bibliography{",
     ]
     places = [text.index(h) for h in heads]
     assert places == sorted(places)
-    assert "\\section" not in text[places[3] + len(heads[3]) :], (
+    assert "\\section" not in text[places[4] + len(heads[4]) :], (
         "the acknowledgments come directly before the list"
     )
 

@@ -275,7 +275,7 @@ notebooks:
     skip: null
   CubeA22Block.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads:
@@ -287,7 +287,7 @@ notebooks:
     skip: null
   CubeAnalytic.wl:
     kind: library
-    release: true
+    release: false
     evaluate: true
     args: []
     reads: {}
@@ -298,7 +298,7 @@ notebooks:
     skip: null
   CubeMomentArchiveCheck.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads:
@@ -310,7 +310,7 @@ notebooks:
     skip: null
   CubeMomentCanonical.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads: {}
@@ -345,7 +345,7 @@ notebooks:
     skip: null
   CubeMomentCoreTest.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads:
@@ -357,7 +357,7 @@ notebooks:
     skip: null
   CubeMomentHigherGrades.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads:
@@ -369,7 +369,7 @@ notebooks:
     skip: null
   CubeMomentStore.wl:
     kind: library
-    release: true
+    release: false
     evaluate: true
     args: []
     reads:
@@ -388,7 +388,7 @@ notebooks:
     release: true
   CubeShearSplit.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads:
@@ -400,7 +400,7 @@ notebooks:
     skip: null
   CubeT6Masters.wl:
     kind: library
-    release: true
+    release: false
     evaluate: true
     args: []
     reads: {}
@@ -411,7 +411,7 @@ notebooks:
     skip: null
   GradedVoxel_LayerReduction.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads: {}
@@ -422,7 +422,7 @@ notebooks:
     skip: null
   GradedVoxel_WeakKernel.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads:
@@ -435,10 +435,10 @@ notebooks:
     skip: "held until the script has --gates-only (its default run rewrites the term integrals, about 5 h)"
   MieAsymptoticRaw.wl:
     kind: data
-    release: true
+    release: false
   SphereClosureDynamic.wl:
     kind: script
-    release: true
+    release: false
     evaluate: true
     args: []
     reads: {}
@@ -458,3 +458,155 @@ notebooks:
     intro: null
     timeout_seconds: 3600
     skip: null
+  AdaptiveOctree_F3.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  AdaptiveOctree_F3Linear.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  AdaptiveOctree_T2Factor.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  AdaptiveOctree_WaveFactor.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  ContinuumLimit_ErrorSequences.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  ContinuumLimit_ObliqueErrorSequences.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  ElasticGreensFunction.m:
+    kind: data
+    release: true
+  GradedSphere_LowFrequency.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  GradedVoxel_CornerReference.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  InterfaceOmega2.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  InterfaceOmega4.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  MieSphericalWaves.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  MieSphericalWaves_template.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  MieTmatrixReference.wl:
+    kind: script
+    release: true
+    evaluate: false
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: null
+    timeout_seconds: 3600
+    skip: shipped as a script
+  SmallSphereScattering.m:
+    kind: data
+    release: true
+  TMatrixAnalytic.m:
+    kind: data
+    release: true

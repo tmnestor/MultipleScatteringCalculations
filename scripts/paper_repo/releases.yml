@@ -1,0 +1,73 @@
+# The data deposits of the papers: read by scripts/assemble_paper_repo.py. Every key is required.
+releases:
+  error:
+    name: polynomial-voxel-error
+    title: The Error of Polynomial Voxels for Elastic Waves
+    paper: LatexPDFs/PolynomialVoxelError
+    sources: [PolynomialVoxelError.tex, Supplement.tex]
+    result_list: Section S19 of the supplement
+    paper_files: [figures, macros.tex]
+    also: [LICENSE, conftest.py, pytest.ini, LatexPDFs/shared/fonts.tex, LatexPDFs/shared/plots.tex, LatexPDFs/shared/preamble.tex]
+    quick:
+      - scripts/compute_convergence_orders.py --check
+      - scripts/gate_heterogeneous_reference_vs_kennett.py
+      - scripts/crosscheck_graded_sphere.py
+      - scripts/crosscheck_graded_contrast.py
+      - scripts/crosscheck_second_moment_voxel.py
+      - scripts/measure_layer_bases.py
+      - scripts/measure_cut_cell_1d.py
+      - scripts/analyse_contrast_sweep.py
+      - scripts/analyse_degree_vs_size.py
+      - scripts/plot_convergence_orders.py
+      - scripts/plot_error_law_figures.py
+      - scripts/plot_equal_accuracy.py
+    notebooks:
+      AdaptiveOctree_F3.wl: "The third-order factor of constant cells: the algebra of its derivation"
+      AdaptiveOctree_F3Linear.wl: "The third-order factor of degree-one cells: the algebra of its derivation"
+      AdaptiveOctree_T2Factor.wl: "The second-order error of constant cells in three dimensions, and its factor against the projection error"
+      AdaptiveOctree_WaveFactor.wl: "The wave term of a polynomial cell"
+      ContinuumLimit_AveragedSums.wl: "The tiling identity: the cell-averaged Green's tensor summed over a plane of cubes is the field of a plate"
+      ContinuumLimit_BornTerms.wl: "The first two terms of the layer's scattering series, in closed form"
+      ContinuumLimit_Chain.wl: "The discrete layer as a chain of planes, and its order of convergence"
+      ContinuumLimit_CubeT.wl: "The single-site T-matrix of the cube against the collocation closure"
+      ContinuumLimit_EqualAccuracy.wl: "The Galerkin voxel against the gradient hierarchy at equal accuracy, on the exact layer"
+      ContinuumLimit_ErrorConstant.wl: "The leading error of the point-matched layer, in closed form"
+      ContinuumLimit_ErrorSequences.wl: "The errors of the uniform layer on every grid and at every frequency for which an order is quoted"
+      ContinuumLimit_Figure.wl: "The uniform-layer data of the convergence figure"
+      ContinuumLimit_FourthOrder.wl: "The first-moment voxel on the layer: fourth order"
+      ContinuumLimit_FourthOrderError.wl: "The leading error of the first-moment voxel, in closed form"
+      ContinuumLimit_GradedContrast.wl: "A contrast that varies within the cell: order min(2p+2, 2r+2)"
+      ContinuumLimit_GradedSphere.wl: "The exact scattering of the graded sphere"
+      ContinuumLimit_Heterogeneous.wl: "The orders of convergence on a random stratified layer"
+      ContinuumLimit_IncidentS.wl: "The orders and constants for an incident S wave"
+      ContinuumLimit_LayerDefect.wl: "The projection error of the layer's profile, and the identity that makes it the error of the second-order term"
+      ContinuumLimit_Oblique.wl: "The Galerkin voxel on the layer at oblique incidence"
+      ContinuumLimit_Reduction3D.wl: "At normal incidence the three-dimensional first-moment voxel is the one-dimensional scheme"
+      ContinuumLimit_Reference.wl: "The exact response of the uniform layer to plane forces"
+      ContinuumLimit_SecondMoment.wl: "The voxel of any degree p: order 2p+2 and its constant"
+      ContinuumLimit_SpecularSums.wl: "The specular lattice sums of the point Green's tensor"
+      ContinuumLimit_StaticLocal.wl: "The local term of the point kernel that survives as the cubes shrink"
+      ContinuumLimit_ThinLayer.wl: "The exact layer expanded in its thickness"
+      TakeuchiSaito.wl: "Library: the radial equations of a layered or graded elastic sphere, derived and evaluated"
+  integrals:
+    name: polynomial-cube-integrals
+    title: "The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and Computed Once for Every Frequency"
+    paper: LatexPDFs/ExactCouplingIntegrals
+    sources: [PolynomialCubeIntegrals.tex, Supplement.tex]
+    result_list: Table B.1 of the paper
+    paper_files: [figures, data, macros.tex]
+    also: [LICENSE, conftest.py, pytest.ini, LatexPDFs/shared/fonts.tex, LatexPDFs/shared/plots.tex, LatexPDFs/shared/preamble.tex]
+    quick:
+      - scripts/compute_convergence_orders.py --check
+      - scripts/check_box_integral_literature.py
+      - scripts/gate_galerkin_corner_reference.py compare
+      - scripts/gate_sphere_plane_wave_spectrum.py
+      - scripts/derive_graded_voxel_site_blocks.py
+      - scripts/measure_power_basis_conditioning.py
+      - scripts/measure_derived_vs_independent_strain.py
+      - scripts/plot_graded_sphere_diagram.py
+      - scripts/plot_taup_paper.py
+    notebooks:
+      CubeMomentCornerQuadrature.wl: "Adaptive cubature at the corner of the octant, against the closed forms"
+      GradedSphere_LowFrequency.wl: "The exact low-frequency series of the graded sphere"
+      GradedVoxel_CornerReference.wl: "The static blocks of cubes touching at a corner or an edge, to 40 digits"
