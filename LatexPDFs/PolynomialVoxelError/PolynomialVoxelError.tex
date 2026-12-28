@@ -227,7 +227,7 @@ the mean over the receiving cell instead; with a uniform internal field that is 
 of degree zero, called the mean-only voxel below. The two are both \emph{uniform-field} voxels, a
 term that refers to the internal field and not to the test, and they differ only in the test
 function (a delta at the centre against the cell's indicator) and in the constant of their
-$O((kd)^2)$ error (Table~\ref{tab:ratio}). The \emph{cell-mean contrast}, finally, is an average of
+$O((kd)^2)$ error (\S\ref{sec:fourth}). The \emph{cell-mean contrast}, finally, is an average of
 the material, not of the field: where the medium varies within a cell, the contrast is projected
 onto the cell's basis, its mean for degree $r=0$, rather than sampled at the centre
 (\S\S\ref{sec:hetero}, \ref{sec:sphere}). In the language of the coupled-dipole method, the point
@@ -1690,7 +1690,7 @@ At $k_Sa=2$ the first term falls sixteenfold from $8$ to $16$ across, and is by 
 error itself falls by $2.1$, with $\cE$. The rest divided by $\cE$ is $0.033$ to $0.034$, where constant cells gave
 $0.034$ to $0.035$ on these grids. The degree enters the second term through $\cE$ and through nothing else. On the same grid the
 error at $k_Sa=0.5$ is $0.45$ of that of constant cells, for four times the unknowns, and that ratio will not
-improve with refinement. Degree two is of first order as well (Table~\ref{tab:degreelaw}).
+improve with refinement. Degree two is of first order as well (\S\ref{sec:oneconstant}).
 
 \paragraph{The scalar equation.} For the scalar equation the orders at a jump are proved.
 \citet{Bannister2026} take a contrast that is constant in the body and zero outside it, for bodies whose boundary
@@ -2187,6 +2187,10 @@ from the wavenumber and the medium.
 
 
 \appendix
+% each appendix numbers its own equations, tables and figures: (A.1), Table A.1
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
 \section{The experiments in detail}\label{app:experiments}
 
 Every measurement of \S\S\ref{sec:factor3d} to \ref{sec:nu} and of Supplement~\S\ref{sec:higher} is set out here: the body, the background
@@ -2595,7 +2599,8 @@ every numerical value are listed in Supplement~\S\ref{sec:scripts}.
 \begin{table}[htbp]
 \centering
 \caption{The results of Part~I and of the sphere of \S\ref{sec:sphere}, and the evidence for each; those of Part~II are in Supplement~\S\ref{sec:statusfull}.}\label{tab:evidence}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}@{}}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.48\linewidth}@{}}
 \toprule
 Result & Evidence \\
 \midrule
@@ -2642,10 +2647,6 @@ The scripts and notebooks that derive and check every result, the package they t
 available at \url{https://github.com/tmnestor/MultipleScatteringCalculations}. Supplement~\S\ref{sec:scripts} lists
 them by result.
 
-\section*{Acknowledgments}
-This work began thirty years ago in the author's doctoral research at the Research School of Earth
-Sciences of the Australian National University, Canberra \citep{Nestor1996}.
-
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 \paragraph{Software development.} Software development followed a human-directed, AI-assisted
 workflow, organised as a Test Driven Hypothesis Acceptance cycle: each derivation, implementation or
@@ -2666,6 +2667,10 @@ reciprocity, optical theorem, Hamiltonian symmetry, analytic limits and converge
 (Anthropic) in order to search for relevant open-access research, to write the TikZ code of the
 diagrams and to help redraft the paper into more coherent sections for readability. After using this tool, the author reviewed and edited the content
 as needed and takes full responsibility for the content of the published article.
+
+\section*{Acknowledgments}
+This work began thirty years ago in the author's doctoral research at the Research School of Earth
+Sciences of the Australian National University, Canberra \citep{Nestor1996}.
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

@@ -1502,8 +1502,21 @@ limits of Section 17.3; the orders come from the registry; every figure was draw
   depended on the machine they were run on.
 - *The Error paper* referred its reader to a Data availability section that it did not have. It has one.
 
-`test_abstracts.py` and `test_paper_figures.py` hold all but the last. What does not pass: the main text of the Error paper
-ends on page 45, against a budget of 42. That of the Integrals paper ends on page 32, against 34.
+`test_abstracts.py` and `test_paper_figures.py` hold all but the last. The main text of the Error paper ends on page 45,
+against a budget of 42, and stays so: decided on 28 December, the journal having no page limit. That of the Integrals
+paper ends on page 32, against 34.
+
+**Against the guides for authors, the same day.** Both guides were read in full. Already met: the abstract, keywords and
+highlights; numbered sections; tables without vertical rules; embedded fonts; the title of the declaration of AI
+assistance. What was put right, and is now held by `test_journal_rules.py`:
+
+- *Numbering.* Equations and tables of the appendices are numbered by appendix, (A.1) and Table A.1. Two tables in each
+  paper were first mentioned out of the order of their numbers; the early mention now names the section.
+- *End matter.* It stands between the appendices and the references, the acknowledgments last. The table of the scripts
+  behind each result in the Integrals paper is now its Appendix B.
+- *References.* Journal names are abbreviated, DOIs were added after a search of Crossref, preprints are marked as such
+  with their DOI, and the companion papers read 'unpublished results' in place of a date. Three works cited as preprints
+  have since been published and are cited so: Ambikasaran et al. (2016), Gopal and Martinsson (2022) and Costabel (2023).
 
 ### 17.9 Decisions still open
 
@@ -1515,18 +1528,18 @@ ends on page 45, against a budget of 42. That of the Integrals paper ends on pag
    the section on sharp surfaces: the cheapest first step is a layer of cubes whose faces lie inside the
    cells (Section 10.2). Whether the cell blocks accept the anisotropic contrast it needs has not been
    checked.
-3. **Journals.** Proposed: Paper 1 to the Journal of Computational Physics and Paper 2 to Wave Motion,
-   Paper 1 first because Paper 2 cites it for its motive. Both have been considered before; neither choice
-   is confirmed for the papers in this form. Looked up on 28 December, but only
-   through a search engine's summaries of the two guides for authors: the publisher's site refuses automated reading,
-   so each point must be read in a browser before anything is sent.
-   - *Wave Motion*: an abstract of at most 250 words; 1 to 7 keywords; highlights required, 3 to 5 of at most 85 characters
-     each with the spaces. A third-party page says that there is no limit on the length of a research article.
-   - *Journal of Computational Physics*: 1 to 7 keywords; highlights, 3 to 5 of at most 85 characters, encouraged. The guide
-     was not seen to give a limit for the abstract; a third-party page suggests about 250 words.
-   - *Not found for either*: a page limit in the guide itself, the rules for supplementary files, the statement on data
-     and the wording asked for in the declaration of AI assistance. Both papers have keywords, and
-     highlights in a file `highlights.txt` beside each, since 28 December.
+3. **Journals.** Decided on 28 December: Paper 1 to the Journal of Computational Physics and Paper 2 to Wave Motion,
+   Paper 1 first because Paper 2 cites it for its motive. Neither guide sets a page limit; the Journal of Computational
+   Physics says that its editors may ask for a shorter version. Both ask for an abstract of at most 250 words, 1 to 7
+   keywords and 3 to 5 highlights of at most 85 characters each. Still to be settled or prepared before sending:
+   - *Title page*: the corresponding author's email and full postal address, which the journal publishes.
+   - *Funding*: a statement, in the guide's own sentence where there was none.
+   - *Figures drawn with an AI tool*: the guides ask for a disclosure in each caption as well as in the declaration.
+   - *Data*: the guides ask for a deposit in a data repository with a link, or the reason why there is none. The papers
+     point to the GitHub repository.
+   - *Files*: the declaration of competing interests, made with the publisher's own tool; each figure as a separate file;
+     a caption for each supplement; the sources with the PDF. Neither guide mentions LuaLaTeX, which both papers need.
+   - *Wave Motion only*: a cover letter of under a page, a biography of at most 100 words and a photograph.
 4. **The titles.** Paper 1 can keep its title. Paper 2 needs one that covers the single cell as well as the
    coupling. Decided on 28 December: 'The Singular Integrals of Polynomial Cubes for Elastic Waves: Exact, and
    Computed Once for Every Frequency'. The others considered: 'Polynomial Cubes for Elastic Waves: the Single Cell and Its Neighbours in Closed

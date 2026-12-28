@@ -561,7 +561,7 @@ $\nu=7/32$ both sides are $-0.2480$. The reason is that the sum over all five sh
 trace of the operator on the deviatoric strains, and that trace sees only the isotropic part of the
 self-interaction, which is the same for every shape of the same volume; the cube's anisotropy only moves
 the constant from one shear channel to the other. The derivation script verifies
-Eq.~\eqref{eq:shearaverage} symbolically, with $\beta/\alpha$ left free (Table~\ref{tab:checks}).
+Eq.~\eqref{eq:shearaverage} symbolically, with $\beta/\alpha$ left free (\S\ref{sec:checks}).
 
 \begin{table}[htbp]
 \centering
@@ -1483,83 +1483,11 @@ at each frequency.
 the one treated here. The part reflected at an interface is another matter \citep{NestorInterface2026}.
 \end{itemize}
 
-\section*{Data availability}
-The scripts and notebooks that derive and check every result, the package they test and the stored results are available
-at \url{https://github.com/tmnestor/MultipleScatteringCalculations}. Table~\ref{tab:data} lists them by result.
-
-\begin{table}[htbp]
-\centering
-\caption{Where each result comes from. A dagger marks a script that writes its results to a file of the same name, with
-the extension \texttt{.json}, beside itself. The blocks, the Legendre moments, the multipole series and the far field are
-the modules \texttt{blocks}, \texttt{legendre\_moments}, \texttt{multipole} and \texttt{farfield} of the package
-\texttt{cubic\_scattering/graded\_voxel}, with tests in \texttt{cubic\_scattering/tests}. Every order of convergence is
-computed from the stored errors by \texttt{scripts/compute\_convergence\_orders.py}$^\dagger$.}\label{tab:data}
-\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
-\toprule
-result & script or notebook, and stored results \\
-\midrule
-Published box integrals, Eq.~\eqref{eq:delta3} & \path{scripts/check_box_integral_literature.py}$^\dagger$ \\
-Moments and blocks of the single cell, \S\ref{sec:onecell}, Table~\ref{tab:checks} &
-\path{scripts/derive_legendre_cell_dynamic.py}$^\dagger$; every moment and reduced entry, exact, in
-\path{self_moments_exact.pkl} and \path{self_blocks_irreps.txt} of \path{LatexPDFs/ExactCouplingIntegrals/data} \\
-Static blocks of the single cell & \path{scripts/derive_graded_voxel_site_blocks.py} \\
-Two-centre series, Table~\ref{tab:twocentre} & \path{scripts/measure_touching_multipole_series.py}$^\dagger$ \\
-Loss of digits, Table~\ref{tab:cause}, Supplement~\S\S\ref{sec:fourways}, \ref{sec:marching} &
-\path{scripts/measure_power_basis_conditioning.py}$^\dagger$ \\
-Forty-digit reference, \S\ref{sec:reference} & \path{Mathematica/GradedVoxel_CornerReference.wl}, with
-\path{GradedVoxel_corner_reference_linear.json} and \path{GradedVoxel_corner_reference_quadratic.json} beside it \\
-Accuracy, Table~\ref{tab:accuracy}, Supplement~\S\ref{sec:termbyterm} &
-\path{scripts/gate_galerkin_corner_reference.py}$^\dagger$ \\
-Self and face contact, \S\ref{sec:accuracy} & \path{scripts/audit_self_face_contact.py}$^\dagger$ \\
-Complete touching blocks and their cost & \path{scripts/measure_galerkin_near_blocks.py}$^\dagger$ \\
-Cost of a sweep, Table~\ref{tab:sweep} & \path{scripts/measure_frequency_sweep_cost.py}$^\dagger$ \\
-Cost and range of the single cell, \S\S\ref{sec:closedinverse}, \ref{sec:sweep} &
-\path{scripts/measure_legendre_cell_sweep.py}$^\dagger$ \\
-Distant cells, Supplement Table~\ref{tab:distant} & \path{scripts/measure_distant_cell_blocks.py}$^\dagger$ \\
-Strain of a cell, Supplement Table~\ref{tab:strainlayer} &
-\path{scripts/measure_derived_vs_independent_strain.py}$^\dagger$ \\
-Graded sphere by powers, Tables~\ref{tab:sphereseries}, \ref{tab:sphereseriesquad} &
-\path{scripts/measure_graded_sphere_legendre_series.py}$^\dagger$; the exact series,
-\path{Mathematica/GradedSphere_LowFrequency.wl}; the runs, \path{scratch/legendre_sphere_series} \\
-Section of the sphere, Table~\ref{tab:taup}, Fig.~\ref{fig:taup} & \path{scripts/taup_graded_sphere.py},
-\path{scripts/gate_sphere_plane_wave_spectrum.py}, \path{scripts/plot_taup_paper.py}; the runs, \path{scratch/taup} \\
-Diagram of the sphere, Fig.~\ref{fig:sphere} & \path{scripts/plot_graded_sphere_diagram.py} \\
-Gauss rule at face contact, \S\ref{sec:discussion} & \path{scripts/measure_face_contact_gauss_bias.py},
-\path{scripts/face_s_rederivation.py}; \path{scripts/data/face_contact_gauss_bias.json} \\
-Adaptive cubature, Supplement~\S\ref{sec:adaptive} & \path{Mathematica/CubeMomentCornerQuadrature.wl} \\
-\bottomrule
-\end{tabular}
-\end{table}
-\FloatBarrier
-
-\section*{Acknowledgments}
-This work began thirty years ago in the author's doctoral research at the Research School of Earth
-Sciences of the Australian National University, Canberra \citep{Nestor1996}.
-
-\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-\paragraph{Software development.} Software development followed a human-directed, AI-assisted
-workflow, organised as a Test Driven Hypothesis Acceptance cycle: each derivation, implementation or
-numerical claim was stated as a hypothesis together with a test designed to refute it (an independent
-route, an exact limit, a high-precision reference or a convergence study), and was accepted only when
-the test passed; a failed test returned the hypothesis for diagnosis, never the test for adjustment. The author designed the software originally, but only directed and validated recent
-improvements, which build on the author's original Fortran implementation (the
-\href{https://github.com/tmnestor/MultipleScatteringCalculations/tree/main/PhD_fortran_code}{\texttt{PhD\_fortran\_code}}
-folder of the repository given under Data availability) and an extensive library of Mathematica notebooks,
-developed and extended since 1992, that carry out and verify the symbolic derivations; an agentic coding
-assistant (Anthropic Claude) operated under human-in-the-loop supervision to implement specified changes and
-diagnostic tests. The design, the choice of numerical methods, and the resolution of the principal
-technical difficulties were the author's. All AI-generated changes were subject to code review by the
-author and validated by automated tests and independent checks: exact arithmetic, the symmetry of the
-cube, Eshelby's limits, the forty-digit reference, reciprocity, analytic limits and convergence.
-
-\paragraph{Manuscript preparation.} During the preparation of this work, the author used Claude
-(Anthropic) in order to search for relevant open-access research, to write the TikZ code of the diagrams
-and to help redraft the paper into more coherent sections for readability. After using this tool, the
-author reviewed and edited the content as needed and takes full responsibility for the content of the
-published article.
-
 \appendix
+% each appendix numbers its own equations, tables and figures: (A.1), Table A.1
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
 
 \section{The cube group and Schur's lemma}\label{app:group}
 
@@ -1697,6 +1625,87 @@ $E_u$ & $2(\xi_1\varepsilon_{02}-\xi_2\varepsilon_{01})$ & $\tfrac83$\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Where each result comes from}\label{app:data}
+
+Table~\ref{tab:data} gives, for each result, the script or notebook that produces it and the file that holds its
+numbers.
+
+\begin{table}[htbp]
+\centering
+\caption{Where each result comes from. A dagger marks a script that writes its results to a file of the same name, with
+the extension \texttt{.json}, beside itself. The blocks, the Legendre moments, the multipole series and the far field are
+the modules \texttt{blocks}, \texttt{legendre\_moments}, \texttt{multipole} and \texttt{farfield} of the package
+\texttt{cubic\_scattering/graded\_voxel}, with tests in \texttt{cubic\_scattering/tests}. Every order of convergence is
+computed from the stored errors by \texttt{scripts/compute\_convergence\_orders.py}$^\dagger$.}\label{tab:data}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{9.6cm}@{}}
+\toprule
+result & script or notebook, and stored results \\
+\midrule
+Published box integrals, Eq.~\eqref{eq:delta3} & \path{scripts/check_box_integral_literature.py}$^\dagger$ \\
+Moments and blocks of the single cell, \S\ref{sec:onecell}, Table~\ref{tab:checks} &
+\path{scripts/derive_legendre_cell_dynamic.py}$^\dagger$; every moment and reduced entry, exact, in
+\path{self_moments_exact.pkl} and \path{self_blocks_irreps.txt} of \path{LatexPDFs/ExactCouplingIntegrals/data} \\
+Static blocks of the single cell & \path{scripts/derive_graded_voxel_site_blocks.py} \\
+Two-centre series, Table~\ref{tab:twocentre} & \path{scripts/measure_touching_multipole_series.py}$^\dagger$ \\
+Loss of digits, Table~\ref{tab:cause}, Supplement~\S\S\ref{sec:fourways}, \ref{sec:marching} &
+\path{scripts/measure_power_basis_conditioning.py}$^\dagger$ \\
+Forty-digit reference, \S\ref{sec:reference} & \path{Mathematica/GradedVoxel_CornerReference.wl}, with
+\path{GradedVoxel_corner_reference_linear.json} and \path{GradedVoxel_corner_reference_quadratic.json} beside it \\
+Accuracy, Table~\ref{tab:accuracy}, Supplement~\S\ref{sec:termbyterm} &
+\path{scripts/gate_galerkin_corner_reference.py}$^\dagger$ \\
+Self and face contact, \S\ref{sec:accuracy} & \path{scripts/audit_self_face_contact.py}$^\dagger$ \\
+Complete touching blocks and their cost & \path{scripts/measure_galerkin_near_blocks.py}$^\dagger$ \\
+Cost of a sweep, Table~\ref{tab:sweep} & \path{scripts/measure_frequency_sweep_cost.py}$^\dagger$ \\
+Cost and range of the single cell, \S\S\ref{sec:closedinverse}, \ref{sec:sweep} &
+\path{scripts/measure_legendre_cell_sweep.py}$^\dagger$ \\
+Distant cells, Supplement Table~\ref{tab:distant} & \path{scripts/measure_distant_cell_blocks.py}$^\dagger$ \\
+Strain of a cell, Supplement Table~\ref{tab:strainlayer} &
+\path{scripts/measure_derived_vs_independent_strain.py}$^\dagger$ \\
+Graded sphere by powers, Tables~\ref{tab:sphereseries}, \ref{tab:sphereseriesquad} &
+\path{scripts/measure_graded_sphere_legendre_series.py}$^\dagger$; the exact series,
+\path{Mathematica/GradedSphere_LowFrequency.wl}; the runs, \path{scratch/legendre_sphere_series} \\
+Section of the sphere, Table~\ref{tab:taup}, Fig.~\ref{fig:taup} & \path{scripts/taup_graded_sphere.py},
+\path{scripts/gate_sphere_plane_wave_spectrum.py}, \path{scripts/plot_taup_paper.py}; the runs, \path{scratch/taup} \\
+Diagram of the sphere, Fig.~\ref{fig:sphere} & \path{scripts/plot_graded_sphere_diagram.py} \\
+Gauss rule at face contact, \S\ref{sec:discussion} & \path{scripts/measure_face_contact_gauss_bias.py},
+\path{scripts/face_s_rederivation.py}; \path{scripts/data/face_contact_gauss_bias.json} \\
+Adaptive cubature, Supplement~\S\ref{sec:adaptive} & \path{Mathematica/CubeMomentCornerQuadrature.wl} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section*{Data availability}
+The scripts and notebooks that derive and check every result, the package they test and the stored results are available
+at \url{https://github.com/tmnestor/MultipleScatteringCalculations}. Table~\ref{tab:data} lists them by result.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+\paragraph{Software development.} Software development followed a human-directed, AI-assisted
+workflow, organised as a Test Driven Hypothesis Acceptance cycle: each derivation, implementation or
+numerical claim was stated as a hypothesis together with a test designed to refute it (an independent
+route, an exact limit, a high-precision reference or a convergence study), and was accepted only when
+the test passed; a failed test returned the hypothesis for diagnosis, never the test for adjustment. The author designed the software originally, but only directed and validated recent
+improvements, which build on the author's original Fortran implementation (the
+\href{https://github.com/tmnestor/MultipleScatteringCalculations/tree/main/PhD_fortran_code}{\texttt{PhD\_fortran\_code}}
+folder of the repository given under Data availability) and an extensive library of Mathematica notebooks,
+developed and extended since 1992, that carry out and verify the symbolic derivations; an agentic coding
+assistant (Anthropic Claude) operated under human-in-the-loop supervision to implement specified changes and
+diagnostic tests. The design, the choice of numerical methods, and the resolution of the principal
+technical difficulties were the author's. All AI-generated changes were subject to code review by the
+author and validated by automated tests and independent checks: exact arithmetic, the symmetry of the
+cube, Eshelby's limits, the forty-digit reference, reciprocity, analytic limits and convergence.
+
+\paragraph{Manuscript preparation.} During the preparation of this work, the author used Claude
+(Anthropic) in order to search for relevant open-access research, to write the TikZ code of the diagrams
+and to help redraft the paper into more coherent sections for readability. After using this tool, the
+author reviewed and edited the content as needed and takes full responsibility for the content of the
+published article.
+
+\section*{Acknowledgments}
+This work began thirty years ago in the author's doctoral research at the Research School of Earth
+Sciences of the Australian National University, Canberra \citep{Nestor1996}.
 
 \bibliographystyle{unsrtnat}
 \bibliography{PolynomialCubeIntegrals}
