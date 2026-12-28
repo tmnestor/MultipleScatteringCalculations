@@ -13,7 +13,13 @@ Media A (5, 3, 2.5) over B (6.5, 3.6, 2.8), h = 0.05 km, omega h / beta_A = 1/6,
 
 Resumable: the rows already in the output file are skipped.  Writes scripts/data/interface_matrix_free_scaling.jsonl.
 
-Run:  PYTHONPATH=. python scripts/measure_interface_matrix_free_scaling.py
+With ``--planes`` the lateral size is fixed (12 x 12) and the layers run over 4, 8, 16 and 32, into
+scripts/data/interface_matrix_free_planes.jsonl.  The whole-space march between planes three or more apart
+starts only when a side has more than three layers, so a comparison of 4 layers with 8 measures that start and
+not the growth: the growth is read from 8 to 32.  The rows of the first file were taken on 16 October 2026,
+before the products were made faster (the plan's S5), and are not comparable with these.
+
+Run:  PYTHONPATH=. python scripts/measure_interface_matrix_free_scaling.py [--planes]
 """
 
 import json
@@ -26,6 +32,10 @@ from pathlib import Path
 import numpy as np
 
 OUT = Path(__file__).parent / "data" / "interface_matrix_free_scaling.jsonl"
+#: ru_maxrss is in bytes on macOS and in kilobytes on Linux
+RSS_UNIT = 1 if sys.platform == "darwin" else 1000
+OUT_PLANES = OUT.with_name("interface_matrix_free_planes.jsonl")
+CONFIGS_PLANES = [(12, layers, False) for layers in (4, 8, 16, 32)]
 #: (n, L, cache): cached factors only where they fit in memory
 CONFIGS = [(n, layers, cache) for n in (12, 24, 36) for layers in (2, 4, 8) for cache in (False, True)]
 CACHE_LIMIT = 12 * 12 * 8  # cached factors measured up to this many cells per layer x layers
@@ -59,9 +69,9 @@ def one(n: int, n_layers: int, cache: bool) -> dict:
     op._convolve(src)
     t_prod = time.time() - t0
     nodes = sum(
-        len(ch[0]) for prod in (op.low, op.high) for side in (prod.a, prod.b) if side for ch in side.chunks
+        len(ch.qx) for prod in (op.low, op.high) for side in (prod.a, prod.b) if side for ch in side.chunks
     )
-    march = sum(len(ch[0]) for _, _, m in op.sides if m for ch in m.chunks)
+    march = sum(len(ch.qx) for _, _, m in op.sides if m for ch in m.chunks)
     stored = n_layers**2 * (2 * n - 1) ** 2 * (op.na * 9) * (op.n_source * 9) * 16
     return {
         "n": n,
@@ -71,7 +81,7 @@ def one(n: int, n_layers: int, cache: bool) -> dict:
         "setup_s": t_setup,
         "operator_s": t_op,
         "product_s": t_prod,
-        "peak_GB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6,
+        "peak_GB": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * RSS_UNIT / 1e9,
         "nodes_D": nodes,
         "nodes_march": march,
         "stored_kernels_GB": stored / 1e9,
@@ -85,10 +95,12 @@ def main() -> None:
             flush=True,
         )
         return
+    planes = sys.argv[1:] == ["--planes"]
+    out, configs = (OUT_PLANES, CONFIGS_PLANES) if planes else (OUT, CONFIGS)
     done = set()
-    if OUT.exists():
-        done = {(r["n"], r["L"], r["cache"]) for r in map(json.loads, OUT.read_text().splitlines())}
-    for n, n_layers, cache in CONFIGS:
+    if out.exists():
+        done = {(r["n"], r["L"], r["cache"]) for r in map(json.loads, out.read_text().splitlines())}
+    for n, n_layers, cache in configs:
         if (n, n_layers, cache) in done or (cache and n * n * n_layers > CACHE_LIMIT):
             continue
         res = subprocess.run(
@@ -104,7 +116,7 @@ def main() -> None:
                 flush=True,
             )
             continue
-        with OUT.open("a") as f:
+        with out.open("a") as f:
             f.write(rows[-1] + "\n")
         r = json.loads(rows[-1])
         print(

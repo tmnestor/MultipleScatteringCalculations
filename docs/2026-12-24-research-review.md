@@ -605,6 +605,20 @@ first step and what would count as success. None is a recommendation to cut anyt
 
 ### 10.1 Run the thesis's own problem in three dimensions, against an independent code
 
+**Corrected on 29 December 2026.** The first premise below already holds, and the reading of the record in Section 8.4
+was wrong. The recursion that accumulates the coupling across planes in two passes was built in October
+(`stratified_apply.WholeSpaceMarch`), and a box of 32 planes had been solved with it. The jump from 4 to 8 planes is the
+start of that recursion, which acts only between planes three or more apart, and not the growth. One product, 12 cells
+across, measured again:
+
+| Planes | 4 | 8 | 16 | 32 |
+| --- | --- | --- | --- | --- |
+| Seconds | 9.4 | 22.9 | 30.8 | 45.2 |
+
+From 8 to 32 planes the time doubles while the planes quadruple
+(`scripts/measure_interface_matrix_free_scaling.py --planes`). What remains of this direction is the comparison: no
+independent three-dimensional code is installed, and no model has been built for one. The text below is as first written.
+
 **Why.** The programme was built for a heterogeneous region in a layered Earth. Its exact arbiters are
 whole-space bodies, and its largest solves are whole-space spheres. The stratified solver, which is the
 point of the thesis, has a record that stops at 5,184 cells. Until a layered model is solved at a
@@ -639,6 +653,24 @@ exact solution exists.
 work. A time-domain code must be compared through a Fourier transform, with its own error.
 
 ### 10.2 Give a cell cut by a surface the laminate (Backus) average
+
+**Measured on 29 December 2026.** The order stays at one and the error falls about tenfold. The solver takes any 9 x 9
+contrast in a cell, so nothing but the medium of the cut cells was changed (`graded_voxel/cut_cell.py`). The table gives
+the error at 64 cells across less its first-order part, which no rule can change, as a fraction of the peak of the exact
+far field (`scripts/measure_cut_cell_sphere.py`; the arithmetic rows repeat the stored errors to 12 digits).
+'Directional' is the laminate's correction averaged over all directions of the normal.
+
+| $k_S a$ | Contrast | Arithmetic | Laminate | Directional | Order of the laminate, 32 to 64 |
+| --- | --- | --- | --- | --- | --- |
+| 0.5 | x 1 | 2.54e-4 | 2.56e-5 | 3.17e-5 | 1.02 |
+| 0.5 | x 8 | 1.59e-3 | 1.65e-4 | 3.72e-4 | 1.03 |
+| 2 | x 1 | 5.25e-4 | 7.44e-5 | 2.61e-4 | 1.03 |
+| 2 | x 8 | 3.41e-3 | 4.47e-4 | 1.65e-3 | 1.06 |
+
+At $k_S a = 2$ the laminate looked like second order as far as 16 across (1.8 to 1.9) and was not. A likely reason for
+the first order, not tested: the laminate is exact for a surface parallel to the faces of the cells, and the residue a
+slanted surface leaves in the cells has Fourier components in other directions than the normal. The text below is as
+first written.
 
 **Why.** First order at a sharp surface is the largest limitation the Error paper reports, and geology
 is full of sharp surfaces. The paper says that a constant cell holds the fraction of its volume inside
@@ -916,8 +948,8 @@ is in the wider folder. The full list of 205 notebooks is in `scripts/survey_not
 ## 17. From the record to three papers
 
 Added 26 December 2026. This section is a plan, and the only part of the note that is one. The structure of
-three papers is agreed. Nothing in it has been carried out, and Section 17.9 lists what is still to be
-decided.
+three papers is agreed. Its ten steps (17.7) were carried out by 28 December. On 29 December the author decided not
+to submit for now, so what Section 17.9 lists as still to be prepared is parked.
 
 The basis is 'paper' for the claims of Section 17.3, except that the count of 44 of 45 was recounted from
 its stored record; sizes, labels, citations and missing files were checked in the sources. Line and page

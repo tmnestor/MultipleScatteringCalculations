@@ -561,6 +561,7 @@ def solve_graded_sphere_fft(
     kernel_dtype: type = np.complex128,
     kernel_path: Path | None = None,
     timings: dict[str, float] | None = None,
+    cell_delta: Callable[[NDArray, float], NDArray] | None = None,
 ) -> GradedVoxelResult:
     """The graded-voxel solve of ``solver.solve_graded_sphere``, with an FFT matvec and GMRES.
 
@@ -571,7 +572,9 @@ def solve_graded_sphere_fft(
     ``kernel_path``, memory-mapped to that file rather than held in memory.  ``blocks`` (every offset's
     block, ``offset_blocks``) is the former path, kept.  ``timings``, when given, is filled with kernel_s
     (the contrast projection, the blocks, the kernel and the preconditioner), solve_s (GMRES) and products
-    (the number of matrix-vector products).
+    (the number of matrix-vector products).  ``cell_delta(centres, h)``, when given, supplies the cells'
+    contrast coefficients (N, 4 or 10, 9, 9) in place of the projection of ``profile``: any 9 x 9 operators,
+    isotropic or not (``cut_cell.cut_cell_contrasts``).
 
     Raises:
         RuntimeError: when GMRES does not reach ``gmres_tol`` within restart * max_cycles iterations.
@@ -586,15 +589,25 @@ def solve_graded_sphere_fft(
     n = len(centres)
     na, n_field, _, n_source = field_sizes(p, r)
     nc = 1 if (p == 0 and r == 0) else n_source
-    delta = cell_contrast_coefficients_all(
-        profile,
-        centres,
-        h,
-        contrast,
-        ref,
-        omega,
-        degree=r,  # the projection once per sweep
-    )
+    if cell_delta is None:
+        delta = cell_contrast_coefficients_all(
+            profile,
+            centres,
+            h,
+            contrast,
+            ref,
+            omega,
+            degree=r,  # the projection once per sweep
+        )
+    else:
+        delta = np.asarray(cell_delta(centres, h), dtype=complex)
+        want = (n, 10 if r == 2 else 4, 9, 9)
+        if delta.shape != want:
+            raise ValueError(
+                f"solve_graded_sphere_fft: cell_delta returned shape {delta.shape}, not {want}: one 9 x 9 "
+                "operator for each cell and contrast function. Fix: return cut_cell.cut_cell_contrasts(...) "
+                "or an array of that shape."
+            )
     e_cells = np.array([source_expansion(d, n_field)[:nc, :na] for d in delta])  # (N, nc, na, 9, 9)
     npad = 2 * n_sub - 1
     rows, cols = na * 9, nc * 9
