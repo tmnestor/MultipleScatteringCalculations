@@ -1665,11 +1665,16 @@ new study of a quadrature order.
 
 \section{Discussion}\label{sec:discussion}
 
-\paragraph{Closed forms or quadrature.} The case for the closed forms is not that they are more accurate. At degree one
-they and quadrature with $20$ points per axis are both at round-off, and at degree two quadrature is the better by up to
-a factor of two (Table~\ref{tab:accuracy}). Nor is it speed: over a sweep the two cost much the same
-(\S\ref{sec:sweep}). Nor is it the series in the wavenumber, whose coefficients could be computed
-by Gauss rules once and used as often. It rests on four other properties.
+\paragraph{Closed forms or quadrature.} A coupling block can be computed from the closed forms or by quadrature, and both
+give the same numbers. Three advantages that one might expect of the closed forms are not there.
+\begin{itemize}
+\item \emph{Accuracy.} With $20$ points per axis, quadrature is as accurate as the closed forms at degree one, and up to
+twice as accurate at degree two (Table~\ref{tab:accuracy}).
+\item \emph{Speed.} Over a frequency sweep the two cost much the same (\S\ref{sec:sweep}).
+\item \emph{Reuse at every frequency.} This comes from the series in the wavenumber, not from the closed forms. Gauss rules
+could compute the coefficients of that series once, and they would serve every frequency just as well.
+\end{itemize}
+The reasons to prefer the closed forms are these four.
 \begin{itemize}
 \item \emph{There is no order to choose.} A Gauss rule is accurate where its order was chosen by measurement, and it
 fails silently elsewhere. For the static strain coupling of two uniform cells in face contact, a tensor Gauss rule that
