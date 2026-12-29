@@ -459,8 +459,11 @@ def scrub(dest: Path) -> list[str]:
     """Every violation of the rules of a deposit found in ``dest``."""
     names, stems = local_exclusions()
     names |= {"docs", "memory", "plans"}
-    # the parent of the home directory, so any absolute path into a user account is caught on any platform
-    forbidden = re.compile("|".join(map(re.escape, [str(Path.home().parent) + "/", *stems])), re.IGNORECASE)
+    # the parent of the home directory, so any absolute path into a user account is caught on any platform; the home
+    # itself where that parent is the root (/root in a container), which would forbid every "//" and miss the home
+    home = Path.home()
+    accounts = home if home.parent == Path(home.anchor) else home.parent
+    forbidden = re.compile("|".join(map(re.escape, [f"{accounts}/", *stems])), re.IGNORECASE)
     problems: list[str] = []
     for path in sorted(p for p in dest.rglob("*") if p.is_file()):
         rel = path.relative_to(dest)

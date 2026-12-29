@@ -40,6 +40,7 @@ def test_the_moments_of_the_parts_add_up_to_the_spheres() -> None:
         np.testing.assert_allclose(sub[..., 0].mean(axis=(1, 2, 3)), e.moments[e.cut, 0], atol=1e-8)
 
 
+@pytest.mark.slow
 def test_the_moments_of_one_box_against_a_fine_sum() -> None:
     """A box in each of two octants, every monomial to degree three."""
     h, m = 1.25, 160
@@ -124,6 +125,7 @@ def _direct_block(e: ce.Elements, w: np.ndarray, i: int, j: int, level: int) -> 
     return np.asarray(out)
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("degree", [0, 1])
 def test_near_blocks_equal_the_direct_sum_over_sub_cells(degree: int) -> None:
     """Pairs that touch and pairs that do not, given and mirrored by reciprocity."""
@@ -228,6 +230,7 @@ def test_the_contrast_operator_is_the_cut_cells_own() -> None:
     np.testing.assert_allclose(ce.contrast_matrix(CONTRAST, OMEGA), want, atol=1e-12 * np.abs(want).max())
 
 
+@pytest.mark.slow
 @FORTRAN
 @pytest.mark.parametrize("degree", [0, 1])
 def test_a_uniformly_polarised_sphere_has_the_strain_of_eshelby(degree: int) -> None:
@@ -264,6 +267,7 @@ def test_the_surface_term_takes_the_normal_of_each_sub_cell(degree: int) -> None
     np.testing.assert_allclose(got[k], want, atol=2e-4 * np.abs(want).max())
 
 
+@pytest.mark.slow
 @FORTRAN
 def test_more_sub_cells_do_not_stall_on_the_turning_of_the_surface() -> None:
     """Four cells across, every pair exact: one normal for a whole cell left 8.4e-4 of the static strain here."""
