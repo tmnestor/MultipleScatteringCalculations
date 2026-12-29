@@ -102,12 +102,15 @@ the medium. What follows from this is new in five respects.
 \end{enumerate}
 
 \paragraph{What was known.} The mean of a power of the distance between two points of a cube is a \emph{box integral},
-known in closed form on the six constants above \citep{Anderssen1976,Bailey2007,Bailey2010}. The static field of a
+known in closed form on the six constants above \citep{Anderssen1976,Bailey2007,Bailey2010}. The integral of $1/r$ over two
+boxes, with a monomial of any degree on each, is also known in closed form. \citet{Hackbusch2002} integrates six times in
+succession, \citet{Bornemann2022} takes a Laplace transform of the kernel, and \citet{Kirchhart2020} give a library that evaluates
+the result in arbitrary precision, because its terms cancel. The static field of a
 uniform eigenstrain in a cuboid is known point by point \citep{Chiu1977,Nozaki2001}. For electromagnetic waves the
 Green's tensor has been integrated over cuboids for the discrete dipole approximation, neglecting terms of fourth order
-in the product of wavenumber and cell size \citep{YurkinSmunev2023}; this is the closest work we know. What is added here
-is the elastic tensor, cells that carry polynomials, both cells integrated, touching ones included, every order of the
-series, and an evaluation that keeps the digits.
+in the product of wavenumber and cell size \citep{YurkinSmunev2023}. These are the closest works we know. What is added here
+is the elastic tensor, with every odd power of the distance and the derivatives that make it a distribution, every order of
+the series in the wavenumber, and an evaluation that keeps the digits in double precision.
 
 \paragraph{This paper.} \S\ref{sec:blocks} sets out the equation, the blocks and the series, and the sections that
 follow take the five points in turn. \citet{NestorError2026} treats the error of the discretisation. With the couplings
@@ -341,7 +344,8 @@ densities, is a box integral with a published value. On the cell of side $2$ it 
 \end{equation}
 is the mean of $1/r$ between two points of the unit cube \citep{Bailey2010}. The means of the other odd powers of the
 distance are on the same six constants, and those of the even powers are rational \citep{Bailey2007,Bailey2010}, in a
-subject that began with \citet{Anderssen1976}. What is added here is the elastic cell. The same six constants suffice
+subject that began with \citet{Anderssen1976}. For $1/r$ with polynomial densities the form of the result is a theorem of
+\citet{Bornemann2022}. What is added here is the elastic cell. The same six constants suffice
 for every polynomial weight of degree one and for every derivative of the distance, to the fourth, taken as a
 distribution, and we have derived every moment that the self block needs through the sixth power of the frequency:
 $223$ of them, $m=-1$ to $7$, in exact arithmetic (\path{scripts/derive_legendre_cell_dynamic.py}).
@@ -1670,6 +1674,8 @@ computed from the stored errors by \texttt{scripts/compute\_convergence\_orders.
 \toprule
 result & script or notebook, and stored results \\
 \midrule
+Every closed-form integral, tested, \S\S\ref{sec:blocks}, \ref{sec:onecell}, \ref{sec:touching} &
+\path{Mathematica/CubeIntegrals_Tests.wl}$^\dagger$, and the notebook of the same name, saved with its results \\
 Published box integrals, Eq.~\eqref{eq:delta3} & \path{scripts/check_box_integral_literature.py}$^\dagger$ \\
 Hypergeometric forms, Eqs.~\eqref{eq:onefunction} to \eqref{eq:appell} & \path{scripts/check_hypergeometric_forms.py}$^\dagger$ \\
 Moments and blocks of the single cell, \S\ref{sec:onecell}, Table~\ref{tab:checks} &

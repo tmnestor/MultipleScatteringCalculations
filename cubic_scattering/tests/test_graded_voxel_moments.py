@@ -17,6 +17,7 @@ from cubic_scattering.graded_voxel.blocks import (
     static_term_integral,
     static_term_integral_closed,
     static_term_table,
+    universal_moment,
 )
 from cubic_scattering.graded_voxel.moments import box_integral, face_integral, line_integral
 
@@ -74,6 +75,31 @@ def test_box_integral_matches_quadrature(p, q, r, a, b, c, m):
 
     ref, _ = integrate.tplquad(f, 0, a, 0, b, 0, c, epsabs=0, epsrel=1e-9)
     assert abs(float(box_integral(p, q, r, a, b, c, m)) / ref - 1) < 1e-7
+
+
+def notebook_record() -> dict:
+    return json.loads((MASTER.parent / "CubeIntegrals_Tests.json").read_text())
+
+
+def test_every_check_of_the_integrals_notebook_passes():
+    record = notebook_record()
+    assert record["passed"] == record["tests"] == len(record["checks"]) >= 41
+    assert {c["part"] for c in record["checks"]} == set(range(1, 11))
+    assert all(c["pass"] and c["difference"] < c["limit"] for c in record["checks"])
+
+
+@pytest.mark.parametrize(("contact", "offset"), [("self", (0, 0, 0)), ("face", (1, 0, 0))])
+def test_blocks_moments_match_the_notebooks_derivatives_in_the_offset(contact, offset):
+    terms = notebook_record()["moments"][contact]
+    assert len(terms) == 41
+    for term in terms:
+        ref = np.array([[float(x) for x in row] for row in term["U"]])
+        got = universal_moment(term["m"], tuple(term["idx"]), offset)
+        assert np.abs(got - ref).max() < 5e-14 * max(1.0, np.abs(ref).max()), (
+            contact,
+            term["m"],
+            term["idx"],
+        )
 
 
 def test_box_integrals_are_symmetric_under_permuting_the_axes():

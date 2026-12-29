@@ -1370,7 +1370,8 @@ dimensions. The comparisons below were computed at 38 digits (`scripts/check_box
 | The face recurrence in the power of the distance, down to the arctangent | 2010, Eq. (37), with the starting value (42) | The same, for a square face |
 | The step that takes one power of y and z off a face | 2010, Eq. (38) | The same, for first powers only |
 | Closed form as hypergeometric values | 2007, Eq. (9), for the square; 2010 proves that B_n(s) and Δ_n(s) are sums and products of such values for whole s and n up to 4. For the cube and any s, Ananthanarayan, Pathak and Sharma (2024, arXiv 2301.13436, read 29 December) | Published for the unit cube without weights. Ours: every face integral is one Appell F₂, for any monomial and sides, by its double integral |
-| Monomials of any degree, and boxes of unequal sides | Not there: their weights are products of distinct coordinates, each to the first power | Not in these papers |
+| 1/r between two boxes, a monomial of any degree on each | Hackbusch (2002, Computing 68, 193), Kirchhart and Weniger (2020, arXiv 2012.10304) and Bornemann (2022, Proc. R. Soc. A 478, 20220254), found 29 December; Bornemann and Kirchhart read, Hackbusch only through them | Published, touching and coincident cubes included, with a note that the terms cancel. Ours: every odd power of the distance, the derivatives as distributions, the elastic tensor, and an evaluation that is stable in double precision. The Integrals paper now says so |
+| Monomials of any degree, and boxes of unequal sides | Not in the box-integral papers: their weights are products of distinct coordinates, each to the first power | Not in these papers |
 | Derivatives of the distance up to the fourth, taken as distributions: the elastic tensor | Not there | Not in these papers |
 | Two cells that touch | Not there. The 2007 paper lists other offsets of the fixed point as an open problem, and refers elsewhere for points on distinct sides of a cube | Not in these papers |
 | Rounding of the closed forms in double precision, and the Legendre basis | Not there: they evaluate at 500 digits | Not in these papers |
@@ -1409,6 +1410,24 @@ What follows for the merge:
 
 The labels `sec:intro`, `sec:discussion` and `eq:umoment` occur in both papers. `eq:umoment` is one definition: L's
 is C's at zero offset.
+
+#### Parametric differentiation: what it gives (29 December 2026)
+
+`Mathematica/CubeIntegrals_Tests.wl` tests every closed-form integral of the Integrals paper (41 tests, all passing; the
+notebook of the same name is saved with its results). Its part 6 asks whether differentiating a closed form in a parameter
+gives the higher ones. It does, in three ways.
+
+| Parameter | What a derivative does | Verdict |
+|---|---|---|
+| The scale of an axis | Brings down x² and lowers the power of the distance by two, so four starting integrals for each total degree give every monomial of that degree | Exact, and a short proof that six constants are enough. Not a way to compute: at x⁴y⁴z² r⁻³ the formula has 1.3 million terms against 2061 by the recurrences, and it loses digits no less |
+| The distance of a face | Lowers the power of the distance on the face by two | Exact, and one more check of the recurrences |
+| The offset between the cells | Lowers one index of a repeated antiderivative of the power of the distance | The useful one. One scalar function for each pair of monomials gives all 41 static terms at self, face, edge and corner contact. The delta functions of the self cell come out by themselves: nothing is moved from the kernel to the weight and no plane delta is written |
+
+The offset route agrees with the stored reference at corner and edge contact to its 22 digits, and with the
+package to 5 × 10⁻¹⁴ at self and face contact, where the paper has no reference of many digits. It reproduces the constants
+of the single-cell channels to 50 digits. It is a way to derive and to check, not to evaluate in double precision: for cells
+two widths apart its largest term is already up to 10⁶ times the sum. Differentiating in the offset is not new in itself:
+Bornemann (2022) reports that Trott obtained the force between two cubes so in 2012.
 
 #### 17.5.4 What the merge touches outside the text
 

@@ -538,6 +538,17 @@ notebooks:
     intro: null
     timeout_seconds: 3600
     skip: shipped as a script
+  CubeIntegrals_Tests.wl:
+    kind: script
+    release: true
+    evaluate: true
+    args: []
+    reads: {}
+    allowed_messages: []
+    extra_cells: []
+    intro: "Every closed-form integral of the paper on polynomial cubes, tested against an evaluation that does not use it."
+    timeout_seconds: 600
+    skip: null
   GradedVoxel_CornerReference.wl:
     kind: script
     release: true

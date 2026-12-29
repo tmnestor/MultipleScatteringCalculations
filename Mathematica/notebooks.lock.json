@@ -65,6 +65,23 @@
   },
   "wolfram_version": "15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)"
  },
+ "CubeIntegrals_Tests.wl": {
+  "built": "2026-12-29",
+  "cold_cache": true,
+  "entry_sha256": "8646a77732b9dedda2e03658e66aba99bd2feb2d5e7d968262fc83597d944ba3",
+  "evaluated": true,
+  "inputs": {
+   "Mathematica/CubeIntegrals_Tests.wl": "f31d718ab046a9b1f366d862aa32c7e2baa28dc05eeff24febc934179d6f7291",
+   "Mathematica/GradedVoxel_CornerReference_spec.json": "9796cc1718394db169fb732480b81418cc651265426addf087642bbd9183dc3f",
+   "Mathematica/GradedVoxel_corner_reference_linear.json": "85006f61c2e1dda1c024fececd9f89993a20337916fc9d4382153554b7afd3a7"
+  },
+  "notebook_sha256": "2f839cf1c849c68647afa643450ba0dbb628e0799c1075cebfc9689ce9d24250",
+  "tools": {
+   "Mathematica/runnb.wls": "8337a329b660b11b1eae52bb43d8ae50c65efede4b6f4931ce8d6f32d53d12dd",
+   "Mathematica/wl2nb.wls": "cfb510f84e4e918d76319611737d3b96eff3ac79c4868a48aa1d3880d88b6f01"
+  },
+  "wolfram_version": "15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)"
+ },
  "CubeMomentCornerQuadrature.wl": {
   "built": "2026-10-30",
   "cold_cache": false,
