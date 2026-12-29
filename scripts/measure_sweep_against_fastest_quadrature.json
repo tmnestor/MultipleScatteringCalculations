@@ -1,0 +1,87 @@
+{
+  "script": "measure_sweep_against_fastest_quadrature.py",
+  "machine": {
+    "date": "2026-12-29",
+    "processor": "Apple M1 Pro",
+    "cores": 10,
+    "blas": "openblas",
+    "blas_threads": 8,
+    "python": "3.12.13",
+    "numpy": "2.4.2"
+  },
+  "sweep": {
+    "frequencies": 256,
+    "ka_max": 0.5,
+    "sampled": [
+      1,
+      64,
+      160,
+      256
+    ]
+  },
+  "grids": [
+    {
+      "n_sub": 6,
+      "first_use_of_the_table_s": 0.25991004216484725,
+      "per_frequency_mean_s": {
+        "distant_lattice": 0.10816518741194159,
+        "touching_quadrature": 2.016881749907043,
+        "touching_table": 0.013282999745570123
+      },
+      "sweeps": {
+        "256": {
+          "quadrature_over_series": 5.245166634240411,
+          "quadrature_over_mixed": 17.35249783189187,
+          "as_stored_before": 5.254967809887092
+        },
+        "1024": {
+          "quadrature_over_series": 16.47409032905199,
+          "quadrature_over_mixed": 17.461067527807806,
+          "as_stored_before": 16.50487399412762
+        }
+      }
+    },
+    {
+      "n_sub": 10,
+      "first_use_of_the_table_s": 0.015934500144794583,
+      "per_frequency_mean_s": {
+        "distant_lattice": 0.29278430197155103,
+        "touching_quadrature": 2.073755865043495,
+        "touching_table": 0.013954333553556353
+      },
+      "sweeps": {
+        "256": {
+          "quadrature_over_series": 2.3584567915038326,
+          "quadrature_over_mixed": 7.71360293878261,
+          "as_stored_before": 3.1962408180508395
+        },
+        "1024": {
+          "quadrature_over_series": 8.091038424174053,
+          "quadrature_over_mixed": 7.714776826367018,
+          "as_stored_before": 10.965181709041637
+        }
+      }
+    },
+    {
+      "n_sub": 14,
+      "first_use_of_the_table_s": 0.01824816595762968,
+      "per_frequency_mean_s": {
+        "distant_lattice": 0.6544045523041859,
+        "touching_quadrature": 2.1684235417633317,
+        "touching_table": 0.013859979284461588
+      },
+      "sweeps": {
+        "256": {
+          "quadrature_over_series": 1.2980784530456064,
+          "quadrature_over_mixed": 4.2236672599361835,
+          "as_stored_before": 2.3377560171247165
+        },
+        "1024": {
+          "quadrature_over_series": 4.4016719095878605,
+          "quadrature_over_mixed": 4.224005145957371,
+          "as_stored_before": 7.927128724696838
+        }
+      }
+    }
+  ]
+}
