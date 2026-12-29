@@ -556,7 +556,7 @@ mean: the compliances add, not the stiffnesses.
 
 **What it does not show.** One dimension has only the normal direction. On a curved surface in three
 dimensions the laminate average is anisotropic (transversely isotropic about the local normal), and
-whether it restores second order there is unverified. Section 10.2 takes this up.
+it does not restore second order there: Section 10.2 gives the measurement, and what does.
 
 ### 8.4 Evidence relied on without rerunning
 
@@ -652,9 +652,48 @@ exact solution exists.
 **Risks.** The recursion may lose accuracy at interfaces. Building an independent comparison is real
 work. A time-domain code must be compared through a Fourier transform, with its own error.
 
-### 10.2 Give a cell cut by a surface the laminate (Backus) average
+### 10.2 Cells cut by a surface: averages fail to restore second order, cells that end at the surface do it
 
-**Measured on 29 December 2026.** The order stays at one and the error falls about tenfold. The solver takes any 9 x 9
+**Result, 29 December 2026.** Second order at a sharp surface is restored on the regular grid, with no extra unknowns and
+no averaged medium. In a volume integral equation the source lies inside the body only, so a cut cell keeps the body's own
+medium and its constant field applies to its part inside the body (`graded_voxel/cut_piece.py`). The product stays an FFT
+over the whole grid, each part acting through its volume and centre of mass, plus stored corrections for pairs up to two cells
+apart with exact shapes. Total error at 64 cells across, relative to the peak of the exact far field
+(`scripts/measure_cut_cell_sphere.py`, `scripts/measure_cut_piece_sphere.py`):
+
+| $k_S a$ | Contrast | Plain mean | Laminate | Oblique average | Ends at the surface | Its order, 16 to 64 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.5 | x 1 | 2.52e-04 | 3.01e-05 | 3.28e-05 | 9.27e-06 | 1.95 |
+| 0.5 | x 8 | 1.59e-03 | 1.64e-04 | 7.50e-05 | 1.07e-05 | 1.85 |
+| 2 | x 1 | 7.29e-04 | 5.69e-04 | 4.97e-04 | 9.54e-05 | 2.01 |
+| 2 | x 8 | 3.36e-03 | 8.98e-04 | 4.71e-04 | 1.02e-04 | 1.97 |
+
+**What is new and what is not.** The idea was suggested by the enriched elements of Gehrig and Schneider (2026,
+arXiv 2601.02172), whose method solves for the displacement in both media and so needs extra unknowns. For the scalar
+equation Bannister, Hewett and Gibbs (2026, arXiv 2602.05005) prove second order for the far field with constant elements on a
+mesh that ends exactly at the boundary, which the parts of the cells are; they note that a regular grid would allow a fast product and that the
+integrals over cut elements are then hard, and build no such solver. High-order solvers on fitted triangles exist for the
+scalar equation in two dimensions (Anderson and co-authors, 2026, arXiv 2608.17615). What was not found, in web searches of 29 December and not a
+systematic survey, is a fast product on a regular grid with cells that end at the surface, for elastic waves in three
+dimensions. The principle is therefore not to be claimed as new; the elastic scheme, its fast product and its self term may be, with
+'we know of no'.
+
+**Accuracy and cost.** The table uses 4 x 4 x 4 sub-cells for the near corrections, and their error shows on the finest
+grid: with 8 x 8 x 8, at $k_S a = 0.5$ and eight times the contrast, the error at 64 across is 8.14e-06 and the order from
+32 to 64 is 2.02 in place of 1.83. A run at 64 across took about two minutes on the Mac (three with 8 x 8 x 8), with 1.5 GB of stored
+corrections in single precision, and 6 to 12 products. The kernel is 16 times larger than that of the averaged cells.
+
+**Checked a second way.** The same equations were solved with every pair of parts integrated over its exact shape, on one
+fine grid with no split into near and far (`scripts/check_cut_piece_by_fine_grid.py`). At $k_S a = 0.5$ and eight times
+the contrast the two far fields differ by 1.9e-04 of the peak at 4 cells across and 1.2e-05 at 8, where the error itself is
+4.9e-04.
+
+**Tried on one sphere with constant fields only.** A body with edges, cells of degree one that end at the surface, a softer body and other
+shapes are open. Degree one is the natural next step: the scalar proof gives up to fourth order there.
+
+**The averages.** The rest of this section is the route by which the above was reached.
+
+The laminate, measured first: the order stays at one and the error falls about tenfold. The solver takes any 9 x 9
 contrast in a cell, so nothing but the medium of the cut cells was changed (`graded_voxel/cut_cell.py`). The table gives
 the error at 64 cells across less its first-order part, which no rule can change, as a fraction of the peak of the exact
 far field (`scripts/measure_cut_cell_sphere.py`; the arithmetic rows repeat the stored errors to 12 digits).
@@ -667,10 +706,13 @@ far field (`scripts/measure_cut_cell_sphere.py`; the arithmetic rows repeat the 
 | 2 | x 1 | 5.25e-4 | 7.44e-5 | 2.61e-4 | 1.03 |
 | 2 | x 8 | 3.41e-3 | 4.47e-4 | 1.65e-3 | 1.06 |
 
-At $k_S a = 2$ the laminate looked like second order as far as 16 across (1.8 to 1.9) and was not. A likely reason for
-the first order, not tested: the laminate is exact for a surface parallel to the faces of the cells, and the residue a
-slanted surface leaves in the cells has Fourier components in other directions than the normal. The text below is as
-first written.
+At $k_S a = 2$ the laminate looked like second order as far as 16 across (1.8 to 1.9) and was not. The laminate is
+exact for a surface parallel to the faces of the cells; the residue a slanted surface leaves in the cells has Fourier
+components in other directions than the normal. The *oblique* average weights the laminate's operator over those directions so that the
+scheme's term of second order in the contrast is exact as the cell shrinks. The same error at 64 across falls to
+8.09e-07, 4.53e-05, 2.31e-05 and 1.76e-04 in the four rows, but at $k_S a = 0.5$ its order there is again
+0.94 and 0.75. Hirono, Yoshikuni and Yamanaka (2010, Applied Optics 49, 1080) had made cell properties depend on
+the angle between surface and grid, for light in two dimensions at two slopes. The text below is as first written.
 
 **Why.** First order at a sharp surface is the largest limitation the Error paper reports, and geology
 is full of sharp surfaces. The paper says that a constant cell holds the fraction of its volume inside
@@ -1027,7 +1069,7 @@ These are the wordings the evidence supports. A stronger statement needs new wor
 | The error of a three-dimensional body is the first-order error plus the nonlinear fraction times the relative projection error of the medium times a derived factor | Derived and measured, not proved. The bodies are radial. To about a tenth while less than a fifth of the response is nonlinear; it overstates the second term by up to 1.6 times at 32 times the standard contrast |
 | The factor is known at any frequency | One body. Constant cells tested to 2%; degree-one cells less tightly at k_S a = 4 |
 | The law names the better degree in 44 of 45 comparisons | It takes one solve of 64 cells to fix the constant, so this use is 'before the fine solve' and not 'with nothing solved'. Most of the 45 are not close calls |
-| At a sharp surface the scheme becomes first order at every degree tried, as the law predicts | **Only for cut cells given the volume fraction of the medium.** In one dimension the harmonic mean of the modulus restores second order (`scripts/measure_cut_cell_1d.json`). Three dimensions is untested |
+| At a sharp surface the scheme becomes first order at every degree tried, as the law predicts | **Only for cut cells given the volume fraction of the medium.** In one dimension the harmonic mean of the modulus restores second order (`scripts/measure_cut_cell_1d.json`). In three dimensions the laminate average does not, and constant cells that end at the surface do (Section 10.2) |
 | At a surface, degree and cell size are interchangeable | At the standard contrast. At a strong contrast only constant cells keep an admissible medium in a cut cell, because of the Gibbs overshoot |
 | Given the same cell mean of the medium, the Galerkin cell of degree one needs 7.5 to 25 times fewer unknowns than the classical point cell | The gain is cheap order. At equal degree the point cell is 1.6 to 1.9 times the more accurate; with the medium sampled at the centres the gain shrinks to a crossover; against point matching of the same order it is about 1.4 times |
 
@@ -1493,7 +1535,8 @@ Each step leaves every document building, and is committed on its own.
    and exact normals the effective stress is about ten times more accurate at plane interfaces oblique to the
    grid, but still converges at first order, where in electromagnetism the same kind of average gives second.
    `sec:overtaking` now reports both. The success hoped for in 10.2, an order rising from 1 towards 2, is
-   therefore less likely than that section supposed. The paper is at 59 pages, and its main text ends on page 45.
+   therefore less likely than that section supposed. (29 December: so it proved for every average tried; cells that end
+   at the surface do restore it, Section 10.2.) The paper is at 59 pages, and its main text ends on page 45.
 8. **Merge Paper 2** to the contents of Section 17.5. The outline and the move list were drawn up on
    27 December from a full reading of both papers; the parts of the step are in 17.5.5. Done on 28 December.
 9. **Update the Interface paper's** citations, and nothing else in it. Done on 28 December: thirteen places,

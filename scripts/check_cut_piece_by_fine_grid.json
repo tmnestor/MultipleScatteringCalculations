@@ -1,0 +1,63 @@
+{
+ "rows": [
+  {
+   "ka_s": 0.5,
+   "contrast_scale": 8.0,
+   "across": 4,
+   "fine_s": [
+    4,
+    8,
+    16
+   ],
+   "reach": 2,
+   "sub_cells": 8,
+   "difference": 0.00019304816134941283,
+   "extrapolation": 9.52980010475695e-06,
+   "error_split": 0.0016493675315696393,
+   "error_fine_grid": [
+    0.0012110133208546724,
+    0.0016886459280733449,
+    0.001803389524067883
+   ],
+   "error_limit": 0.0018416377788538969
+  },
+  {
+   "ka_s": 0.5,
+   "contrast_scale": 8.0,
+   "across": 8,
+   "fine_s": [
+    4,
+    8
+   ],
+   "reach": 2,
+   "sub_cells": 8,
+   "difference": 1.2179321099890712e-05,
+   "extrapolation": null,
+   "error_split": 0.0004911908909036504,
+   "error_fine_grid": [
+    0.00035043642151701463,
+    0.0004650779312435777
+   ],
+   "error_limit": 0.000503294579875045
+  },
+  {
+   "ka_s": 2.0,
+   "contrast_scale": 8.0,
+   "across": 8,
+   "fine_s": [
+    4,
+    8
+   ],
+   "reach": 2,
+   "sub_cells": 8,
+   "difference": 0.00016009392926972471,
+   "extrapolation": null,
+   "error_split": 0.0062107669337337175,
+   "error_fine_grid": [
+    0.004398943384826449,
+    0.005844083169575682
+   ],
+   "error_limit": 0.006365461940870971
+  }
+ ]
+}

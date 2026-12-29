@@ -1,0 +1,123 @@
+% Standalone source of the figure fig:cutcell of the Error paper: a regular grid of cells that end at a sharp surface.
+% Coordinates: data_cutcell_*.dat, written by scripts/plot_cut_cell_figure.py.
+% Build: lualatex fig_cut_cell.tex (in this directory); the paper includes the PDF.
+\documentclass[border=2pt]{standalone}
+\input{fig_preamble}
+\usetikzlibrary{arrows.meta, calc, patterns}
+\begin{document}
+\begin{tikzpicture}[
+    >={Stealth[length=5pt]},
+    body/.style={fill=gray!55},
+    host/.style={fill=gray!10},
+    cell/.style={draw=black, line width=0.8pt},
+    surface/.style={draw=black, line width=1.3pt},
+    title/.style={font=\small, anchor=base},
+    note/.style={font=\scriptsize, align=center},
+  ]
+  % ---------------------------------------------------------------- (a) the surface on the grid
+  % A circle about the origin of radius 4.35 cells. The cell [2,3] x [3,4] is cut where the normal is near (0.6, 0.8).
+  \begin{scope}[x=0.7cm, y=0.7cm]
+    \node[title] at (2.75,6.0) {(a) a surface across the grid};
+    \fill[host] (0,0) rectangle (5.5,5.5);
+    \begin{scope}
+      \clip (0,0) rectangle (5.5,5.5);
+      \fill[body] (0,0) circle (4.35);
+      \foreach \i/\j in {0/4,1/4,2/3,3/3,3/2,4/1,4/0}
+        \fill[pattern=north west lines, pattern color=black!65] (\i,\j) rectangle +(1,1);
+      \draw[gray!80, thin] (0,0) grid[step=1] (5.5,5.5);
+      \draw[surface] (0,0) circle (4.35);
+    \end{scope}
+    \draw[line width=1.6pt] (2,3) rectangle +(1,1);
+    \node[note, fill=gray!55, inner sep=1.5pt] at (1.5,1.5) {body};
+    \node[note, fill=gray!10, inner sep=1.5pt] at (4.5,4.5) {background};
+    \draw[<->, thin] (0,-0.3) -- node[note, below] {$d$} (1,-0.3);
+  \end{scope}
+
+  % ---------------------------------------------------------------- (b) the two treatments of the cut cell
+  % the surface is the line 0.6 x + 0.8 y = 0.8 in the cell's own coordinates
+  \begin{scope}[xshift=5.2cm]
+    \def\s{1.45}
+    \node[title] at (2.2,4.2) {(b) the marked cell};
+    \begin{scope}[shift={(0,1.35)}, x=\s cm, y=\s cm]
+      \fill[host] (0,0) rectangle (1,1);
+      \fill[body] (0,0) -- (1,0) -- (1,0.25) -- (0,1) -- cycle;
+      \draw[surface] (0,1) -- (1,0.25);
+      \draw[cell] (0,0) rectangle (1,1);
+      \draw[->, thick] (0.5,0.625) -- +(0.27,0.36) node[note, pos=0.6, left=1pt] {$\mathbf{n}$};
+    \end{scope}
+    \node[note] at (0.72,1.1) {as it is};
+    \draw[->, thin] (1.6,2.35) -- (2.65,2.85);
+    \draw[->, thin] (1.6,1.75) -- (2.65,1.25);
+    \begin{scope}[shift={(2.8,2.35)}, x=\s cm, y=\s cm]
+      \fill[gray!36] (0,0) rectangle (1,1);
+      \draw[cell] (0,0) rectangle (1,1);
+      \node[note] at (0.5,0.5) {$\mathbf{e}$};
+    \end{scope}
+    \node[note, anchor=west] at (4.35,3.08) {averaged:\\one mixed\\medium};
+    \begin{scope}[shift={(2.8,0.3)}, x=\s cm, y=\s cm]
+      \fill[body] (0,0) -- (1,0) -- (1,0.25) -- (0,1) -- cycle;
+      \draw[gray!70, thin, densely dotted] (0,0) rectangle (1,1);
+      \draw[cell] (0,1) -- (0,0) -- (1,0) -- (1,0.25);
+      \draw[surface] (0,1) -- (1,0.25);
+      \node[note] at (0.36,0.33) {$\mathbf{e}$};
+    \end{scope}
+    \node[note, anchor=west] at (4.35,1.03) {ends at the\\surface: the\\body's own\\medium};
+  \end{scope}
+
+  % ---------------------------------------------------------------- (c) the split product
+  % one cut cell (black) and what it is coupled to: exact shapes within two cells, linear functions beyond
+  \begin{scope}[xshift=11.8cm, x=0.7cm, y=0.7cm]
+    \node[title] at (2.75,6.0) {(c) its coupling to the others};
+    \begin{scope}
+      \clip (0,0) rectangle (5.5,5.5);
+      \begin{scope}
+        \clip (0,0) circle (4.35);
+        \fill[gray!18] (0,0) rectangle (5.5,5.5);
+        \fill[gray!55] (0,1) rectangle (5,5.5);
+        \draw[gray!90, thin] (0,0) grid[step=1] (5.5,5.5);
+        \fill[black] (2,3) rectangle +(1,1);
+      \end{scope}
+      \draw[surface] (0,0) circle (4.35);
+      % centres of mass of the far parts
+      \foreach \x/\y in {0.5/0.5,1.5/0.5,2.5/0.5,3.5/0.5,4.16/0.5}
+        \fill (\x,\y) circle[radius=1.3pt];
+    \end{scope}
+    \node[note, fill=gray!55, inner sep=1.5pt] at (1.5,2.0) {exact shapes};
+    \draw[thin] (4.16,0.42) -- (4.75,-0.32);
+    \node[note, anchor=north] at (3.0,-0.28) {volume and centre of mass (FFT)};
+  \end{scope}
+
+  % ---------------------------------------------------------------- (d), (e) the error
+  \pgfplotsset{
+    errorplot/.style={width=7.7cm, height=5.7cm, xmin=3.4, xmax=76,
+      xtick={4,8,16,32,64}, xticklabels={4,8,16,32,64}, xlabel={cells across the sphere},
+      title style={font=\small}, label style={font=\small}, tick label style={font=\scriptsize},
+      grid=major, major grid style={gray!30, very thin}},
+    mean/.style={black, thick, solid, mark=*, mark size=1.7pt},
+    lam/.style={black, thick, densely dashed, mark=square, mark size=1.7pt, mark options={solid}},
+    obl/.style={black, thick, dash dot, mark=triangle*, mark size=2.3pt, mark options={solid}},
+    part/.style={black, very thick, solid, mark=diamond*, mark size=2.8pt, mark options={fill=white, solid, thick}}}
+  \begin{loglogaxis}[errorplot, at={(0.5cm,-6.1cm)}, anchor=south west, name=d, ymin=5e-6, ymax=5e-2,
+      ylabel={relative error of the far field}, title={(d) $k_Sa=0.5$, eight times the contrast},
+      legend columns=4, legend cell align=left,
+      legend style={at={(1.1,-0.24)}, anchor=north, font=\scriptsize, draw=none,
+        /tikz/every even column/.append style={column sep=0.4cm}}]
+    \addplot[mean] table[x=n, y=arithmetic] {data_cutcell_ka0.5_scale8.dat};
+    \addplot[lam] table[x=n, y=laminate] {data_cutcell_ka0.5_scale8.dat};
+    \addplot[obl] table[x=n, y=oblique] {data_cutcell_ka0.5_scale8.dat};
+    \addplot[part] table[x=n, y=part] {data_cutcell_ka0.5_scale8.dat};
+    \legend{plain mean, laminate, oblique average, ends at the surface}
+    \draw[thin] (axis cs:16,8e-6) -- (axis cs:8,3.2e-5) -- (axis cs:8,8e-6) -- cycle;
+    \node[note, anchor=east] at (axis cs:7.8,1.6e-5) {$2$};
+  \end{loglogaxis}
+  \begin{loglogaxis}[errorplot, at={(d.south east)}, anchor=south west, xshift=1.7cm, ymin=5e-5, ymax=0.3,
+      title={(e) $k_Sa=2$, eight times the contrast}]
+    \addplot[mean] table[x=n, y=arithmetic] {data_cutcell_ka2_scale8.dat};
+    \addplot[lam] table[x=n, y=laminate] {data_cutcell_ka2_scale8.dat};
+    \addplot[obl] table[x=n, y=oblique] {data_cutcell_ka2_scale8.dat};
+    \addplot[part] table[x=n, y=part] {data_cutcell_ka2_scale8.dat};
+    \draw[thin] (axis cs:16,8e-5) -- (axis cs:8,3.2e-4) -- (axis cs:8,8e-5) -- cycle;
+    \node[note, anchor=east] at (axis cs:7.8,1.6e-4) {$2$};
+  \end{loglogaxis}
+\end{tikzpicture}
+\end{document}

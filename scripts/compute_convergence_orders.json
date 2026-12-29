@@ -4690,6 +4690,513 @@
     "order": 1.9991798639544995
    }
   },
+  "cutpiece-ka0.5-x1-error": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.001948891134755178,
+    0.0005241438166367039,
+    0.00013794271791669221,
+    3.60577792988119e-05,
+    9.272668987372477e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.8946188802455917
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.9258934204877507
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 1.935686844988024
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.9592539877117972
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.9474704163499108
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 1.9592539877117972
+   }
+  },
+  "cutpiece-ka0.5-x1-rest": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    8.535573107742409e-05,
+    1.4201507131161875e-05,
+    3.1586311274661558e-06,
+    5.650986053832512e-07,
+    2.807688166409281e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.5874439805317047
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.1686726728410983
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 2.4827249316745688
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.0091199159460975
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.7459224238103332
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 1.0091199159460975
+   }
+  },
+  "cutpiece-ka0.5-x8-error": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.0016618640854136812,
+    0.0005064154594641467,
+    0.0001387997769264662,
+    3.827724382294099e-05,
+    1.0731547699529682e-05
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.714409044916357
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.8673161976548107
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 1.8584463927643773
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.834628795395511
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.846537594079944
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 1.834628795395511
+   }
+  },
+  "cutpiece-ka0.5-x8-rest": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.000527604613593166,
+    9.943182237964266e-05,
+    2.4019853193083473e-05,
+    5.663941284095533e-06,
+    2.187441293924093e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.407677626064416
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.0494803155261394
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 2.0843491187185847
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.3725620109055758
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.7284555648120803
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 1.3725620109055758
+   }
+  },
+  "cutpiece-ka2-x1-error": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.02437852942427382,
+    0.006305971271681746,
+    0.0015550658463161777,
+    0.0003834216240224934,
+    9.538865656260385e-05
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.9508205988835392
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.019742927666909
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 2.019972061024432
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 2.0070420847030315
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 2.0135070728637317
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 2.0070420847030315
+   }
+  },
+  "cutpiece-ka2-x1-rest": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.0008521879975189648,
+    0.00023339495493356866,
+    6.39012905281458e-05,
+    1.661074720849329e-05,
+    4.280789413353467e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.8683983562135766
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.86885640333529
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 1.9437280954908303
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.9561682008424173
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.9499481481666239
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 1.9561682008424173
+   }
+  },
+  "cutpiece-ka2-x8-error": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.023018590975689177,
+    0.006244152708193559,
+    0.0015688573159321495,
+    0.0003956444929065906,
+    0.0001023591872349239
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.882221799591331
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.992791672191802
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 1.9874375672065079
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.9505640789924172
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.9690008230994624
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 1.9505640789924172
+   }
+  },
+  "cutpiece-ka2-x8-rest": {
+   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.006189556884041044,
+    0.0016371174660375389,
+    0.0004489090165523964,
+    0.0001171977593233292,
+    3.0619637915578155e-05
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.9186782878825543
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.866662862537605
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 1.9374780862914085
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.9364158596303318
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.93694697296087
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 1.9364158596303318
+   }
+  },
+  "cutpiece-fine": {
+   "description": "Sharp sphere, the same scheme with 8 sub-cells to a side, k_S a = 0.5, 8 times the standard contrast",
+   "produced_by": "scripts/measure_cut_piece_sphere.py",
+   "source": "scripts/measure_cut_piece_sphere.json",
+   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.0016493675315696393,
+    0.0004911908909036504,
+    0.000131719342401919,
+    3.303942796727602e-05,
+    8.143094456016193e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.7475572015578043
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.8988165917638962
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 1.995206600741172
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 2.0205396665633852
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": {
+    "floor": 0,
+    "from": 32.0,
+    "to": 64.0,
+    "order": 2.0205396665633852
+   }
+  },
   "deglaw-shell-ka0.5-p0-error": {
    "description": "Graded shell, k_S a = 0.5, degree 0, uniform grids, the quantity 'error' of each run",
    "produced_by": "scripts/measure_two_term_fft.py",

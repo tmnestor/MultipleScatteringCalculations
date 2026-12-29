@@ -1,13 +1,14 @@
-"""The sharp sphere with three media in the cells its surface cuts, against the exact solution.
+"""The sharp sphere with four media in the cells its surface cuts, against the exact solution.
 
 The question (docs/2026-12-24-research-review.md, Section 10.2).  With constant cells that hold the fraction of
 their volume inside the body, the arithmetic mean of the two media, the scheme is of first order at a sharp
 surface.  In one dimension the laminate average restores second order (``measure_cut_cell_1d.py``).  Does it in
-three, where the surface crosses the grid obliquely?
+three, where the surface crosses the grid obliquely?  (No rule does; cells that end at the surface do,
+``measure_cut_piece_sphere.py``.)
 
 The experiment is that of ``measure_two_term_fft.py`` (sharp sphere, p = r = 0, P wave along the first axis, nine
 directions), with the same exact solution, and the rules of ``graded_voxel.cut_cell``: arithmetic, laminate (the
-normal is the radius through the cell's centre) and directional.  The fraction of each cell inside the sphere is
+normal is the radius through the cell's centre), directional and oblique.  The fraction of each cell inside the sphere is
 exact along the last axis and a 64 x 64 midpoint rule across, as there, so the arithmetic rows must repeat that
 script's stored errors; the largest relative difference is recorded as ``against_stored``.
 

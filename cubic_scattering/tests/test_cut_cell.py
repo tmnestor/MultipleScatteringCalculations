@@ -55,6 +55,55 @@ def test_the_laminate_turns_with_its_normal() -> None:
     np.testing.assert_allclose(a, b, atol=1e-13 * np.abs(a).max())
 
 
+def test_the_oblique_rule_is_the_laminate_for_a_plane_along_the_grid() -> None:
+    for axis in np.eye(3):
+        a = cc.cut_cell_stiffness(C1, C0, 0.4, "oblique", axis)
+        b = cc.cut_cell_stiffness(C1, C0, 0.4, "laminate", axis)
+        np.testing.assert_allclose(a, b, atol=1e-5 * np.abs(C1 - C0).max())
+
+
+def test_the_oblique_weights_sum_to_one_and_are_converged() -> None:
+    # 1e-9: the rounding of a sum of a million terms, which changes with the number of threads
+    for n in ((0.0, 0.6, 0.8), (0.3, 0.5, float(np.sqrt(0.66))), (1 / np.sqrt(3),) * 3):
+        second, fourth = cc._oblique_rule(n)
+        assert np.trace(second) == pytest.approx(1.0, abs=1e-9)
+        np.testing.assert_allclose(np.einsum("ijkk->ij", fourth), second, atol=1e-9)
+        finer, finer4 = cc._oblique_rule(n, m_max=10, u_max=80.0)
+        np.testing.assert_allclose(second, finer, atol=2e-3)
+        np.testing.assert_allclose(fourth, finer4, atol=2e-3)
+
+
+def test_the_oblique_operator_follows_the_symmetry_of_the_cube() -> None:
+    n, q = np.array([0.3, -0.5, 0.8]), np.array([[0.0, -1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]])
+    np.testing.assert_allclose(
+        cc.oblique_operator(C0, q @ n), turn(cc.oblique_operator(C0, n), q), atol=1e-13 / REF.mu
+    )
+
+
+@pytest.mark.parametrize("slope", [(1, 1), (1, 2)])
+def test_the_oblique_weights_against_a_drawn_plane(slope: tuple[int, int]) -> None:
+    """The second moment of the directions, by brute force: a slab with slanted faces drawn on a fine grid, its
+    cell means, and the difference of the two power spectra, with no use of the formula."""
+    cells, fine = 48, 24
+    size = cells * fine
+    x, y = np.meshgrid(*(((np.arange(size) + 0.5) / fine,) * 2), indexing="ij")
+    second, total = np.zeros((2, 2)), 0.0
+    k = np.fft.fftfreq(size)
+    kx, ky = np.meshgrid(k, k, indexing="ij")
+    k2 = np.where(kx**2 + ky**2 == 0.0, 1.0, kx**2 + ky**2)
+    for shift in np.linspace(0.0, 1.0, 5, endpoint=False):  # periodic: the phase runs over whole periods
+        chi = (np.mod(slope[0] * x + slope[1] * y + shift, 16.0) < 8.37).astype(float)
+        means = chi.reshape(cells, fine, cells, fine).mean(axis=(1, 3))
+        held = np.repeat(np.repeat(means, fine, axis=0), fine, axis=1)
+        power = np.abs(np.fft.fft2(chi)) ** 2 - np.abs(np.fft.fft2(held)) ** 2
+        power[0, 0] = 0.0
+        total += power.sum()
+        second += np.array([[(power * a * b / k2).sum() for b in (kx, ky)] for a in (kx, ky)])
+    n = np.array([0.0, *slope]) / np.hypot(*slope)
+    want = cc._oblique_rule(tuple(n))[0][1:, 1:]
+    np.testing.assert_allclose(second / total, want, atol=0.02)
+
+
 def test_the_directional_rule_is_isotropic_and_between_the_bounds() -> None:
     a = cc.cut_cell_stiffness(C1, C0, 0.4, "directional", np.zeros(3))
     np.testing.assert_allclose(turn(a, rotation(5)), a, atol=1e-13 * np.abs(a).max())
@@ -139,20 +188,28 @@ SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 
 
 def test_the_stored_sphere_says_first_order_with_a_smaller_constant() -> None:
-    """What the review reports of ``measure_cut_cell_sphere.json``, and its control."""
+    """What the review reports of ``measure_cut_cell_sphere.json``, and its control.
+
+    The oblique rule's surface error is of first order too where the grids reach it (k_S a = 0.5); at k_S a = 2 its
+    second-order part still hides the first at 64 across.
+    """
     cases = json.loads((SCRIPTS / "measure_cut_cell_sphere.json").read_text())["cases"]
     assert [(c["ka_s"], c["contrast_scale"]) for c in cases] == [
+        (0.5, 0.1),
         (0.5, 1.0),
         (0.5, 8.0),
         (2.0, 1.0),
         (2.0, 8.0),
     ]
     controls = 0
-    for case in cases:
+    for case in cases[1:]:
         rows = {rule: case["rules"][rule]["rows"] for rule in cc.RULES}
         assert [r["across"] for r in rows["laminate"]] == [4, 8, 16, 32, 64]
-        for rule in cc.RULES:
+        for rule in ("arithmetic", "laminate", "directional"):
             assert case["rules"][rule]["rest_orders"][-1] == pytest.approx(1.0, abs=0.07)
+        if case["ka_s"] == 0.5:
+            assert 0.7 < case["rules"]["oblique"]["rest_orders"][-1] < 1.0
+        assert rows["oblique"][-1]["rest"] < rows["laminate"][-1]["rest"] / 2.0
         gain = rows["arithmetic"][-1]["rest"] / rows["laminate"][-1]["rest"]
         assert 7.0 < gain < 10.0
         for row in rows["arithmetic"]:
