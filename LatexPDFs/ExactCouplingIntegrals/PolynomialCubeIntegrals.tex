@@ -1716,15 +1716,18 @@ separated \citep{CarrierGreengardRokhlin1988}. Its elastodynamic form leaves adj
 very large body the closed forms could supply the near field of such a method. On a regular grid of cubes the operator is a
 convolution, and the fast Fourier transform applies it with exact entries.
 
-\paragraph{Limits.} Four should be stated.
+\paragraph{Limits.} Four should be stated. The first two do not restrict the bodies that can be modelled.
 \begin{itemize}
-\item The $T$-matrix in closed form is that of the degree-one cell with a uniform contrast. A graded contrast couples
-the even and odd unknowns and keeps only the symmetries that fix its gradient, so the reduction is weaker. A cell of
-degree two has $90$ unknowns and needs moments of higher degree. The same derivation provides them, but we have not
-carried it out.
-\item The moments of the touching blocks are costly to compute, and more so for a higher degree and for the higher powers
-that a higher frequency needs. The stored table reaches degree two and $k_Sh=0.5$, and took some hours to build. Beyond that range
-it must be extended, or the blocks integrated by quadrature.
+\item The $T$-matrix in closed form is that of one cell of degree one with a uniform contrast. The uniform contrast is a
+mathematical limit. A contrast that varies across the cell couples the even and odd unknowns and keeps only the symmetries that
+fix its gradient, so the blocks are larger and their inverses are no longer short formulas. Degree one is where we stopped. The same
+derivation would serve a cell of degree two, with $90$ unknowns and moments of higher degree. A cell model does not need this
+$T$-matrix, because its system is solved numerically: the bodies of \S\S\ref{sec:applications} and~\ref{sec:irregular} have graded
+contrasts and cells of degree two.
+\item The stored table of moments for the touching blocks ends at degree two and at $k_Sh=0.5$, about six cells to the S
+wavelength. This is a limit of computing time alone. The table took some hours to build. A higher frequency needs higher powers
+of the distance, up to about the $44$th at $k_Sh=1$ against the $31$st at $0.5$, and a higher degree needs moments of its own.
+Beyond the table the blocks can be integrated by quadrature, with the same accuracy.
 \item The series in the wavenumber loses digits as $k_Sr$ grows. Cells many wavelengths apart are coupled by the Gauss rule,
 at each frequency.
 \item The background is homogeneous. In a stratified one the part of its Green's tensor that is singular within a layer is
