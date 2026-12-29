@@ -1555,7 +1555,7 @@ answer, and it is wanted in more than one version of the medium: in the steps of
 change. This section takes such a body through three versions. Nothing in the method is adapted to it, and every touching block, in every
 version, on every grid and at every frequency, comes from the one stored table of universal moments.
 
-\paragraph{The body.} It is made of three ellipsoidal lobes that overlap (Table~\ref{tab:lobes}), inside a sphere of
+\paragraph{The body.} It is made of three ellipsoidal lobes that overlap (Figure~\ref{fig:body}, Table~\ref{tab:lobes}), inside a sphere of
 radius $a=100$\,m. The contrast of a lobe in $\lambda$, $\mu$ and $\rho$ is a share of the background's values at its centre
 and falls to zero at its surface with the smoothstep profile of \S\ref{sec:sphereseries}. The three contrasts are added
 where lobes overlap. The shares differ from lobe to lobe, so $\lambda$, $\mu$ and $\rho$ do not vary in proportion.
@@ -1582,6 +1582,18 @@ lobe & $(z,x,y)/a$ & $/a$ & (degrees) & $\lambda$ & $\mu$ & $\rho$ \\
 lobe is turned about $z$, $x$ and $y$, in that order, by the angles of tilt. The contrast is a percentage of the background's value.}
 \label{tab:lobes}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_body.pdf}
+\caption{The irregular body in its first version. Left: the section $y=0$ through the centre, which is the plane of incidence, shaded by the
+contrast of the shear modulus. Solid curves are the surfaces of the three lobes, numbered as in Table~\ref{tab:lobes}, and the dashed circle is
+the sphere $r=a$ that holds them. The cells are those of the model of $8$ across, every cell that overlaps the sphere being kept. The
+plane P wave comes down at $20^\circ$ from the vertical, and the receivers lie $1.5a$ above the centre (one in four is drawn). Right, top: the same contrast on
+the other two sections through the centre, on the same grey scale, mid-grey being the background. Right, bottom: the contrasts of $\lambda$, $\mu$ and
+$\rho$ along the line PQ of the left panel, which passes through the first two lobes. Those of $\lambda$ and $\mu$ are equal in the first lobe and differ in the second.}
+\label{fig:body}
+\end{figure}
 
 \paragraph{Accuracy without an exact solution.} A plane P wave travels down at $20^\circ$ from the vertical. The far field, P and
 S, is taken in nine directions spread over the sphere, and an error is the root-mean-square difference of its amplitudes
@@ -1634,7 +1646,7 @@ in the three versions. Softening the one lobe alters the record by as much as it
 two grids differ. In the slower background, with time measured in $a/\beta$, the record stays within $7\%$ of the peak of the first version, because
 the relative contrast is the same and only the ratio of the wave speeds has changed.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
 \includegraphics[width=0.86\textwidth]{figures/fig_irregular.pdf}
 \caption{The irregular body and its records. Top left and centre: relative contrast of the shear modulus on the vertical section
@@ -1651,7 +1663,6 @@ integrated once for each background, they take $6.9$ and $3.5$ minutes. The tabl
 speed. A new background, cell size or frequency within the range of the table needs no singular integral and no
 new study of a quadrature order.
 
-\FloatBarrier
 \section{Discussion}\label{sec:discussion}
 
 \paragraph{Closed forms or quadrature.} The case for the closed forms is not that they are more accurate. At degree one
@@ -1896,8 +1907,8 @@ Graded sphere by powers, Tables~\ref{tab:sphereseries}, \ref{tab:sphereseriesqua
 \path{Mathematica/GradedSphere_LowFrequency.wl}; the runs, \path{scratch/legendre_sphere_series} \\
 Section of the sphere, Table~\ref{tab:taup}, Fig.~\ref{fig:taup} & \path{scripts/taup_graded_sphere.py},
 \path{scripts/gate_sphere_plane_wave_spectrum.py}, \path{scripts/plot_taup_paper.py}; the runs, \path{scratch/taup} \\
-Irregular body, \S\ref{sec:irregular}, Table~\ref{tab:irregular}, Fig.~\ref{fig:irregular} &
-\path{scripts/measure_irregular_body.py}$^\dagger$, \path{scripts/plot_irregular_body.py} \\
+Irregular body, \S\ref{sec:irregular}, Table~\ref{tab:irregular}, Figs.~\ref{fig:body}, \ref{fig:irregular} &
+\path{scripts/measure_irregular_body.py}$^\dagger$, \path{scripts/plot_irregular_body_diagram.py}, \path{scripts/plot_irregular_body.py} \\
 Diagram of the sphere, Fig.~\ref{fig:sphere} & \path{scripts/plot_graded_sphere_diagram.py} \\
 Gauss rule at face contact, \S\ref{sec:discussion} & \path{scripts/measure_face_contact_gauss_bias.py},
 \path{scripts/face_s_rederivation.py}; \path{scripts/data/face_contact_gauss_bias.json} \\

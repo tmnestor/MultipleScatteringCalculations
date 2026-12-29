@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import plot_convergence_orders as conv  # noqa: E402
 import plot_graded_sphere_diagram as sphere  # noqa: E402
+import plot_irregular_body_diagram as diagram  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -68,3 +69,29 @@ def test_the_sphere_diagram_labels_are_clear(tmp_path: Path, monkeypatch: pytest
         assert np.max(np.asarray(line.get_ydata(), dtype=float)) <= 1.0, (
             "a line runs up through the values of the contrast"
         )
+
+
+def test_the_body_diagram_shows_the_model_that_is_solved(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "LatexPDFs" / "ExactCouplingIntegrals" / "figures").mkdir(parents=True)
+    (tmp_path / "scratch" / "taup").mkdir(parents=True)
+    monkeypatch.setattr(diagram, "ROOT", tmp_path)
+    assert diagram.main() == 0
+    fig = plt.gcf()
+    fig.canvas.draw()
+    left = fig.axes[0]
+    # the labels are clear of each other, and P and Q of the cells
+    boxes = [t.get_window_extent() for t in left.texts if t.get_text()]
+    for i, one in enumerate(boxes):
+        assert not any(one.overlaps(other) for other in boxes[i + 1 :])
+    cell_edges = left.transData.transform([(-1.0, 0.0), (1.0, 0.0)])[:, 0]
+    named = {t.get_text(): t.get_window_extent() for t in left.texts}
+    assert named["P"].x1 < cell_edges[0]
+    assert named["Q"].x0 > cell_edges[1]
+    # the line PQ starts and ends outside every lobe
+    ends = np.array([diagram.P, diagram.Q])
+    for which in (diagram.LAMBDA, diagram.MU, diagram.RHO):
+        assert diagram.contrast(ends, which) == pytest.approx([0.0, 0.0], abs=1e-12)
+    # 60 of the 64 cells of the layer beside the plane y = 0 overlap the sphere, as in the model of 408 cells
+    assert len(diagram.cells(8)) == 60

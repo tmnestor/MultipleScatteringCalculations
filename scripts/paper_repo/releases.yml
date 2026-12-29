@@ -67,6 +67,8 @@ releases:
       - scripts/measure_power_basis_conditioning.py
       - scripts/measure_derived_vs_independent_strain.py
       - scripts/plot_graded_sphere_diagram.py
+      - scripts/plot_irregular_body_diagram.py
+      - scripts/plot_irregular_body.py
       - scripts/plot_taup_paper.py
     notebooks:
       CubeIntegrals_Tests.wl: "Every closed-form integral of the paper, tested, and the integrals that follow by differentiating in a parameter"
