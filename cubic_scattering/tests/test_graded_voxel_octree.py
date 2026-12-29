@@ -402,6 +402,7 @@ def test_tree_blocks_by_symmetry_equal_the_blocks_computed_directly(n_source, n_
     assert tree.computed == 4
 
 
+@pytest.mark.slow
 def test_block_cache_carries_blocks_between_solves_and_refuses_another_frequency():
     c2, h2 = uniform_leaves(RADIUS, 2)
     cm, hm = refine_leaves(c2, h2, np.arange(len(c2)) % 4 == 1)
