@@ -42,7 +42,7 @@ from .basis import (
     source_exponents,
 )
 from .blocks import NEAR_STORE_MAX_KH, coupling_block, coupling_blocks_far_lattice, near_block_series
-from .distant_sweep import DistantBlockSweep
+from .distant_sweep import BlockSweep
 from .kernel import point_kernel_backend
 from .site import cell_contrast_coefficients_all
 from .solver import GradedVoxelResult, field_sizes, plane_wave_moments
@@ -154,7 +154,7 @@ def canonical_blocks(
     ref: ReferenceMedium,
     n_source: int = 10,
     n_test: int = 4,
-    distant: DistantBlockSweep | None = None,
+    sweep: BlockSweep | None = None,
 ) -> dict[tuple[int, int, int], NDArray]:
     """One coupling block per cube-group orbit of the offsets in [-(n-1), n-1]^3, keyed by the orbit's
     canonical offset (a >= b >= d >= 0): about 1/48 of the offsets, so the kernel need not be held per
@@ -167,8 +167,13 @@ def canonical_blocks(
     ``coupling_blocks_far_lattice``, ``coupling_block``'s own s-form Gauss rule with the kernel evaluated
     once on a lattice shared by neighbouring offsets and contracted axis by axis (``coupling_blocks_far``,
     the same rule offset by offset, took 17.5 s at N = 32), equal to round-off. In a sweep of frequencies
-    ``distant``, made once for the grid, supplies those from stored integrals instead.
+    ``sweep``, made once for the grid, supplies them instead: ``distant_sweep.DistantBlockSweep`` those of the
+    cells that do not touch, ``sampled_sweep.SampledBlockSweep`` all of them.
     """
+    if sweep is not None:
+        sweep.check(n_sub, h, ref, n_source, n_test)
+        if sweep.holds_touching:
+            return sweep.blocks(omega)
     rng = range(n_sub)
     canon = [c for c in itertools.product(rng, rng, rng) if c[0] >= c[1] >= c[2]]
     touching = [c for c in canon if c[0] <= 1]
@@ -176,9 +181,8 @@ def canonical_blocks(
         out = {c: near_block_series(c, h, omega, ref, n_source, n_test) for c in touching}
     else:  # beyond the store the series would compute its moments, minutes each: Gauss, as before
         out = {c: coupling_block(c, h, omega, ref, n_source, n_test) for c in touching}
-    if distant is not None:
-        distant.check(n_sub, h, ref, n_source, n_test)
-        out.update(distant.blocks(omega))
+    if sweep is not None:
+        out.update(sweep.blocks(omega))
     elif n_sub > 2:
         out.update(coupling_blocks_far_lattice(n_sub, h, omega, ref, n_source, n_test))
     return dict(sorted(out.items()))
@@ -568,7 +572,7 @@ def solve_graded_sphere_fft(
     kernel_path: Path | None = None,
     timings: dict[str, float] | None = None,
     cell_delta: Callable[[NDArray, float], NDArray] | None = None,
-    distant: DistantBlockSweep | None = None,
+    sweep: BlockSweep | None = None,
 ) -> GradedVoxelResult:
     """The graded-voxel solve of ``solver.solve_graded_sphere``, with an FFT matvec and GMRES.
 
@@ -581,8 +585,10 @@ def solve_graded_sphere_fft(
     (the contrast projection, the blocks, the kernel and the preconditioner), solve_s (GMRES) and products
     (the number of matrix-vector products).  ``cell_delta(centres, h)``, when given, supplies the cells'
     contrast coefficients (N, 4 or 10, 9, 9) in place of the projection of ``profile``: any 9 x 9 operators,
-    isotropic or not (``cut_cell.cut_cell_contrasts``).  ``distant``, when given, supplies the blocks of the
-    cells that do not touch from integrals computed once for a sweep (``distant_sweep.DistantBlockSweep``).
+    isotropic or not (``cut_cell.cut_cell_contrasts``).  ``sweep``, when given, supplies blocks made once
+    for a sweep of frequencies: ``distant_sweep.DistantBlockSweep``, or ``sampled_sweep.SampledBlockSweep``, which
+    needs no series but stores three times as much or more. With the solve included the two cost the same to a
+    few per cent (scripts/measure_sampled_solves.py).
 
     Raises:
         RuntimeError: when GMRES does not reach ``gmres_tol`` within restart * max_cycles iterations.
@@ -627,7 +633,7 @@ def solve_graded_sphere_fft(
         # as a grid of n_eff cells whose blocks beyond the real offsets are zero
         npad = fast_odd_size(2 * n_sub - 1)
         n_eff = (npad + 1) // 2
-        canonical = canonical_blocks(n_sub, h, omega, ref, n_source, n_field, distant)
+        canonical = canonical_blocks(n_sub, h, omega, ref, n_source, n_field, sweep)
         k0 = canonical[(0, 0, 0)][:na, :nc]
         zero = np.zeros_like(canonical[(0, 0, 0)])
         for key in _orbit_arrays(n_eff)[3]:
@@ -637,7 +643,7 @@ def solve_graded_sphere_fft(
         del canonical
     elif blocks is None:
         # the canonical blocks alone; the kernel assembled from them a group of rows at a time
-        canonical = canonical_blocks(n_sub, h, omega, ref, n_source, n_field, distant)
+        canonical = canonical_blocks(n_sub, h, omega, ref, n_source, n_field, sweep)
         kh = transformed_kernel(canonical, n_sub, na, nc, kernel_dtype, kernel_path)
         k0 = canonical[(0, 0, 0)][:na, :nc]
         del canonical

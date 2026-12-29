@@ -19,7 +19,7 @@ import itertools
 import math
 from collections.abc import Callable  # noqa: TC003
 from concurrent.futures import ThreadPoolExecutor
-from typing import cast
+from typing import Protocol, cast
 
 import numpy as np
 from numpy.typing import NDArray
@@ -127,6 +127,37 @@ def derivative_integrals(
     return out
 
 
+class BlockSweep(Protocol):
+    """What ``fft.canonical_blocks`` needs of an object that supplies a grid's blocks over a sweep."""
+
+    n_sub: int
+    h: float
+    ref: ReferenceMedium
+    n_source: int
+    n_test: int
+    #: whether ``blocks`` returns the touching blocks as well
+    holds_touching: bool
+
+    def check(self, n_sub: int, h: float, ref: ReferenceMedium, n_source: int, n_test: int) -> None: ...
+
+    def blocks(self, omega: float) -> dict[Offset, NDArray]: ...
+
+
+def check_made_for(
+    sweep: BlockSweep, n_sub: int, h: float, ref: ReferenceMedium, n_source: int, n_test: int
+) -> None:
+    """Raise a ValueError unless ``sweep`` was made for that grid, medium and cell."""
+    old = sweep.ref
+    mine = (sweep.n_sub, sweep.h, old.alpha, old.beta, old.rho, sweep.n_source, sweep.n_test)
+    asked = (n_sub, h, ref.alpha, ref.beta, ref.rho, n_source, n_test)
+    if mine[0] != asked[0] or mine[5:] != asked[5:] or not np.allclose(mine[1:5], asked[1:5], rtol=1e-13):
+        name = type(sweep).__name__
+        raise ValueError(
+            f"{name}: made for (n_sub, h, alpha, beta, rho, n_source, n_test) = {mine}, asked for {asked}. "
+            f"Fix: build {name}(n_sub, h, ref, omega_max, n_source, n_test) for this grid."
+        )
+
+
 class DistantBlockSweep:
     """Every canonical block of cells that do not touch, at any frequency up to ``omega_max``.
 
@@ -139,10 +170,17 @@ class DistantBlockSweep:
         n_test: Field functions (4 or 10).
         tol: The truncation tolerance of the series.
         workers: Threads for the coefficients; each holds up to about 0.2 GB while it works.
+        budget_bytes: The most memory the stored integrals may take, checked before any is computed. They take
+            about ten times the blocks of one frequency, whatever the size of the grid: at k_S h = 0.5, 0.3 GB
+            for 14 cells across and 6.3 GB for 40 at degree one, 2.7 GB for 14 and 12.5 GB for 24 at degree two.
 
     Raises:
-        ValueError: when the grid has no cells that do not touch, or omega_max is not positive.
+        ValueError: when the grid has no cells that do not touch, omega_max is not positive, or the integrals
+            would not fit in ``budget_bytes``.
     """
+
+    #: the touching blocks are not held: ``fft.canonical_blocks`` takes them from their own table
+    holds_touching = False
 
     def __init__(
         self,
@@ -154,6 +192,7 @@ class DistantBlockSweep:
         n_test: int = 4,
         tol: float = 1e-14,
         workers: int = 1,
+        budget_bytes: float = 4e9,
     ) -> None:
         if n_sub < 3 or not omega_max > 0.0:
             raise ValueError(
@@ -180,6 +219,14 @@ class DistantBlockSweep:
         n_phase = phase_series_terms(ks_h, tol)
         n_ac = n_test * n_source
         n_o, n_d = len(self.offsets), len(DERIVATIVES)
+        needed = 8 * n_d * n_ac * (n_o * n_plain + (n_o - self.first_phase) * n_phase)
+        if needed > budget_bytes:
+            raise ValueError(
+                f"DistantBlockSweep: the integrals of {n_o} offsets take {needed / 1e9:.1f} GB, over budget_bytes = "
+                f"{budget_bytes / 1e9:.1f} GB. Fix: solve without a sweep object (sweep=None), which forms the blocks "
+                f"by quadrature at each frequency and stores nothing, or pass a larger budget, e.g. "
+                f"budget_bytes={1.1 * needed:.1e}, if the memory is there."
+            )
         self.plain = np.zeros((n_o, n_plain, n_d, n_ac))
         self.phase = np.zeros((n_o - self.first_phase, n_phase, n_d, n_ac))
 
@@ -210,17 +257,7 @@ class DistantBlockSweep:
 
     def check(self, n_sub: int, h: float, ref: ReferenceMedium, n_source: int, n_test: int) -> None:
         """Raise a ValueError unless this sweep was made for that grid, medium and cell."""
-        mine = (self.n_sub, self.h, self.ref.alpha, self.ref.beta, self.ref.rho, self.n_source, self.n_test)
-        asked = (n_sub, h, ref.alpha, ref.beta, ref.rho, n_source, n_test)
-        if (
-            mine[0] != asked[0]
-            or mine[5:] != asked[5:]
-            or not np.allclose(mine[1:5], asked[1:5], rtol=1e-13)
-        ):
-            raise ValueError(
-                f"DistantBlockSweep: made for (n_sub, h, alpha, beta, rho, n_source, n_test) = {mine}, asked for "
-                f"{asked}. Fix: build DistantBlockSweep(n_sub, h, ref, omega_max, n_source, n_test) for this grid."
-            )
+        check_made_for(self, n_sub, h, ref, n_source, n_test)
 
     def _weights(self, omega: float, first: int, last: int, phase: bool) -> NDArray:
         """The weights of the two families, (offset, 4, term): Re A, Re B, Im A, Im B."""

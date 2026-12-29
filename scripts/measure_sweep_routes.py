@@ -186,7 +186,7 @@ def solves() -> dict:
             def solve(given=given, parts=parts, f=f):
                 return solve_graded_sphere_fft(
                     f * top, RADIUS, REF, CONTRAST, SOLVE_CELLS, profile, INCIDENT, INCIDENT,
-                    "P", p=1, r=1, timings=parts, distant=given,
+                    "P", p=1, r=1, timings=parts, sweep=given,
                 )  # fmt: skip
 
             solve()  # the tables and the projection of the contrast are made once in a sweep

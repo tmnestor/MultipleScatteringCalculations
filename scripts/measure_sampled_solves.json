@@ -1,0 +1,172 @@
+{
+  "script": "measure_sampled_solves.py",
+  "machine": {
+    "date": "2026-12-30",
+    "processor": "Apple M1 Pro",
+    "cores": 10,
+    "blas": "openblas",
+    "blas_threads": 8,
+    "python": "3.12.13",
+    "numpy": "2.4.2"
+  },
+  "cells_across": 14,
+  "once_s": {
+    "quadrature": 0.0,
+    "series": 22.62042775005102,
+    "sampling": 25.358730957843363
+  },
+  "stored_MB": {
+    "quadrature": 0.0,
+    "series": 305.1328,
+    "sampling": 1074.1248
+  },
+  "rows": [
+    {
+      "k_S_h": 0.001953125,
+      "largest_difference_of_the_blocks": {
+        "series": 7.099723980903577e-16,
+        "sampling": 3.775252335574406e-16
+      },
+      "quadrature": {
+        "whole_s": 1.4446622910909355,
+        "kernel_s": 1.0039350830484182,
+        "solve_s": 0.4374694579746574,
+        "products": 6.0
+      },
+      "series": {
+        "whole_s": 0.7994875411968678,
+        "kernel_s": 0.37088620802387595,
+        "solve_s": 0.4255665419623256,
+        "products": 6.0
+      },
+      "sampling": {
+        "whole_s": 0.7892838749103248,
+        "kernel_s": 0.3542313748039305,
+        "solve_s": 0.4314257921651006,
+        "products": 6.0
+      }
+    },
+    {
+      "k_S_h": 0.1,
+      "largest_difference_of_the_blocks": {
+        "series": 8.58369160591043e-16,
+        "sampling": 7.401161416811529e-16
+      },
+      "quadrature": {
+        "whole_s": 1.4867367499973625,
+        "kernel_s": 0.9888304581400007,
+        "solve_s": 0.4948759579565376,
+        "products": 7.0
+      },
+      "series": {
+        "whole_s": 0.8713952919933945,
+        "kernel_s": 0.3627537910360843,
+        "solve_s": 0.5061247500125319,
+        "products": 7.0
+      },
+      "sampling": {
+        "whole_s": 0.8467444579582661,
+        "kernel_s": 0.34882587497122586,
+        "solve_s": 0.4950708751566708,
+        "products": 7.0
+      }
+    },
+    {
+      "k_S_h": 0.225,
+      "largest_difference_of_the_blocks": {
+        "series": 1.1502507641287378e-15,
+        "sampling": 6.501912768128871e-16
+      },
+      "quadrature": {
+        "whole_s": 1.5593873751349747,
+        "kernel_s": 0.9899593750014901,
+        "solve_s": 0.5665440829470754,
+        "products": 8.0
+      },
+      "series": {
+        "whole_s": 0.9548323340713978,
+        "kernel_s": 0.37862375006079674,
+        "solve_s": 0.5733164169359952,
+        "products": 8.0
+      },
+      "sampling": {
+        "whole_s": 0.9327554579358548,
+        "kernel_s": 0.3514825829770416,
+        "solve_s": 0.578035166952759,
+        "products": 8.0
+      }
+    },
+    {
+      "k_S_h": 0.35,
+      "largest_difference_of_the_blocks": {
+        "series": 1.5135563082609916e-15,
+        "sampling": 8.656156530677794e-16
+      },
+      "quadrature": {
+        "whole_s": 1.646298750070855,
+        "kernel_s": 0.9986261671874672,
+        "solve_s": 0.6437539579346776,
+        "products": 9.0
+      },
+      "series": {
+        "whole_s": 1.0258515421301126,
+        "kernel_s": 0.38045883318409324,
+        "solve_s": 0.6427791668102145,
+        "products": 9.0
+      },
+      "sampling": {
+        "whole_s": 0.9965309160761535,
+        "kernel_s": 0.34564512502402067,
+        "solve_s": 0.6480254579801112,
+        "products": 9.0
+      }
+    },
+    {
+      "k_S_h": 0.5,
+      "largest_difference_of_the_blocks": {
+        "series": 1.728077182363147e-15,
+        "sampling": 2.2719922498924744e-15
+      },
+      "quadrature": {
+        "whole_s": 1.6745905000716448,
+        "kernel_s": 1.0243233339861035,
+        "solve_s": 0.6468289999756962,
+        "products": 9.0
+      },
+      "series": {
+        "whole_s": 1.0503697500098497,
+        "kernel_s": 0.3986659578513354,
+        "solve_s": 0.6492382090073079,
+        "products": 9.0
+      },
+      "sampling": {
+        "whole_s": 1.0130358340684325,
+        "kernel_s": 0.3582129590213299,
+        "solve_s": 0.651863208040595,
+        "products": 9.0
+      }
+    }
+  ],
+  "mean_whole_s": {
+    "quadrature": 1.5623351332731545,
+    "series": 0.9403872918803244,
+    "sampling": 0.9156701081898063
+  },
+  "totals_s": {
+    "128": {
+      "quadrature": 199.97889705896378,
+      "series": 142.99000111073255,
+      "sampling": 142.5645048061386
+    },
+    "256": {
+      "quadrature": 399.95779411792756,
+      "series": 263.3595744714141,
+      "sampling": 259.7702786544338
+    },
+    "1024": {
+      "quadrature": 1599.8311764717103,
+      "series": 985.5770146355032,
+      "sampling": 963.004921744205
+    }
+  }
+}

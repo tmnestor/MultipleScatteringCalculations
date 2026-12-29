@@ -79,13 +79,13 @@ def test_the_solver_gives_the_same_answer() -> None:
     omega = _omega(0.5, h)
     distant = DistantBlockSweep(n, h, REF, omega)
     with_it, without = (
-        canonical_blocks(n, h, omega, REF, distant=given)
+        canonical_blocks(n, h, omega, REF, sweep=given)
         for given in (distant, None)
     )  # fmt: skip
     assert _worst(with_it, without) < 1e-14
     a, b = (
         solve_graded_sphere_fft(
-            omega, radius, REF, CON, n, lambda x: 1.0 - 0.004 * float(x @ x), X, X, "P", distant=given
+            omega, radius, REF, CON, n, lambda x: 1.0 - 0.004 * float(x @ x), X, X, "P", sweep=given
         ).psi
         for given in (distant, None)
     )
@@ -98,13 +98,21 @@ def test_what_it_was_not_made_for_is_refused(sweep: DistantBlockSweep) -> None:
     with pytest.raises(ValueError, match="outside"):
         sweep.blocks(0.0)
     with pytest.raises(ValueError, match="Fix: build DistantBlockSweep"):
-        canonical_blocks(5, 2.0 * H, _omega(0.1), REF, distant=sweep)
+        canonical_blocks(5, 2.0 * H, _omega(0.1), REF, sweep=sweep)
     with pytest.raises(ValueError, match="Fix: build DistantBlockSweep"):
-        canonical_blocks(4, H, _omega(0.1), REF, distant=sweep)
+        canonical_blocks(4, H, _omega(0.1), REF, sweep=sweep)
     with pytest.raises(ValueError, match="n_sub >= 3"):
         DistantBlockSweep(2, H, REF, 100.0)
     with pytest.raises(ValueError, match="omega_max > 0"):
         DistantBlockSweep(4, H, REF, 0.0)
+
+
+def test_too_much_memory_is_refused_before_the_work(sweep: DistantBlockSweep) -> None:
+    with pytest.raises(ValueError, match="12.5 GB, over budget_bytes.*Fix: solve without a sweep object"):
+        DistantBlockSweep(24, H, REF, _omega(0.5), n_source=35, n_test=10)
+    # the size that is checked is the size that is taken
+    with pytest.raises(ValueError, match="over budget_bytes"):
+        DistantBlockSweep(5, H, REF, _omega(1.0), budget_bytes=sweep.nbytes - 1)
 
 
 def test_the_plain_stopping_rule_keeps_five_terms_at_least() -> None:
