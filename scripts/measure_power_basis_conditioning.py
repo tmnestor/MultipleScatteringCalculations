@@ -9,7 +9,7 @@ basis is kept here, as what that evaluation is measured against. Four measuremen
 
 1. BLOCKS. The static block in the power basis (master integrals and weights exact, each rounded to double; the
    signed sum of anchored boxes and the contraction in double) against the forty-digit reference of
-   Mathematica/GradedVoxel_CornerReference.wl, for both fields at corner and edge contact.
+   Mathematica/GradedVoxel_CornerReference.wl, for both fields at corner, edge and face contact.
 2. PIECES. One term, d_0 d_2 d_2 r at corner contact with the degree-one field: the same evaluation in double and
    at forty digits, piece by piece.
 3. CAUSE. The piece farthest from s*, t in [2, 4]^3, four ways, each against forty digits:
@@ -53,8 +53,9 @@ from cubic_scattering.graded_voxel.basis import SOURCE_EXPONENTS, source_exponen
 from cubic_scattering.graded_voxel.moments import box_integral, face_integral, line_integral  # noqa: E402
 
 mp.mp.dps = 40
-REFERENCE = ROOT / "Mathematica" / "GradedVoxel_corner_reference_{cell}.json"
-OFFSETS = {"corner": (1, 1, 1), "edge": (1, 1, 0)}
+REFERENCE = ROOT / "Mathematica" / "GradedVoxel_{stem}_reference_{cell}.json"
+OFFSETS = {"corner": (1, 1, 1), "edge": (1, 1, 0), "face": (1, 0, 0)}
+STEMS = {"corner": "corner", "edge": "corner", "face": "face"}  # the file that holds each contact
 CELLS = {"linear": (10, 4), "quadratic": (35, 10)}  # source monomials, test functions
 MEDIUM = (5000.0, 3000.0, 2500.0)  # alpha, beta, rho
 TERM = (1, (0, 2, 2))  # m and the derivatives of the term taken piece by piece
@@ -263,7 +264,7 @@ def block_in_power_basis(case: tuple[str, str]) -> dict:
     """Measurement 1 for (cell, contact)."""
     cell, contact = case
     n_source, n_test = CELLS[cell]
-    data = json.loads(Path(str(REFERENCE).format(cell=cell)).read_text())[contact]
+    data = json.loads(Path(str(REFERENCE).format(stem=STEMS[contact], cell=cell)).read_text())[contact]
     ref = np.array(data["block"], dtype=float).reshape(n_test, n_source, 9, 9)
     block = np.zeros_like(ref)
     for (m, idx), coef in blocks.static_term_table(*MEDIUM).items():

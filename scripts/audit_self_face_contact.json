@@ -297,5 +297,75 @@
         "m=1 (2, 2, 2, 2)": 1.7707378864723113e-15
       }
     }
+  ],
+  "against_offset_reference": [
+    {
+      "field": "degree one",
+      "contact": "self",
+      "terms": 41,
+      "worst_term": {
+        "stable": 1.8090256684364664e-15,
+        "quadrature": 1.7370069300366086e-15
+      },
+      "median_term": {
+        "stable": 4.444900061513563e-16,
+        "quadrature": 5.31772610939958e-16
+      },
+      "block": {
+        "stable": 3.0854452326120966e-16,
+        "quadrature": 8.322956235993704e-16
+      }
+    },
+    {
+      "field": "degree one",
+      "contact": "face",
+      "terms": 41,
+      "worst_term": {
+        "stable": 7.542741600731057e-15,
+        "quadrature": 9.286289910447782e-15
+      },
+      "median_term": {
+        "stable": 5.3708599261821825e-16,
+        "quadrature": 6.813107593008727e-16
+      },
+      "block": {
+        "stable": 3.6242824872179036e-16,
+        "quadrature": 1.0978330551440734e-15
+      }
+    },
+    {
+      "field": "degree two",
+      "contact": "self",
+      "terms": 41,
+      "worst_term": {
+        "stable": 1.228548212562964e-14,
+        "quadrature": 4.026395062904468e-15
+      },
+      "median_term": {
+        "stable": 1.7411872058700989e-15,
+        "quadrature": 6.957783418480292e-16
+      },
+      "block": {
+        "stable": 1.4370127332934228e-15,
+        "quadrature": 1.4283460089116064e-15
+      }
+    },
+    {
+      "field": "degree two",
+      "contact": "face",
+      "terms": 41,
+      "worst_term": {
+        "stable": 4.9937497783734504e-14,
+        "quadrature": 9.286289910447782e-15
+      },
+      "median_term": {
+        "stable": 2.9088050339811307e-15,
+        "quadrature": 1.0290492494085377e-15
+      },
+      "block": {
+        "stable": 2.6467221995579584e-15,
+        "quadrature": 2.027973788829777e-15
+      }
+    }
   ]
 }

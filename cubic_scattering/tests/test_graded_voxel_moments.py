@@ -83,7 +83,7 @@ def notebook_record() -> dict:
 
 def test_every_check_of_the_integrals_notebook_passes():
     record = notebook_record()
-    assert record["passed"] == record["tests"] == len(record["checks"]) >= 41
+    assert record["passed"] == record["tests"] == len(record["checks"]) >= 43
     assert {c["part"] for c in record["checks"]} == set(range(1, 11))
     assert all(c["pass"] and c["difference"] < c["limit"] for c in record["checks"])
 
@@ -93,7 +93,7 @@ def test_blocks_moments_match_the_notebooks_derivatives_in_the_offset(contact, o
     terms = notebook_record()["moments"][contact]
     assert len(terms) == 41
     for term in terms:
-        ref = np.array([[float(x) for x in row] for row in term["U"]])
+        ref = np.array([[float(x) for x in row[:10]] for row in term["U"][:4]])
         got = universal_moment(term["m"], tuple(term["idx"]), offset)
         assert np.abs(got - ref).max() < 5e-14 * max(1.0, np.abs(ref).max()), (
             contact,

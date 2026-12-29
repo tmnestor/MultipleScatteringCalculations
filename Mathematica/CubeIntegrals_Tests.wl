@@ -289,8 +289,9 @@ check[6, "a derivative lowers an index of F_k", worst[Flatten[Table[
      {m, {-1, 1}}, {k, {{1, 1, 1}, {3, 2, 1}, {0, 1, 0}, {1, -1, 0}, {-1, 0, 1}, {-2, 1, -1}}}, {s, {sides, {a -> -2, b -> 4, c -> 2}}}], 2]], 10^-50];
 
 (* For touching cells some points R + b lie on the planes, the axes or the vertex of the singular point, where single terms
-   of the sum are infinite and only the sum is finite.  The sum is evaluated at an offset moved by 10^-50, with 400 digits. *)
-shift = 10^-50 {1, 2/3, 3/7}; digits = 400;
+   of the sum are infinite and only the sum is finite.  The sum is evaluated at an offset moved by 10^-50, with 200 digits,
+   of which part 7 counts those that are left. *)
+shift = 10^-50 {1, 2/3, 3/7}; digits = 200;
 sumTerms[t_, u_, m_, iota_, off_] := Flatten[Table[(-1)^(j1[[2]] + j2[[2]] + j3[[2]] + 3) j1[[3]] j2[[3]] j3[[3]] *
      anti[{j1[[2]], j2[[2]], j3[[2]]} - iota, m, N[2 off + {j1[[1]], j2[[1]], j3[[1]]} + shift, digits]],
     {j1, jumps[t[[1]], u[[1]]]}, {j2, jumps[t[[2]], u[[2]]]}, {j3, jumps[t[[3]], u[[3]]]}]];
@@ -311,21 +312,23 @@ Print["largest term over the sum, offset (2,2,2): ", sci /@ apart];
 (* ============================================================================
    7. Cells in contact
 
-   Corner and edge contact against the stored forty-digit reference, which integrates over Duffy pyramids and uses no
-   closed form: all 41 terms of the static block, 4 test functions and 10 source monomials.
+   Corner, edge and face contact against the stored forty-digit reference, which integrates over Duffy pyramids and uses no
+   closed form: all 41 terms of the static block, for the 10 test and 35 source monomials of a field of degree two, which
+   hold the 4 and 10 of a field of degree one.
    ============================================================================ *)
 
-reference = Import[FileNameJoin[{base, "GradedVoxel_corner_reference_linear.json"}], "RawJSON"];
+reference = Join[Import[FileNameJoin[{base, "GradedVoxel_corner_reference_quadratic.json"}], "RawJSON"],
+   Import[FileNameJoin[{base, "GradedVoxel_face_reference_quadratic.json"}], "RawJSON"]];
 spec = Import[FileNameJoin[{base, "GradedVoxel_CornerReference_spec.json"}], "RawJSON"];
-tests = Take[spec["test_exponents"], 4]; sources = Take[spec["source_exponents"], 10];
+tests = spec["test_exponents"]; sources = spec["source_exponents"];
 number[text_] := ToExpression[StringReplace[text, "e" -> "*^"]];
-Do[check[7, name <> " contact, 41 terms and 40 pairs, against the reference", Max[Table[
+Do[check[7, name <> " contact, 41 terms and 350 pairs, against the reference", Max[Table[
      With[{iota = Count[term["idx"], #] & /@ {0, 1, 2}, kept = Map[number, term["U"], {2}]},
       largest[Table[moment[t, u, term["m"], iota, spec["offsets"][name]], {t, tests}, {u, sources}], kept]/Max[Abs[kept]]],
-     {term, reference[name]["terms"]}]], 10^-20], {name, {"corner", "edge"}}];
+     {term, reference[name]["terms"]}]], 10^-20], {name, {"corner", "edge", "face"}}];
 
-(* Face and self contact have no such reference, as some terms are distributions.  Where the kernel is an ordinary
-   function they are compared with a Gauss rule on the eight pieces of W, in the separation x = 2 o + s.  A piece with the
+(* In the self cell some terms are distributions, and that reference does not exist.  Where the kernel is an ordinary
+   function the self and face moments are compared with a Gauss rule on the eight pieces of W, in the separation x = 2 o + s.  A piece with the
    singular point at a vertex is split into three pyramids about it.  Every term is written out for a comparison with the
    Python package. *)
 gauss = GaussianQuadratureWeights[24, 0, 1, 40];
@@ -345,9 +348,14 @@ Do[check[7, name[[1]] <> " contact against quadrature over pyramids", worst[
   {name, {{"self", {0, 0, 0}}, {"face", {1, 0, 0}}}}];
 check[7, "face contact: Int W Laplacian(1/r) = 0, the point outside the support", Abs[Sum[moment[zero, zero, -1, 2 unit[i], {1, 0, 0}], {i, 3}]], 10^-45];
 
-exported = Association[Table[name[[1]] -> Table[<|"m" -> term["m"], "idx" -> term["idx"],
-       "U" -> Table[ToString[CForm[N[moment[t, u, term["m"], Count[term["idx"], #] & /@ {0, 1, 2}, name[[2]]], 20]]], {t, tests}, {u, sources}]|>,
-     {term, reference["corner"]["terms"]}], {name, {{"self", {0, 0, 0}}, {"face", {1, 0, 0}}}}]];
+contacts = <|"self" -> {0, 0, 0}, "face" -> {1, 0, 0}|>;
+exact = Association[Table[name -> Table[moment[t, u, term["m"], Count[term["idx"], #] & /@ {0, 1, 2}, contacts[name]],
+      {term, reference["corner"]["terms"]}, {t, tests}, {u, sources}], {name, Keys[contacts]}]];
+check[7, "self and face contact, 41 terms and 350 pairs: the digits lost in the sums leave an error", 10^-Min[Accuracy /@ Flatten[Values[exact]]], 10^-60];
+
+(* moving the offset by 10^-50 changes a moment by about as much, so the first forty decimals are right *)
+exported = Association[Table[name -> MapThread[<|"m" -> #1["m"], "idx" -> #1["idx"], "U" -> Map[ToString[CForm[N[Round[#, 10^-40], 20]]] &, #2, {2}]|> &,
+     {reference["corner"]["terms"], exact[name]}], {name, Keys[contacts]}]];
 
 (* ============================================================================
    8. The constants of the single cell

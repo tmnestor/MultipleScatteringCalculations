@@ -1,7 +1,7 @@
 #!/usr/bin/env wolframscript
 (* ============================================================================
    GradedVoxel_CornerReference.wl -- the static Galerkin coupling blocks of two
-   cubes touching at a CORNER or an EDGE, at 40 digits, with no reduction.
+   cubes touching at a CORNER, an EDGE or a FACE, at 40 digits, with no reduction.
 
      K_ac = Int_[-1,1]^6 xi^a xi'^c P(R + xi - xi') = Int_[-2,2]^3 W_ac(s) P(R + s) ds,
 
@@ -12,7 +12,7 @@
    (m = -1 and m = 1) whose 9 x 9 coefficients the spec file carries.
 
    WHY NO DISTRIBUTION.  The singular point s* = -R is a vertex of the pieces of
-   W, where W vanishes as rho^3 (corner) or rho^2 (edge); the worst term,
+   W, where W vanishes as rho^3 (corner), rho^2 (edge) or rho (face); the worst term,
    d^4 r ~ rho^-3, is then absolutely integrable.  On the piece holding s*,
    Duffy pyramids about s* turn the integrand into u1^k times a smooth function
    (k >= 0 an integer), so a tensor Gauss rule converges exponentially; the
@@ -27,17 +27,20 @@
           (c) the rule at n and n + 8 points agrees to 1e-20.
    (Pointwise identities such as Laplacian(1/r) = 0 hold at every node and test
    nothing about the integration, so they are not used.)
-   EXPORT: Mathematica/GradedVoxel_corner_reference_<cell>.json, read by
+   EXPORT: Mathematica/GradedVoxel_corner_reference_<cell>.json (corner and edge) or
+           Mathematica/GradedVoxel_face_reference_<cell>.json (face), read by
            scripts/gate_galerkin_corner_reference.py.
 
    Run:  wolframscript -file Mathematica/GradedVoxel_CornerReference.wl linear 20
-         (cell = linear | quadratic, n = Gauss points per axis)
+         (cell = linear | quadratic, n = Gauss points per axis; a third argument, face, takes
+         face contact in place of corner and edge)
    ============================================================================ *)
 
 Needs["NumericalDifferentialEquationAnalysis`"];
 args = Rest[$ScriptCommandLine];
 cell = If[Length[args] >= 1, args[[1]], "linear"];
 nG = If[Length[args] >= 2, ToExpression[args[[2]]], 20];
+contacts = If[Length[args] >= 3 && args[[3]] === "face", {"face"}, {"corner", "edge"}];
 prec = 40;
 dir = DirectoryName[$InputFileName];
 spec = Import[FileNameJoin[{dir, "GradedVoxel_CornerReference_spec.json"}], "RawJSON"];
@@ -151,7 +154,7 @@ Do[
    "terms" -> Table[<|"m" -> terms[[t]]["m"], "idx" -> terms[[t]]["idx"],
        "U" -> Map[fmt, u2[[t]], {2}]|>,
      {t, Length[terms]}]|>,
- {name, {"corner", "edge"}}];
+ {name, contacts}];
 
-Export[FileNameJoin[{dir, "GradedVoxel_corner_reference_" <> cell <> ".json"}], result, "RawJSON"];
+Export[FileNameJoin[{dir, "GradedVoxel_" <> First[contacts] <> "_reference_" <> cell <> ".json"}], result, "RawJSON"];
 Print[Count[oks, True], "/", Length[oks], " gates pass"];

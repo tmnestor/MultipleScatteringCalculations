@@ -71,11 +71,12 @@
   "entry_sha256": "8646a77732b9dedda2e03658e66aba99bd2feb2d5e7d968262fc83597d944ba3",
   "evaluated": true,
   "inputs": {
-   "Mathematica/CubeIntegrals_Tests.wl": "f31d718ab046a9b1f366d862aa32c7e2baa28dc05eeff24febc934179d6f7291",
-   "Mathematica/GradedVoxel_CornerReference_spec.json": "9796cc1718394db169fb732480b81418cc651265426addf087642bbd9183dc3f",
-   "Mathematica/GradedVoxel_corner_reference_linear.json": "85006f61c2e1dda1c024fececd9f89993a20337916fc9d4382153554b7afd3a7"
+   "Mathematica/CubeIntegrals_Tests.wl": "63cbba3af3b05b55cff3d3d83c3b377813d02a5a3c9acbbb5876d1a6ee13e491",
+   "Mathematica/GradedVoxel_CornerReference_spec.json": "b18d4c7af7ec8960040b5ae2f4e2fd25aa22707b6a83f4291cea7fa7e234d455",
+   "Mathematica/GradedVoxel_corner_reference_quadratic.json": "a40935343b4a7ff9038f655ff1a51bef05780c7d4acf8834fab189fd78576b84",
+   "Mathematica/GradedVoxel_face_reference_quadratic.json": "606688512057a95ad1ed5cfea8da172e29b578c567469b927fb9d0e8145d3fbc"
   },
-  "notebook_sha256": "2f839cf1c849c68647afa643450ba0dbb628e0799c1075cebfc9689ce9d24250",
+  "notebook_sha256": "3079c0c905be7b5a20c1ef2aca1e31d60e00e90c805e6684b4279747f33a6262",
   "tools": {
    "Mathematica/runnb.wls": "8337a329b660b11b1eae52bb43d8ae50c65efede4b6f4931ce8d6f32d53d12dd",
    "Mathematica/wl2nb.wls": "cfb510f84e4e918d76319611737d3b96eff3ac79c4868a48aa1d3880d88b6f01"

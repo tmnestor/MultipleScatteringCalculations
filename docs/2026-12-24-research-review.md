@@ -1102,7 +1102,7 @@ cells'. The section on trees (line 3337) says up to four, and up to nine at sixt
 | Claim | Limits that must be stated with it |
 |---|---|
 | The self block of the degree-one cell is exact at every power of the wavenumber, on six constants | A uniform contrast in the cell |
-| The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | The static block, degree one and two, at corner and edge contact, against a forty-digit reference. Self and face contact are compared with quadrature only, term by term: worst term 1.2e-14 and 5.5e-14, at degree two (`scripts/audit_self_face_contact.json`) |
+| The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | The static block, degree one and two, at corner and edge contact, against a forty-digit reference. Since 29 December that reference covers face contact too (4.7e-16 and 3.1e-15), and the self cell is judged against the derivatives in the offset (3.1e-16 and 1.4e-15; worst single term 1.2e-14, `scripts/audit_self_face_contact.json`) |
 | The two-centre series cannot supply them: it diverges at face contact and does not converge at edge contact | It does converge, algebraically, at corner contact |
 | A sweep costs 2.3 to 5.2 times less than quadrature over 256 frequencies, and 7.9 to 16.5 times less over 1,024 | Cells of degree one. The blocks alone, without the solve, and without the 3,802 s table computed once for every model. Stored in `scripts/measure_frequency_sweep_cost.json` |
 | The response of a whole model expands in powers of the frequency, one static solve per power | One body, the graded sphere: 8e-8 to 2e-7 at 12 cells across with degree-two cells |
@@ -1302,7 +1302,9 @@ Three things differ from the outline of 26 December.
 2. **The accuracy claim is wider than its evidence.** C's abstract says that the touching blocks are accurate to
    5.4e-16 to 3.6e-15. That is the static block at corner and edge contact, the only two the forty-digit
    reference covers. Self and face contact are compared with quadrature, and only for degree one until 27
-   December, when degree two was added: the worst terms are 1.2e-14 and 5.5e-14.
+   December, when degree two was added: the worst terms are 1.2e-14 and 5.5e-14. *Closed on 29 December*: at face
+   contact no static term is a distribution, contrary to what the paper then said, so the forty-digit reference was
+   extended to it; the self cell has the reference of Section 17.5.3.
 3. **The time and slowness section with degree-two cells does not come from stored coefficients alone.** The
    abstract says that 'the same coefficients' give it, and the text that every block comes 'from the same
    coefficients'. For degree two the four touching blocks were integrated by quadrature at each frequency.
@@ -1413,7 +1415,7 @@ is C's at zero offset.
 
 #### Parametric differentiation: what it gives (29 December 2026)
 
-`Mathematica/CubeIntegrals_Tests.wl` tests every closed-form integral of the Integrals paper (41 tests, all passing; the
+`Mathematica/CubeIntegrals_Tests.wl` tests every closed-form integral of the Integrals paper (43 tests, all passing; the
 notebook of the same name is saved with its results). Its part 6 asks whether differentiating a closed form in a parameter
 gives the higher ones. It does, in three ways.
 
@@ -1423,8 +1425,10 @@ gives the higher ones. It does, in three ways.
 | The distance of a face | Lowers the power of the distance on the face by two | Exact, and one more check of the recurrences |
 | The offset between the cells | Lowers one index of a repeated antiderivative of the power of the distance | The useful one. One scalar function for each pair of monomials gives all 41 static terms at self, face, edge and corner contact. The delta functions of the self cell come out by themselves: nothing is moved from the kernel to the weight and no plane delta is written |
 
-The offset route agrees with the stored reference at corner and edge contact to its 22 digits, and with the
-package to 5 × 10⁻¹⁴ at self and face contact, where the paper has no reference of many digits. It reproduces the constants
+The offset route agrees with the forty-digit reference at corner, edge and face contact to the 22 digits stored, for the 350
+pairs of functions of degree two. In the self cell, where that reference does not exist, it now supplies one: the static
+blocks of the stable evaluation agree with it to 3 × 10⁻¹⁶ (degree one) and 1.4 × 10⁻¹⁵ (degree two), and quadrature to
+8 × 10⁻¹⁶ and 1.4 × 10⁻¹⁵ (`scripts/audit_self_face_contact.py`). The Integrals paper describes the route in its Section 2 and uses it in Section 6. It reproduces the constants
 of the single-cell channels to 50 digits. It is a way to derive and to check, not to evaluate in double precision: for cells
 two widths apart its largest term is already up to 10⁶ times the sum. Differentiating in the offset is not new in itself:
 Bornemann (2022) reports that Trott obtained the force between two cubes so in 2012.

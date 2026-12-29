@@ -27,9 +27,8 @@ block is a power series in the wavenumber, built from pure numbers, the same for
 For one cell of degree one they lie on six constants, and the symmetry of the cube makes its $T$-matrix an explicit
 function of contrast and frequency. For cells that touch, the two-centre expansion that couples separated scatterers
 fails at face and edge contact, at any precision. The closed forms do not, but in powers of the coordinates they lose two
-to four digits. A relation for their Legendre moments removes the loss: static blocks at edge and corner contact match a
-forty-digit reference to $4\times10^{-15}$, and at self and face contact they agree with quadrature term by term to
-$6\times10^{-14}$. With these numbers tabulated, the blocks of $1024$ frequencies, for cells of degree one, cost $7.9$ to
+to four digits. A relation for their Legendre moments removes the loss: at every contact, the static blocks match
+references of twenty digits or more to $4\times10^{-15}$. With these numbers tabulated, the blocks of $1024$ frequencies, for cells of degree one, cost $7.9$ to
 $16.5$ times less than by quadrature. For a graded sphere, $12$ cells of degree two across give every coefficient from the
 second power of the frequency to the seventh to $2\times10^{-7}$. With $8$ across, a near-field section in time and
 slowness, evanescent waves included, agrees with the exact one to $1.7\times10^{-6}$ of its peak.
@@ -312,6 +311,38 @@ A box that is not anchored at the singular point takes two more steps. On each a
 difference of two integrals from the origin, so the box becomes a signed sum of eight anchored boxes; and the
 polynomial weight is expanded in powers of $\bt$, so that each term is a master integral. In exact arithmetic this
 completes the closed form of every block. In double precision it is where the digits go (\S\ref{sec:touching}).
+
+\paragraph{Every moment from one function of the offset.} There is a shorter way to the same integrals. The weight does not
+depend on the offset between the cells, and the kernel sees only the sum $\bR+\bs$, so a derivative of the kernel is a
+derivative in the offset. At $h=1$,
+\begin{equation}\label{eq:offset}
+  U_{ac}(m,\biota;\bo)=\partial^{\biota}\Phi_{ac}(\bR)\big|_{\bR=2\bo},\qquad
+  \Phi_{ac}(\bR)=\int W_{ac}(\bs)\,|\bR+\bs|^m\,\dd^3s ,
+\end{equation}
+with one scalar function $\Phi_{ac}$ for each pair of monomials and each $m$. It is a finite sum. Let $J^{(i)}_{b,k}$ be the
+jump, at the breakpoint $b\in\{-2,0,2\}$, of the $k$-th derivative of the $i$-th factor of $W_{ac}$, and let $F_{\mathbf k}$ be
+the antiderivative of $|\bx|^m$ taken $k_i+1$ times along each axis from the origin. Then
+\begin{equation}\label{eq:antiderivative}
+  \Phi_{ac}(\bR)=\sum_{\mathbf b,\mathbf k}\Bigl[\prod_{i=1}^3(-1)^{k_i+1}J^{(i)}_{b_i,k_i}\Bigr]F_{\mathbf k}(\bR+\mathbf b),\qquad
+  F_{\mathbf k}(\mathbf X)=\int_0^{X_1}\!\!\int_0^{X_2}\!\!\int_0^{X_3}\prod_{i=1}^3\frac{(X_i-x_i)^{k_i}}{k_i!}\,|\bx|^m\,\dd^3x ,
+\end{equation}
+and expanding the product makes $F_{\mathbf k}$ a combination of the box integrals of Eq.~\eqref{eq:boxI}. A derivative only
+lowers an index,
+\begin{equation}\label{eq:lowering}
+  \frac{\partial F_{\mathbf k}}{\partial X_i}=F_{\mathbf k-\mathbf e_i} .
+\end{equation}
+At $k_i=-1$ the integration over $x_i$ is gone and the integrand is taken at $x_i=X_i$, which leaves a face, an edge or a point;
+each further step differentiates $|\bx|^m$ there. One family of functions thus gives every moment at every offset, for cells
+that touch and for cells that do not.
+
+The distributions need no separate treatment. $W_{ac}$ is continuous and piecewise polynomial, so $\Phi_{ac}$ has continuous
+derivatives of every order the kernel asks for, and at zero offset they contain the delta functions. For two uniform densities,
+where $W(\mathbf 0)=8$, Eq.~\eqref{eq:lowering} gives $\nabla^2\Phi=-32\pi$ at $m=-1$ and $\nabla^4\Phi=-64\pi$ at $m=1$, which are
+$-4\pi W(\mathbf 0)$ and $-8\pi W(\mathbf 0)$. No derivative is moved and no plane delta is written. The idea is not new in
+itself: the force between two cubes has been found by differentiating their potential in the offset \citep[\S1]{Bornemann2022}.
+Here it yields every moment of the elastic kernel. We use it to derive and to check, not to evaluate in double precision,
+because the sum of Eq.~\eqref{eq:antiderivative} cancels: with one cell between the two along each axis, $\bo=(2,2,2)$, its
+largest term was $50$ to $10^6$ times the sum in the three moments examined.
 
 \section{One cell}\label{sec:onecell}
 
@@ -818,7 +849,8 @@ $4.1\times10^{-12}$ (degree two, edge), in the Frobenius norm over all entries o
 same block (Duffy pyramids at the singular vertex and tensor Gauss rules of $20$ points per axis on the
 pieces) is accurate to $8.6\times10^{-16}$ to $2.5\times10^{-15}$. The closed forms, exact as they are, are less
 accurate than quadrature by about two orders of magnitude for a degree-one field and three to four for a degree-two
-one.
+one. At face contact, where fewer pieces lie away from the singular point, the loss is smaller, one order and two
+(\S\ref{sec:accuracy}).
 
 \paragraph{Where it arises.} Each block is a sum over the pieces of $W$. We take one term, $m=1$ with
 $\biota=(0,2,2)$, at corner contact with a degree-one field, and evaluate it once in double precision and once with
@@ -955,15 +987,15 @@ and $\mathbf{l}=0$.
 
 \section{Verification and accuracy}\label{sec:results}
 
-The closed forms are judged against a reference that shares no step with them, for cells in corner and edge
-contact. No such reference exists at self and face contact; there they are judged against quadrature that the
-reference has shown to be accurate.
+The closed forms are judged against a reference that shares no step with them, for two cells in contact. In the self cell
+some terms are distributions, and there they are judged against the derivatives in the offset of Eq.~\eqref{eq:offset},
+which the first reference has confirmed at the three contacts.
 
 \subsection{A forty-digit reference}\label{sec:reference}
 
-A reference must share no step with the routes it judges. For corner and edge contact one exists that is
+A reference must share no step with the routes it judges. For corner, edge and face contact one exists that is
 also simple. There the singular point is a vertex of the pieces it touches, and $W_{ac}$ vanishes there as
-$|\bt|^3$ (corner) or $|\bt|^2$ (edge), $|\bt|$ the distance from the singular point. The most singular static
+$|\bt|^3$ (corner), $|\bt|^2$ (edge) or $|\bt|$ (face), $|\bt|$ the distance from the singular point. The most singular static
 term, $\partial^4r\sim|\bt|^{-3}$, is then absolutely integrable, and so is every other: the block is an
 ordinary integral, with no distribution, no moved derivative and no master integral.
 The reference evaluates
@@ -984,14 +1016,28 @@ accuracy.
   \item[(b)] Integration by parts on the hardest term: with $F=\partial_0\partial_0\partial_1r$,
   $\int W\,\partial_2F=-\int(\partial_2W)\,F$, the boundary terms vanishing because $W$ is continuous and
   zero on the boundary of its support. The two sides have different integrands and agree only if the
-  singular integration is accurate. They agree to $1.4\times10^{-24}$ (corner) and $2.4\times10^{-24}$
-  (edge) for the degree-one field and $3.9\times10^{-24}$ and $3.5\times10^{-24}$ for the degree-two one.
+  singular integration is accurate. They agree to $1.4\times10^{-24}$ (corner), $2.4\times10^{-24}$
+  (edge) and $3.4\times10^{-24}$ (face) for the degree-one field and to $3.9\times10^{-24}$, $3.5\times10^{-24}$ and
+  $5.7\times10^{-24}$ for the degree-two one.
   \item[(c)] Convergence: the rule at $20$ and at $28$ points per axis agree to better than
-  $10^{-23}$ in every case ($3\times10^{-25}$ to $2\times10^{-24}$ where the value was recorded). Each piece
+  $10^{-23}$ in every case ($3\times10^{-25}$ to $7\times10^{-24}$ where the value was recorded). Each piece
   converges by about five digits per four points.
 \end{itemize}
 Pointwise identities such as $\nabla^2(1/r)=0$, which hold at every node of the rule, would pass whatever
 the integration did, and are not used as checks.
+
+\paragraph{A second reference, for the self cell.} In the self cell the singular point is the centre of $W_{ac}$, which does not
+vanish there. The fourth derivatives of $r$ and the second derivatives of $1/r$ are then distributions, and the integral
+above does not exist. There the reference is Eq.~\eqref{eq:offset}. For cells that touch, some of the points
+$\bR+\mathbf b$ lie on a plane, an axis or the vertex through the singular point, where single terms of
+Eq.~\eqref{eq:antiderivative} are infinite and only the sum is finite. It is therefore evaluated at an offset moved by about
+$10^{-50}$, which changes a moment by about as much, in arithmetic of $200$ digits, of which at least $190$ are left. The code
+is the same at every offset. At corner, edge and face contact it gives the forty-digit reference for all $41$ terms and all
+$350$ pairs of functions of degree two, to the $22$ digits stored. In the self cell it agrees to $4\times10^{-31}$ with a Gauss
+rule over pyramids on the four terms tried whose kernel is an ordinary function, and it gives the static constants of
+$A_{1g}$, $E_g$, $T_{2g}$, $A_{2u}$ and $E_u$ in Table~\ref{tab:channels}, which rest on the terms that are distributions, to
+$50$ digits. It shares the master integrals with the closed forms. It does not share the moved derivatives, the Legendre
+relation or the rounding, which are what is to be judged.
 
 \subsection{Accuracy of the blocks}\label{sec:accuracy}
 
@@ -1002,19 +1048,25 @@ reference as in Table~\ref{tab:accuracy} (relative error in the Frobenius norm).
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{lcccc}
+\begin{tabular}{@{}llccc@{}}
 \toprule
- & \multicolumn{2}{c}{degree one} & \multicolumn{2}{c}{degree two} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
- & corner & edge & corner & edge \\
+field & contact & power basis (\S\ref{sec:conditioning}) & Legendre basis (\S\ref{sec:stable}) & quadrature, $20$ points \\
 \midrule
-power basis (\S\ref{sec:conditioning}) & $2.8\times10^{-13}$ & $1.1\times10^{-13}$ & $3.0\times10^{-11}$ & $4.1\times10^{-12}$\\
-Legendre basis (\S\ref{sec:stable}) & $5.7\times10^{-16}$ & $6.2\times10^{-16}$ & $3.1\times10^{-15}$ & $3.6\times10^{-15}$\\
-quadrature, $20$ points & $8.6\times10^{-16}$ & $1.6\times10^{-15}$ & $1.6\times10^{-15}$ & $2.5\times10^{-15}$\\
+degree one & corner & $2.8\times10^{-13}$ & $5.7\times10^{-16}$ & $8.6\times10^{-16}$ \\
+ & edge & $1.1\times10^{-13}$ & $6.2\times10^{-16}$ & $1.6\times10^{-15}$ \\
+ & face & $1.7\times10^{-14}$ & $4.7\times10^{-16}$ & $1.5\times10^{-15}$ \\
+ & self & & $3.1\times10^{-16}$ & $8.3\times10^{-16}$ \\
+\midrule
+degree two & corner & $3.0\times10^{-11}$ & $3.1\times10^{-15}$ & $1.6\times10^{-15}$ \\
+ & edge & $4.1\times10^{-12}$ & $3.6\times10^{-15}$ & $2.5\times10^{-15}$ \\
+ & face & $3.5\times10^{-13}$ & $3.1\times10^{-15}$ & $2.6\times10^{-15}$ \\
+ & self & & $1.4\times10^{-15}$ & $1.4\times10^{-15}$ \\
 \bottomrule
 \end{tabular}
-\caption{The static coupling block against the forty-digit reference. A degree-one field has $4$ test
-functions and $10$ source monomials, a degree-two one $10$ and $35$; each block has $81$ entries per pair.}
+\caption{The static coupling block against a reference: the forty-digit one at corner, edge and face contact, at $h=1$, and the
+derivatives in the offset for the self cell, at $h=1.25$. A degree-one field has $4$ test functions and $10$ source
+monomials, a degree-two one $10$ and $35$; each block has $81$ entries per pair. The power basis was measured against
+the forty-digit reference only.}
 \label{tab:accuracy}
 \end{table}
 
@@ -1022,15 +1074,13 @@ For the degree-one field the stable evaluation and quadrature are both at round-
 field quadrature is the more accurate, by a factor of less than two. Term by term, the worst are those with two
 derivatives moved onto $W$ (Supplement~\S\ref{sec:termbyterm}).
 
-\paragraph{Self and face contact.} The forty-digit reference covers corner and edge contact only. At self and face
-contact the static terms are distributions, and there the stable evaluation is compared with quadrature, which the
-reference shows to be accurate at the other two. Over all $41$ static terms and all pairs of functions, the two agree
-to a worst term of $2.0\times10^{-15}$ (self) and $1.7\times10^{-14}$ (face) for the degree-one field, and
-$1.2\times10^{-14}$ and $5.5\times10^{-14}$ for the degree-two one, relative to the largest entry of the term; the
-medians are $8\times10^{-16}$ to $3\times10^{-15}$. The same comparison for the degree-one field gives a worst term of
-$2.5\times10^{-14}$ at edge and $1.4\times10^{-14}$ at corner contact, so self and face contact are no worse than the
-geometries the reference covers. The comparison is made at $h=1.25$ on purpose: it also checks the scaling of each
-piece by powers of $h$, which a reference at $h=1$ cannot see.
+\paragraph{Self and face contact, term by term.} Against the derivatives in the offset, over all $41$ static terms and all
+pairs of functions, the worst term of the stable evaluation is wrong by $1.8\times10^{-15}$ (self) and $7.5\times10^{-15}$
+(face) for the degree-one field, and by $1.2\times10^{-14}$ and $5.0\times10^{-14}$ for the degree-two one, relative to the
+largest entry of the term. For quadrature the four numbers are $1.7\times10^{-15}$, $9.3\times10^{-15}$, $4.0\times10^{-15}$
+and $9.3\times10^{-15}$. So where the two differ most, at degree two, the closed forms lose the digits and not quadrature. The
+whole block hides it, because the worst terms are small in it. The comparison is made at $h=1.25$ on purpose: it also checks
+the scaling of each piece by powers of $h$, which a reference at $h=1$ cannot see.
 
 \paragraph{The complete blocks.} With the dynamic terms added, the whole touching block is the series of
 Eq.~\eqref{eq:kseries}. At $k_Sh=0.0625$ and at $0.5$ it agrees with the block by quadrature at $20$ points per axis to
@@ -1498,14 +1548,12 @@ separated \citep{CarrierGreengardRokhlin1988}. Its elastodynamic form leaves adj
 very large body the closed forms could supply the near field of such a method. On a regular grid of cubes the operator is a
 convolution, and the fast Fourier transform applies it with exact entries.
 
-\paragraph{Limits.} Five should be stated.
+\paragraph{Limits.} Four should be stated.
 \begin{itemize}
 \item The $T$-matrix in closed form is that of the degree-one cell with a uniform contrast. A graded contrast couples
 the even and odd unknowns and keeps only the symmetries that fix its gradient, so the reduction is weaker. A cell of
 degree two has $90$ unknowns and needs moments of higher degree. The same derivation provides them, but we have not
 carried it out.
-\item The forty-digit reference covers edge and corner contact. At self and face contact the evidence is agreement with
-quadrature.
 \item The moments of the touching blocks are costly at degree two, and more so for the higher powers that a higher
 frequency needs. In \S\ref{sec:taup} the touching blocks of degree two were integrated at each frequency for that reason.
 \item The series in the wavenumber loses digits as $k_Sr$ grows. Cells many wavelengths apart are coupled by the Gauss rule,
@@ -1686,10 +1734,13 @@ Two-centre series, Table~\ref{tab:twocentre} & \path{scripts/measure_touching_mu
 Loss of digits, Table~\ref{tab:cause}, Supplement~\S\S\ref{sec:fourways}, \ref{sec:marching} &
 \path{scripts/measure_power_basis_conditioning.py}$^\dagger$ \\
 Forty-digit reference, \S\ref{sec:reference} & \path{Mathematica/GradedVoxel_CornerReference.wl}, with
-\path{GradedVoxel_corner_reference_linear.json} and \path{GradedVoxel_corner_reference_quadratic.json} beside it \\
+\path{GradedVoxel_corner_reference_linear.json}, \path{GradedVoxel_corner_reference_quadratic.json},
+\path{GradedVoxel_face_reference_linear.json} and \path{GradedVoxel_face_reference_quadratic.json} beside it \\
 Accuracy, Table~\ref{tab:accuracy}, Supplement~\S\ref{sec:termbyterm} &
 \path{scripts/gate_galerkin_corner_reference.py}$^\dagger$ \\
-Self and face contact, \S\ref{sec:accuracy} & \path{scripts/audit_self_face_contact.py}$^\dagger$ \\
+Derivatives in the offset, Eqs.~\eqref{eq:offset} to \eqref{eq:lowering}, and the second reference, \S\ref{sec:reference} &
+\path{Mathematica/CubeIntegrals_Tests.wl}$^\dagger$ \\
+Self and face contact, \S\ref{sec:accuracy}, Table~\ref{tab:accuracy} & \path{scripts/audit_self_face_contact.py}$^\dagger$ \\
 Complete touching blocks and their cost & \path{scripts/measure_galerkin_near_blocks.py}$^\dagger$ \\
 Cost of a sweep, Table~\ref{tab:sweep} & \path{scripts/measure_frequency_sweep_cost.py}$^\dagger$ \\
 Cost and range of the single cell, \S\S\ref{sec:closedinverse}, \ref{sec:sweep} &

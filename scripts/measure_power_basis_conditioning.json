@@ -12,6 +12,11 @@
       "error": 1.0673107285213252e-13
     },
     {
+      "cell": "linear",
+      "contact": "face",
+      "error": 1.6649982464726883e-14
+    },
+    {
       "cell": "quadratic",
       "contact": "corner",
       "error": 3.0417555219267926e-11
@@ -20,6 +25,11 @@
       "cell": "quadratic",
       "contact": "edge",
       "error": 4.1319726379080106e-12
+    },
+    {
+      "cell": "quadratic",
+      "contact": "face",
+      "error": 3.5278800285278933e-13
     }
   ],
   "one_term": {

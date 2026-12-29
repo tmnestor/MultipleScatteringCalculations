@@ -98,6 +98,14 @@ def test_self_and_face_contact_are_recorded_for_both_fields() -> None:
     rows = {(r["field"], r["contact"]): r["worst"] for r in stored("audit_self_face_contact")["rows"]}
     assert {("degree two", "self"), ("degree two", "face"), ("degree one", "corner")} <= set(rows)
     assert max(rows.values()) < 1e-12
+    judged = stored("audit_self_face_contact")["against_offset_reference"]
+    assert {(r["field"], r["contact"]) for r in judged} == set(
+        itertools.product(("degree one", "degree two"), ("self", "face"))
+    )
+    for r in judged:
+        assert r["terms"] == 41
+        assert max(r["worst_term"].values()) < 1e-13
+        assert max(r["block"].values()) < 1e-14
 
 
 def test_two_centre_record_shows_the_divergence_at_face_contact() -> None:

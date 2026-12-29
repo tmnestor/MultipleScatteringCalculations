@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Galerkin blocks of cells touching at a corner or an edge, against a high-precision reference.
+"""Galerkin blocks of cells touching at a corner, an edge or a face, against a high-precision reference.
 
 Three routes compute the touching blocks of ``graded_voxel.blocks`` and, for the static (Kelvin) part,
 they disagree pairwise by the same amount (2e-13 for linear cells at the corner, 1.5e-11 for quadratic
@@ -8,14 +8,14 @@ right with a reference that shares none of their integration:
 
     K_ac = int_{[-1,1]^6} xi^a xi'^c P(R + xi - xi') dxi dxi' = int_{[-2,2]^3} W_ac(s) P(R + s) ds,
 
-half-width 1, R = 2 o. For corner and edge contact every static term d^idx r^m, even d^4 r ~ r^-3, is
-absolutely integrable: W_ac vanishes as rho^3 (corner) or rho^2 (edge) at the singular point s* = -R, a
+half-width 1, R = 2 o. For corner, edge and face contact every static term d^idx r^m, even d^4 r ~ r^-3, is
+absolutely integrable: W_ac vanishes as rho^3 (corner), rho^2 (edge) or rho (face) at the singular point s* = -R, a
 vertex of the pieces of W. So no derivative is moved and no distribution arises; the integral is taken
 directly (``Mathematica/GradedVoxel_CornerReference.wl``) at 40 digits, W_ac by exact integration from
 its definition and Duffy pyramids at s*.
 
     python scripts/gate_galerkin_corner_reference.py export    # the spec the Mathematica script reads
-    wolframscript -file Mathematica/GradedVoxel_CornerReference.wl <cell> <n>
+    wolframscript -file Mathematica/GradedVoxel_CornerReference.wl <cell> <n> [face]
     python scripts/gate_galerkin_corner_reference.py compare   # both cells; writes the .json beside this
 
 The static part is compared at k_S h = 1e-12, where the dynamic part of the real part is below 1e-23.
@@ -41,8 +41,9 @@ from cubic_scattering.graded_voxel.basis import (  # noqa: E402
 
 REF = ReferenceMedium(alpha=5000.0, beta=3000.0, rho=2500.0)
 SPEC = ROOT / "Mathematica" / "GradedVoxel_CornerReference_spec.json"
-OUT = ROOT / "Mathematica" / "GradedVoxel_corner_reference_{cell}.json"
-OFFSETS = {"corner": (1, 1, 1), "edge": (1, 1, 0)}
+OUT = ROOT / "Mathematica" / "GradedVoxel_{stem}_reference_{cell}.json"
+OFFSETS = {"corner": (1, 1, 1), "edge": (1, 1, 0), "face": (1, 0, 0)}
+STEMS = {"corner": "corner", "edge": "corner", "face": "face"}  # the file that holds each contact
 CELLS = {"linear": (10, 4), "quadratic": (35, 10)}
 
 
@@ -71,7 +72,7 @@ def compare(case: tuple[str, str]) -> dict:
     cell, name = case
     off = OFFSETS[name]
     n_source, n_test = CELLS[cell]
-    data = json.loads(Path(str(OUT).format(cell=cell)).read_text())
+    data = json.loads(Path(str(OUT).format(stem=STEMS[name], cell=cell)).read_text())
     h = 1.0
     omega = 1e-12 * REF.beta / h
     # field rows (the identity for the four rows of a linear field)

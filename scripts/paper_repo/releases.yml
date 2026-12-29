@@ -72,4 +72,4 @@ releases:
       CubeIntegrals_Tests.wl: "Every closed-form integral of the paper, tested, and the integrals that follow by differentiating in a parameter"
       CubeMomentCornerQuadrature.wl: "Adaptive cubature at the corner of the octant, against the closed forms"
       GradedSphere_LowFrequency.wl: "The exact low-frequency series of the graded sphere"
-      GradedVoxel_CornerReference.wl: "The static blocks of cubes touching at a corner or an edge, to 40 digits"
+      GradedVoxel_CornerReference.wl: "The static blocks of cubes touching at a corner, an edge or a face, to 40 digits"

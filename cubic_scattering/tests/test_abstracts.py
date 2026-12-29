@@ -77,13 +77,13 @@ def test_a_table_that_only_a_caption_cites_is_found() -> None:
 
 def test_integrals_abstract_accuracy() -> None:
     text = abstract("Integrals")
-    assert r"$4\times10^{-15}$" in text and r"$6\times10^{-14}$" in text
+    assert r"$4\times10^{-15}$" in text and "at every contact" in text
     rows = record("gate_galerkin_corner_reference.json")["rows"]
-    assert {r["contact"] for r in rows} == {"corner", "edge"}
+    assert {r["contact"] for r in rows} == {"corner", "edge", "face"}
     assert 3e-15 < max(r["routes"]["series"]["error"] for r in rows) <= 4e-15
-    rows = record("audit_self_face_contact.json")["rows"]
-    worst = max(r["worst"] for r in rows if r["contact"] in ("self", "face"))
-    assert 5e-14 < worst <= 6e-14
+    rows = record("audit_self_face_contact.json")["against_offset_reference"]
+    assert {r["contact"] for r in rows} == {"self", "face"}
+    assert max(r["block"]["stable"] for r in rows) <= 4e-15
 
 
 def test_integrals_abstract_sphere() -> None:
