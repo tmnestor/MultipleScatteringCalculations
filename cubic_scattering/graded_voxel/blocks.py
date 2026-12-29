@@ -978,23 +978,33 @@ PHASE_SERIES_KH_MAX = 2.0
 PHASE_SERIES_FROM = 2.0
 
 
-def _phase_radial(r: NDArray, r0: float, n: int) -> list[NDArray]:
-    """(r^-1 d/dr)^q [(r - r0)^n / r] for q = 0 .. 4.
+@cache
+def phase_ladder_terms(n: int) -> tuple[tuple[tuple[int, int, float], ...], ...]:
+    """(r^-1 d/dr)^q [s^n / r], s = r - r0, for q = 0 .. 4, each a sum of c s^a r^b given as (a, b, c).
 
-    With s = r - r0 the operator takes s^a r^b to a s^(a-1) r^(b-1) + b s^a r^(b-2), so every q is a short
-    sum of such products, exact but for rounding.
+    The operator takes s^a r^b to a s^(a-1) r^(b-1) + b s^a r^(b-2), so every q is a short sum of such
+    products, exact but for rounding.
     """
     terms: dict[tuple[int, int], float] = {(n, -1): 1.0}
-    s, out = r - r0, []
+    out = []
     for _ in range(5):
-        out.append(cast("NDArray", sum(c * s**a * r ** float(b) for (a, b), c in terms.items())))
+        out.append(tuple((a, b, c) for (a, b), c in terms.items()))
         following: dict[tuple[int, int], float] = defaultdict(float)
         for (a, b), c in terms.items():
             if a:
                 following[a - 1, b - 1] += a * c
             following[a, b - 2] += b * c
         terms = dict(following)
-    return out
+    return tuple(out)
+
+
+def _phase_radial(r: NDArray, r0: float, n: int) -> list[NDArray]:
+    """(r^-1 d/dr)^q [(r - r0)^n / r] for q = 0 .. 4 (``phase_ladder_terms``)."""
+    s = r - r0
+    return [
+        cast("NDArray", sum(c * s**a * r ** float(b) for a, b, c in terms))
+        for terms in phase_ladder_terms(n)
+    ]
 
 
 def _radial_derivative_tensors(X: NDArray, radial: list[NDArray]) -> list[NDArray]:
