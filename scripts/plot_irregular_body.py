@@ -6,7 +6,7 @@ the model that produced the sections, and the difference that the change makes t
 upward displacement at the receivers in each version, on one scale: black up, white down.
 
 Reads measure_irregular_body.npz (``measure_irregular_body.py sections``); writes
-scratch/taup/irregular_body.png and .pdf.
+LatexPDFs/ExactCouplingIntegrals/figures/fig_irregular.pdf, and a PNG in scratch/taup for a quick look.
 
 Run:  python scripts/plot_irregular_body.py
 """
@@ -41,7 +41,7 @@ def modulus(lobes: tuple[body.Lobe, ...], n: int = 300) -> np.ndarray:
 def main() -> int:
     data = np.load(ROOT / "scripts" / "measure_irregular_body.npz")
     plt.rcParams.update({"font.size": 7, "axes.linewidth": 0.6, "pdf.fonttype": 42})
-    fig, axes = plt.subplots(2, 3, figsize=(7.1, 5.4), constrained_layout=True)
+    fig, axes = plt.subplots(2, 3, figsize=(7.1, 5.6), constrained_layout=True)
     for ax, name in zip(axes[0, :2], ("first", "changed"), strict=True):
         im = ax.imshow(
             modulus(body.VERSIONS[name][1]), extent=(-1, 1, 1, -1), cmap=GREY, vmin=-0.2, vmax=0.2
@@ -53,7 +53,15 @@ def main() -> int:
         ax.set_title(f"{name}, y = 0")
         ax.set_xlabel("x / a")
         ax.set_ylabel("z / a (down)")
-    fig.colorbar(im, ax=axes[0, :2], shrink=0.8, label="shear modulus, relative contrast")
+    fig.colorbar(
+        im,
+        ax=axes[0, :2],
+        location="bottom",
+        shrink=0.6,
+        aspect=35,
+        ticks=[-0.2, -0.1, 0.0, 0.1, 0.2],
+        label="shear modulus, relative contrast",
+    )
     t, x = data["time"], data["receivers"]
     keep = (t >= WINDOW[0]) & (t <= WINDOW[1])
     extent = (x[0], x[-1], WINDOW[1], WINDOW[0])
@@ -65,8 +73,8 @@ def main() -> int:
         ax.set_title(name)
         ax.set_xlabel("receiver x / a")
         ax.set_ylabel(r"time (a / $\beta$)")
-    for suffix in (".png", ".pdf"):
-        fig.savefig((ROOT / "scratch" / "taup" / "irregular_body").with_suffix(suffix), dpi=150)
+    fig.savefig(ROOT / "LatexPDFs" / "ExactCouplingIntegrals" / "figures" / "fig_irregular.pdf")
+    fig.savefig(ROOT / "scratch" / "taup" / "irregular_body.png", dpi=150)
     return 0
 
 

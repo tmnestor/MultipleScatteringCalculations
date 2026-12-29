@@ -567,7 +567,7 @@ it does not restore second order there: Section 10.2 gives the measurement, and 
 | Doubling the number of planes from 4 to 8 multiplies the time of one product by 3.6 (12 cells across: 67.0 s to 243 s) and by 3.95 (24 across: 95.2 s to 376 s) | The same file | record |
 | The sharp sphere is of first order, confirmed on grids to 1.33 million unknowns | Error paper, abstract | paper |
 | A full sweep in three dimensions does not scale: 68 GB of accumulators and a 615 GB stack at 16 cells cubed; it was replaced by real-space tables with a transformed reverberation, 36 times cheaper | Report `DirectionalSweepSolver` | paper |
-| The Coupling paper's gains over quadrature, 2.3 to 5.2 times over 256 frequencies and 7.9 to 16.5 times over 1,024, leave out the universal table (3,802 s, computed once for every model) and the solve at each frequency | Coupling paper | paper |
+| The Coupling paper's gains over quadrature, 2.3 to 5.2 times over 256 frequencies and 7.9 to 16.5 times over 1,024, leave out the universal table (3,802 s, computed once for every model) and the solve at each frequency. *Withdrawn on 29 December: see the table of claims in Section 17* | Coupling paper | paper |
 | Five entries of withdrawn or corrected results, among them three defects of the slab solver corrected on 11 November 2026 and a Mie arbiter with three sign errors before 20 September 2026 | `LatexPDFs/README.md` | checked (read) |
 | A wrong sign of SciPy's spherical Bessel function at a negative zero made one gate fail from the day it was written; it went unseen because the gate was not rerun | `cubic_scattering/special.py` | checked (read) |
 
@@ -1104,7 +1104,7 @@ cells'. The section on trees (line 3337) says up to four, and up to nine at sixt
 | The self block of the degree-one cell is exact at every power of the wavenumber, on six constants | A uniform contrast in the cell |
 | The blocks of touching cells are accurate to 5.4e-16 to 3.6e-15 | The static block, degree one and two, at corner and edge contact, against a forty-digit reference. Since 29 December that reference covers face contact too (4.7e-16 and 3.1e-15), and the self cell is judged against the derivatives in the offset (3.1e-16 and 1.4e-15; worst single term 1.2e-14, `scripts/audit_self_face_contact.json`) |
 | The two-centre series cannot supply them: it diverges at face contact and does not converge at edge contact | It does converge, algebraically, at corner contact |
-| A sweep costs 2.3 to 5.2 times less than quadrature over 256 frequencies, and 7.9 to 16.5 times less over 1,024 | Cells of degree one. The blocks alone, without the solve, and without the 3,802 s table computed once for every model. Stored in `scripts/measure_frequency_sweep_cost.json` |
+| ~~A sweep costs 2.3 to 5.2 times less than quadrature over 256 frequencies, and 7.9 to 16.5 times less over 1,024~~ Withdrawn on 29 December. Over 1,024 frequencies the series costs 1.2 to 1.4 times less than quadrature; over 256 it costs 2 to 3 times more | The old figures timed a quadrature that integrated the static part of each touching block again at every frequency, and formed the distant blocks one offset at a time. Neither is needed. Cells of degree one, the blocks alone, without the solve and without the table computed once for every model. Stored in `scripts/measure_sweep_against_fastest_quadrature.json` |
 | The response of a whole model expands in powers of the frequency, one static solve per power | One body, the graded sphere: 8e-8 to 2e-7 at 12 cells across with degree-two cells |
 
 ### 17.4 Paper 1: where everything goes
@@ -1308,6 +1308,8 @@ Three things differ from the outline of 26 December.
 3. **The time and slowness section with degree-two cells does not come from stored coefficients alone.** The
    abstract says that 'the same coefficients' give it, and the text that every block comes 'from the same
    coefficients'. For degree two the four touching blocks were integrated by quadrature at each frequency.
+   *Since 29 December* the paper also has an irregular body (`sec:irregular`) whose touching blocks of degree two
+   all come from the stored table.
 4. **The two papers put quadrature differently.** L says that ordinary quadrature 'cannot evaluate' the singular
    integrals. C shows that quadrature with Duffy's transformation does, and is about three times the more accurate
    at degree two. One paper must say both. The case for closed forms is that they are done once and need no

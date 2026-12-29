@@ -95,15 +95,23 @@ def test_integrals_abstract_sphere() -> None:
     assert 1.5e-7 < max(errors) <= 2e-7
 
 
-def test_integrals_abstract_sweep() -> None:
-    assert "$1024$ frequencies, for cells of degree one, cost $7.9$ to $16.5$ times less" in abstract(
-        "Integrals"
-    )
-    gains = [
-        g["routes"]["legendre_quadrature"]["total_1024_s"] / g["routes"]["legendre_series"]["total_1024_s"]
-        for g in record("measure_frequency_sweep_cost.json")["grids"]
-    ]
-    assert (round(min(gains), 1), round(max(gains), 1)) == (7.9, 16.5)
+def test_integrals_abstract_makes_no_claim_of_speed() -> None:
+    """Against a quadrature that repeats nothing the sweep gains 1.2 to 1.4 times at most: no headline."""
+    assert "times less" not in abstract("Integrals")
+    assert "cost" not in PAPERS["Integrals"].with_name("highlights.txt").read_text()
+    text = " ".join(source(PAPERS["Integrals"]).split())
+    assert "cheaper than quadrature by a factor of $1.2$ to $1.4$" in text
+    grids = record("measure_sweep_against_fastest_quadrature.json")["grids"]
+    long = [g["sweeps"]["1024"]["quadrature_over_series"] for g in grids]
+    assert (round(min(long), 1), round(max(long), 1)) == (1.2, 1.4)
+    short = [1.0 / g["sweeps"]["256"]["quadrature_over_series"] for g in grids]
+    assert 2.0 < min(short) and max(short) < 3.0  # two to three times dearer
+
+
+def test_integrals_abstract_irregular_body() -> None:
+    assert r"agree to $10^{-3}$ of the peak" in abstract("Integrals")
+    rows = record("measure_irregular_body.json")["sections"]["versions"]
+    assert 9e-4 < max(r["difference_over_peak"] for r in rows) < 1e-3
 
 
 def test_error_abstract_choice_of_degree() -> None:

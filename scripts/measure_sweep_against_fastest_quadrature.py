@@ -9,7 +9,7 @@ That script charges the quadrature with two avoidable costs at every frequency:
 * the distant blocks offset by offset (``blocks.coupling_block``), where ``blocks.coupling_blocks_far_lattice``
   gives the same Gauss sums with every kernel value shared by the offsets that use it.
 
-Here the static part is integrated once and only the smooth remainder at each frequency, at POINTS per axis
+Here the static part is integrated once and only the remainder, singular as 1/r, at each frequency, at POINTS per axis
 (the fewest that reach round-off), and the distant blocks go on the lattice. Three ways to form all the
 blocks of a sweep of the degree-one cell are then compared:
 
@@ -61,7 +61,7 @@ def touching_static(c: tuple, h: float, ref: ReferenceMedium, n_source: int, n_t
 def touching_dynamic(
     c: tuple, h: float, omega: float, ref: ReferenceMedium, n_source: int, n_test: int
 ) -> NDArray:
-    """The rest of the block at one frequency: a bounded kernel, by the same rule of the s-form."""
+    """The rest of the block at one frequency: singular as 1/r, by the same (Duffy) rule of the s-form."""
     out = blocks._sform(
         c,
         h,

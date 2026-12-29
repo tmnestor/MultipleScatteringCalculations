@@ -2,8 +2,8 @@
 """An irregular body in three versions of the medium, over a band of frequencies, from one table of moments.
 
 THE BODY has no symmetry: three ellipsoidal lobes of different size, tilt and contrast that overlap. The
-contrast of a lobe is its own share of the background's lambda, mu and rho, times 10 x^3 - 15 x^4 + 6 x^5, x = 1 at its centre and
-0 on its surface, so that the medium is continuous with two continuous derivatives, and lambda, mu and rho
+contrast of a lobe is its own share of the background's lambda, mu and rho, times 10 x^3 - 15 x^4 + 6 x^5,
+x = 1 at its centre and 0 on its surface, so that the medium is continuous with two continuous derivatives, and lambda, mu and rho
 vary in different ways through the body. There is no exact solution.
 
 THE VERSIONS, as an inversion or a repeated survey would ask for them:
@@ -24,8 +24,8 @@ WHAT IS MEASURED
     laws       energy: scattered power against the forward amplitude; reciprocity between two directions,
                P to P and P to S;
     cost       the whole time to a section, the solves included, with the touching blocks from the table and
-               by quadrature (its static part once, the rest at each frequency). The distant blocks are the same in both, by the fastest rule of the package
-               (``coupling_blocks_far_lattice``);
+               by quadrature (its static part once, the rest at each frequency). The distant blocks are the
+               same in both, by the fastest rule of the package (``coupling_blocks_far_lattice``);
     sections   the scattered displacement at a line of receivers above the body, in time.
 
 Conventions: axis 0 is z, positive down; e^{-i omega t}; a = 100 m bounds the body.

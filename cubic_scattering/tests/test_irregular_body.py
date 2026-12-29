@@ -1,6 +1,7 @@
 """The irregular body in three versions of the medium: its geometry, its exact first-order field, its record."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -126,3 +127,25 @@ def test_the_sweep_against_the_fastest_quadrature() -> None:
             assert sweep["quadrature_over_series"] < sweep["as_stored_before"]
     for case in record["touching"]:
         assert case["table_per_frequency_s"] < case["dynamic_per_frequency_s"] < case["static_once_s"]
+
+
+def test_the_paper_prints_the_stored_errors(record) -> None:
+    """Each row of the paper's table of errors is the largest of the three versions in the record."""
+    paper = SCRIPTS.parent / "LatexPDFs" / "ExactCouplingIntegrals" / "PolynomialCubeIntegrals.tex"
+    text = paper.read_text()
+    table = text[: text.index(r"\label{tab:irregular}")].rsplit(r"\midrule", 1)[1]
+    rows = [line for line in table.splitlines() if r"\times" in line]
+    assert len(rows) == len(body.GRIDS)
+    for line, (p, n) in zip(rows, body.GRIDS, strict=True):
+        printed = [float(f"{m}e{e}") for m, e in re.findall(r"\$([\d.]+)\\times10\^\{(-\d+)\}\$", line)]
+        stored = [
+            max(
+                r[key]
+                for r in record["checks"]["grids"]
+                if (r["degree"], r["across"], r["k_S_a"]) == (p, n, ka)
+            )
+            for key in ("weak_against_the_exact_first_order", "against_the_finest")
+            for ka in body.CHECK_KA
+        ]
+        assert f"${n}$" in line
+        assert printed == [float(f"{x:.1e}") for x in stored]

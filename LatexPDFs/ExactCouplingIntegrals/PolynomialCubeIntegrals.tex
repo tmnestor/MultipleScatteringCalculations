@@ -28,10 +28,11 @@ For one cell of degree one they lie on six constants, and the symmetry of the cu
 function of contrast and frequency. For cells that touch, the two-centre expansion that couples separated scatterers
 fails at face and edge contact, at any precision. The closed forms do not, but in powers of the coordinates they lose two
 to four digits. A relation for their Legendre moments removes the loss: at every contact, the static blocks match
-references of twenty digits or more to $4\times10^{-15}$. With these numbers tabulated, the blocks of $1024$ frequencies, for cells of degree one, cost $7.9$ to
-$16.5$ times less than by quadrature. For a graded sphere, $12$ cells of degree two across give every coefficient from the
+references of twenty digits or more to $4\times10^{-15}$. For a graded sphere, $12$ cells of degree two across give every coefficient from the
 second power of the frequency to the seventh to $2\times10^{-7}$. With $8$ across, a near-field section in time and
-slowness, evanescent waves included, agrees with the exact one to $1.7\times10^{-6}$ of its peak.
+slowness, evanescent waves included, agrees with the exact one to $1.7\times10^{-6}$ of its peak. For an
+irregular body, which has no symmetry and no exact solution, records from cells of the two degrees agree to
+$10^{-3}$ of the peak.
 \end{abstract}
 
 \noindent\textbf{Keywords:} elastic wave scattering; volume integral equation; singular integrals; Green's tensor; Galerkin method;
@@ -63,8 +64,8 @@ derivatives, which carry the strain, are singular as $r^{-3}$, integrable only a
 So the interactions of a cell with itself and with the cells it touches are singular integrals, and they are the largest
 entries of the system. They must also be accurate: refining the grid does not reduce an error made in them, and the gain
 of a high order is lost below it. Quadrature with Duffy's transformation at the singular vertex \citep{Duffy1982}
-evaluates them well (\S\ref{sec:accuracy}). But the method works at one frequency at a time, so the quadrature is
-repeated at every frequency, hundreds or thousands of times for a synthetic seismogram; and its order must be
+evaluates them well (\S\ref{sec:accuracy}). But the method works at one frequency at a time. Only the static part can be kept, and the rest is
+integrated again at every frequency, hundreds or thousands of times for a synthetic seismogram. And its order must be
 established case by case, for nothing warns when it is too low (\S\ref{sec:discussion}). The other costs of the method
 are not our subject: the system is dense, and needs a fast product, by Fourier transforms on a regular grid
 \citep{Yang2008,Touhei2011}, by their corrected and adaptive forms \citep{Phillips1997,Bleszynski1996} or by fast
@@ -96,9 +97,11 @@ the medium. What follows from this is new in five respects.
   within a small multiple of it.
   \item \emph{The sweep} (\S\ref{sec:distant}). Cells that do not touch follow the same series, with
   coefficients computed once for each offset. A block at any frequency is then a weighted sum of stored numbers.
+  Against a quadrature that repeats nothing it need not, the gain in time is small.
   \item \emph{A body, power by power} (\S\ref{sec:applications}). The response of a whole cell model is expanded in
   powers of the frequency, one solve for each, and each power is set against the exact one for a graded sphere. Summed
-  over a sweep, the same series gives a section of the near field in time and slowness.
+  over a sweep, the same series gives a section of the near field in time and slowness. The cells are then
+  applied to an irregular body with no symmetry and no exact solution (\S\ref{sec:irregular}).
 \end{enumerate}
 
 \paragraph{What was known.} The mean of a power of the distance between two points of a cube is a \emph{box integral},
@@ -1165,7 +1168,7 @@ rule of the $s$-form, with its order tied to the distance and to the frequency, 
 separation and frequency tested, at $8$ to $40$\,ms a block. The two-centre series of \S\ref{sec:twocentre}, which now
 converges, is far slower, but it shares nothing with the Gauss rule and confirms it. Supplement~\S\ref{sec:distantroutes}
 derives the routes and compares them (Table~\ref{tab:distant}). This section is about a third route, the series in the
-wavenumber, because it moves the cost out of the sweep.
+wavenumber, because its coefficients do not depend on the frequency.
 
 \subsection{The frequency sweep}\label{sec:sweep}
 
@@ -1185,7 +1188,7 @@ falls below the tolerance, $r_{\max}$ the largest separation of two points of th
 same power of $r$ instead would end the second one two powers of $k_S$ early, and leave the radiation, the imaginary
 part of the touching blocks, wrong by $7\times10^{-9}$ at $k_Sh=10^{-4}$.
 
-\paragraph{What is paid once, and what at each frequency.} The cost has three parts (all times on one machine; the
+\paragraph{What is paid once, and what at each frequency.} The series has costs of three kinds (all times on one machine; the
 scripts and their results are listed in Table~\ref{tab:data}).
 \begin{itemize}
 \item \emph{Once for every model.} The universal moments of the touching blocks depend on nothing but the contact
@@ -1193,49 +1196,65 @@ geometry and the cell degree. For the four geometries, to the powers that $k_Sh=
 degree one and $3552$\,s at degree two.
 \item \emph{Once for each grid.} The coefficients of every offset that does not touch, $94$ to $523$\,s on the grids
 of Table~\ref{tab:sweep}.
-\item \emph{At each frequency.} The assembly of the series. For a touching block this takes about $3$\,ms at degree
-one and $12$\,ms at degree two. Quadrature takes $0.4$ to $0.9$\,s and $1.9$ to $5.2$\,s for the same blocks at $14$ points per
-axis, where it reaches round-off.
+\item \emph{At each frequency.} The assembly of the series. For the four touching blocks together this takes about
+$0.01$\,s at degree one and $0.045$\,s at degree two.
 \end{itemize}
+
+Quadrature need not repeat everything either. The static part of a touching block, which holds its strongest
+singularity, does not depend on the frequency, and it scales with the cell size. It is integrated once, in $1.8$\,s for the
+four contacts at degree one and $9.4$\,s at degree two. What is left at each frequency is singular only as $1/r$. After
+Duffy's transformation $10$ points per axis bring it to round-off, in about $0.08$\,s at degree one and $0.21$\,s at
+degree two. For cells that do not touch, the points of the Gauss rule for neighbouring offsets fall on one lattice, so
+each value of the kernel is computed once and serves up to eight offsets.
 
 \paragraph{The sweep.} On the grid of the graded sphere of \citet{NestorError2026} ($n$ cells across a
 sphere of radius $a$), all the blocks of one frequency were formed for the degree-one Legendre cell with a contrast of
-degree one. The sweep is of equally spaced frequencies up to $k_Sa=0.5$. The cost per frequency is the mean of four
-timings across it.
+degree one. The sweep is of equally spaced frequencies up to $k_Sa=0.5$. The cost per frequency is the mean over four
+frequencies across it. Table~\ref{tab:sweep} compares three ways: quadrature, with nothing repeated that need not be; the series
+for every block; and the table of universal moments for the touching blocks, with quadrature for the others.
 
 \begin{table}[h]
 \centering
 \small
-\begin{tabular}{rccccccc}
+\begin{tabular}{rlcccc}
 \toprule
- & \multicolumn{2}{c}{per frequency (s)} & once (s) & \multicolumn{2}{c}{$256$ frequencies (min)}
- & \multicolumn{2}{c}{$1024$ frequencies (min)} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-$n$ & quadrature & series & series & quadrature & series & quadrature & series \\
+$n$ & route & once (s) & per frequency (s) & $256$ (min) & $1024$ (min) \\
 \midrule
-$6$  & $2.13$ & $0.037$ & $94$  & $9.1$  & $1.7$ & $36$ & $2.2$ \\
-$10$ & $3.21$ & $0.056$ & $243$ & $13.7$ & $4.3$ & $55$ & $5.0$ \\
-$14$ & $5.08$ & $0.130$ & $523$ & $21.7$ & $9.3$ & $87$ & $10.9$ \\
+$6$ & quadrature & $1.8$ & $0.174$ & $0.8$ & $3.0$ \\
+ & series & $94$ & $0.037$ & $1.7$ & $2.2$ \\
+ & table and quadrature & none & $0.110$ & $0.5$ & $1.9$ \\
+\addlinespace
+$10$ & quadrature & $1.8$ & $0.371$ & $1.6$ & $6.4$ \\
+ & series & $243$ & $0.056$ & $4.3$ & $5.0$ \\
+ & table and quadrature & none & $0.298$ & $1.3$ & $5.1$ \\
+\addlinespace
+$14$ & quadrature & $1.8$ & $0.751$ & $3.2$ & $12.8$ \\
+ & series & $523$ & $0.130$ & $9.3$ & $10.9$ \\
+ & table and quadrature & none & $0.681$ & $2.9$ & $11.6$ \\
 \bottomrule
 \end{tabular}
-\caption{The cost of the coupling blocks over a frequency sweep, by quadrature at each frequency and by the series in
-the wavenumber. The totals of the series include its cost once for the grid (fourth column). The universal moments of
-the touching blocks are read from the stored table, and their cost is not charged to any one model. The solve, repeated
-at each frequency, is not included.}
+\caption{The cost of the coupling blocks over a frequency sweep, by three routes, with the totals over $256$ and
+$1024$ frequencies in the last two columns. The totals include what each route pays once for the grid (third column). The universal moments of the touching blocks are read from the stored table, and
+their cost is not charged to any one model. The solve, repeated at each frequency, is not included.}
 \label{tab:sweep}
 \end{table}
 
-The series gives the quadrature blocks to $4\times10^{-15}$ or better. It is the cheaper route by a factor of $5.3$,
-$3.2$ and $2.3$ over $256$ frequencies, and by $16.5$, $11.0$ and $7.9$ over $1024$; its cost for the grid is recovered
-after $45$, $77$ and $106$ frequencies. Charged to one model as well, the degree-one moments of the touching blocks
-would put the recovery at about $160$ frequencies.
+The three routes give the same blocks to round-off, and over a sweep they cost much the same. Over $1024$ frequencies the
+series is cheaper than quadrature by a factor of $1.2$ to $1.4$. Over $256$ it is two to three times dearer, because its
+cost for the grid is recovered only after about $670$, $760$ and $840$ frequencies on the three grids. The table with
+quadrature for the distant blocks is the cheapest over $256$ frequencies, by a factor of $1.1$ to $1.6$ against
+quadrature alone, and the gain shrinks as the grid grows and the distant blocks take over. For the touching blocks alone the table is seven to nine times
+cheaper at degree one, and about five times at degree two. Even so, one model would need three to four thousand frequencies to
+repay the moments of degree one. They are worth computing because they are computed once for all models. The series does not make
+a sweep much faster. It leaves nothing singular to integrate and no order to choose, and it holds the
+frequency as a power, which \S\ref{sec:applications} uses.
 
 \paragraph{The single cell.} For one degree-one cell the coefficients are closed forms, reduced to the irreducible
 representations, and a frequency takes two steps: evaluate each $\bN_\Gamma$ as a polynomial in $k_Sh$, and
 each block's $T$-matrix from its closed-form inverse, Eqs.~\eqref{eq:tgamma} and~\eqref{eq:schurcomplement}. Nothing is
-integrated and nothing larger than $4\times4$ is inverted. One frequency costs $0.26$\,ms, against $0.99$\,s by
-quadrature of the singular self integrals. The exact moments and their reduction through $(k_Sh)^6$ take $14$\,s once,
-which is recovered after fourteen frequencies.
+integrated and nothing larger than $4\times4$ is inverted. One frequency costs $0.26$\,ms, against $32$\,ms by
+quadrature of the self integrals with their static part, $0.7$\,s, integrated once. The exact moments and their reduction
+through $(k_Sh)^6$ take $14$\,s once, which is recovered after about $400$ frequencies.
 
 A sweep evaluates that series truncated. Through $(k_Sh)^6$, the largest error of an entry of $\bT_{36}$ relative to
 its largest entry is $3.5\times10^{-9}$ at $k_Sh=0.2$, $5.9\times10^{-8}$ at $0.3$, $2.1\times10^{-6}$ at $0.5$ and
@@ -1483,8 +1502,8 @@ contrast of \S\ref{sec:sphereseries}. For cells of degree one every block at eve
 the stored coefficients: the touching ones from the universal moments, the others from the Gauss coefficients of
 \S\ref{sec:sweep}, the Gauss block standing in only where that series would need more terms than it holds. For cells of
 degree two the blocks of cells that do not touch are summed the same way, but the four touching ones are integrated by
-quadrature at each frequency, because the universal moments of degree two, to the powers that $k_Sa=3$ needs, would
-take longer to compute than the hour of \S\ref{sec:sweep}. The system is solved by GMRES to $10^{-11}$, with the blocks applied by fast Fourier transforms
+quadrature at each frequency. The stored table of universal moments covers these too, and
+\S\ref{sec:irregular} takes them from it. The system is solved by GMRES to $10^{-11}$, with the blocks applied by fast Fourier transforms
 (\S\ref{sec:sphereseries}). The cells of degree two were run at every fourth of the $128$ frequencies. The period in
 time is then $0.22$\,s, long enough for the section's $60$\,ms of signal.
 
@@ -1529,11 +1548,116 @@ error in $c_P$ is $1.3\times10^{-6}$ to $1.8\times10^{-6}$ up to $k_Sa\approx2.3
 $k_Sa=3$: flat across the band, where that of the cells of degree one grows tenfold.
 
 \FloatBarrier
+\section{An irregular body}\label{sec:irregular}
+
+The sphere has an exact answer, and that is why it was chosen. A body met in practice has no symmetry and no exact
+answer, and it is wanted in more than one version of the medium: in the steps of an inversion, or before and after a
+change. This section takes such a body through three versions. Nothing in the method is adapted to it, and every touching block, in every
+version, on every grid and at every frequency, comes from the one stored table of universal moments.
+
+\paragraph{The body.} It is made of three ellipsoidal lobes that overlap (Table~\ref{tab:lobes}), inside a sphere of
+radius $a=100$\,m. The contrast of a lobe in $\lambda$, $\mu$ and $\rho$ is a share of the background's values at its centre
+and falls to zero at its surface with the smoothstep profile of \S\ref{sec:sphereseries}. The three contrasts are added
+where lobes overlap. The shares differ from lobe to lobe, so $\lambda$, $\mu$ and $\rho$ do not vary in proportion.
+In the \emph{first} version the background is that of the sphere. In the \emph{changed} version the second lobe is
+softened and all else is kept. In the \emph{slower} version the body has the same relative contrast in another background,
+$\alpha=4200$\,m\,s$^{-1}$, $\beta=2300$\,m\,s$^{-1}$ and $\rho=2350$\,kg\,m$^{-3}$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccrrr}
+\toprule
+ & centre & semi-axes & tilt & \multicolumn{3}{c}{contrast at the centre (\%)} \\
+\cmidrule(l){5-7}
+lobe & $(z,x,y)/a$ & $/a$ & (degrees) & $\lambda$ & $\mu$ & $\rho$ \\
+\midrule
+1 & $(0.10,-0.25,0.05)$ & $0.50,\,0.68,\,0.45$ & $20,\,-15,\,25$ & $20$ & $20$ & $6$ \\
+2 & $(-0.20,0.35,-0.15)$ & $0.40,\,0.52,\,0.48$ & $-35,\,10,\,-30$ & $12$ & $16$ & $10$ \\
+2, changed & as above & as above & as above & $-6$ & $-18$ & $-6$ \\
+3 & $(0.40,0.25,0.25)$ & $0.36,\,0.42,\,0.40$ & $0,\,40,\,15$ & $-16$ & $-18$ & $-4$ \\
+\bottomrule
+\end{tabular}
+\caption{The three lobes of the irregular body, $z$ positive down. The semi-axes lie along $z$, $x$ and $y$ before the
+lobe is turned about $z$, $x$ and $y$, in that order, by the angles of tilt. The contrast is a percentage of the background's value.}
+\label{tab:lobes}
+\end{table}
+
+\paragraph{Accuracy without an exact solution.} A plane P wave travels down at $20^\circ$ from the vertical. The far field, P and
+S, is taken in nine directions spread over the sphere, and an error is the root-mean-square difference of its amplitudes
+relative to the reference. Three checks stand in for the exact answer.
+\begin{itemize}
+\item \emph{Weak contrast.} With the contrast scaled by $10^{-5}$ the field is the first-order (Born) field. For the exact
+lobes, not the cells, each lobe's share is a single radial integral. This reference has nothing in common with the cells.
+\item \emph{Full contrast.} The reference is the cell model of degree two on $12$ cells across. From the fall of the
+degree-two errors its own is about $10^{-4}$ at $k_Sa=1$ and less at $k_Sa=3$.
+\item \emph{Two laws.} The power scattered must equal the power lost from the incident wave, and an
+interchange of source and receiver must leave the amplitude unchanged, for P to P and for P to S. The scheme imposes neither.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrcccc}
+\toprule
+ & & \multicolumn{2}{c}{weak contrast, against Born} & \multicolumn{2}{c}{full contrast, against the finest} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+degree & cells across & $k_Sa=1$ & $k_Sa=3$ & $k_Sa=1$ & $k_Sa=3$ \\
+\midrule
+one & $6$ & $5.0\times10^{-4}$ & $8.9\times10^{-3}$ & $2.9\times10^{-2}$ & $1.1\times10^{-2}$ \\
+ & $8$ & $9.5\times10^{-5}$ & $2.6\times10^{-3}$ & $1.1\times10^{-2}$ & $4.0\times10^{-3}$ \\
+ & $12$ & $7.3\times10^{-6}$ & $5.2\times10^{-4}$ & $2.7\times10^{-3}$ & $9.3\times10^{-4}$ \\
+ & $16$ & $3.5\times10^{-6}$ & $1.7\times10^{-4}$ & $8.2\times10^{-4}$ & $2.8\times10^{-4}$ \\
+\addlinespace
+two & $6$ & $1.7\times10^{-4}$ & $2.8\times10^{-4}$ & $5.2\times10^{-3}$ & $1.9\times10^{-3}$ \\
+ & $8$ & $2.7\times10^{-5}$ & $4.8\times10^{-5}$ & $1.2\times10^{-3}$ & $4.1\times10^{-4}$ \\
+ & $10$ & $7.3\times10^{-6}$ & $1.1\times10^{-5}$ & $2.8\times10^{-4}$ & $9.3\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\caption{The irregular body: error of the far field, the largest of the three versions, against the first-order field of the
+exact body when the contrast is weak, and against degree-two cells on $12$ across at full contrast.}
+\label{tab:irregular}
+\end{table}
+
+The errors fall as they do on the sphere (Table~\ref{tab:irregular}). From $8$ to $16$ cells of degree one across they drop by
+factors of $14$ to $28$, where fourth order gives $16$. On $8$ and on $6$ cells across degree two is the more accurate in every column. At
+full contrast the errors at $k_Sa=1$ are set by the changed version, whose lobes of opposite sign nearly cancel in the far field, so
+that a given error is a larger share of it. The laws are kept better as the grid is refined: over all versions and both frequencies the
+largest failure of the energy balance is $3.1\times10^{-2}$ on $8$ cells of degree one across and $2.3\times10^{-4}$ on $12$ of degree two, and that of
+reciprocity $7.4\times10^{-4}$ and $3.1\times10^{-6}$.
+
+\paragraph{The records.} The scattered displacement was computed at $41$ receivers on a line along $x$, $1.5a$ above the centre of the
+body, from $48$ frequencies up to $k_Sa=3.6$, with a Ricker wavelet whose spectrum peaks at $k_Sa=1$
+(Figure~\ref{fig:irregular}). The receivers are in the near field, and no far-field approximation is made. The cells are of degree two, $8$ across. Cells of degree one, $12$
+across, give the same records to $2.0\times10^{-4}$, $9.5\times10^{-4}$ and $2.1\times10^{-4}$ of the peak
+in the three versions. Softening the one lobe alters the record by as much as its peak, about a thousand times more than the
+two grids differ. In the slower background, with time measured in $a/\beta$, the record stays within $7\%$ of the peak of the first version, because
+the relative contrast is the same and only the ratio of the wave speeds has changed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_irregular.pdf}
+\caption{The irregular body and its records. Top left and centre: relative contrast of the shear modulus on the vertical section
+$y=0$, in the first and the changed version, with the grid of $8$ cells across. Bottom: the scattered vertical
+displacement at the receivers in the three versions. Top right: the changed record minus the first. The four records share one
+grey scale, black for upward and white for downward displacement, clipped at $0.6$ of the largest vertical displacement of the first version. Time is in units
+of $a/\beta$, with the $\beta$ of each background, and the incident pulse passes the centre of the body at $6.3$.}
+\label{fig:irregular}
+\end{figure}
+
+\paragraph{The cost.} The three records, solves and receivers included, take $6.4$ minutes with $36{,}720$ unknowns at degree
+two, and $3.2$ minutes with $46{,}080$ at degree one, scaled from timings at four frequencies. With the touching blocks by quadrature, its static part
+integrated once for each background, they take $6.9$ and $3.5$ minutes. The table saves $7$ to $8$ per cent of the whole. As in \S\ref{sec:sweep}, its merit is not
+speed. A new background, cell size or frequency within the range of the table needs no singular integral and no
+new study of a quadrature order.
+
+\FloatBarrier
 \section{Discussion}\label{sec:discussion}
 
 \paragraph{Closed forms or quadrature.} The case for the closed forms is not that they are more accurate. At degree one
 they and quadrature with $20$ points per axis are both at round-off, and at degree two quadrature is the better by up to
-a factor of two (Table~\ref{tab:accuracy}). Nor is it the series in the wavenumber, whose coefficients could be computed
+a factor of two (Table~\ref{tab:accuracy}). Nor is it speed: over a sweep the two cost much the same
+(\S\ref{sec:sweep}). Nor is it the series in the wavenumber, whose coefficients could be computed
 by Gauss rules once and used as often. It rests on four other properties.
 \begin{itemize}
 \item \emph{There is no order to choose.} A Gauss rule is accurate where its order was chosen by measurement, and it
@@ -1571,8 +1695,9 @@ convolution, and the fast Fourier transform applies it with exact entries.
 the even and odd unknowns and keeps only the symmetries that fix its gradient, so the reduction is weaker. A cell of
 degree two has $90$ unknowns and needs moments of higher degree. The same derivation provides them, but we have not
 carried it out.
-\item The moments of the touching blocks are costly at degree two, and more so for the higher powers that a higher
-frequency needs. In \S\ref{sec:taup} the touching blocks of degree two were integrated at each frequency for that reason.
+\item The moments of the touching blocks are costly to compute, and more so for a higher degree and for the higher powers
+that a higher frequency needs. The stored table reaches degree two and $k_Sh=0.5$, and took some hours to build. Beyond that range
+it must be extended, or the blocks integrated by quadrature.
 \item The series in the wavenumber loses digits as $k_Sr$ grows. Cells many wavelengths apart are coupled by the Gauss rule,
 at each frequency.
 \item The background is homogeneous. In a stratified one the part of its Green's tensor that is singular within a layer is
@@ -1759,7 +1884,8 @@ Derivatives in the offset, Eqs.~\eqref{eq:offset} to \eqref{eq:lowering}, and th
 \path{Mathematica/CubeIntegrals_Tests.wl}$^\dagger$ \\
 Self and face contact, \S\ref{sec:accuracy}, Table~\ref{tab:accuracy} & \path{scripts/audit_self_face_contact.py}$^\dagger$ \\
 Complete touching blocks and their cost & \path{scripts/measure_galerkin_near_blocks.py}$^\dagger$ \\
-Cost of a sweep, Table~\ref{tab:sweep} & \path{scripts/measure_frequency_sweep_cost.py}$^\dagger$ \\
+Cost of a sweep, Table~\ref{tab:sweep}: the series; quadrature and the table & \path{scripts/measure_frequency_sweep_cost.py}$^\dagger$;
+\path{scripts/measure_sweep_against_fastest_quadrature.py}$^\dagger$ \\
 Cost and range of the single cell, \S\S\ref{sec:closedinverse}, \ref{sec:sweep} &
 \path{scripts/measure_legendre_cell_sweep.py}$^\dagger$ \\
 Distant cells, Supplement Table~\ref{tab:distant} & \path{scripts/measure_distant_cell_blocks.py}$^\dagger$ \\
@@ -1770,6 +1896,8 @@ Graded sphere by powers, Tables~\ref{tab:sphereseries}, \ref{tab:sphereseriesqua
 \path{Mathematica/GradedSphere_LowFrequency.wl}; the runs, \path{scratch/legendre_sphere_series} \\
 Section of the sphere, Table~\ref{tab:taup}, Fig.~\ref{fig:taup} & \path{scripts/taup_graded_sphere.py},
 \path{scripts/gate_sphere_plane_wave_spectrum.py}, \path{scripts/plot_taup_paper.py}; the runs, \path{scratch/taup} \\
+Irregular body, \S\ref{sec:irregular}, Table~\ref{tab:irregular}, Fig.~\ref{fig:irregular} &
+\path{scripts/measure_irregular_body.py}$^\dagger$, \path{scripts/plot_irregular_body.py} \\
 Diagram of the sphere, Fig.~\ref{fig:sphere} & \path{scripts/plot_graded_sphere_diagram.py} \\
 Gauss rule at face contact, \S\ref{sec:discussion} & \path{scripts/measure_face_contact_gauss_bias.py},
 \path{scripts/face_s_rederivation.py}; \path{scripts/data/face_contact_gauss_bias.json} \\
