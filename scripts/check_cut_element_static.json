@@ -1,0 +1,76 @@
+{
+ "rows": [
+  {
+   "degree": 0,
+   "across": 4,
+   "s": 2,
+   "reach": 2,
+   "isotropic": 1.4387123115078282e-07,
+   "shear_along_axes": 0.002348201543455941,
+   "shear_across_axes": -0.0015648840382996854
+  },
+  {
+   "degree": 0,
+   "across": 8,
+   "s": 2,
+   "reach": 2,
+   "isotropic": 1.4413509719091167e-07,
+   "shear_along_axes": 0.00030690243361597425,
+   "shear_across_axes": -0.00020401751099752286
+  },
+  {
+   "degree": 0,
+   "across": 4,
+   "s": 4,
+   "reach": 2,
+   "isotropic": 1.4408812254451675e-07,
+   "shear_along_axes": 0.0005283553990360623,
+   "shear_across_axes": -0.0003516529069998997
+  },
+  {
+   "degree": 0,
+   "across": 8,
+   "s": 4,
+   "reach": 2,
+   "isotropic": 1.4405671788786378e-07,
+   "shear_along_axes": 0.00014759857071422466,
+   "shear_across_axes": -9.781493936444896e-05
+  },
+  {
+   "degree": 1,
+   "across": 4,
+   "s": 2,
+   "reach": 2,
+   "isotropic": 1.4389871338948979e-07,
+   "shear_along_axes": 0.0018113703296651629,
+   "shear_across_axes": -0.0012069964509821007
+  },
+  {
+   "degree": 1,
+   "across": 8,
+   "s": 2,
+   "reach": 2,
+   "isotropic": 1.4414069249291117e-07,
+   "shear_along_axes": 0.00014589018730282177,
+   "shear_across_axes": -9.667599077556321e-05
+  },
+  {
+   "degree": 1,
+   "across": 4,
+   "s": 4,
+   "reach": 2,
+   "isotropic": 1.441156041170899e-07,
+   "shear_along_axes": -8.475814755271038e-06,
+   "shear_across_axes": 6.234680319128216e-06
+  },
+  {
+   "degree": 1,
+   "across": 8,
+   "s": 4,
+   "reach": 2,
+   "isotropic": 1.4406230985919422e-07,
+   "shear_along_axes": -1.3413675597595542e-05,
+   "shear_across_axes": 9.526580852625699e-06
+  }
+ ]
+}

@@ -4,7 +4,7 @@ The question (docs/2026-12-24-research-review.md, Section 10.2).  With constant 
 their volume inside the body, the arithmetic mean of the two media, the scheme is of first order at a sharp
 surface.  In one dimension the laminate average restores second order (``measure_cut_cell_1d.py``).  Does it in
 three, where the surface crosses the grid obliquely?  (No rule does; cells that end at the surface do,
-``measure_cut_piece_sphere.py``.)
+``measure_cut_element_sphere.py``.)
 
 The experiment is that of ``measure_two_term_fft.py`` (sharp sphere, p = r = 0, P wave along the first axis, nine
 directions), with the same exact solution, and the rules of ``graded_voxel.cut_cell``: arithmetic, laminate (the

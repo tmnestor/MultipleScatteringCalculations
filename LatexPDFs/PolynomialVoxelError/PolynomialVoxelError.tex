@@ -32,7 +32,7 @@ cells. The second is the nonlinear fraction of the response, times the share of 
 hold, times a derived factor of order one. Against exact solutions for spheres the law
 holds to about a tenth while under a fifth of the response is nonlinear. It predicts first-order convergence
 at a sharp surface whose cut cells hold the volume fraction, as solved grids confirm;
-cells that end there restore second order.
+cells that end there restore order $2p+2$.
 With one small solve for its constant, it names the best of three degrees at equal unknowns in $44$ of
 $45$ comparisons: a higher degree pays most where the medium is smooth. Given the same cell means, a
 degree-one Galerkin cell needs $7.5$ to $25$ times fewer unknowns than a point-matching cell; its gain is cheap
@@ -1754,79 +1754,99 @@ was found to restore the second order.
 (b) The marked cell, with $\mathbf n$ the normal of the surface. Averaged, the whole cell holds one mixed medium and one
 field $\mathbf e$. Ended at the surface, it holds the body's own medium, and $\mathbf e$ applies to the body's part only.
 (c) The coupling of that cell (black) to the others. Within two cells (dark) the exact shapes are integrated;
-beyond (light) each part acts through its volume and its centre of mass (dots), and the FFT does the sum. (d), (e)
+beyond (light) each part acts through its first moments, such as its volume and centre of mass (dots), and the FFT does the sum. (d), (e)
 The largest error of the far field of a uniform sphere of radius $a$, relative to its peak, at eight times the standard
-contrast, for $k_Sa=0.5$ and $2$: three averaged media, and cells that end at the surface. The triangles have slope two.}
+contrast, for $k_Sa=0.5$ and $2$: constant
+cells with three averaged media, and constant ($p=0$) and linear ($p=1$) cells that end at the surface. The triangles have slopes two and four.}
 \label{fig:cutcell}
 \par\smallskip{\footnotesize\textit{Alt text:} Five panels. The first shows a square grid with a curved surface crossing it
 and the cut cells hatched. The second shows one cut cell drawn as it is, then as a uniform mixed cell, and then with only the
 part inside the body kept. The third shows the same grid cut off at the surface, with one black cell, a dark
 region around it and light cells with dots beyond. The last two are logarithmic plots of error against $4$ to $64$ cells across the
-sphere, with four falling lines each; the line for cells that end at the surface is the lowest and falls with slope two
-throughout, and the line for the plain mean is the highest on the finer grids and falls with slope one.\par}
+sphere, with five lines each. The line for the plain mean is the highest on the finer grids and falls with slope one. The line for
+constant cells that end at the surface lies below all three averages and falls with slope two. The line for linear cells
+that end at the surface, drawn to $16$ cells across, is far below the rest: it falls with a slope near four at the higher frequency, and at the lower one starts
+near $10^{-6}$ and flattens.\par}
 \end{figure}
 
 \paragraph{Cells that end at the surface.} None is needed. The source, the contrast times the field, lies inside the
-body only, so a cut cell can keep the body's own medium and let its constant field apply to $D_i$, the part of cell
-$i$ inside the body (Fig.~\ref{fig:cutcell}b). The unknowns are as many as before. With $V_i$ the volume of $D_i$,
-$\Delta\mathbf L$ the contrast of the body and $\mathbf K$ the kernel, Galerkin testing on the same parts gives
+body only, so a cut cell can keep the body's own medium and hold its field on $D_i$ alone, the part of cell
+$i$ inside the body (Fig.~\ref{fig:cutcell}b). Let $q_a$, $a=1,\dots,n$, be the polynomials of degree $p$, combined so
+as to be orthonormal on $D_i$: one function for $p=0$ and four for $p=1$, as in a whole cell. With
+$\Delta\mathbf L$ the contrast of the body and $\mathbf K$ the kernel, Galerkin testing on the same functions gives
 \begin{equation}
-V_i\,\mathbf e_i-\sum_j\mathbf K_{ij}\,\Delta\mathbf L\,\mathbf e_j=\int_{D_i}\boldsymbol\psi^{0}\,\mathrm d^3x,
+\mathbf e_i^a-\sum_{j,b}\mathbf K_{ij}^{ab}\,\Delta\mathbf L\,\mathbf e_j^b=\int_{D_i}q_a\boldsymbol\psi^{0}\,\mathrm d^3x,
 \qquad
-\mathbf K_{ij}=\int_{D_i}\!\int_{D_j}\mathbf K(\mathbf x-\mathbf y)\,\mathrm d^3y\,\mathrm d^3x ,
+\mathbf K_{ij}^{ab}=\int_{D_i}\!\int_{D_j}q_a(\mathbf x)\,\mathbf K(\mathbf x-\mathbf y)\,q_b(\mathbf y)\,\mathrm d^3y\,\mathrm d^3x ,
 \label{eq:cutpiece}
 \end{equation}
-where $\mathbf e_i$ is the constant displacement and strain on $D_i$ and $\boldsymbol\psi^{0}$ that of the incident
+where $\mathbf e_i^a$ are the coefficients of the displacement and strain on $D_i$ and $\boldsymbol\psi^{0}$ is the incident
 wave. The parts are a mesh fitted to the body, and the jump of the strain falls on its boundary, where nothing has to
-represent it. For the scalar equation \citet{Bannister2026} prove what a fitted mesh gives: with constant elements, and a
-contrast constant in the body, the far field converges at second order. They remark that a regular grid allows a fast product by
-the FFT, but that the integrals over the elements the boundary cuts are then hard to take. Equation~\eqref{eq:cutpiece} has both, for
-elastic waves.
+represent it. For the scalar equation \citet{Bannister2026} prove what a fitted mesh gives when the contrast is constant in
+the body: a far field of order $2p+2$ for constant and for linear elements. They remark that a regular grid allows a fast
+product by the FFT, but that the integrals over the elements the boundary cuts are then hard to take. The scheme here
+keeps the regular grid and its fast product, for elastic waves.
 
-The product is split in two (Fig.~\ref{fig:cutcell}c). Everywhere, the indicator of $D_i$ is replaced by the linear
-function on the cell with the same volume and centre of mass; the blocks between linear functions depend on the
-separation alone, and are those of the degree-one cell. The incident and the scattered waves are integrated over the
-same linear functions. For pairs up to two cells apart, one of them cut, the exact
-$\mathbf K_{ij}$ less this approximation is computed once and stored, by dividing each cell into $4^3$ sub-cells that
-hold fractions of the body. Fractions leave out the static energy of the sharp surface itself, which is added to
-$\mathbf K_{ii}$ from the operator of the oblique average, here in the background alone. With the unknowns scaled by
-$V_i^{1/2}$ very small parts do not slow the iterations: the smallest here is $2.5\times10^{-5}$ of a cell, and the
-solutions took $6$ to $12$ products.
+The product is split in two (Fig.~\ref{fig:cutcell}c). Everywhere, $q_a$ on $D_i$ is replaced by the polynomial of
+degree $p+1$ on the whole cell that has the same moments to that degree; the blocks between such polynomials depend on
+the separation alone, and an FFT sums them. For pairs up to $m$ cells apart, one of them cut, the exact block less this approximation is
+computed once and stored. It is summed over sub-cells, $s$ along a side for cells that touch and $s/2$ for the
+others, and in each sub-cell $q_a$ on $D_i$ is replaced by a linear function, again by its moments. What the
+sub-cells cannot hold lies at the surface. Its static energy is added to $\mathbf K_{ii}$ through the operator of the
+oblique average, formed for that residue, for the background alone, and for the normal of the surface in each sub-cell. The moments of the parts are computed to rounding, and
+the incident and the scattered waves are integrated with them. In the orthonormal basis very
+small parts do not slow the iterations: the smallest here is $3.1\times10^{-5}$ of a cell, and the solutions took $6$ to $11$ products.
 
 Figure~\ref{fig:cutcell}(d) and (e) and Table~\ref{tab:cutpiece} show the result
-(\path{scripts/measure_cut_piece_sphere.py}). From $16$ to $64$ cells across the order of the solved error is
-$\ord{cutpiece-ka0.5-x1-error:16-64}$ and $\ord{cutpiece-ka0.5-x8-error:16-64}$ at $k_Sa=0.5$, at the standard contrast
-and at eight times it, and $\ord{cutpiece-ka2-x1-error:16-64}$ and $\ord{cutpiece-ka2-x8-error:16-64}$ at $k_Sa=2$. The
-error is $3.5$ to $7.0$ times smaller than with the oblique average on the same grid. Much of the gain is in the
-first term: a cut cell now holds the mean of the incident wave over the body's part, and not over the whole cell.
-The sub-cells have an error of their own, which shows on
-the finest grids. With $8^3$ of them the solved error on $32$ cells across changes by at most $14\%$. On $64$ across, at $k_Sa=0.5$ and
-eight times the contrast, it is a quarter smaller, and the order between the two finest grids is
-$\ord{cutpiece-fine:32-64}$ in place of $\ord{cutpiece-ka0.5-x8-error:32-64}$. A third cell of reach, tried in that case on
-$32$ across, changes the error by less than $1\%$. The split itself was checked by solving
-the same equations with every pair integrated over its exact shape
-(\path{scripts/check_cut_piece_by_fine_grid.py}): at $k_Sa=0.5$ and eight times the contrast the two far fields differ by
-$1.9\times10^{-4}$ of the peak on $4$ cells across and by $1.2\times10^{-5}$ on $8$, where the error is
-$4.9\times10^{-4}$. The price is the linear functions, which make the kernel
-sixteen times larger, and the stored corrections, $1.5$\,GB in single precision on $64$ across. The scheme has been tried on one
-smooth surface, with constant fields; a body with edges, and cells of higher degree, have not been tried.
+(\path{scripts/measure_cut_element_sphere.py}). With constant fields, $m=2$ and $s=4$ the order of the solved error from $16$ to $64$ cells
+across is $\ord{cutend-p0-ka0.5-x1-error:16-64}$ and $\ord{cutend-p0-ka0.5-x8-error:16-64}$ at $k_Sa=0.5$, at the
+standard contrast and at eight times it, and $\ord{cutend-p0-ka2-x1-error:16-64}$ and
+$\ord{cutend-p0-ka2-x8-error:16-64}$ at $k_Sa=2$. The error is $3.8$ to $10.8$ times smaller than with the
+oblique average on the same grid.
+
+With linear fields, $m=3$ and $s=8$ the order at $k_Sa=2$ is $\ord{cutend-p1-ka2-x1-error:4-8}$ from $4$ to $8$ cells across and
+$\ord{cutend-p1-ka2-x1-error:8-16}$ from $8$ to $16$ at the standard contrast, and $\ord{cutend-p1-ka2-x8-error:4-8}$ and
+$\ord{cutend-p1-ka2-x8-error:8-16}$ at eight times it. At $k_Sa=0.5$ the error is already $8.3\times10^{-7}$ and $8.0\times10^{-7}$ on $4$ cells across, and
+no order can be read beyond that grid, for a reason given below. On $8$ cells across the
+error is $440$ to $11000$ times smaller than with constant fields in the four cases, for four times the unknowns. The degree-one cells of
+Table~\ref{tab:sharpdeg1}, which hold a projection of the medium, have $9.17\times10^{-4}$ and $1.90\times10^{-3}$ there at
+the standard contrast, where these have $4.75\times10^{-8}$ and $1.39\times10^{-5}$.
+
+What stops the fall at $k_Sa=0.5$ is the coupling, which is approximate in two ways: beyond $m$ cells a part acts through its moments
+only, and within them its shape is held by $s$ sub-cells. At fixed $m$ and $s$ the error of both is spread over the cells
+the surface cuts, whose share of the body falls as the first power of the cell. With $m=2$ and $s=4$, at $k_Sa=0.5$ and eight
+times the contrast, the part of the error beyond first order in the contrast falls from $8$ to $16$ across at order
+$\ord{cutend-p1-s4-ka0.5-x8-rest:8-16}$ only. More sub-cells and more reach both lower it. On $16$ across with $m=2$ the error is
+$8.2\times10^{-7}$, $2.8\times10^{-7}$ and $2.2\times10^{-7}$ for $s=4$, $8$ and $16$; on $8$ across with $s=8$ it is $4.1\times10^{-7}$, $1.4\times10^{-7}$ and $8.6\times10^{-8}$ for $m=2$, $3$ and $4$. The scheme
+therefore has the order $2p+2$ down to a floor that $m$ and $s$ set (the exact solution is itself computed to a few parts in $10^{8}$ here), and would keep it only if they grew as the grid is refined. With constant
+fields the floor is out of sight on these grids: twice the sub-cells change the error on $64$ across by at most $4\%$.
+The coupling is the cost of linear fields: on $16$ cells across the stored blocks took $2.2$ minutes on eight cores, and
+$3.3$\,GB in single precision, against $26$\,s for a solution. They serve every contrast and incident wave at one frequency.
+
+Three checks bear on the blocks. The mean strain of a sphere with a uniform stress source, known exactly from
+\citet{Eshelby1957}, is reproduced to $2\times10^{-4}$ on $8$ cells
+across for both degrees with $s=4$ (\path{scripts/check_cut_element_static.py}). The equations for constant fields were solved
+again with every pair summed over one fine grid and no split (\path{scripts/check_cut_element_by_fine_grid.py}): at $k_Sa=0.5$ and
+eight times the contrast the two far fields differ by $3.2\times10^{-5}$ of the peak on $4$ cells across and by $8.1\times10^{-6}$ on $8$, where the error is
+$5.0\times10^{-4}$. And single blocks agree with direct sums over their sub-cells. The scheme has been tried on one smooth surface and one uniform body; a
+body with edges, where the field itself is singular, and a body that varies inside have not been tried.
 \begin{table}[htbp]
 \centering
-\caption{The solved error on the sharp sphere with constant cells, relative to the peak of the exact far field, at the
-standard contrast ($\times1$) and eight times it ($\times8$): `av.', cut cells given the oblique average; `end', cut cells
-that end at the surface.}\label{tab:cutpiece}
+\caption{The solved error on the sharp sphere with cells that end at the surface, relative to the peak of the exact far
+field, at the standard contrast ($\times1$) and eight times it ($\times8$), for constant fields ($p=0$, $m=2$, $s=4$) and linear
+fields ($p=1$, $m=3$, $s=8$). A dash marks a grid that was not run.}\label{tab:cutpiece}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}rllllllll@{}}
 \toprule
 & \multicolumn{2}{c}{$k_Sa=0.5$, $\times1$} & \multicolumn{2}{c}{$k_Sa=0.5$, $\times8$} & \multicolumn{2}{c}{$k_Sa=2$, $\times1$} & \multicolumn{2}{c}{$k_Sa=2$, $\times8$} \\
-across & av. & end & av. & end & av. & end & av. & end \\
+across & $p=0$ & $p=1$ & $p=0$ & $p=1$ & $p=0$ & $p=1$ & $p=0$ & $p=1$ \\
 \midrule
-$4$ & $7.9\times10^{-3}$ & $1.9\times10^{-3}$ & $8.8\times10^{-3}$ & $1.7\times10^{-3}$ & $1.2\times10^{-1}$ & $2.4\times10^{-2}$ & $1.1\times10^{-1}$ & $2.3\times10^{-2}$ \\
-$8$ & $2.1\times10^{-3}$ & $5.2\times10^{-4}$ & $2.3\times10^{-3}$ & $5.1\times10^{-4}$ & $3.1\times10^{-2}$ & $6.3\times10^{-3}$ & $2.9\times10^{-2}$ & $6.2\times10^{-3}$ \\
-$16$ & $5.2\times10^{-4}$ & $1.4\times10^{-4}$ & $6.7\times10^{-4}$ & $1.4\times10^{-4}$ & $7.9\times10^{-3}$ & $1.6\times10^{-3}$ & $7.3\times10^{-3}$ & $1.6\times10^{-3}$ \\
-$32$ & $1.3\times10^{-4}$ & $3.6\times10^{-5}$ & $2.1\times10^{-4}$ & $3.8\times10^{-5}$ & $2.0\times10^{-3}$ & $3.8\times10^{-4}$ & $1.9\times10^{-3}$ & $4.0\times10^{-4}$ \\
-$64$ & $3.3\times10^{-5}$ & $9.3\times10^{-6}$ & $7.5\times10^{-5}$ & $1.1\times10^{-5}$ & $5.0\times10^{-4}$ & $9.5\times10^{-5}$ & $4.7\times10^{-4}$ & $1.0\times10^{-4}$ \\
+$4$ & $1.9\times10^{-3}$ & $8.3\times10^{-7}$ & $1.8\times10^{-3}$ & $8.0\times10^{-7}$ & $2.6\times10^{-2}$ & $2.3\times10^{-4}$ & $2.5\times10^{-2}$ & $2.3\times10^{-4}$ \\
+$8$ & $5.3\times10^{-4}$ & $4.7\times10^{-8}$ & $5.0\times10^{-4}$ & $1.4\times10^{-7}$ & $6.5\times10^{-3}$ & $1.4\times10^{-5}$ & $6.3\times10^{-3}$ & $1.4\times10^{-5}$ \\
+$16$ & $1.4\times10^{-4}$ & $3.5\times10^{-8}$ & $1.3\times10^{-4}$ & $1.8\times10^{-7}$ & $1.6\times10^{-3}$ & $8.5\times10^{-7}$ & $1.5\times10^{-3}$ & $1.1\times10^{-6}$ \\
+$32$ & $3.4\times10^{-5}$ & -- & $3.1\times10^{-5}$ & -- & $3.8\times10^{-4}$ & -- & $3.7\times10^{-4}$ & -- \\
+$64$ & $8.5\times10^{-6}$ & -- & $6.9\times10^{-6}$ & -- & $9.4\times10^{-5}$ & -- & $9.0\times10^{-5}$ & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2214,9 +2234,9 @@ First order at a sharp surface (\S\ref{sec:overtaking})
 & cut cells that hold the volume fraction, or the projection, of the medium; in one dimension the harmonic mean
 restores second order, and its counterpart in three does not \\
 \addlinespace
-Second order at a sharp surface with cells that end there (\S\ref{sec:overtaking})
-& solved grids to $64$ cells across, two frequencies, two contrasts
-& one sphere, constant cells; proved elsewhere for the scalar equation, measured here for the elastic one \\
+Order $2p+2$ at a sharp surface with cells that end there (\S\ref{sec:overtaking})
+& solved grids to $64$ cells across for $p=0$ and $16$ for $p=1$, two frequencies, two contrasts
+& one uniform sphere; for $p=1$ the fourth order is seen at the higher frequency only, and has a floor set by how finely the coupling is integrated; proved elsewhere for the scalar equation, measured here for the elastic one \\
 \addlinespace
 Strong contrast (\S\ref{sec:strong})
 & to a tenth up to $8$ times the standard contrast
@@ -2238,7 +2258,7 @@ comparable down to a crossover when it samples the medium at its centre \\
 \paragraph{What remains.} The bodies tested in three dimensions are spheres in a whole space. Four things lie outside
 the evidence. A strong contrast of speed, and a body softer than its surroundings, have not been tried. No form is
 offered for the second term when most of the response is nonlinear. Cells that end at a sharp surface, which restore the
-second order there (\S\ref{sec:overtaking}), have been tried at degree zero and on a smooth surface only. And the stratified background, in which the law
+order $2p+2$ there (\S\ref{sec:overtaking}), have been tried on a uniform sphere only. And the stratified background, in which the law
 holds for a layer of voxels at normal and at oblique incidence (\S\ref{sec:hetero}), has not been tested with a body of
 finite lateral extent, where the image of a voxel in an interface it touches is singular. That last is the setting for
 which the scheme is meant.
@@ -2266,8 +2286,8 @@ second term beyond.
 The law says where effort pays. In a smooth medium it pays in the degree: at $300\,000$ unknowns a degree-one grid has
 an error $8$ to $130$ times smaller than a grid of constant cells. At a sharp surface whose cut cells hold the volume
 fraction of the medium, or its projection, the second term falls only as the first power of the cell and overtakes the
-first; the scheme is then of first order at every degree tried, and degree and cell size are interchangeable. Constant
-cells that end at the surface restore the second order, on the same grid and with as many unknowns. Small
+first; the scheme is then of first order at every degree tried, and degree and cell size are interchangeable. Cells
+that end at the surface restore the order $2p+2$ of a smooth medium, on the same grid and with as many unknowns, down to a floor set by how finely the coupling between them is integrated. Small
 cells placed only at such a surface save cells but no time. The law gave each of these before the fine grids were
 solved. At a strong contrast the choice at a sharp surface is not free: a polynomial fitted across a jump overshoots into
 media that do not exist, and only constant cells can hold it.

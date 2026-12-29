@@ -1,21 +1,21 @@
 """The scheme of cells that end at the surface, solved a second way: every coupling summed over one fine grid.
 
-The question.  ``graded_voxel.cut_piece`` splits its product in two: every part acts through its volume and centre of
-mass, and pairs within ``reach`` cells of one another are corrected with their exact shapes.  How far is its answer
+The question.  ``graded_voxel.cut_element`` splits its product in two: every part acts through its first moments, and
+pairs within ``reach`` cells of one another are corrected with their exact shapes.  How far is its answer
 from that of the same equations with every pair integrated over its exact shape?
 
-The experiment.  The sharp sphere of ``measure_cut_piece_sphere.py``.  Here the grid is refined s times and the
+The experiment.  The sharp sphere of ``measure_cut_element_sphere.py``.  Here the grid is refined s times and the
 coupling of two parts is the sum over their sub-cells, each weighted by its volume fraction, done for all pairs by an
 FFT over the fine grid.  The unknowns, the testing and the static self term stay those of the coarse cells.  The fine
 grid has an error of its own, which falls as s**-2; it is removed by extrapolating the far field from the two finest s
 of each case, and where a case has three, the two finest pairs show how well that works.
 
-For each case ``check_cut_piece_by_fine_grid.json`` stores, relative to the peak of the exact far field and as the
-largest over the nine directions: ``difference``, between ``cut_piece`` and the extrapolated field;
+For each case ``check_cut_element_by_fine_grid.json`` stores, relative to the peak of the exact far field and as the
+largest over the nine directions: ``difference``, between ``cut_element`` and the extrapolated field;
 ``extrapolation``, between the extrapolations from the two finest pairs, or null; and the error of each solution
 against the exact one.
 
-Run (about five minutes):  PYTHONPATH=. python -u scripts/check_cut_piece_by_fine_grid.py
+Run (about five minutes):  PYTHONPATH=. python -u scripts/check_cut_element_by_fine_grid.py
 """
 
 import json
@@ -36,11 +36,11 @@ import measure_cut_cell_sphere as m  # noqa: E402
 
 from cubic_scattering.graded_voxel import cut_cell as cc  # noqa: E402
 from cubic_scattering.graded_voxel import fft  # noqa: E402
-from cubic_scattering.graded_voxel.cut_piece import (  # noqa: E402
+from cubic_scattering.graded_voxel.cut_element import (  # noqa: E402
+    ElementSystem,
     contrast_matrix,
-    piece_far_field,
-    solve_pieces,
-    sphere_pieces,
+    element_far_field,
+    sphere_elements,
 )
 from cubic_scattering.graded_voxel.kernel_fortran import apply_canonical_fortran  # noqa: E402
 
@@ -174,10 +174,8 @@ def main() -> None:
         contrast = m.MaterialContrast(
             *(scale * v for v in (m.CONTRAST.Dlambda, m.CONTRAST.Dmu, m.CONTRAST.Drho))
         )
-        res = solve_pieces(
-            sphere_pieces(m.RADIUS, n, SUB), omega, m.REF, contrast, m.K_HAT, m.K_HAT, "P", REACH
-        )
-        split = piece_far_field(res, pts / rf, rf)
+        system = ElementSystem(sphere_elements(m.RADIUS, n, SUB), omega, m.REF, 0, REACH)
+        split = element_far_field(system.solve(contrast, m.K_HAT, m.K_HAT, "P"), pts / rf, rf)
 
         def size(v: NDArray, peak: float = peak) -> float:
             return float(np.abs(v).max() / peak)

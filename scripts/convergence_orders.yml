@@ -240,31 +240,42 @@ sequences:
     finest_above: 0
     expand: {jump: {both: 1, modulus1.5: 2, density: 3, modulus4: 4}, mean: {volume: arithmetic, harmonic: harmonic}}
 
-  # ---- Sharp sphere, constant cells that end at the surface (Error paper, sec:overtaking) ----
-  # exact shapes for pairs up to 2 cells apart, 4 sub-cells to a cell's side
-  cutpiece-ka{ka}-x{scale}-{what}:
-    description: Sharp sphere, constant states on the parts of the cells inside it, k_S a = {ka}, {scale} times the standard contrast, {what}
-    produced_by: scripts/measure_cut_piece_sphere.py
-    source: scripts/measure_cut_piece_sphere.json
-    n: "rows[*?ka_s={ka}&contrast_scale={scale}&reach=2&s=4].across"
-    error: "rows[*?ka_s={ka}&contrast_scale={scale}&reach=2&s=4].{what}"
+  # ---- Sharp sphere, cells that end at the surface (Error paper, sec:overtaking) ----
+  cutend-p0-ka{ka}-x{scale}-{what}:
+    description: Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = {ka}, {scale} times the standard contrast, {what}
+    produced_by: scripts/measure_cut_element_sphere.py
+    source: scripts/measure_cut_element_sphere.json
+    n: "rows[*?degree=0&ka_s={ka}&contrast_scale={scale}&reach=2&s=4].across"
+    error: "rows[*?degree=0&ka_s={ka}&contrast_scale={scale}&reach=2&s=4].{what}"
     pairs: [[16, 64]]
     fit: null
     spans: []
-    finest_above: 0
-    expand: {ka: {"0.5": 0.5, "2": 2.0}, scale: {"1": 1.0, "8": 8.0}, what: [error, rest]}
+    finest_above: null
+    expand: {ka: {"0.5": 0.5, "2": 2.0}, scale: {"1": 1.0, "8": 8.0}, what: [error, first, rest]}
 
-  cutpiece-fine:
-    description: Sharp sphere, the same scheme with 8 sub-cells to a side, k_S a = 0.5, 8 times the standard contrast
-    produced_by: scripts/measure_cut_piece_sphere.py
-    source: scripts/measure_cut_piece_sphere.json
-    n: "rows[*?ka_s=0.5&contrast_scale=8&reach=2&s=8].across"
-    error: "rows[*?ka_s=0.5&contrast_scale=8&reach=2&s=8].error"
+  cutend-p1-ka{ka}-x{scale}-{what}:
+    description: Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = {ka}, {scale} times the standard contrast, {what}
+    produced_by: scripts/measure_cut_element_sphere.py
+    source: scripts/measure_cut_element_sphere.json
+    n: "rows[*?degree=1&ka_s={ka}&contrast_scale={scale}&reach=3&s=8].across"
+    error: "rows[*?degree=1&ka_s={ka}&contrast_scale={scale}&reach=3&s=8].{what}"
     pairs: []
     fit: null
     spans: []
-    finest_above: 0
-    expand: {}
+    finest_above: null
+    expand: {ka: {"0.5": 0.5, "2": 2.0}, scale: {"1": 1.0, "8": 8.0}, what: [error, first, rest]}
+
+  cutend-p1-s4-ka{ka}-x{scale}-{what}:
+    description: Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = {ka}, {scale} times the standard contrast, {what}
+    produced_by: scripts/measure_cut_element_sphere.py
+    source: scripts/measure_cut_element_sphere.json
+    n: "rows[*?degree=1&ka_s={ka}&contrast_scale={scale}&reach=2&s=4].across"
+    error: "rows[*?degree=1&ka_s={ka}&contrast_scale={scale}&reach=2&s=4].{what}"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {ka: {"0.5": 0.5, "2": 2.0}, scale: {"1": 1.0, "8": 8.0}, what: [error, first, rest]}
 
   # ---- Three bodies at three frequencies and degrees 0 to 2 (Error paper, Table tab:degreelaw) ----
   # 'error' is the solved far-field error, 'E' the relative projection error of the medium; a grid

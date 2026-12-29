@@ -226,3 +226,13 @@ def test_a_layered_product_grows_slower_than_the_number_of_planes() -> None:
     assert rows[4]["nodes_march"] == 0 < rows[8]["nodes_march"] == rows[32]["nodes_march"]
     assert rows[32]["product_s"] / rows[8]["product_s"] < 4.0
     assert all(r["peak_GB"] < 10.0 for r in rows.values())
+
+
+def test_the_table_of_the_rule_is_the_rule() -> None:
+    """At a node, between nodes and in every octant and order of the axes."""
+    normals = np.array([[0.25, 0.5, 1.0], [0.3, -0.9, 0.05], [-0.7, 0.03, -0.02], [0.41, 0.77, -0.66]])
+    second, fourth = cc.oblique_moments(3.0 * normals)
+    for k, normal in enumerate(normals):
+        want = cc.oblique_operator(C0, normal, degree=1)
+        got = cc.operator_from_moments(second[k], fourth[k], REF.lam, REF.mu)
+        np.testing.assert_allclose(got, want, atol=2e-4 * np.abs(want).max())

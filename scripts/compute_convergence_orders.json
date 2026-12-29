@@ -4690,11 +4690,11 @@
     "order": 1.9991798639544995
    }
   },
-  "cutpiece-ka0.5-x1-error": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 1.0 times the standard contrast, error",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka0.5-x1-error": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -4703,55 +4703,50 @@
     64.0
    ],
    "error": [
-    0.001948891134755178,
-    0.0005241438166367039,
-    0.00013794271791669221,
-    3.60577792988119e-05,
-    9.272668987372477e-06
+    0.0019331834122710775,
+    0.0005265487953439083,
+    0.0001361567954399979,
+    3.430372993841523e-05,
+    8.512721129950676e-06
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 1.8946188802455917
+     "order": 1.8763393835583777
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 1.9258934204877507
+     "order": 1.9512982446346128
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 1.935686844988024
+     "order": 1.9888316293257737
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 1.9592539877117972
+     "order": 2.0106731783414715
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 1.9474704163499108
+     "order": 1.9997524038336227
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 1.9592539877117972
-   }
+   "finest": null
   },
-  "cutpiece-ka0.5-x1-rest": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 1.0 times the standard contrast, rest",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka0.5-x1-first": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -4760,55 +4755,50 @@
     64.0
    ],
    "error": [
-    8.535573107742409e-05,
-    1.4201507131161875e-05,
-    3.1586311274661558e-06,
-    5.650986053832512e-07,
-    2.807688166409281e-07
+    0.001965976729284722,
+    0.0005348253702781754,
+    0.0001384472279805694,
+    3.515617827799743e-05,
+    8.856163558038579e-06
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 2.5874439805317047
+     "order": 1.8781064363393798
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 2.1686726728410983
+     "order": 1.9497317354994972
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 2.4827249316745688
+     "order": 1.977486014956068
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 1.0091199159460975
+     "order": 1.989024476419926
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 1.7459224238103332
+     "order": 1.983255245687997
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 1.0091199159460975
-   }
+   "finest": null
   },
-  "cutpiece-ka0.5-x8-error": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 8.0 times the standard contrast, error",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka0.5-x1-rest": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -4817,55 +4807,50 @@
     64.0
    ],
    "error": [
-    0.0016618640854136812,
-    0.0005064154594641467,
-    0.0001387997769264662,
-    3.827724382294099e-05,
-    1.0731547699529682e-05
+    6.189052883861163e-05,
+    1.7639851927948466e-05,
+    4.850452230895369e-06,
+    1.5043840288399865e-06,
+    5.014610909140818e-07
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 1.714409044916357
+     "order": 1.8108801987476415
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 1.8673161976548107
+     "order": 1.8626472826552283
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 1.8584463927643773
+     "order": 1.688946367612037
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 1.834628795395511
+     "order": 1.5849632258144266
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 1.846537594079944
+     "order": 1.6369547967132319
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 1.834628795395511
-   }
+   "finest": null
   },
-  "cutpiece-ka0.5-x8-rest": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 0.5, 8.0 times the standard contrast, rest",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka0.5-x8-error": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -4874,55 +4859,50 @@
     64.0
    ],
    "error": [
-    0.000527604613593166,
-    9.943182237964266e-05,
-    2.4019853193083473e-05,
-    5.663941284095533e-06,
-    2.187441293924093e-06
+    0.0018096756482388965,
+    0.000495546891604922,
+    0.000127330935975656,
+    3.068816451906246e-05,
+    6.9497598496222925e-06
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 2.407677626064416
+     "order": 1.868637657980094
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 2.0494803155261394
+     "order": 1.9604386052237137
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 2.0843491187185847
+     "order": 2.052828710182669
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 1.3725620109055758
+     "order": 2.142647328581796
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 1.7284555648120803
+     "order": 2.097738019382233
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 1.3725620109055758
-   }
+   "finest": null
   },
-  "cutpiece-ka2-x1-error": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 1.0 times the standard contrast, error",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka0.5-x8-first": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -4931,55 +4911,50 @@
     64.0
    ],
    "error": [
-    0.02437852942427382,
-    0.006305971271681746,
-    0.0015550658463161777,
-    0.0003834216240224934,
-    9.538865656260385e-05
+    0.0020180492126503306,
+    0.0005489911967513343,
+    0.0001421142556053856,
+    3.608735385159918e-05,
+    9.090735220403504e-06
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 1.9508205988835392
+     "order": 1.8781064363393798
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 2.019742927666909
+     "order": 1.9497317354994972
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 2.019972061024432
+     "order": 1.9774860149560678
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 2.0070420847030315
+     "order": 1.9890244764199265
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 2.0135070728637317
+     "order": 1.983255245687997
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 2.0070420847030315
-   }
+   "finest": null
   },
-  "cutpiece-ka2-x1-rest": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 1.0 times the standard contrast, rest",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka0.5-x8-rest": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -4988,55 +4963,50 @@
     64.0
    ],
    "error": [
-    0.0008521879975189648,
-    0.00023339495493356866,
-    6.39012905281458e-05,
-    1.661074720849329e-05,
-    4.280789413353467e-06
+    0.0004441861756294443,
+    0.00011947816657853308,
+    3.1496020244926976e-05,
+    9.539083123661288e-06,
+    3.14149370579173e-06
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 1.8683983562135766
+     "order": 1.8944174882764702
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 1.86885640333529
+     "order": 1.923505554371458
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 1.9437280954908303
+     "order": 1.7232470357066882
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 1.9561682008424173
+     "order": 1.6023999145784118
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 1.9499481481666239
+     "order": 1.66282347514255
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 1.9561682008424173
-   }
+   "finest": null
   },
-  "cutpiece-ka2-x8-error": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 8.0 times the standard contrast, error",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka2-x1-error": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -5045,55 +5015,50 @@
     64.0
    ],
    "error": [
-    0.023018590975689177,
-    0.006244152708193559,
-    0.0015688573159321495,
-    0.0003956444929065906,
-    0.0001023591872349239
+    0.026137497752016438,
+    0.006470495692080337,
+    0.0015631470143135065,
+    0.00038183504091310533,
+    9.39742241634642e-05
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 1.882221799591331
+     "order": 2.014172889111329
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 1.992791672191802
+     "order": 2.049422768012289
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 1.9874375672065079
+     "order": 2.0334320607790968
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 1.9505640789924172
+     "order": 2.022612499841452
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 1.9690008230994624
+     "order": 2.0280222803102745
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 1.9505640789924172
-   }
+   "finest": null
   },
-  "cutpiece-ka2-x8-rest": {
-   "description": "Sharp sphere, constant states on the parts of the cells inside it, k_S a = 2.0, 8.0 times the standard contrast, rest",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka2-x1-first": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -5102,55 +5067,50 @@
     64.0
    ],
    "error": [
-    0.006189556884041044,
-    0.0016371174660375389,
-    0.0004489090165523964,
-    0.0001171977593233292,
-    3.0619637915578155e-05
+    0.02646910649479484,
+    0.006542657985999383,
+    0.0015799033954508482,
+    0.00038634331810646406,
+    9.534722973986139e-05
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 1.9186782878825543
+     "order": 2.016360733615807
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 1.866662862537605
+     "order": 2.0500405102747252
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 1.9374780862914085
+     "order": 2.0318809947222967
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 1.9364158596303318
+     "order": 2.018620518871253
     }
    ],
    "pairs": [
     {
      "from": 16,
      "to": 64,
-     "order": 1.93694697296087
+     "order": 2.0252507567967744
     }
    ],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 1.9364158596303318
-   }
+   "finest": null
   },
-  "cutpiece-fine": {
-   "description": "Sharp sphere, the same scheme with 8 sub-cells to a side, k_S a = 0.5, 8 times the standard contrast",
-   "produced_by": "scripts/measure_cut_piece_sphere.py",
-   "source": "scripts/measure_cut_piece_sphere.json",
-   "source_sha256": "1238bf56f61b6f400edad18744152d83021b29fc7bb84c562f4ebbfa1bf59185",
+  "cutend-p0-ka2-x1-rest": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
    "n": [
     4.0,
     8.0,
@@ -5159,43 +5119,968 @@
     64.0
    ],
    "error": [
-    0.0016493675315696393,
-    0.0004911908909036504,
-    0.000131719342401919,
-    3.303942796727602e-05,
-    8.143094456016193e-06
+    0.0010526746332812304,
+    0.000270224582600608,
+    6.791077646611884e-05,
+    1.7166270731731275e-05,
+    4.337081538103695e-06
    ],
    "successive": [
     {
      "from": 4.0,
      "to": 8.0,
-     "order": 1.7475572015578043
+     "order": 1.9618287596399002
     },
     {
      "from": 8.0,
      "to": 16.0,
-     "order": 1.8988165917638962
+     "order": 1.99244649128674
     },
     {
      "from": 16.0,
      "to": 32.0,
-     "order": 1.995206600741172
+     "order": 1.9840638710195213
     },
     {
      "from": 32.0,
      "to": 64.0,
-     "order": 2.0205396665633852
+     "order": 1.984780185067548
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.9844220280435347
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p0-ka2-x8-error": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.025375838492297166,
+    0.006334695564478896,
+    0.0015333803352372503,
+    0.00037206791478403125,
+    9.005221254297085e-05
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.0021083014838585
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.046559704072567
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 2.0430776929327306
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 2.046732357198292
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 2.0449050250655114
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p0-ka2-x8-first": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.029239803912716793,
+    0.007227521511397181,
+    0.0017452823914967713,
+    0.0004267844427103294,
+    0.00010532785841345095
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.016360733615807
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.0500405102747252
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 2.0318809947222967
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 2.018620518871253
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 2.025250756796775
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p0-ka2-x8-rest": {
+   "description": "Sharp sphere, cells of degree 0 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0
+   ],
+   "error": [
+    0.007953551095345105,
+    0.001881949998837189,
+    0.0004694722054126161,
+    0.00011813773578172039,
+    2.971422425557275e-05
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.0793708397103563
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.0031166455509464
+    },
+    {
+     "from": 16.0,
+     "to": 32.0,
+     "order": 1.9905698804667549
+    },
+    {
+     "from": 32.0,
+     "to": 64.0,
+     "order": 1.9912442444141951
+    }
+   ],
+   "pairs": [
+    {
+     "from": 16,
+     "to": 64,
+     "order": 1.990907062440475
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka0.5-x1-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    8.286526046537744e-07,
+    4.745912264179024e-08,
+    3.516499644078625e-08
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.126010073262732
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 0.432545358956373
     }
    ],
    "pairs": [],
    "fit": null,
    "spans": [],
-   "finest": {
-    "floor": 0,
-    "from": 32.0,
-    "to": 64.0,
-    "order": 2.0205396665633852
-   }
+   "finest": null
+  },
+  "cutend-p1-ka0.5-x1-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    9.568147537727602e-07,
+    6.555668168017163e-08,
+    2.090660608504995e-08
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.8674248999135004
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.648783952367339
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka0.5-x1-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    1.2835128750791885e-07,
+    1.960576031134665e-08,
+    3.1241391101512654e-08
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.710748272078577
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": -0.6721811038850756
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka0.5-x8-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    8.048195786890962e-07,
+    1.4023410073265206e-07,
+    1.8019874761086906e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.5208281895028968
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": -0.3617517721643986
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka0.5-x8-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    9.821577395811061e-07,
+    6.729307009486931e-08,
+    2.1460355720729097e-08
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.8674248999135004
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.648783952367339
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka0.5-x8-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    7.461977030633243e-07,
+    1.388701103726323e-07,
+    1.792128135631584e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.425821804170995
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": -0.3679376774427283
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka2-x1-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.00023474903161259148,
+    1.3945897865117021e-05,
+    8.502635541435024e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.073206480387116
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 4.0357869114819005
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka2-x1-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.0002370015386582635,
+    1.3948275214539407e-05,
+    8.10793462939164e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.086737784847113
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 4.104608468160273
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka2-x1-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    1.3248390055838863e-05,
+    7.65695718659766e-07,
+    8.377345213558068e-08
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.112902053230193
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.1922061601755334
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka2-x8-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.00022937693432788038,
+    1.4342353925681982e-05,
+    1.0760441098244872e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.9993665946197945
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.7364727004613507
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka2-x8-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.0002618100659628445,
+    1.5408333948633394e-05,
+    8.956646071417577e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.086737784847113
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 4.104608468160272
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-ka2-x8-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 3 cells apart, 8 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    8.682652725877116e-05,
+    5.1670915876289035e-06,
+    5.6761984341077e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.070711521375156
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.1863555254789913
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka0.5-x1-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    9.259036280289974e-07,
+    1.5000976747693467e-07,
+    1.5161217395603848e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.6258055985568367
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": -0.01532916086666224
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka0.5-x1-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    9.568147537727602e-07,
+    6.555668168017163e-08,
+    2.090660608504995e-08
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.8674248999135004
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.648783952367339
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka0.5-x1-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    3.0879052638840013e-07,
+    1.4543509429929001e-07,
+    1.5014996109011398e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 1.0862530501571463
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": -0.0460286594089909
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka0.5-x8-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    2.0715885955649905e-06,
+    1.5073003932617688e-06,
+    8.174067944978647e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 0.45877055782403037
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 0.882840822928951
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka0.5-x8-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    9.821577395811061e-07,
+    6.729307009486931e-08,
+    2.1460355720729097e-08
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.8674248999135004
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.648783952367339
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka0.5-x8-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 0.5, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    2.0773193120731842e-06,
+    1.5135046245617425e-06,
+    8.138482508143527e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 0.45682991159490066
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 0.8950613619098712
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka2-x1-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.00023661719594326894,
+    1.3959604169603752e-05,
+    1.297979592426216e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.083224985039769
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 3.4269184281525815
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka2-x1-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.0002370015386582635,
+    1.3948275214539407e-05,
+    8.10793462939164e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.086737784847113
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 4.104608468160273
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka2-x1-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 1.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    1.564831716349684e-05,
+    2.644415334550511e-06,
+    7.38261200371409e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.5649868256574924
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.8407455416097758
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka2-x8-error": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, error",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.00024170796785304575,
+    2.0146945370383294e-05,
+    4.878834342375284e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 3.5846320094082977
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 2.045952714066377
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka2-x8-first": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, first",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.0002618100659628445,
+    1.5408333948633394e-05,
+    8.956646071417577e-07
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 4.086737784847113
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 4.104608468160272
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "cutend-p1-s4-ka2-x8-rest": {
+   "description": "Sharp sphere, cells of degree 1 that end at the surface, exact shapes to 2 cells apart, 4 sub-cells to a side, k_S a = 2.0, 8.0 times the standard contrast, rest",
+   "produced_by": "scripts/measure_cut_element_sphere.py",
+   "source": "scripts/measure_cut_element_sphere.json",
+   "source_sha256": "dca191b351c196ec08333a59684e16098310a35be498ef1196ba9a8c73e9ad92",
+   "n": [
+    4.0,
+    8.0,
+    16.0
+   ],
+   "error": [
+    0.00010479009501627243,
+    1.5752965357961193e-05,
+    4.560127748901231e-06
+   ],
+   "successive": [
+    {
+     "from": 4.0,
+     "to": 8.0,
+     "order": 2.733807022687793
+    },
+    {
+     "from": 8.0,
+     "to": 16.0,
+     "order": 1.7884772827042459
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
   },
   "deglaw-shell-ka0.5-p0-error": {
    "description": "Graded shell, k_S a = 0.5, degree 0, uniform grids, the quantity 'error' of each run",

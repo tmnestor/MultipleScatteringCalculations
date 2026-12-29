@@ -84,40 +84,47 @@
     \end{scope}
     \node[note, fill=gray!55, inner sep=1.5pt] at (1.5,2.0) {exact shapes};
     \draw[thin] (4.16,0.42) -- (4.75,-0.32);
-    \node[note, anchor=north] at (3.0,-0.28) {volume and centre of mass (FFT)};
+    \node[note, anchor=north] at (3.0,-0.28) {moments only (FFT)};
   \end{scope}
 
   % ---------------------------------------------------------------- (d), (e) the error
   \pgfplotsset{
-    errorplot/.style={width=7.7cm, height=5.7cm, xmin=3.4, xmax=76,
+    errorplot/.style={width=7.7cm, height=6.6cm, xmin=3.4, xmax=76,
       xtick={4,8,16,32,64}, xticklabels={4,8,16,32,64}, xlabel={cells across the sphere},
       title style={font=\small}, label style={font=\small}, tick label style={font=\scriptsize},
       grid=major, major grid style={gray!30, very thin}},
     mean/.style={black, thick, solid, mark=*, mark size=1.7pt},
     lam/.style={black, thick, densely dashed, mark=square, mark size=1.7pt, mark options={solid}},
     obl/.style={black, thick, dash dot, mark=triangle*, mark size=2.3pt, mark options={solid}},
+    lin/.style={black, very thick, densely dotted, mark=pentagon*, mark size=2.6pt, mark options={fill=white, solid, thick}},
     part/.style={black, very thick, solid, mark=diamond*, mark size=2.8pt, mark options={fill=white, solid, thick}}}
-  \begin{loglogaxis}[errorplot, at={(0.5cm,-6.1cm)}, anchor=south west, name=d, ymin=5e-6, ymax=5e-2,
+  \begin{loglogaxis}[errorplot, at={(0.5cm,-7.0cm)}, anchor=south west, name=d, ymin=1.5e-8, ymax=6e-2,
       ylabel={relative error of the far field}, title={(d) $k_Sa=0.5$, eight times the contrast},
-      legend columns=4, legend cell align=left,
+      legend columns=3, legend cell align=left,
       legend style={at={(1.1,-0.24)}, anchor=north, font=\scriptsize, draw=none,
         /tikz/every even column/.append style={column sep=0.4cm}}]
     \addplot[mean] table[x=n, y=arithmetic] {data_cutcell_ka0.5_scale8.dat};
     \addplot[lam] table[x=n, y=laminate] {data_cutcell_ka0.5_scale8.dat};
     \addplot[obl] table[x=n, y=oblique] {data_cutcell_ka0.5_scale8.dat};
     \addplot[part] table[x=n, y=part] {data_cutcell_ka0.5_scale8.dat};
-    \legend{plain mean, laminate, oblique average, ends at the surface}
-    \draw[thin] (axis cs:16,8e-6) -- (axis cs:8,3.2e-5) -- (axis cs:8,8e-6) -- cycle;
-    \node[note, anchor=east] at (axis cs:7.8,1.6e-5) {$2$};
+    \addplot[lin] table[x=n, y=linear] {data_cutcell_ka0.5_scale8.dat};
+    \legend{plain mean, laminate, oblique average, {ends at the surface, $p=0$}, {ends at the surface, $p=1$}}
+    \draw[thin] (axis cs:64,8e-7) -- (axis cs:32,3.2e-6) -- (axis cs:32,8e-7) -- cycle;
+    \node[note, anchor=east] at (axis cs:31,1.6e-6) {$2$};
+    \draw[thin] (axis cs:64,2.5e-8) -- (axis cs:32,4e-7) -- (axis cs:32,2.5e-8) -- cycle;
+    \node[note, anchor=east] at (axis cs:31,1e-7) {$4$};
   \end{loglogaxis}
-  \begin{loglogaxis}[errorplot, at={(d.south east)}, anchor=south west, xshift=1.7cm, ymin=5e-5, ymax=0.3,
+  \begin{loglogaxis}[errorplot, at={(d.south east)}, anchor=south west, xshift=1.7cm, ymin=4e-7, ymax=0.4,
       title={(e) $k_Sa=2$, eight times the contrast}]
     \addplot[mean] table[x=n, y=arithmetic] {data_cutcell_ka2_scale8.dat};
     \addplot[lam] table[x=n, y=laminate] {data_cutcell_ka2_scale8.dat};
     \addplot[obl] table[x=n, y=oblique] {data_cutcell_ka2_scale8.dat};
     \addplot[part] table[x=n, y=part] {data_cutcell_ka2_scale8.dat};
-    \draw[thin] (axis cs:16,8e-5) -- (axis cs:8,3.2e-4) -- (axis cs:8,8e-5) -- cycle;
-    \node[note, anchor=east] at (axis cs:7.8,1.6e-4) {$2$};
+    \addplot[lin] table[x=n, y=linear] {data_cutcell_ka2_scale8.dat};
+    \draw[thin] (axis cs:64,1e-5) -- (axis cs:32,4e-5) -- (axis cs:32,1e-5) -- cycle;
+    \node[note, anchor=east] at (axis cs:31,2e-5) {$2$};
+    \draw[thin] (axis cs:8,1e-6) -- (axis cs:4,1.6e-5) -- (axis cs:4,1e-6) -- cycle;
+    \node[note, anchor=west] at (axis cs:4.1,1.7e-6) {$4$};
   \end{loglogaxis}
 \end{tikzpicture}
 \end{document}

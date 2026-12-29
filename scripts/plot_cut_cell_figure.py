@@ -2,8 +2,8 @@
 
 Writes ``data_cutcell_ka<ka>_scale<s>.dat`` into the paper's figures folder: cells across the sphere and the solved
 error with each treatment of the cut cells.  The averaged media (arithmetic, laminate, oblique) come from
-``measure_cut_cell_sphere.json`` and the cells that end at the surface (part) from ``measure_cut_piece_sphere.json``,
-at the reach and sub-cells of REACH and SUB.
+``measure_cut_cell_sphere.json`` and the cells that end at the surface, with constant fields (part) and linear ones
+(linear, nan on the grids not run), from ``measure_cut_element_sphere.json``, at the reach and sub-cells of REACH and SUB.
 
 Run:  PYTHONPATH=. python scripts/plot_cut_cell_figure.py
 """
@@ -16,21 +16,29 @@ FIGURES = HERE.parent / "LatexPDFs/PolynomialVoxelError/figures"
 #: the cases drawn, (k_S a, multiple of the standard contrast)
 CASES = ((0.5, 8.0), (2.0, 8.0))
 RULES = ("arithmetic", "laminate", "oblique")
-REACH, SUB = 2, 4
+#: by the degree of the field
+REACH, SUB = {0: 2, 1: 3}, {0: 4, 1: 8}
 
 
 def table(ka: float, scale: float) -> list[dict]:
-    """One row for each grid: across, the error under each rule, and the error of the parts."""
+    """One row for each grid: across, the error under each rule, and the error of cells that end at the surface."""
     cases = json.loads((HERE / "measure_cut_cell_sphere.json").read_text())["cases"]
     case = next(c for c in cases if (c["ka_s"], c["contrast_scale"]) == (ka, scale))
-    pieces = {
-        r["across"]: r["error"]
-        for r in json.loads((HERE / "measure_cut_piece_sphere.json").read_text())["rows"]
-        if (r["ka_s"], r["contrast_scale"], r["reach"], r["s"]) == (ka, scale, REACH, SUB)
+    stored = json.loads((HERE / "measure_cut_element_sphere.json").read_text())["rows"]
+    ends = {
+        (r["degree"], r["across"]): r["error"]
+        for r in stored
+        if (r["ka_s"], r["contrast_scale"], r["reach"], r["s"])
+        == (ka, scale, REACH[r["degree"]], SUB[r["degree"]])
     }
     averaged = {rule: {r["across"]: r["error"] for r in case["rules"][rule]["rows"]} for rule in RULES}
     return [
-        {"n": n, **{rule: averaged[rule][n] for rule in RULES}, "part": pieces[n]}
+        {
+            "n": n,
+            **{rule: averaged[rule][n] for rule in RULES},
+            "part": ends[0, n],
+            "linear": ends.get((1, n), float("nan")),
+        }
         for n in sorted(averaged["arithmetic"])
     ]
 

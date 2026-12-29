@@ -652,44 +652,65 @@ exact solution exists.
 **Risks.** The recursion may lose accuracy at interfaces. Building an independent comparison is real
 work. A time-domain code must be compared through a Fourier transform, with its own error.
 
-### 10.2 Cells cut by a surface: averages fail to restore second order, cells that end at the surface do it
+### 10.2 Cells cut by a surface: averages fail to restore the order, cells that end at the surface do it
 
-**Result, 29 December 2026.** Second order at a sharp surface is restored on the regular grid, with no extra unknowns and
-no averaged medium. In a volume integral equation the source lies inside the body only, so a cut cell keeps the body's own
-medium and its constant field applies to its part inside the body (`graded_voxel/cut_piece.py`). The product stays an FFT
-over the whole grid, each part acting through its volume and centre of mass, plus stored corrections for pairs up to two cells
-apart with exact shapes. Total error at 64 cells across, relative to the peak of the exact far field
-(`scripts/measure_cut_cell_sphere.py`, `scripts/measure_cut_piece_sphere.py`):
+**Result, 29 December 2026.** The order $2p+2$ of a smooth medium is restored at a sharp surface on the regular grid, for
+constant and for linear fields, with no averaged medium and as many unknowns as whole cells have. In a volume integral equation the source
+lies inside the body only, so a cut cell keeps the body's own medium and its field, constant or linear, applies to its part inside the
+body (`graded_voxel/cut_element.py`). The product stays an FFT over the whole grid, each part acting through its first moments,
+plus stored corrections with exact shapes for pairs a few cells apart. Total error relative to the peak of the exact far field
+(`scripts/measure_cut_cell_sphere.py`, `scripts/measure_cut_element_sphere.py`), first with constant fields at 64 cells across:
 
 | $k_S a$ | Contrast | Plain mean | Laminate | Oblique average | Ends at the surface | Its order, 16 to 64 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0.5 | x 1 | 2.52e-04 | 3.01e-05 | 3.28e-05 | 9.27e-06 | 1.95 |
-| 0.5 | x 8 | 1.59e-03 | 1.64e-04 | 7.50e-05 | 1.07e-05 | 1.85 |
-| 2 | x 1 | 7.29e-04 | 5.69e-04 | 4.97e-04 | 9.54e-05 | 2.01 |
-| 2 | x 8 | 3.36e-03 | 8.98e-04 | 4.71e-04 | 1.02e-04 | 1.97 |
+| 0.5 | x 1 | 2.52e-04 | 3.01e-05 | 3.28e-05 | 8.51e-06 | 2.00 |
+| 0.5 | x 8 | 1.59e-03 | 1.64e-04 | 7.50e-05 | 6.95e-06 | 2.10 |
+| 2 | x 1 | 7.29e-04 | 5.69e-04 | 4.97e-04 | 9.40e-05 | 2.03 |
+| 2 | x 8 | 3.36e-03 | 8.98e-04 | 4.71e-04 | 9.01e-05 | 2.04 |
+
+and with linear fields, which take four times the unknowns:
+
+| $k_S a$ | Contrast | 4 across | 8 across | 16 across | Orders |
+| --- | --- | --- | --- | --- | --- |
+| 0.5 | x 1 | 8.29e-07 | 4.75e-08 | 3.52e-08 | 4.13, then the floor |
+| 0.5 | x 8 | 8.05e-07 | 1.40e-07 | 1.80e-07 | the floor from 8 across |
+| 2 | x 1 | 2.35e-04 | 1.39e-05 | 8.50e-07 | 4.07, 4.04 |
+| 2 | x 8 | 2.29e-04 | 1.43e-05 | 1.08e-06 | 4.00, 3.74 |
+
+On 8 cells across that is 440 to 11,000 times smaller than with constant fields.
+
+**The floor.** The coupling is approximate in two ways: pairs beyond the reach act through moments only, and the shapes of nearer
+ones are held by sub-cells. At a fixed reach and number of sub-cells the error of both falls at about first order in the cell size,
+so the order $2p+2$ holds down to a floor, and is kept only if both grow as the grid is refined. At $k_S a = 0.5$ and eight times
+the contrast, on 8 cells across, the error is 4.1e-07, 1.4e-07 and 8.6e-08 for a reach of 2, 3 and 4 cells. Constant fields do not see the
+floor on these grids. An earlier statement here, that second order is restored, did not say this.
+
+**A defect found on the way.** The surface term first took one normal for a whole cell. On coarse grids the surface turns
+across a cell, and the static strain of a sphere 4 cells across was wrong by 4.5e-04 against Eshelby's exact value however the pairs
+were integrated; with the normal of each sub-cell it is 9e-06. The error with linear fields on that grid fell 24-fold.
 
 **What is new and what is not.** The idea was suggested by the enriched elements of Gehrig and Schneider (2026,
 arXiv 2601.02172), whose method solves for the displacement in both media and so needs extra unknowns. For the scalar
 equation Bannister, Hewett and Gibbs (2026, arXiv 2602.05005) prove second order for the far field with constant elements on a
-mesh that ends exactly at the boundary, which the parts of the cells are; they note that a regular grid would allow a fast product and that the
+mesh that ends exactly at the boundary, which the parts of the cells are, and their Theorem 3.8 gives fourth for linear ones (but less than $2p+2$ from degree two on); they note that a regular grid would allow a fast product and that the
 integrals over cut elements are then hard, and build no such solver. High-order solvers on fitted triangles exist for the
 scalar equation in two dimensions (Anderson and co-authors, 2026, arXiv 2608.17615). What was not found, in web searches of 29 December and not a
 systematic survey, is a fast product on a regular grid with cells that end at the surface, for elastic waves in three
 dimensions. The principle is therefore not to be claimed as new; the elastic scheme, its fast product and its self term may be, with
 'we know of no'.
 
-**Accuracy and cost.** The table uses 4 x 4 x 4 sub-cells for the near corrections, and their error shows on the finest
-grid: with 8 x 8 x 8, at $k_S a = 0.5$ and eight times the contrast, the error at 64 across is 8.14e-06 and the order from
-32 to 64 is 2.02 in place of 1.83. A run at 64 across took about two minutes on the Mac (three with 8 x 8 x 8), with 1.5 GB of stored
-corrections in single precision, and 6 to 12 products. The kernel is 16 times larger than that of the averaged cells.
+**Cost.** Constant fields use a reach of 2 and 4 x 4 x 4 sub-cells: about two and a half minutes at 64 across on the Mac, with 1.5 GB of
+stored corrections in single precision. Linear fields use a reach of 3 and 8 x 8 x 8 sub-cells: at 16 across the stored
+corrections take 2.3 minutes and 3.3 GB, and a solution 25 s. Memory is what stops linear fields at 16 across here. The solutions take 6
+to 11 products.
 
-**Checked a second way.** The same equations were solved with every pair of parts integrated over its exact shape, on one
-fine grid with no split into near and far (`scripts/check_cut_piece_by_fine_grid.py`). At $k_S a = 0.5$ and eight times
-the contrast the two far fields differ by 1.9e-04 of the peak at 4 cells across and 1.2e-05 at 8, where the error itself is
-4.9e-04.
+**Checked three ways.** The static mean strain of a sphere under a uniform stress source agrees with Eshelby's to 1.5e-04 on 8 cells across
+(`scripts/check_cut_element_static.py`). The equations for constant fields were solved again with every pair summed over one fine grid
+(`scripts/check_cut_element_by_fine_grid.py`): at $k_S a = 0.5$ and eight times the contrast the two far fields differ by 3.2e-05 of the peak
+at 4 cells across and 8.1e-06 at 8, where the error itself is 5.0e-04. Single blocks agree with direct sums over their sub-cells.
 
-**Tried on one sphere with constant fields only.** A body with edges, cells of degree one that end at the surface, a softer body and other
-shapes are open. Degree one is the natural next step: the scalar proof gives up to fourth order there.
+**Tried on one uniform sphere only.** A body with edges, where the field itself is singular, a softer body, other shapes and a body that
+varies inside are open. The code takes its shapes from `sphere_elements`; another body needs the moments of its parts and its normals.
 
 **The averages.** The rest of this section is the route by which the above was reached.
 
