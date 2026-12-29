@@ -6,8 +6,8 @@
 #
 #   conda env create -f envs/seismic-linux.yml
 #   conda activate seismic
-#   pip install torch==2.10.0                 x86-64: the CUDA 12.8 build (PyPI's default); aarch64: the CPU build
-#   pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu    x86-64 without a GPU (smaller)
+#   pip install torch==2.16.0                 x86-64: the CUDA 13.2 build (PyPI's default); aarch64: the CPU build
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu    x86-64 without a GPU (smaller)
 #   python -m cubic_scattering.fortran.build
 #
 # aarch64 (Graviton): PyPI has no Linux arm64 wheel of finufft, so pip compiles it, which needs a C++ compiler and
@@ -23,7 +23,7 @@ name: seismic
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
+  - python=3.14
   - gfortran
   - ninja
   - pip

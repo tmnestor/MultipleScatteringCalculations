@@ -36,6 +36,7 @@ def _omega(k_s_h: float) -> float:
     return k_s_h * REF.beta / H
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("offset", [(1, 0, 0), (1, 1, 0), (2, 1, 0), (1, 1, 1)])
 def test_faces_reproduce_the_volume_quadrature_off_centre(
     offset: tuple[int, int, int],
