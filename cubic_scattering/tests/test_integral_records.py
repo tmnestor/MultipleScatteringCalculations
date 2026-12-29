@@ -151,3 +151,42 @@ def test_box_integral_literature_agrees_and_needs_six_constants() -> None:
     first = record["six_constants"][0]
     assert first["denominator"] == 15
     assert list(first["numerators"].values()) == [6, -10, 6, -12, 30, 30]
+
+
+def test_the_table_of_the_phase_series_is_the_record() -> None:
+    """Every error in the Supplement's table, and the terms and the bounds quoted in the paper."""
+    papers = SCRIPTS.parent / "LatexPDFs" / "ExactCouplingIntegrals"
+    text = (papers / "Supplement.tex").read_text()
+    record = stored("measure_phase_series")
+    table = text[: text.index("\\label{tab:phase}")].rsplit("\\midrule", 1)[1].split("\\bottomrule")[0]
+    rows = [[c.strip(" $\n") for c in line.split("&")] for line in table.split("\\\\") if "&" in line]
+    assert len(rows) == 8
+    for offset, ks_h, _, *errors in rows:
+        k = 1e-4 if ks_h == "10^{-4}" else float(ks_h)
+        (row,) = [
+            r
+            for r in record["accuracy"]["degree one"]
+            if r["k_S_h"] == k and str(tuple(r["offset"])).replace(" ", "") == offset
+        ]
+        for printed, route in zip(errors, ("plain", "phase", "gauss"), strict=True):
+            want = row["errors"][route]
+            if want is None:
+                assert printed == "refused"
+            else:
+                assert float(printed.replace("\\times10^{", "e").rstrip("}")) == float(f"{want:.1e}")
+    assert [blocks.phase_series_terms(k) for k in (0.0625, 0.5, 1.0, 2.0)] == [15, 25, 32, 44]
+    every = [r for field in record["accuracy"].values() for r in field]
+    assert max(r["errors"]["chosen"] for r in every if r["k_S_h"] <= 1.0) < 6e-15
+    assert max(r["errors"]["chosen"] for r in every) < 2.35e-14
+    at_switch = [r for r in record["switch"] if r["k_S_r_max"] == record["switch_at"]]
+    assert len(at_switch) == 3
+    assert max(max(r["plain"], r["phase"]) for r in at_switch) < 2e-15
+
+
+def test_the_cost_of_the_phase_series_is_the_record() -> None:
+    """An offset on its own repays its coefficients after about 60 to 100 frequencies at degree one."""
+    record = stored("measure_phase_series")["cost"]["degree one"]
+    repaid = [r["coefficients_phase_s"] / (r["gauss_block_s"] - r["phase_block_s"]) for r in record]
+    assert 55 < min(repaid)
+    assert max(repaid) < 100
+    assert max(r["phase_block_s"] for r in record) < 1e-3

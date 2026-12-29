@@ -97,6 +97,7 @@ the medium. What follows from this is new in five respects.
   within a small multiple of it.
   \item \emph{The sweep} (\S\ref{sec:distant}). Cells that do not touch follow the same series, with
   coefficients computed once for each offset. A block at any frequency is then a weighted sum of stored numbers.
+  Once the phase between the two centres is taken out, the series holds however far apart the cells are.
   Against a quadrature that repeats nothing it need not, the gain in time is small.
   \item \emph{A body, power by power} (\S\ref{sec:applications}). The response of a whole cell model is expanded in
   powers of the frequency, one solve for each, and each power is set against the exact one for a graded sphere. Summed
@@ -1186,7 +1187,41 @@ coefficients $\mathbf A_n$ and $\mathbf B_n$ are the universal moments. For cell
 by a Gauss rule on the unit cell, once for each offset. Quadrature is linear in the kernel, so the series summed with
 these coefficients equals the Gauss block up to its own truncation: for offsets up to $(4,3,2)$ and $k_Sh$ up to $0.5$
 the two agree to $3\times10^{-14}$ or better, at under a millisecond a block. The terms grow like $(k_Sr)^n/n!$ before
-they fall, so the series loses digits as $k_Sr$ grows, and beyond about $k_Sr=14$ the Gauss rule takes over.
+they fall, so the series loses digits as $k_Sr$ grows, and beyond about $k_Sr=14$ it is refused.
+
+\paragraph{Cells many wavelengths apart: taking out the phase.} The loss has a simple cause. The series expands
+$\mathrm e^{\mathrm ikr}$ about $r=0$, but the points of two distant cells are never near $r=0$. Their separations all lie close to
+the distance of the centres, $r_0=|\bR|$: for any two points of the cells $|r-r_0|\le2\sqrt3\,h$, whatever $r_0$. Most of the phase
+$kr$ is therefore the same for every pair of points. It can be taken out as a factor, and only the small remainder expanded:
+\begin{equation}\label{eq:phaseout}
+  \frac{\mathrm e^{\mathrm ikr}}r=\mathrm e^{\mathrm ikr_0}\sum_{n\ge0}\frac{(\mathrm ik)^n}{n!}\,\psi_n(r),\qquad
+  \psi_n(r)=\frac{(r-r_0)^n}r .
+\end{equation}
+The terms are now bounded by $(2\sqrt3\,kh)^n/n!$ relative to the first. The bound does not contain the distance, so the
+terms do not grow with it and no digits are lost to it. The functions $\psi_n$ do not contain the wavenumber, so the
+coefficients are still computed once for each offset. The P and the S wave have different phases, and each keeps its own:
+\begin{equation}\label{eq:phaseblock}
+  4\pi\mu\,\bK(\bR)=\sum_{n\ge0}\frac{(\mathrm ik_Sh)^n}{n!}\Bigl[\mathrm e^{\mathrm ik_Sr_0}\,\mathbf A^{\!*}_n
+  +\frac{\mathrm e^{\mathrm ik_Sr_0}-\gamma^n\,\mathrm e^{\mathrm ik_Pr_0}}{(k_Sh)^2}\,\mathbf B^{*}_n\Bigr],
+\end{equation}
+where $\mathbf A^{\!*}_n$ and $\mathbf B^{*}_n$ are the coefficients of the two families $\delta_{ij}\psi_n$ and
+$\partial_i\partial_j\psi_n$, obtained by the same Gauss rule on the unit cell and scaled with $h$ as in Eq.~\eqref{eq:anbn}. The
+number of terms depends on $k_Sh$ alone: $15$, $25$, $32$ and $44$ at $k_Sh=0.0625$, $0.5$, $1$ and $2$, at every distance.
+
+At low frequency this form has a weakness of its own. The two phases in the second term of Eq.~\eqref{eq:phaseblock} are then
+nearly equal, and their difference is divided by $(k_Sh)^2$. At $k_Sh=10^{-4}$ and two cells apart the error is
+$1.5\times10^{-9}$. The first series, Eq.~\eqref{eq:kseries}, divides by $k_S^2$ before anything is summed and has no such
+loss. The two therefore complement each other: Eq.~\eqref{eq:kseries} is used while $k_Sr$, for the largest separation of two
+points of the cells, is below $2$, and Eq.~\eqref{eq:phaseblock} beyond. At the change both are accurate to $2\times10^{-15}$. We tested
+the pair on the full elastic blocks out to $128$ cells apart, with $k_Sr$ up to $520$. Their relative error is at most
+$6\times10^{-15}$ up to $k_Sh=1$ and $2.3\times10^{-14}$ at $k_Sh=2$, about that of the Gauss rule there
+(Supplement Table~\ref{tab:phase}).
+
+Taking out the phase between the centres is not new. \citet{DirckxHuybrechsMeerbergen2022} do so for the boundary-element matrices
+of acoustics, and fit what is left by rational functions of the frequency, from samples. Here what is left is a power series, whose
+coefficients are integrals over the cells and need no samples. A block costs under a millisecond at degree one, but its
+coefficients up to $k_Sh=0.5$ take one to two seconds, which on its own it repays after about $60$ to $100$ frequencies. The sweeps timed below use
+Eq.~\eqref{eq:kseries}, with the Gauss rule where it is refused; a sweep with Eq.~\eqref{eq:phaseblock} has not been timed.
 
 \paragraph{The stopping rule.} The sum is taken by powers of $k_S$, both families together, until $(k_Sr_{\max})^n/n!$
 falls below the tolerance, $r_{\max}$ the largest separation of two points of the cells. Stopping both families at the
@@ -1728,8 +1763,10 @@ contrasts and cells of degree two.
 wavelength. This is a limit of computing time alone. The table took some hours to build. A higher frequency needs higher powers
 of the distance, up to about the $44$th at $k_Sh=1$ against the $31$st at $0.5$, and a higher degree needs moments of its own.
 Beyond the table the blocks can be integrated by quadrature, with the same accuracy.
-\item The series in the wavenumber loses digits as $k_Sr$ grows. Cells many wavelengths apart are coupled by the Gauss rule,
-at each frequency.
+\item The series in the wavenumber needs its coefficients at every offset of the grid, at one to two seconds each. With the
+phase taken out the distance between the cells no longer limits it (\S\ref{sec:sweep}), but the values at the Gauss points then
+belong to one distance of the centres, and neighbouring offsets cannot share them as they do in the Gauss rule. Whether it shortens a sweep of a large body has not been measured. The
+models of this paper use the first series, with the Gauss rule for cells beyond its reach.
 \item The background is homogeneous. In a stratified one the part of its Green's tensor that is singular within a layer is
 the one treated here. The part reflected at an interface is another matter \citep{NestorInterface2026}.
 \end{itemize}
@@ -1919,6 +1956,8 @@ Cost of a sweep, Table~\ref{tab:sweep}: the series; quadrature and the table & \
 Cost and range of the single cell, \S\S\ref{sec:closedinverse}, \ref{sec:sweep} &
 \path{scripts/measure_legendre_cell_sweep.py}$^\dagger$ \\
 Distant cells, Supplement Table~\ref{tab:distant} & \path{scripts/measure_distant_cell_blocks.py}$^\dagger$ \\
+The series with the phase taken out, \S\ref{sec:sweep}, Supplement Table~\ref{tab:phase} &
+\path{scripts/measure_phase_series.py}$^\dagger$ \\
 Strain of a cell, Supplement Table~\ref{tab:strainlayer} &
 \path{scripts/measure_derived_vs_independent_strain.py}$^\dagger$ \\
 Graded sphere by powers, Tables~\ref{tab:sphereseries}, \ref{tab:sphereseriesquad} &

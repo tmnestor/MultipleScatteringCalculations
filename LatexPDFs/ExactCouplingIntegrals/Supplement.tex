@@ -245,7 +245,8 @@ Gauss rule, $1.4\times10^{-14}$ for the multipole series and $9.4\times10^{-15}$
 $k_Sh=2$, where the reference itself is known to about $10^{-14}$. Up to $k_Sh=0.5$ the three are within
 $8\times10^{-16}$, $7.5\times10^{-15}$ and $2.7\times10^{-15}$. The series in $k$ is at round-off for small $k_Sr$ and
 loses accuracy as $k_Sr$ grows, because its terms grow like $(k_Sr)^n/n!$ before they fall: its error is
-$5.1\times10^{-13}$ at sixty-four cells for $k_Sh=0.0625$, and beyond about $k_Sr=14$ it refuses. Two choices are needed for this. The derivatives of
+$5.1\times10^{-13}$ at sixty-four cells for $k_Sh=0.0625$, and beyond about $k_Sr=14$ it refuses. The form with the phase
+taken out has no such limit, and is compared at the end of this section. Two choices are needed for this accuracy. The derivatives of
 $(g_S-g_P)/k_S^2$ are taken from its power series for $k_Sr\le1$ (\S\ref{sec:multipoles}): as a difference
 of Hankel forms they cancel, and the multipole blocks at $k_Sh=10^{-4}$ would be wrong by $3\times10^{-9}$
 to $10^{-12}$, the piecewise form near contact by up to $9\times10^{-5}$. And the order of the Gauss rule
@@ -257,7 +258,7 @@ $8+2\lceil k_Sh-1\rceil$, for offsets from two to thirty-two cells and $k_Sh$ up
 \paragraph{Cost.} Table~\ref{tab:distant} gives the time of one block by each route, the offsets being counted in
 cells. The series in $k$ is the cheapest wherever it converges, by a factor of $14$ to $56$ against the Gauss rule,
 but at this frequency it stops short of eight cells. The Gauss rule is never refused, and beyond that reach it is
-the cheapest, by a factor of $13$ or more. The multipole series is refused at the two nearest offsets, where its
+the cheapest of the four, by a factor of $13$ or more. The multipole series is refused at the two nearest offsets, where its
 ratio is too close to one; its piecewise form reaches them, at about $15$\,s a block. Both serve here as checks. These are
 times of one block on its own. On a grid the Gauss rule shares its points between neighbouring offsets, and the advantage
 of the series over a whole sweep is small (\S\ref{sec:sweep}).
@@ -292,6 +293,42 @@ rule, at sixteen cells and $k_Sh=2$, $5.1\times10^{-15}$ and $8.2\times10^{-15}$
 piecewise form, and $4.7\times10^{-14}$ for the series in $k$, at $(4,3,2)$ and $k_Sh=0.5$. The costs rise with the
 block: $30$ to $126$\,ms for the Gauss rule, $55$\,ms to $3.7$\,s for the multipole series, $1$ to $172$\,s for its
 piecewise form, and $2.0$ to $5.6$\,ms for the series in $k$ where it converges. The ranking of the routes is unchanged.
+
+\paragraph{The series with the phase taken out.} Table~\ref{tab:phase} sets the two series of \S\ref{sec:sweep} beside the Gauss
+rule: Eq.~\eqref{eq:kseries}, which expands the spherical wave about $r=0$, and Eq.~\eqref{eq:phaseblock}, which first takes out the
+phase between the centres of the cells. Read down the table, $k_Sr$ grows. In the first row it is very small, and the second
+series loses digits because the phases of the P and S waves nearly cancel. From the second row the first series loses digits as its
+terms grow, and from the fourth it is refused. The second series, from the second row on, stays within $1.1\times10^{-15}$ up to
+$k_Sh=0.5$, and at $k_Sh=2$ within $2.3\times10^{-14}$, at every distance.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{rcrccc}
+\toprule
+offset & $k_Sh$ & $k_Sr$ & series about $r=0$ & phase taken out & Gauss \\
+\midrule
+$(2,0,0)$ & $10^{-4}$ & $0.0007$ & $3.3\times10^{-16}$ & $1.5\times10^{-9}$ & $2.5\times10^{-16}$ \\
+$(4,3,2)$ & $0.5$ & $7.1$ & $3.2\times10^{-14}$ & $6.8\times10^{-16}$ & $3.0\times10^{-16}$ \\
+$(64,0,0)$ & $0.0625$ & $8.2$ & $5.1\times10^{-13}$ & $7.4\times10^{-16}$ & $4.9\times10^{-16}$ \\
+$(8,0,0)$ & $0.5$ & $9.7$ & refused & $1.1\times10^{-15}$ & $6.6\times10^{-16}$ \\
+$(16,0,0)$ & $0.5$ & $17.7$ & refused & $7.4\times10^{-16}$ & $6.1\times10^{-16}$ \\
+$(75,74,73)$ & $0.5$ & $129.9$ & refused & $8.8\times10^{-16}$ & $7.5\times10^{-16}$ \\
+$(64,0,0)$ & $2$ & $262.9$ & refused & $2.3\times10^{-14}$ & $4.1\times10^{-15}$ \\
+$(75,74,73)$ & $2$ & $519.6$ & refused & $7.7\times10^{-15}$ & $6.1\times10^{-15}$ \\
+\bottomrule
+\end{tabular}
+\caption{Relative error of a degree-one block by the two series in the wavenumber and by the Gauss rule, against the $s$-form at
+$32$ points per axis on each piece. Here $r$ is the largest separation of two points of the cells. The first series is refused where it
+would need more than $48$ powers of $k_S$. The offset $(75,74,73)$ is $128$ cell widths. At sixty-four cells and
+$k_Sh=2$ the reference itself is known to $9\times10^{-15}$.}
+\label{tab:phase}
+\end{table}
+
+At $k_Sh=0.5$ a block by the second series costs $0.7$ to $0.8$\,ms at degree one, against $10$ to $32$\,ms by the Gauss rule, and
+$3.6$ to $4.3$\,ms against $29$ to $97$\,ms at degree two. Its coefficients to that frequency take $0.9$ to $2.2$\,s for each offset at
+degree one and $1.0$ to $2.5$\,s at degree two. For degree two the largest error of the two series, each used in its own range, is
+$2.2\times10^{-14}$, at sixteen cells and $k_Sh=2$, where the Gauss rule is wrong by $2.0\times10^{-14}$.
 
 \section{The radiation pattern of a cell in complex directions}\label{sec:complexdirections}
 
