@@ -60,6 +60,7 @@ releases:
     quick:
       - scripts/compute_convergence_orders.py --check
       - scripts/check_box_integral_literature.py
+      - scripts/check_hypergeometric_forms.py
       - scripts/gate_galerkin_corner_reference.py compare
       - scripts/gate_sphere_plane_wave_spectrum.py
       - scripts/derive_graded_voxel_site_blocks.py

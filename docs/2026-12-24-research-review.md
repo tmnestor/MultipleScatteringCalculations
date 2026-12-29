@@ -817,7 +817,7 @@ except where the table says otherwise. Entries marked 'memory' must be verified 
 | Adjoint error estimation | Pierce and Giles (2000); Giles and Süli (2002) | Direction 10.3 | memory |
 | Integral equations with FFT in a layered host | Malovichko and co-authors (2017, 2018) | Direction 10.1; the thesis's architecture | search |
 | Sweeping and sparsifying preconditioners | Engquist and Ying (2011); Ying (2015); Liu and Ying (2018); Zepeda-Núñez and Zhao (2016) | The thesis's preconditioner; the sweep report cites part of this literature | memory |
-| Box integrals | Bailey, Borwein and Crandall (2007, 2010) | The constants of the Legendre and Coupling papers, and part of the reductions (17.5.3) | read |
+| Box integrals | Bailey, Borwein and Crandall (2007, 2010); Ananthanarayan, Pathak and Sharma (2024) | The constants of the Legendre and Coupling papers, and part of the reductions (17.5.3) | read |
 | Static images in layered-media Green's functions | Michalski and Mosig (1997) and the discrete complex image literature | The Interface paper, which cites none of it | memory |
 | The conjugate-gradient FFT method | Zwamborn and van den Berg (1992) | The lineage of FFT volume integral solvers | memory |
 
@@ -1369,6 +1369,7 @@ dimensions. The comparisons below were computed at 38 digits (`scripts/check_box
 | Volume to faces by the divergence theorem | 2007, Eqs. (7) and (8), by the same theorem | Published |
 | The face recurrence in the power of the distance, down to the arctangent | 2010, Eq. (37), with the starting value (42) | The same, for a square face |
 | The step that takes one power of y and z off a face | 2010, Eq. (38) | The same, for first powers only |
+| Closed form as hypergeometric values | 2007, Eq. (9), for the square; 2010 proves that B_n(s) and Δ_n(s) are sums and products of such values for whole s and n up to 4. For the cube and any s, Ananthanarayan, Pathak and Sharma (2024, arXiv 2301.13436, read 29 December) | Published for the unit cube without weights. Ours: every face integral is one Appell F₂, for any monomial and sides, by its double integral |
 | Monomials of any degree, and boxes of unequal sides | Not there: their weights are products of distinct coordinates, each to the first power | Not in these papers |
 | Derivatives of the distance up to the fourth, taken as distributions: the elastic tensor | Not there | Not in these papers |
 | Two cells that touch | Not there. The 2007 paper lists other offsets of the fixed point as an open problem, and refers elsewhere for points on distinct sides of a cube | Not in these papers |

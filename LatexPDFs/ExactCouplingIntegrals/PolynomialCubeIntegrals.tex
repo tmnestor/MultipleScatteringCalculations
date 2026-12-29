@@ -362,7 +362,34 @@ The first logarithm comes from the faces of the cube, whose diagonal is $\sqrt2$
 the cube itself, whose diagonal is $\sqrt3$ times the side. For even $m$ the kernel is a polynomial and the moments are
 rational.
 
-By Eq.~\eqref{eq:anbn}, $\bK_n$ draws on $m=n-1$ and $n+1$. Up to the factor $1/4\pi\mu$ of Eq.~\eqref{eq:kseries}, an
+\paragraph{The same in hypergeometric functions.} Both kinds of base case are one function,
+\begin{equation}\label{eq:onefunction}
+  H_\vartheta(x)={}_2F_1\bigl(\tfrac12,\vartheta;\tfrac32;-x^2\bigr),\qquad
+  \operatorname{arsinh}x=x\,H_{1/2}(x),\qquad \arctan x=x\,H_1(x),
+\end{equation}
+and with $z=ct$ in Eq.~\eqref{eq:lineL} an edge integral is $L[0;A;c;n]=c\,A^nH_{-n/2}(c/A)$. The three transcendental
+constants are its values where $x$ is the side of a cube divided by its side, its face diagonal and its body diagonal:
+\begin{equation}\label{eq:threevalues}
+  \ln\bigl(1+\sqrt2\bigr)=H_{1/2}(1),\qquad
+  \ln\bigl(2+\sqrt3\bigr)=\sqrt2\,H_{1/2}\bigl(1/\sqrt2\bigr),\qquad
+  \pi=2\sqrt3\,H_1\bigl(1/\sqrt3\bigr).
+\end{equation}
+A face integral is one function of two variables. With $u=y^2/b^2$ and $v=z^2/c^2$, Eq.~\eqref{eq:faceJ} becomes the double
+integral of Appell's second function \citep[Eq.~16.15.2]{DLMF},
+\begin{equation}\label{eq:appell}
+  J[q,r;a;b,c;n]=\frac{a^n\,b^{q+1}c^{r+1}}{(q+1)(r+1)}\,
+  F_2\Bigl(-\tfrac n2;\tfrac{q+1}2,\tfrac{r+1}2;\tfrac{q+3}2,\tfrac{r+3}2;-\tfrac{b^2}{a^2},-\tfrac{c^2}{a^2}\Bigr),
+\end{equation}
+where $F_2$ is defined by that integral when its series diverges. A box integral that converges is then a weighted sum of three such values, one
+for each face away from the singular point, for any monomial, any sides and any real $n$. For even $n\ge0$ the series ends and the
+value is rational; for odd $n$ the recurrences of \S\ref{sec:blocks} reduce it to Eq.~\eqref{eq:onefunction}. Such forms are
+known for the plain powers of the distance in a unit cube. \citet{Bailey2007} give the mean power of the distance from a corner of the square as one
+${}_2F_1$, \citet{Bailey2010} prove that for whole powers the means are sums and products of hypergeometric
+values in up to four dimensions, and \citet{Ananthanarayan2024} give the mean from a corner of the cube, for a general power, in
+hypergeometric functions of two variables. Equation~\eqref{eq:appell} says what the integrals are. It is not how the blocks are evaluated: the
+digits are lost when rounded moments are combined, however well each is evaluated (\S\ref{sec:conditioning}).
+
+\paragraph{What the blocks inherit.} By Eq.~\eqref{eq:anbn}, $\bK_n$ draws on $m=n-1$ and $n+1$. Up to the factor $1/4\pi\mu$ of Eq.~\eqref{eq:kseries}, an
 even power of $k_Sh$ is therefore a rational combination of the six constants and an odd power is rational. The
 derivation confirms both through the highest power computed: the constants that occur in $\bK_0$, $\bK_2$, $\bK_4$
 and $\bK_6$ are exactly the six, and every entry of $\bK_1$, $\bK_3$ and $\bK_5$ is rational. In the static strain
@@ -1644,6 +1671,7 @@ computed from the stored errors by \texttt{scripts/compute\_convergence\_orders.
 result & script or notebook, and stored results \\
 \midrule
 Published box integrals, Eq.~\eqref{eq:delta3} & \path{scripts/check_box_integral_literature.py}$^\dagger$ \\
+Hypergeometric forms, Eqs.~\eqref{eq:onefunction} to \eqref{eq:appell} & \path{scripts/check_hypergeometric_forms.py}$^\dagger$ \\
 Moments and blocks of the single cell, \S\ref{sec:onecell}, Table~\ref{tab:checks} &
 \path{scripts/derive_legendre_cell_dynamic.py}$^\dagger$; every moment and reduced entry, exact, in
 \path{self_moments_exact.pkl} and \path{self_blocks_irreps.txt} of \path{LatexPDFs/ExactCouplingIntegrals/data} \\

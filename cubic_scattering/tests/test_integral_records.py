@@ -125,6 +125,14 @@ def test_distant_block_record_holds_every_route() -> None:
         assert row["routes"]["gauss"]["error"] < 1e-12
 
 
+def test_the_master_integrals_have_their_hypergeometric_forms() -> None:
+    record = stored("check_hypergeometric_forms")["largest_relative_difference"]
+    other = record.pop("boxes, other powers")
+    assert set(record) == {"edges", "arsinh and arctan", "three constants", "faces", "boxes, odd powers"}
+    assert max(record.values()) < 1e-18
+    assert other < 1e-11  # the reference is a quadrature
+
+
 def test_box_integral_literature_agrees_and_needs_six_constants() -> None:
     record = stored("check_box_integral_literature")
     assert max(record["closed_forms"].values()) < 1e-34
