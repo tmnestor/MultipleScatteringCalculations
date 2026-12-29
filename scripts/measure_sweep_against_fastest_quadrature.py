@@ -59,7 +59,7 @@ def touching_static(c: tuple, h: float, ref: ReferenceMedium, n_source: int, n_t
 
 
 def touching_dynamic(
-    c: tuple, h: float, omega: float, ref: ReferenceMedium, n_source: int, n_test: int
+    c: tuple, h: float, omega: float, ref: ReferenceMedium, n_source: int, n_test: int, points: int = POINTS
 ) -> NDArray:
     """The rest of the block at one frequency: singular as 1/r, by the same (Duffy) rule of the s-form."""
     out = blocks._sform(
@@ -67,7 +67,7 @@ def touching_dynamic(
         h,
         (0, 0, 0),
         lambda x: kernel_9x9(x, omega, ref, static=False).reshape(len(x), 81),
-        POINTS,
+        points,
         n_source,
         n_test,
     )

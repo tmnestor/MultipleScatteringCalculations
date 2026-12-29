@@ -113,16 +113,30 @@ def test_the_plain_stopping_rule_keeps_five_terms_at_least() -> None:
 
 
 def test_the_record_of_the_sweeps() -> None:
-    """The three routes agree; the series beats the quadrature; plain sampling is no worse over a long sweep."""
-    path = Path(__file__).resolve().parents[2] / "scripts" / "measure_distant_sweep.json"
+    """Four routes give the same blocks. Over a long sweep the series beats the quadrature, and sampling both."""
+    path = Path(__file__).resolve().parents[2] / "scripts" / "measure_sweep_routes.json"
     record = json.loads(path.read_text())
     assert [(g["n_sub"], g["n_test"]) for g in record["grids"]] == [(6, 4), (10, 4), (14, 4), (6, 10)]
     for grid in record["grids"]:
         assert grid["narrow"]["offsets_with_phase_taken_out"] == 0
         assert grid["wide"]["offsets_with_phase_taken_out"] == grid["wide"]["offsets"]
         for row in (grid["narrow"], grid["wide"]):
-            assert max(row["largest_difference"].values()) < 5e-14
-            long = row["times_cheaper_than_quadrature"]["1024"]
-            assert 1.0 < long["series"] < long["samples"]
-            assert row["stored_MB"]["series"] < row["stored_MB"]["samples"]
+            assert max(row["largest_difference"].values()) < 1e-14
+            long = row["totals_s"]["1024"]
+            assert long["sampling"] < long["series"] < long["mixed"] < long["quadrature"]
+            assert row["stored_MB"]["series"] < row["stored_MB"]["sampling"]
     assert 1.5 < record["solves"]["quadrature_over_series"] < 2.2
+
+
+def test_the_points_the_touching_blocks_need() -> None:
+    """Ten points per axis are enough in the narrow sweep and leave 3e-13 in the wide one; twelve are enough there."""
+    path = Path(__file__).resolve().parents[2] / "scripts" / "check_touching_points.json"
+    rows = json.loads(path.read_text())["rows"]
+    worst = {
+        (k, p): max(r["errors"][p] for r in rows if r["k_S_h"] == k)
+        for k in (0.0625, 0.5)
+        for p in ("10", "12")
+    }
+    assert worst[0.0625, "10"] < 1e-14
+    assert 2.5e-13 < worst[0.5, "10"] < 3.5e-13
+    assert worst[0.5, "12"] < 1e-14

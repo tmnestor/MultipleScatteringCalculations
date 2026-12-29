@@ -96,16 +96,37 @@ def test_integrals_abstract_sphere() -> None:
 
 
 def test_integrals_abstract_makes_no_claim_of_speed() -> None:
-    """Against a quadrature that repeats nothing the sweep gains 1.2 to 1.4 times at most: no headline."""
+    """Interpolating a sampled quadrature beats the series over a long sweep: no headline, and the paper says so."""
     assert "times less" not in abstract("Integrals")
     assert "cost" not in PAPERS["Integrals"].with_name("highlights.txt").read_text()
     text = " ".join(source(PAPERS["Integrals"]).split())
-    assert "cheaper than quadrature by a factor of $1.2$ to $1.4$" in text
-    grids = record("measure_sweep_against_fastest_quadrature.json")["grids"]
-    long = [g["sweeps"]["1024"]["quadrature_over_series"] for g in grids]
-    assert (round(min(long), 1), round(max(long), 1)) == (1.2, 1.4)
-    short = [1.0 / g["sweeps"]["256"]["quadrature_over_series"] for g in grids]
-    assert 2.0 < min(short) and max(short) < 3.0  # two to three times dearer
+    assert "sampling is the cheapest over a long sweep" in text
+    grids = [g for g in record("measure_sweep_routes.json")["grids"] if g["n_test"] == 4]
+    totals = [g[s]["totals_s"]["1024"] for g in grids for s in ("narrow", "wide")]
+    gains = [t["quadrature"] / t["series"] for t in totals]
+    ends = [f"{x:.1f}" if x < 9.95 else f"{x:.0f}" for x in (min(gains), max(gains))]
+    assert f"${ends[0]}$ to ${ends[1]}$ times cheaper than quadrature at every frequency" in text
+
+
+def test_the_table_of_the_sweep_is_the_record() -> None:
+    """Every cost printed in the paper's table of the sweep."""
+    text = source(PAPERS["Integrals"])
+    table = text[: text.index(r"\label{tab:sweep}")].rsplit(r"\midrule", 1)[1].split(r"\bottomrule")[0]
+    rows = [line.rstrip("\\ ").split("&")[2:] for line in table.splitlines() if "&" in line]
+    grids = [g for g in record("measure_sweep_routes.json")["grids"] if g["n_test"] == 4]
+    want = []
+    for g in grids:
+        for route in ("quadrature", "mixed", "series", "sampling"):
+            row = []
+            for s in (g["narrow"], g["wide"]):
+                row += [s["once_s"][route], 1e3 * s["per_frequency_s"][route]]
+                row += [s["totals_s"][c][route] for c in ("256", "1024")]
+            want.append(row)
+    assert len(rows) == len(want) == 12
+    for printed, values in zip(rows, want, strict=True):
+        for cell, value in zip(printed, values, strict=True):
+            shown = f"${value:.1f}$" if value < 10 else f"${value:.0f}$"
+            assert cell.strip() == (shown if value else "none")
 
 
 def test_integrals_abstract_irregular_body() -> None:
