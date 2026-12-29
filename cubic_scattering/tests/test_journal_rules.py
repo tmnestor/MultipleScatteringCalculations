@@ -113,3 +113,13 @@ def test_a_preprint_is_marked_as_one_with_its_doi(name: str) -> None:
     for k, (kind, body) in cited_entries(name).items():
         if kind == "misc" and "arXiv" in body:
             assert "Preprint, arXiv:" in body and "10.48550/arXiv." in body, k
+
+
+def test_each_figure_of_the_integrals_paper_says_how_it_was_drawn() -> None:
+    """The guide asks for it in every caption, and in the general statement, when a tool helped to draw a figure."""
+    text = PAPERS["Integrals"][0].read_text()
+    figures = re.findall(r"\\begin\{figure\}.*?\\end\{figure\}", text, re.S)
+    assert figures
+    assert [f for f in figures if "written with the help of" not in " ".join(f.split())] == []
+    statement = text[text.index(r"\paragraph{Manuscript preparation.}") :]
+    assert "TikZ code" in statement and "Python scripts" in statement
