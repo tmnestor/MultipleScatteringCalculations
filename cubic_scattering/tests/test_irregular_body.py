@@ -92,9 +92,20 @@ def test_the_record_covers_every_version_and_grid(record) -> None:
 
 
 def test_the_record_of_the_cost(record) -> None:
-    for grid in record["cost"]["grids"]:
-        assert grid["largest_difference_of_the_routes"] < 1e-14
-        assert grid["all_versions_quadrature_s"] > 2.0 * grid["all_versions_table_s"]
+    """Both routes give the same blocks, and the totals are those of the stored steps."""
+    cost = record["cost"]
+    runs = cost["frequencies"] * cost["versions"]
+    for grid in cost["grids"]:
+        assert grid["largest_difference_of_the_routes"] < 2e-14
+        mean = grid["per_frequency_mean_s"]
+        shared = mean["rest_of_operator"] + mean["solve"] + mean["receivers"]
+        assert grid["all_versions_table_s"] == pytest.approx(
+            grid["first_use_s"] + runs * (shared + mean["table"])
+        )
+        assert grid["all_versions_quadrature_s"] == pytest.approx(
+            2 * grid["static_once_s"] + runs * (shared + mean["quadrature"])
+        )
+        assert mean["table"] < mean["quadrature"]
 
 
 def test_the_record_of_the_sections(record) -> None:
@@ -106,10 +117,12 @@ def test_the_record_of_the_sections(record) -> None:
 
 
 def test_the_sweep_against_the_fastest_quadrature() -> None:
-    """The mixed route is at least as cheap as the series on every grid of the sweep, and beats quadrature."""
-    rows = json.loads((SCRIPTS / "measure_sweep_against_fastest_quadrature.json").read_text())["grids"]
-    assert [r["n_sub"] for r in rows] == [6, 10, 14]
-    for r in rows:
-        long = r["sweeps"]["1024"]
-        assert long["quadrature_over_mixed"] > 3.0
-        assert long["quadrature_over_series"] < long["as_stored_before"]
+    """The routes agree, and the saving stored before is an overstatement on every grid."""
+    record = json.loads((SCRIPTS / "measure_sweep_against_fastest_quadrature.json").read_text())
+    assert [r["n_sub"] for r in record["grids"]] == [6, 10, 14]
+    for r in record["grids"]:
+        assert r["largest_difference_of_the_routes"] < 1e-14
+        for sweep in r["sweeps"].values():
+            assert sweep["quadrature_over_series"] < sweep["as_stored_before"]
+    for case in record["touching"]:
+        assert case["table_per_frequency_s"] < case["dynamic_per_frequency_s"] < case["static_once_s"]

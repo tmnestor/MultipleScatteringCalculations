@@ -24,7 +24,7 @@ WHAT IS MEASURED
     laws       energy: scattered power against the forward amplitude; reciprocity between two directions,
                P to P and P to S;
     cost       the whole time to a section, the solves included, with the touching blocks from the table and
-               by quadrature. The distant blocks are the same in both, by the fastest rule of the package
+               by quadrature (its static part once, the rest at each frequency). The distant blocks are the same in both, by the fastest rule of the package
                (``coupling_blocks_far_lattice``);
     sections   the scattered displacement at a line of receivers above the body, in time.
 
@@ -48,6 +48,11 @@ from numpy.typing import NDArray
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
+from measure_sweep_against_fastest_quadrature import (  # noqa: E402
+    TOUCHING,
+    touching_dynamic,
+    touching_static,
+)
 from timing_record import machine_record, write_record  # noqa: E402
 
 from cubic_scattering.effective_contrasts import MaterialContrast, ReferenceMedium  # noqa: E402
@@ -66,7 +71,6 @@ from cubic_scattering.graded_voxel.solver import GradedVoxelResult  # noqa: E402
 from cubic_scattering.sphere_scattering import _voigt_to_tensor  # noqa: E402
 
 A = 100.0  # m: every lobe lies within this radius
-TOUCHING = ((0, 0, 0), (1, 0, 0), (1, 1, 0), (1, 1, 1))
 
 
 class Lobe(NamedTuple):
@@ -401,7 +405,12 @@ def grid_cost(p: int, n: int) -> dict:
     for c in TOUCHING:  # the first use reads the table and contracts it once
         blocks.near_block_series(c, h, KA_MAX * ref.beta / A, ref, n_source, n_test)
     first_use = time.perf_counter() - t0
-    solve(ref, lobes, band(ref)[0], n, p)  # the projection of the medium and the symmetry tables, kept
+    t0 = time.perf_counter()
+    static = [touching_static(c, h, ref, n_source, n_test) for c in TOUCHING]
+    static_once = time.perf_counter() - t0
+    # the projection of the medium, the symmetry tables and the quadrature rules, made once and kept
+    solve(ref, lobes, band(ref)[0], n, p)
+    touching_dynamic(TOUCHING[0], h, band(ref)[0], ref, n_source, n_test)
     steps: dict[str, list[float]] = {
         k: [] for k in ("table", "quadrature", "rest_of_operator", "solve", "receivers")
     }
@@ -411,7 +420,10 @@ def grid_cost(p: int, n: int) -> dict:
         t0 = time.perf_counter()
         s = [blocks.near_block_series(c, h, omega, ref, n_source, n_test) for c in TOUCHING]
         t1 = time.perf_counter()
-        q = [blocks.near_block(c, h, omega, ref, n_source=n_source, n_test=n_test) for c in TOUCHING]
+        q = [
+            touching_dynamic(c, h, omega, ref, n_source, n_test) + f
+            for c, f in zip(TOUCHING, static, strict=True)
+        ]
         t2 = time.perf_counter()
         timings: dict[str, float] = {}
         res = solve(ref, lobes, omega, n, p, timings=timings)
@@ -423,22 +435,24 @@ def grid_cost(p: int, n: int) -> dict:
         steps["rest_of_operator"].append(timings["kernel_s"] - (t1 - t0))
         steps["solve"].append(timings["solve_s"])
         steps["receivers"].append(t4 - t3)
-        differ.append(max(relative(x, y) for x, y in zip(s, q, strict=True)))
+        differ.append(max(relative(x, y) for x, y in zip(q, s, strict=True)))
         cells = len(res.centres)
     mean = {k: float(np.mean(v)) for k, v in steps.items()}
     shared = mean["rest_of_operator"] + mean["solve"] + mean["receivers"]
     runs = N_FREQ * len(VERSIONS)
+    media = len({(r.alpha, r.beta, r.rho) for r, _ in VERSIONS.values()})
     return {
         "degree": p,
         "across": n,
         "cells": cells,
         "unknowns": cells * 9 * n_test,
         "first_use_s": first_use,
+        "static_once_s": static_once,
         "per_frequency_s": steps,
         "per_frequency_mean_s": mean,
         "largest_difference_of_the_routes": max(differ),
         "all_versions_table_s": first_use + runs * (shared + mean["table"]),
-        "all_versions_quadrature_s": runs * (shared + mean["quadrature"]),
+        "all_versions_quadrature_s": media * static_once + runs * (shared + mean["quadrature"]),
     }
 
 
@@ -454,8 +468,9 @@ def cost() -> dict:
     for row in out["grids"]:
         steps = ", ".join(f"{k} {v:.3f}" for k, v in row["per_frequency_mean_s"].items())
         print(f"  degree {row['degree']}, {row['across']} across, {row['unknowns']} unknowns: seconds a frequency: "
-              f"{steps}; first use {row['first_use_s']:.1f} s; all sections {row['all_versions_table_s'] / 60:.1f} min "
-              f"with the table, {row['all_versions_quadrature_s'] / 60:.1f} by quadrature; routes differ by "
+              f"{steps}; once: table read {row['first_use_s']:.1f} s, static part {row['static_once_s']:.1f} s; all "
+              f"sections {row['all_versions_table_s'] / 60:.2f} min with the table, "
+              f"{row['all_versions_quadrature_s'] / 60:.2f} by quadrature; routes differ by "
               f"{row['largest_difference_of_the_routes']:.1e}", flush=True)  # fmt: skip
     return out
 
