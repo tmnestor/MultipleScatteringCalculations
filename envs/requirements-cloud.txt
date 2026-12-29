@@ -1,8 +1,8 @@
 # Python packages for the cloud sessions.
-# Versions pinned to match envs/seismic.yml, the local conda env; keep the two in step.
+# Versions pinned to match envs/seismic.yml, the local conda env, but for those with a note; keep the two in step.
 # Also the pip half of envs/seismic-linux.yml (conda on Linux) and of the AWS images (aws/README.md).
 # No torch: only the GPU solvers use it (imported lazily), and their tests are skipped without it.
-numpy==2.4.2
+numpy==2.4.6  # not 2.4.2: its OpenBLAS returns wrong threaded dot products and norms on Graviton
 scipy==1.17.1
 sympy==1.14.0
 mpmath==1.3.0
