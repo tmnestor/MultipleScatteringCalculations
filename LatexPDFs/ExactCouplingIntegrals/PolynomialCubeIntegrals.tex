@@ -50,7 +50,8 @@ the operator that results is the natural object for inversion, where the contras
 \citep{Jakobsen2012,Jakobsen2020}.
 
 The cells of this paper are Galerkin cells: each carries the displacement and the strain as polynomials, and the
-equation is tested against the same polynomials. Their merit is cheap order. Cell for cell they are no more accurate
+equation is tested against the same polynomials. The degree of a cell is the highest total degree of these
+polynomials, the sum of the powers of the three coordinates. The merit of Galerkin cells is cheap order. Cell for cell they are no more accurate
 than point-matching cells of the same degree, which impose the equation at the centre of the cell, but raising their
 degree raises their order at small cost in unknowns. On a graded sphere, given the same cell means of the medium, the
 cell of degree one needs $7.5$ to $25$ times fewer unknowns than the classical point-matching cell, a factor that grows
@@ -190,9 +191,18 @@ $2p+2$, but only at second, second and fourth order when their strain is the der
 (Supplement~\S\ref{sec:strainmodel}, Table~\ref{tab:strainlayer}).
 
 \paragraph{Cells and blocks.} A cell is a cube of half-width $h$ centred at $\mathbf{x}_c$, with
-local coordinates $\bxi=(\mathbf{x}-\mathbf{x}_c)/h\in[-1,1]^3$. It carries the state as a polynomial in $\bxi$, by its
-Legendre moments of degree at most one (four functions: the degree-one cell) or two (ten: the degree-two cell), and
-the equation is tested against the same functions: a Galerkin cell. The source density, the contrast times the
+local coordinates $\bxi=(\mathbf{x}-\mathbf{x}_c)/h\in[-1,1]^3$. It carries the state as a polynomial in $\bxi$, written in
+products of Legendre polynomials of the three coordinates. With $P_k$ the Legendre polynomial of degree $k$, $P_0(x)=1$,
+$P_1(x)=x$ and $P_2(x)=\tfrac12(3x^2-1)$, the products of total degree at most one are the four functions
+\begin{equation}\label{eq:cellone}
+  1,\quad\xi_0,\quad\xi_1,\quad\xi_2 ,
+\end{equation}
+which make the \emph{degree-one cell}. Those of total degree at most two are ten, the four and
+\begin{equation}\label{eq:celltwo}
+  P_2(\xi_0),\quad P_2(\xi_1),\quad P_2(\xi_2),\quad\xi_0\xi_1,\quad\xi_0\xi_2,\quad\xi_1\xi_2 ,
+\end{equation}
+and make the \emph{degree-two cell}. They are orthogonal over the cube and are called $L_a$. The integral of a function
+over the cell against $L_a$ is its Legendre moment. The equation is tested against the same functions: a Galerkin cell. The source density, the contrast times the
 state, is written in the monomials $m_c(\bxi')=\xi_0'^{\,e_0}\xi_1'^{\,e_1}\xi_2'^{\,e_2}$ of the source cell's
 coordinates. With a contrast of the same degree as the field these have degree at most two or four, $10$ or $35$ of
 them. The cells $m$ and $n$ couple through the blocks
@@ -200,7 +210,7 @@ them. The cells $m$ and $n$ couple through the blocks
   \bK_{ac}(\bR)=\int_{V_m}\!\int_{V_n}L_a(\bxi)\,\bP(\mathbf{x}-\mathbf{x}')\,m_c(\bxi')\,
   \dd^3x\,\dd^3x',\qquad \bR=\mathbf{x}_m-\mathbf{x}_n,
 \end{equation}
-$L_a$ a test function of the field cell (Figure~\ref{fig:block}). They are computed with test monomials and
+$L_a$ now the test function, on the field cell (Figure~\ref{fig:block}). They are computed with test monomials and
 recombined into the orthogonal $L_a$. The integer offset between the cells is $\bo=\bR/2h$. The cells touch when
 $\max_i|o_i|\le1$, and the self cell and its $26$ neighbours fall into four geometries up to the
 symmetries of the cube: self, face, edge and corner contact.
@@ -826,6 +836,13 @@ its solution as a boundary-value problem for integrals over boxes, in the litera
 limited, and this is a statement of what we did not find.
 
 \subsection{What the power basis costs, and why}\label{sec:conditioning}
+
+\paragraph{Two bases for one piece.} On each piece the weight $W_{ac}$ is a polynomial, and it can be written in more
+than one way. The \emph{power basis} writes it in powers of $\bt$, the coordinates measured from the singular point. The
+\emph{Legendre basis} writes it in Legendre polynomials of the piece's own coordinates, each scaled to run from $-1$ to
+$1$ across the piece; on a piece that holds the singular point they are used on the faces opposite that point
+(\S\ref{sec:pyramids}). Both give the same integral in exact arithmetic. This choice is separate from that of the
+functions $L_a$ of the cell, which stay the same throughout.
 
 \paragraph{Measuring the conditioning.} Every evaluation below ends in a sum, $S=\sum_na_n$, of terms computed to
 a relative accuracy near the unit round-off $\varepsilon$. Its rounding error is then at most about
