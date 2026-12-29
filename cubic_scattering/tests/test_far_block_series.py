@@ -1,5 +1,8 @@
 """The Galerkin far blocks as a series in the wavenumber: coefficients independent of frequency and size."""
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -66,3 +69,49 @@ def test_far_series_rejects_touching_offsets():
 def test_far_series_refuses_a_frequency_beyond_its_terms():
     with pytest.raises(ValueError, match="coupling_block"):
         blocks.far_block_series((9, 9, 9), 1.25, 3.0 * REF.beta / 1.25, REF)
+
+
+@pytest.mark.parametrize("ks_h", [0.0625, 0.5, 2.0])
+def test_the_series_without_the_phase_holds_where_the_plain_one_is_refused(ks_h: float) -> None:
+    """Sixteen cells apart, k_S r up to 71: round-off at every frequency from one set of coefficients."""
+    off, h = (16, 0, 0), 1.25
+    omega = ks_h * REF.beta / h
+    if ks_h >= 0.5:
+        with pytest.raises(ValueError, match="needs more than"):
+            blocks.far_block_series(off, h, omega, REF)
+    series = blocks.far_block_phase_series(off, h, omega, REF)
+    assert _rel(series, blocks.coupling_block(off, h, omega, REF)) < 1e-14
+
+
+def test_the_terms_of_the_phase_series_do_not_grow_with_the_distance() -> None:
+    assert [blocks.phase_series_terms(k) for k in (0.0625, 0.5)] == [15, 25]
+    assert blocks.phase_series_terms(blocks.PHASE_SERIES_KH_MAX) <= blocks.PHASE_SERIES_T_MAX + 1
+
+
+def test_the_two_series_cover_each_other() -> None:
+    """At low frequency only the plain series holds; the choice between them holds at every frequency."""
+    off, h = (4, 3, 2), 1.0
+    low = 1e-4 * REF.beta / h
+    want = blocks.coupling_block(off, h, low, REF)
+    assert _rel(blocks.far_block_phase_series(off, h, low, REF), want) > 1e-12
+    for ks_h in (1e-4, 0.0625, 0.15, 0.5, 1.0):
+        omega = ks_h * REF.beta / h
+        want = blocks.coupling_block(off, h, omega, REF)
+        assert _rel(blocks.distant_block_series(off, h, omega, REF), want) < 5e-15
+
+
+def test_the_phase_series_refuses_what_it_cannot_reach() -> None:
+    with pytest.raises(ValueError, match="touches"):
+        blocks.far_block_phase_series((1, 1, 0), 1.0, 100.0, REF)
+    short = np.zeros((10, 2, 4, 10, 81))
+    with pytest.raises(ValueError, match="Fix: use coupling_block"):
+        blocks.far_block_phase_series((4, 0, 0), 1.0, 0.5 * REF.beta, REF, coeffs=short)
+
+
+def test_the_record_of_the_phase_series() -> None:
+    path = Path(__file__).resolve().parents[2] / "scripts" / "measure_phase_series.json"
+    record = json.loads(path.read_text())
+    rows = [r for field in record["accuracy"].values() for r in field]
+    assert max(r["k_S_r_max"] for r in rows) > 500.0
+    assert max(r["errors"]["chosen"] for r in rows) < 3e-14
+    assert max(r["errors"]["chosen"] for r in rows if r["k_S_h"] <= 0.5) < 5e-15

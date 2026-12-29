@@ -871,19 +871,21 @@ def _far_family_kernels(X: NDArray, ts: range) -> NDArray:
 
     Z runs over (t, family, 81) for t in ts; ``kernel._assemble`` is linear in (G, d G, d d G).
     """
+    return np.concatenate(
+        [c for t in ts for c in _family_columns(_power_derivative_tensors(X, t - 1))], axis=1
+    )
+
+
+def _family_columns(tensors: list[NDArray]) -> list[NDArray]:
+    """The propagators of G = delta_ij f and of G = d_i d_j f, each (N, 81), from d^a f for |a| = 0 .. 4."""
     eye = np.eye(3)
-    cols = []
-    for t in ts:
-        f0, f1, f2, f3, f4 = _power_derivative_tensors(X, t - 1)
-        g_a = (
-            eye * f0[:, None, None],
-            eye[None, :, :, None] * f1[:, None, None, :],
-            eye[None, :, :, None, None] * f2[:, None, None, :, :],
-        )
-        g_b = (f2, f3, f4)
-        for g, gd, gdd in (g_a, g_b):
-            cols.append(_assemble(g, gd, gdd).real.reshape(len(X), 81))
-    return np.concatenate(cols, axis=1)
+    f0, f1, f2, f3, f4 = tensors
+    g_a = (
+        eye * f0[:, None, None],
+        eye[None, :, :, None] * f1[:, None, None, :],
+        eye[None, :, :, None, None] * f2[:, None, None, :, :],
+    )
+    return [_assemble(g, gd, gdd).real.reshape(len(f0), 81) for g, gd, gdd in (g_a, (f2, f3, f4))]
 
 
 @cache
@@ -963,6 +965,166 @@ def far_block_series(
     w = w * (h ** (5.0 + np.arange(n_terms)))[:, None] * np.array([1.0, h**-2])[None, :]
     out = np.tensordot(w, coeffs[:n_terms], axes=([0, 1], [0, 1])) * h ** (-_far_component_order())
     return _to_field_rows(out.reshape(n_test, n_source, 9, 9))
+
+
+# ---------------------------------------------------------------------------
+# Far blocks as a series in the wavenumber with the phase taken out
+# ---------------------------------------------------------------------------
+
+#: the highest power t of k kept in ``far_phase_coefficients``: enough for k_S h up to 2
+PHASE_SERIES_T_MAX = 45
+PHASE_SERIES_KH_MAX = 2.0
+#: the k_S r (r the largest separation) from which ``distant_block_series`` takes the phase out
+PHASE_SERIES_FROM = 2.0
+
+
+def _phase_radial(r: NDArray, r0: float, n: int) -> list[NDArray]:
+    """(r^-1 d/dr)^q [(r - r0)^n / r] for q = 0 .. 4.
+
+    With s = r - r0 the operator takes s^a r^b to a s^(a-1) r^(b-1) + b s^a r^(b-2), so every q is a short
+    sum of such products, exact but for rounding.
+    """
+    terms: dict[tuple[int, int], float] = {(n, -1): 1.0}
+    s, out = r - r0, []
+    for _ in range(5):
+        out.append(cast("NDArray", sum(c * s**a * r ** float(b) for (a, b), c in terms.items())))
+        following: dict[tuple[int, int], float] = defaultdict(float)
+        for (a, b), c in terms.items():
+            if a:
+                following[a - 1, b - 1] += a * c
+            following[a, b - 2] += b * c
+        terms = dict(following)
+    return out
+
+
+def _radial_derivative_tensors(X: NDArray, radial: list[NDArray]) -> list[NDArray]:
+    """d^a f at separations X for |a| = 0 .. 4, from (r^-1 d/dr)^q f, as ``_power_derivative_tensors``."""
+    values: dict[tuple[int, int, int], NDArray] = {}
+    out = []
+    for order in range(5):
+        tensor = np.zeros((len(X),) + (3,) * order)
+        for idx in itertools.product(range(3), repeat=order):
+            a = (idx.count(0), idx.count(1), idx.count(2))
+            if a not in values:
+                values[a] = cast(
+                    "NDArray",
+                    sum(
+                        coef * X[:, 0] ** e0 * X[:, 1] ** e1 * X[:, 2] ** e2 * radial[q]
+                        for coef, (e0, e1, e2), q in derivative_terms(a)
+                    ),
+                )
+            tensor[(slice(None), *idx)] = values[a]  # type: ignore[index]
+        out.append(tensor)
+    return out
+
+
+def _phase_family_kernels(X: NDArray, ts: range, r0: float) -> NDArray:
+    """``_far_family_kernels`` with r^(t-1) replaced by (r - r0)^t / r, shape (N, Z)."""
+    r = np.linalg.norm(X, axis=1)
+    return np.concatenate(
+        [c for t in ts for c in _family_columns(_radial_derivative_tensors(X, _phase_radial(r, r0, t)))],
+        axis=1,
+    )
+
+
+@cache
+def far_phase_coefficients(
+    offset: tuple[int, int, int], n_source: int = 10, n_test: int = 4, t_max: int = PHASE_SERIES_T_MAX
+) -> NDArray:
+    """The coefficients of ``far_block_phase_series``, laid out as ``far_series_coefficients``.
+
+    With r0 = 2 |offset| the distance of the centres (h = 1), the radial functions are (r - r0)^t / r.
+    Independent of the frequency, the cell size and the medium. The Gauss rule is that of k_S h =
+    PHASE_SERIES_KH_MAX, so that the series equals the Gauss block at every frequency it serves.
+
+    Raises:
+        ValueError: when the offset touches (``gauss_order``).
+    """
+    n_q = gauss_order(offset, PHASE_SERIES_KH_MAX)
+    r0 = 2.0 * float(np.linalg.norm(offset))
+    out = np.zeros((t_max + 1, 2, n_test, n_source, 81))
+    for t0 in range(0, t_max + 1, _FAR_T_CHUNK):
+        ts = range(t0, min(t0 + _FAR_T_CHUNK, t_max + 1))
+        kernel_at = functools.partial(_phase_family_kernels, ts=ts, r0=r0)
+        part = _sform(offset, 1.0, (0, 0, 0), kernel_at, n_q, n_source, n_test)
+        out[t0 : ts.stop] = np.moveaxis(part.real.reshape(n_test, n_source, len(ts), 2, 81), (2, 3), (0, 1))
+    return out
+
+
+def phase_series_terms(ks_h: float, tol: float = 1e-14) -> int:
+    """The number of terms of the phase series at k_S h: the same at every distance.
+
+    |r - r0| <= 2 sqrt(3) h whatever the distance. Four derivatives fall on (r - r0)^t, so the term t is
+    bounded by x^(t-4) / (t-4)! of the block, x = 2 sqrt(3) k_S h.
+    """
+    x, t = 2.0 * math.sqrt(3.0) * ks_h, 5
+    while x ** (t - 4) / math.factorial(t - 4) >= tol:
+        t += 1
+    return t
+
+
+def far_block_phase_series(
+    offset: tuple[int, int, int],
+    h: float,
+    omega: float,
+    ref: ReferenceMedium,
+    n_source: int = 10,
+    n_test: int = 4,
+    tol: float = 1e-14,
+    coeffs: NDArray | None = None,
+) -> NDArray:
+    """K[a, c] of a non-touching offset as a power series in the wavenumber with the phase taken out.
+
+        exp(i k r) / r = exp(i k r0) sum_t (i k)^t / t! (r - r0)^t / r,    r0 the distance of the centres.
+
+    ``far_block_series`` expands about r = 0: its terms grow like (k r)^t / t! before they cancel, and the
+    digits go with them. Here |r - r0| <= 2 sqrt(3) h, so the terms neither grow nor multiply with the
+    distance. The coefficients are still independent of the frequency; each wave speed carries its own
+    phase. In the difference g_S - g_P the two phases cancel when k_S r is small, and the digits lost are
+    those of (k_S r)^-2: there the plain series is the one to use (``distant_block_series`` chooses).
+
+    Raises:
+        ValueError: when the offset touches, or the coefficients do not reach ``tol`` at this frequency.
+    """
+    if coeffs is None:
+        coeffs = far_phase_coefficients(tuple(offset), n_source, n_test)
+    k_p, k_s = omega / ref.alpha, omega / ref.beta
+    n_terms = phase_series_terms(abs(k_s) * h, tol)
+    if n_terms > len(coeffs):
+        raise ValueError(
+            f"far_block_phase_series: k_S h = {abs(k_s) * h:.2f} needs {n_terms} terms for tol = {tol:g}, and the "
+            f"coefficients hold {len(coeffs)}. Fix: use coupling_block (Gauss) at this frequency, or coefficients "
+            f"with a larger t_max."
+        )
+    r0 = 2.0 * h * float(np.linalg.norm(offset))
+    t = np.arange(n_terms)
+    factorial = np.array([float(math.factorial(i)) for i in t])
+    shear = np.exp(1j * k_s * r0) * (1j * k_s * h) ** t / factorial
+    compression = np.exp(1j * k_p * r0) * (1j * k_p * h) ** t / factorial
+    w = np.stack([shear, (shear - compression) / (k_s * h) ** 2], axis=1)
+    w *= h**5 / (4.0 * np.pi * ref.mu)
+    out = np.tensordot(w, coeffs[:n_terms], axes=([0, 1], [0, 1])) * h ** (-_far_component_order())
+    return _to_field_rows(out.reshape(n_test, n_source, 9, 9))
+
+
+def distant_block_series(
+    offset: tuple[int, int, int],
+    h: float,
+    omega: float,
+    ref: ReferenceMedium,
+    n_source: int = 10,
+    n_test: int = 4,
+) -> NDArray:
+    """K[a, c] of a non-touching offset from frequency-independent coefficients, at any distance.
+
+    The plain series while k_S r is below PHASE_SERIES_FROM, r the largest separation of two points of the
+    cells, and the series with the phase taken out from there on.
+    """
+    r_max = (2.0 * float(np.linalg.norm(offset)) + 2.0 * math.sqrt(3.0)) * h
+    series = (
+        far_block_series if abs(omega) / ref.beta * r_max < PHASE_SERIES_FROM else far_block_phase_series
+    )
+    return series(offset, h, omega, ref, n_source, n_test)
 
 
 def coupling_block(
