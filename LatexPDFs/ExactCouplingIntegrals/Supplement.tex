@@ -296,10 +296,9 @@ piecewise form, and $2.0$ to $5.6$\,ms for the series in $k$ where it converges.
 
 \paragraph{The series with the phase taken out.} Table~\ref{tab:phase} sets the two series of \S\ref{sec:sweep} beside the Gauss
 rule: Eq.~\eqref{eq:kseries}, which expands the spherical wave about $r=0$, and Eq.~\eqref{eq:phaseblock}, which first takes out the
-phase between the centres of the cells. Read down the table, $k_Sr$ grows. In the first row it is very small, and the second
-series loses digits because the phases of the P and S waves nearly cancel. From the second row the first series loses digits as its
-terms grow, and from the fourth it is refused. The second series, from the second row on, stays within $1.1\times10^{-15}$ up to
-$k_Sh=0.5$, and at $k_Sh=2$ within $2.3\times10^{-14}$, at every distance.
+phase between the centres of the cells. Read down the table, $k_Sr$ grows. The first series loses digits as its terms
+grow, and from the fourth row it is refused. The second, with the weights of Eq.~\eqref{eq:phaselow}, stays within
+$2.4\times10^{-15}$ up to $k_Sh=0.5$, from the lowest frequency on, and at $k_Sh=2$ within $2.3\times10^{-14}$, at every distance.
 
 \begin{table}[h]
 \centering
@@ -308,12 +307,12 @@ $k_Sh=0.5$, and at $k_Sh=2$ within $2.3\times10^{-14}$, at every distance.
 \toprule
 offset & $k_Sh$ & $k_Sr$ & series about $r=0$ & phase taken out & Gauss \\
 \midrule
-$(2,0,0)$ & $10^{-4}$ & $0.0007$ & $3.3\times10^{-16}$ & $1.5\times10^{-9}$ & $2.5\times10^{-16}$ \\
-$(4,3,2)$ & $0.5$ & $7.1$ & $3.2\times10^{-14}$ & $6.8\times10^{-16}$ & $3.0\times10^{-16}$ \\
+$(2,0,0)$ & $10^{-4}$ & $0.0007$ & $3.3\times10^{-16}$ & $9.4\times10^{-16}$ & $2.5\times10^{-16}$ \\
+$(4,3,2)$ & $0.5$ & $7.1$ & $3.2\times10^{-14}$ & $6.1\times10^{-16}$ & $3.0\times10^{-16}$ \\
 $(64,0,0)$ & $0.0625$ & $8.2$ & $5.1\times10^{-13}$ & $7.4\times10^{-16}$ & $4.9\times10^{-16}$ \\
 $(8,0,0)$ & $0.5$ & $9.7$ & refused & $1.1\times10^{-15}$ & $6.6\times10^{-16}$ \\
-$(16,0,0)$ & $0.5$ & $17.7$ & refused & $7.4\times10^{-16}$ & $6.1\times10^{-16}$ \\
-$(75,74,73)$ & $0.5$ & $129.9$ & refused & $8.8\times10^{-16}$ & $7.5\times10^{-16}$ \\
+$(16,0,0)$ & $0.5$ & $17.7$ & refused & $7.5\times10^{-16}$ & $6.1\times10^{-16}$ \\
+$(75,74,73)$ & $0.5$ & $129.9$ & refused & $8.7\times10^{-16}$ & $7.5\times10^{-16}$ \\
 $(64,0,0)$ & $2$ & $262.9$ & refused & $2.3\times10^{-14}$ & $4.1\times10^{-15}$ \\
 $(75,74,73)$ & $2$ & $519.6$ & refused & $7.7\times10^{-15}$ & $6.1\times10^{-15}$ \\
 \bottomrule
@@ -325,10 +324,10 @@ $k_Sh=2$ the reference itself is known to $9\times10^{-15}$.}
 \label{tab:phase}
 \end{table}
 
-At $k_Sh=0.5$ a block by the second series costs $0.7$ to $0.8$\,ms at degree one, against $10$ to $32$\,ms by the Gauss rule, and
-$3.6$ to $4.3$\,ms against $29$ to $97$\,ms at degree two. Its coefficients to that frequency take $0.9$ to $2.2$\,s for each offset at
-degree one and $1.0$ to $2.5$\,s at degree two. For degree two the largest error of the two series, each used in its own range, is
-$2.2\times10^{-14}$, at sixteen cells and $k_Sh=2$, where the Gauss rule is wrong by $2.0\times10^{-14}$.
+At $k_Sh=0.5$ a block by the second series costs $0.7$ to $0.8$\,ms at degree one, against $8.0$ to $27$\,ms by the Gauss rule, and
+$3.5$ to $3.6$\,ms against $23$ to $85$\,ms at degree two. Its coefficients to that frequency take $0.8$ to $2.1$\,s for each offset at
+degree one and $0.9$ to $2.3$\,s at degree two. For degree two its largest error is
+$2.2\times10^{-14}$, at offset $(16,0,0)$ and $k_Sh=2$, where the Gauss rule is wrong by $2.0\times10^{-14}$.
 
 \section{The radiation pattern of a cell in complex directions}\label{sec:complexdirections}
 

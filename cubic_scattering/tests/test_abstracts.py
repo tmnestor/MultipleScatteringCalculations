@@ -129,6 +129,24 @@ def test_the_table_of_the_sweep_is_the_record() -> None:
             assert cell.strip() == (shown if value else "none")
 
 
+def test_the_memory_and_the_whole_solves_are_the_record() -> None:
+    """The table of the memory of the two sweeps, and the time of a frequency with its solve."""
+    text = source(PAPERS["Integrals"])
+    stored = record("measure_sampled_solves.json")
+    table = text[: text.index(r"\label{tab:memory}")].rsplit(r"\midrule", 1)[1].split(r"\bottomrule")[0]
+    rows = [[c.strip(" $\\") for c in line.split("&")] for line in table.splitlines() if "&" in line]
+    size = {(r["cells_across"], r["degree"]): r for r in stored["storage"]}
+    assert [int(r[0]) for r in rows] == [14, 24, 40]
+    for n, *cells in rows:
+        want = [size[int(n), d][k] for d in (1, 2) for k in ("series_GB", "sampling_GB")]
+        assert cells == [f"{w:.1f}" if w < 9.95 else f"{w:.0f}" for w in want]
+    mean = stored["mean_whole_s"]
+    flat = " ".join(text.split())
+    for route, name in (("quadrature", "the table and quadrature"), ("series", "the table and the series")):
+        assert rf"${mean[route]:.2f}$\,s with {name}" in flat
+    assert rf"${mean['sampling']:.2f}$\,s with sampled blocks" in flat
+
+
 def test_integrals_abstract_irregular_body() -> None:
     assert r"agree to $10^{-3}$ of the peak" in abstract("Integrals")
     rows = record("measure_irregular_body.json")["sections"]["versions"]

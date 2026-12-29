@@ -7,23 +7,23 @@
                  neighbouring offsets (compiled);
     mixed        the touching blocks from the stored table of universal moments, the others as above;
     series       the touching blocks from the table, the others by ``distant_sweep.DistantBlockSweep``: the power
-                 series in the wavenumber, with the phase between the centres taken out where k_S r is above 2.
+                 series in the wavenumber with the phase between the cells' centres taken out.
                  Integrals once for the grid, a weighted sum at each frequency;
     sampling     neither table nor series: the quadrature of the first route at Chebyshev points of the sweep,
                  once, and interpolation of every block in the frequency. The number of points is the smallest at
                  which the Chebyshev coefficients of exp(i k r), Bessel functions of k_max r / 2, are below 1e-14
                  at the largest separation.
 
-Two sweeps on each grid, n cells across a sphere of radius a. In the narrow one, up to k_S a = 0.5, k_S r stays
-below 2 and the series never takes the phase out. The wide one runs to k_S h = 0.5, six cells to the S wavelength,
-where the stored table of touching blocks ends. Costs at four frequencies across each sweep, and the largest
+Two sweeps on each grid, n cells across a sphere of radius a. The narrow one runs up to k_S a = 0.5, the
+wide one to k_S h = 0.5, six cells to the S wavelength,
+where the stored table of touching blocks ends. The cost of a frequency is the mean of four across each sweep, each the fastest of
+three runs with the routes taken in turn, and what is paid once is the faster of two. Also the largest
 relative difference of each route from the quadrature over all the blocks.
 
-``solves`` puts the blocks in their place: the graded sphere solved at the same frequencies of the wide sweep
-with the cells that do not touch by quadrature and by the series, the touching ones from the table in both.
+Whole solves with these blocks are timed by ``measure_sampled_solves.py``.
 
 Run:  OMP_NUM_THREADS=8 python -u scripts/measure_sweep_routes.py
-Writes measure_sweep_routes.json beside this script. It takes about four minutes; run nothing else meanwhile.
+Writes measure_sweep_routes.json beside this script. It takes about seven minutes; run nothing else meanwhile.
 """
 
 import sys
@@ -32,24 +32,21 @@ from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
-from numpy.typing import NDArray  # noqa: TC002
 from scipy.special import jv
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
-from gate_sphere_cell_average_vs_mie import CONTRAST  # noqa: E402
 from measure_sweep_against_fastest_quadrature import (  # noqa: E402
     TOUCHING,
     touching_dynamic,
     touching_static,
 )
-from pilot_graded_sphere_vs_exact import RADIUS, profile  # noqa: E402
+from pilot_graded_sphere_vs_exact import RADIUS  # noqa: E402
 from timing_record import machine_record, write_record  # noqa: E402
 
 from cubic_scattering.effective_contrasts import ReferenceMedium  # noqa: E402
 from cubic_scattering.graded_voxel import blocks  # noqa: E402
 from cubic_scattering.graded_voxel.distant_sweep import DistantBlockSweep  # noqa: E402
-from cubic_scattering.graded_voxel.fft import solve_graded_sphere_fft  # noqa: E402
 
 REF = ReferenceMedium(alpha=5000.0, beta=3000.0, rho=2500.0)
 INCIDENT = np.array([1.0, 0.0, 0.0])
@@ -62,6 +59,7 @@ NARROW_KS_A, WIDE_KS_H = 0.5, 0.5
 #: (10 leave 3e-13 at k_S h = 0.5)
 NARROW_POINTS, WIDE_POINTS = 10, 12
 WORKERS = 2
+REPEATS = 3
 TOL = 1e-14
 SOLVE_CELLS = 14
 
@@ -72,8 +70,14 @@ def timed(fn: Callable, *args) -> tuple:
     return out, time.perf_counter() - t0
 
 
-def mean_time(fn: Callable, *args, repeats: int = 2) -> float:
-    return float(np.mean([timed(fn, *args)[1] for _ in range(repeats)]))
+def best_time(fn: Callable, *args, repeats: int = 2) -> tuple:
+    """The last result and the fastest of the runs: whatever else the machine does only ever adds time."""
+    seconds = []
+    for _ in range(repeats):
+        out = None  # let go of the last one first: the samples are large
+        out, s = timed(fn, *args)
+        seconds.append(s)
+    return out, min(seconds)
 
 
 def worst(a: dict, b: dict) -> float:
@@ -116,17 +120,17 @@ class Samples:
 
 def sweep(n: int, n_source: int, n_test: int, omega_max: float, points: int) -> dict:
     h, size = RADIUS / n, (n_source, n_test)
-    static, static_once = timed(near_static, h, *size)
+    static, static_once = best_time(near_static, h, *size)
 
     def quadrature(w: float) -> dict:
         far = blocks.coupling_blocks_far_lattice(n, h, w, REF, *size)
         return near_quadrature(static, h, w, *size, points) | far
 
-    distant, distant_once = timed(
+    distant, distant_once = best_time(
         lambda: DistantBlockSweep(n, h, REF, omega_max, *size, tol=TOL, workers=WORKERS)
     )
-    reach = h * float(distant.reach[-1])
-    samples, samples_once = timed(Samples, quadrature, omega_max, reach)
+    reach = h * 2.0 * np.sqrt(3.0) * n  # from corner to corner of the grid's cube
+    samples, samples_once = best_time(Samples, quadrature, omega_max, reach)
     routes: dict[str, Callable[[float], dict]] = {
         "quadrature": quadrature,
         "mixed": lambda w: (
@@ -142,7 +146,9 @@ def sweep(n: int, n_source: int, n_test: int, omega_max: float, points: int) -> 
         want = quadrature(w)
         for name, route in routes.items():
             differ[name] = max(differ[name], worst(route(w), want))
-            per[name].append(mean_time(route, w))
+        runs = [{name: timed(route, w)[1] for name, route in routes.items()} for _ in range(REPEATS)]
+        for name in routes:
+            per[name].append(min(r[name] for r in runs))
     once = {
         "quadrature": static_once,
         "mixed": 0.0,
@@ -154,7 +160,6 @@ def sweep(n: int, n_source: int, n_test: int, omega_max: float, points: int) -> 
         "k_S_h_max": omega_max / REF.beta * h,
         "k_S_r_max": omega_max / REF.beta * reach,
         "offsets": len(distant.offsets),
-        "offsets_with_phase_taken_out": len(distant.offsets) - distant.first_phase,
         "sample_points": len(samples.nodes),
         "touching_points": points,
         "once_s": once,
@@ -169,43 +174,6 @@ def sweep(n: int, n_source: int, n_test: int, omega_max: float, points: int) -> 
               + ", ".join(f"{c}: {row['totals_s'][str(c)][k]:6.1f} s" for c in SWEEPS)
               + f", differs by {differ[k]:.1e}", flush=True)  # fmt: skip
     return row
-
-
-def solves() -> dict:
-    """Whole solves of the graded sphere (degree one) across the wide sweep, by both routes."""
-    h = RADIUS / SOLVE_CELLS
-    top = WIDE_KS_H * REF.beta / h
-    distant = DistantBlockSweep(SOLVE_CELLS, h, REF, top, 10, 4, tol=TOL, workers=WORKERS)
-    rows = []
-    for f in FRACTIONS:
-        row: dict = {"k_S_a": f * top * RADIUS / REF.beta}
-        answers: dict[str, NDArray] = {}
-        for name, given in (("quadrature", None), ("series", distant)):
-            parts: dict[str, float] = {}
-
-            def solve(given=given, parts=parts, f=f):
-                return solve_graded_sphere_fft(
-                    f * top, RADIUS, REF, CONTRAST, SOLVE_CELLS, profile, INCIDENT, INCIDENT,
-                    "P", p=1, r=1, timings=parts, sweep=given,
-                )  # fmt: skip
-
-            solve()  # the tables and the projection of the contrast are made once in a sweep
-            result, seconds = timed(solve)
-            answers[name] = np.asarray(result.psi)
-            row[name] = {"whole_s": seconds, **parts}
-        row["difference_of_the_answers"] = float(
-            np.linalg.norm(answers["series"] - answers["quadrature"])
-            / np.linalg.norm(answers["quadrature"])
-        )
-        rows.append(row)
-        print(f"  solve {row}", flush=True)
-    mean = {k: float(np.mean([r[k]["whole_s"] for r in rows])) for k in ("quadrature", "series")}
-    return {
-        "cells": SOLVE_CELLS,
-        "rows": rows,
-        "mean_whole_s": mean,
-        "quadrature_over_series": mean["quadrature"] / mean["series"],
-    }
 
 
 def main() -> int:
@@ -224,7 +192,7 @@ def main() -> int:
         )
     write_record(
         __file__,
-        {"machine": machine_record(), "workers": WORKERS, "fractions": FRACTIONS, "grids": grids, "solves": solves()},
+        {"machine": machine_record(), "workers": WORKERS, "fractions": FRACTIONS, "grids": grids},
     )  # fmt: skip
     return 0
 

@@ -3,13 +3,11 @@
 
 ``blocks.far_block_series`` expands exp(i k r) / r about r = 0, so its terms grow with k_S r and cancel.
 ``blocks.far_block_phase_series`` takes exp(i k r0) out first, r0 the distance of the cells' centres, once
-for each wave speed. This script compares the two, the Gauss rule (``blocks.coupling_block``) and the
-choice between the two series (``blocks.distant_block_series``) with the s-form at 32 Gauss points per axis
-on each piece, itself checked against 24: relative error in the Frobenius norm.
+for each wave speed. This script compares the two and the Gauss rule (``blocks.coupling_block``) with the s-form
+at 32 Gauss points per axis on each piece, itself checked against 24: relative error in the Frobenius norm.
 
-    accuracy   both degrees of field, offsets from two to 128 cells on and off the axes, k_S h from 1e-4 to 2
-    switch     the error of each series against k_S r where both apply, which places PHASE_SERIES_FROM
-    cost       the coefficients of one offset (once), and one block at each frequency (warm)
+    accuracy   both degrees of field, offsets from two to 128 cells on and off the axes, k_S h from 1e-6 to 2
+    cost       the coefficients of one offset (once), and one block at each frequency (warm), each the fastest of several runs
 
 Run:  OMP_NUM_THREADS=8 python -u scripts/measure_phase_series.py
 Writes measure_phase_series.json beside this script.
@@ -38,15 +36,12 @@ OFFSETS = {
     "degree one": [(2, 0, 0), (2, 1, 1), (4, 3, 2), (8, 0, 0), (11, 7, 5), (16, 0, 0), (32, 0, 0), (64, 0, 0), (75, 74, 73)],
     "degree two": [(2, 0, 0), (2, 1, 1), (4, 3, 2), (16, 0, 0), (75, 74, 73)],
 }  # fmt: skip
-KS_H = {"degree one": (1e-4, 0.0625, 0.5, 1.0, 2.0), "degree two": (1e-4, 0.5, 2.0)}
+KS_H = {"degree one": (1e-6, 1e-4, 0.0625, 0.5, 1.0, 2.0), "degree two": (1e-6, 1e-4, 0.5, 2.0)}
 ROUTES: dict[str, Callable[..., NDArray]] = {
     "gauss": blocks.coupling_block,
     "plain": blocks.far_block_series,
     "phase": blocks.far_block_phase_series,
-    "chosen": blocks.distant_block_series,
 }
-SWITCH_KSR = (0.1, 0.3, 1.0, 2.0, 3.0, 5.0, 8.0)
-SWITCH_OFFSETS = ((2, 0, 0), (4, 3, 2), (16, 0, 0))
 
 
 def reference(offset: tuple[int, int, int], omega: float, n_q: int, n_source: int, n_test: int) -> NDArray:
@@ -100,27 +95,13 @@ def accuracy(field: str) -> list[dict]:
     return rows
 
 
-def switch() -> list[dict]:
-    rows = []
-    for offset in SWITCH_OFFSETS:
-        for ks_r in SWITCH_KSR:
-            omega = ks_r / reach(offset) * REF.beta / H
-            want = reference(offset, omega, 24, *FIELDS["degree one"])
-            row = {"offset": list(offset), "k_S_r_max": ks_r}
-            row |= {name: error(name, offset, omega, "degree one", want) for name in ("plain", "phase")}
-            rows.append(row)
-            print(f"  switch {offset!s:12s} k_S r {ks_r:4.1f}: plain {row['plain']:.1e}, phase {row['phase']:.1e}",
-                  flush=True)  # fmt: skip
-    return rows
-
-
-def median_time(fn: Callable[[], object], repeats: int = 9) -> float:
+def fastest(fn: Callable[[], object], repeats: int = 9) -> float:
     times = []
     for _ in range(repeats):
         t0 = time.perf_counter()
         fn()
         times.append(time.perf_counter() - t0)
-    return float(np.median(times))
+    return min(times)  # whatever else the machine does only ever adds time
 
 
 def cost(field: str) -> list[dict]:
@@ -133,10 +114,10 @@ def cost(field: str) -> list[dict]:
             "offset": list(offset),
             "k_S_h": ks_h,
             "phase_terms": needed,
-            "coefficients_plain_s": median_time(
+            "coefficients_plain_s": fastest(
                 lambda o=offset: blocks.far_series_coefficients.__wrapped__(o, n_source, n_test), 3
             ),
-            "coefficients_phase_s": median_time(
+            "coefficients_phase_s": fastest(
                 lambda o=offset, t=needed: blocks.far_phase_coefficients.__wrapped__(
                     o, n_source, n_test, t - 1
                 ),
@@ -149,7 +130,7 @@ def cost(field: str) -> list[dict]:
                 ROUTES[name](offset, H, omega, REF, n_source, n_test)
             except ValueError:
                 continue
-            row[f"{name}_block_s"] = median_time(
+            row[f"{name}_block_s"] = fastest(
                 lambda f=ROUTES[name], o=offset, w=omega: f(o, H, w, REF, n_source, n_test)
             )
         rows.append(row)
@@ -160,14 +141,12 @@ def cost(field: str) -> list[dict]:
 def main() -> int:
     record = {
         "machine": machine_record(),
-        "switch_at": blocks.PHASE_SERIES_FROM,
         "accuracy": {field: accuracy(field) for field in FIELDS},
-        "switch": switch(),
         "cost": {field: cost(field) for field in FIELDS},
     }
     write_record(__file__, record)
     for field, rows in record["accuracy"].items():
-        print(f"{field}: worst error of the chosen series {max(r['errors']['chosen'] for r in rows):.1e}, of the Gauss "
+        print(f"{field}: worst error of the series {max(r['errors']['phase'] for r in rows):.1e}, of the Gauss "
               f"rule {max(r['errors']['gauss'] for r in rows):.1e}, of the reference "
               f"{max(r['reference_24_against_32'] for r in rows):.1e}")  # fmt: skip
     return 0

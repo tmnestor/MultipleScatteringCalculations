@@ -587,7 +587,7 @@ def solve_graded_sphere_fft(
     contrast coefficients (N, 4 or 10, 9, 9) in place of the projection of ``profile``: any 9 x 9 operators,
     isotropic or not (``cut_cell.cut_cell_contrasts``).  ``sweep``, when given, supplies blocks made once
     for a sweep of frequencies: ``distant_sweep.DistantBlockSweep``, or ``sampled_sweep.SampledBlockSweep``, which
-    needs no series but stores three times as much or more. With the solve included the two cost the same to a
+    needs no series but stores ten times as much or more. With the solve included the two cost the same to a
     few per cent (scripts/measure_sampled_solves.py).
 
     Raises:

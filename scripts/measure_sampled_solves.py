@@ -11,11 +11,13 @@ k_S h = 0.5 (about six cells to the S wavelength):
 
 For each: what is paid once, the time of a whole solve and of its parts, and the totals over sweeps of 128, 256 and
 1024 frequencies, solves included. The blocks of the two sweeps are compared with those of the first route.
+``storage`` is the memory each sweep takes on larger grids, from the shapes the code itself uses; nothing is built.
 
 Run:  OMP_NUM_THREADS=8 python -u scripts/measure_sampled_solves.py
 Writes measure_sampled_solves.json beside this script. It takes about a minute and a half; run nothing else meanwhile.
 """
 
+import math
 import sys
 import time
 from pathlib import Path
@@ -28,6 +30,7 @@ from gate_sphere_cell_average_vs_mie import CONTRAST, REF  # noqa: E402
 from pilot_graded_sphere_vs_exact import RADIUS, profile  # noqa: E402
 from timing_record import machine_record, write_record  # noqa: E402
 
+from cubic_scattering.graded_voxel import distant_sweep, sampled_sweep  # noqa: E402
 from cubic_scattering.graded_voxel.distant_sweep import BlockSweep, DistantBlockSweep  # noqa: E402
 from cubic_scattering.graded_voxel.fft import canonical_blocks, solve_graded_sphere_fft  # noqa: E402
 from cubic_scattering.graded_voxel.sampled_sweep import SampledBlockSweep  # noqa: E402
@@ -37,6 +40,27 @@ KS_H = 0.5
 FRACTIONS = (1 / 256, 0.2, 0.45, 0.7, 1.0)
 SWEEPS = (128, 256, 1024)
 INCIDENT = np.array([1.0, 0.0, 0.0])
+
+
+def storage() -> list[dict]:
+    rows = []
+    for degree, size in ((1, (10, 4)), (2, (35, 10))):
+        for n in (14, 24, 40):
+            series = distant_sweep.store_shape(n, KS_H, *size)
+            samples = sampled_sweep.store_shape(n, KS_H, *size)
+            rows.append(
+                {
+                    "degree": degree,
+                    "cells_across": n,
+                    "terms": series[1],
+                    "samples": samples[0],
+                    "series_GB": 8e-9 * math.prod(series),
+                    "sampling_GB": 16e-9 * math.prod(samples),
+                    "one_frequency_GB": 16e-9 * math.prod(samples[1:]),
+                }
+            )
+            print(f"  storage {rows[-1]}")
+    return rows
 
 
 def main() -> int:
@@ -100,6 +124,7 @@ def main() -> int:
             "rows": rows,
             "mean_whole_s": mean,
             "totals_s": totals,
+            "storage": storage(),
         },
     )
     return 0

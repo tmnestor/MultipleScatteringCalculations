@@ -99,7 +99,8 @@ the medium. What follows from this is new in five respects.
   coefficients computed once for each offset. A block at any frequency is then a weighted sum of stored numbers.
   Once the phase between the two centres is taken out, the series holds however far apart the cells are.
   It is several times cheaper than quadrature at every frequency. Quadrature at a few frequencies, with interpolation
-  between them, is cheaper still over a long sweep.
+  between them, forms the blocks of a long sweep faster still, but it takes more memory, and with the solve included the
+  two cost the same.
   \item \emph{A body, power by power} (\S\ref{sec:applications}). The response of a whole cell model is expanded in
   powers of the frequency, one solve for each, and each power is set against the exact one for a graded sphere. Summed
   over a sweep, the same series gives a section of the near field in time and slowness. The cells are then
@@ -1209,23 +1210,35 @@ where $\mathbf A^{\!*}_n$ and $\mathbf B^{*}_n$ are the coefficients of the two 
 $\partial_i\partial_j\psi_n$, obtained by the same Gauss rule on the unit cell and scaled with $h$ as in Eq.~\eqref{eq:anbn}. The
 number of terms depends on $k_Sh$ alone: $15$, $25$, $32$ and $44$ at $k_Sh=0.0625$, $0.5$, $1$ and $2$, at every distance.
 
-At low frequency this form has a weakness of its own. The two phases in the second term of Eq.~\eqref{eq:phaseblock} are then
-nearly equal, and their difference is divided by $(k_Sh)^2$. At $k_Sh=10^{-4}$ and two cells apart the error is
-$1.5\times10^{-9}$. The first series, Eq.~\eqref{eq:kseries}, divides by $k_S^2$ before anything is summed and has no such
-loss. The two therefore complement each other: Eq.~\eqref{eq:kseries} is used while $k_Sr$, for the largest separation of two
-points of the cells, is below $2$, and Eq.~\eqref{eq:phaseblock} beyond. At the change both are accurate to $2\times10^{-15}$. We tested
-the pair on the full elastic blocks out to $128$ cells apart, with $k_Sr$ up to $520$. Their relative error is at most
-$6\times10^{-15}$ up to $k_Sh=1$ and $2.3\times10^{-14}$ at $k_Sh=2$, about that of the Gauss rule there
+At low frequency the second term of Eq.~\eqref{eq:phaseblock} needs care. The two phases are then nearly equal, and their
+difference is divided by $(k_Sh)^2$, so that digits are lost as $(k_Sr)^{-2}$. But the part that nearly cancels contributes nothing.
+By Eq.~\eqref{eq:phaseout} $r_0\psi_0+\psi_1=1$, a constant, whose derivatives vanish, and therefore
+$(r_0/h)\,\mathbf B^{*}_0+\mathbf B^{*}_1=0$. Any multiple of $r_0/h$ and $1$ may be added to the weights of these two coefficients
+without changing the sum. One multiple removes exactly what cancels. In place of the fraction in Eq.~\eqref{eq:phaseblock} it gives
+\begin{equation}\label{eq:phaselow}
+  n=0:\ \frac{E_2(k_Sr_0)-E_2(k_Pr_0)}{(k_Sh)^2},\qquad n=1:\ \frac{E_1(k_Sr_0)-\gamma\,E_1(k_Pr_0)}{(k_Sh)^2},
+\end{equation}
+with $E_1(z)=\mathrm e^{\mathrm iz}-1$ and $E_2(z)=\mathrm e^{\mathrm iz}-1-\mathrm iz$. Since $E_2$ falls as $z^2$, and $E_1$ as $z$ with
+a factor $k_Sh$ in front of it, nothing is left to be divided away. (For small $z$, $E_1$ and $E_2$ are themselves evaluated without
+subtraction.) This one series then serves every pair of cells that do not touch, at every frequency. We tested it on the full elastic
+blocks out to $128$ cells apart, with $k_Sh$ from $10^{-6}$ to $2$ and $k_Sr$ up to $520$. Its relative error is at most
+$5.7\times10^{-15}$ up to $k_Sh=1$ and $2.3\times10^{-14}$ at $k_Sh=2$, about that of the Gauss rule there
 (Supplement Table~\ref{tab:phase}).
 
 Taking out the phase between the centres is not new. \citet{DirckxHuybrechsMeerbergen2022} do so for the boundary-element matrices
 of acoustics, and fit what is left by rational functions of the frequency, from samples. Here what is left is a power series, whose
 coefficients are integrals over the cells and need no samples. A block costs under a millisecond at degree one, but its
 coefficients for one offset on its own, up to $k_Sh=0.5$, take one to two seconds. For a whole grid they can be had for much less. Every entry of
-both series is a combination of only $35$ integrals for each power, those of the derivatives of $\psi_n$ to fourth order. It is enough to
-integrate and store these, one axis at a time, and to build the $9\times9$ blocks after the sum over the powers.
+a block is a combination of only $35$ integrals for each power, those of the derivatives of $\psi_n$ to fourth order. Ten of these
+follow from the others. Since $(r\psi_n)''=n(n-1)\,r\psi_{n-2}$, the prime for $\dd/\dd r$,
+\begin{equation}\label{eq:psilaplace}
+  \nabla^2\psi_n=n(n-1)\,\psi_{n-2},
+\end{equation}
+so two derivatives along the third axis can be exchanged for derivatives along the other two and a lower power. It is enough to
+integrate and store the $25$ with at most one derivative along the third axis, one axis of integration at a time, and to build the $9\times9$
+blocks after the sum over the powers.
 
-\paragraph{The stopping rule.} The sum is taken by powers of $k_S$, both families together, until $(k_Sr_{\max})^n/n!$
+\paragraph{The stopping rule.} The sum of Eq.~\eqref{eq:kseries} is taken by powers of $k_S$, both families together, until $(k_Sr_{\max})^n/n!$
 falls below the tolerance, $r_{\max}$ the largest separation of two points of the cells. Stopping both families at the
 same power of $r$ instead would end the second one two powers of $k_S$ early, and leave the radiation, the imaginary
 part of the touching blocks, wrong by $7\times10^{-9}$ at $k_Sh=10^{-4}$.
@@ -1236,7 +1249,7 @@ scripts and their results are listed in Table~\ref{tab:data}).
 \item \emph{Once for every model.} The universal moments of the touching blocks depend on nothing but the contact
 geometry and the cell degree. For the four geometries, to the powers that $k_Sh=0.0625$ needs, they took $251$\,s at
 degree one and $3552$\,s at degree two.
-\item \emph{Once for each grid.} The $35$ integrals for each power and each offset that does not touch, $0.8$ to $24$\,s
+\item \emph{Once for each grid.} The $25$ integrals for each power and each offset that does not touch, $0.4$ to $10$\,s
 on the grids of Table~\ref{tab:sweep}.
 \item \emph{At each frequency.} The assembly of the series. For the four touching blocks together this takes about
 $0.01$\,s at degree one and $0.045$\,s at degree two.
@@ -1252,14 +1265,14 @@ each value of the kernel is computed once and serves up to eight offsets.
 \paragraph{The sweep.} On the grid of the graded sphere of \citet{NestorError2026} ($n$ cells across a
 sphere of radius $a$), all the blocks of one frequency were formed for the degree-one Legendre cell with a contrast of
 degree one. Two sweeps of equally spaced frequencies were timed. The narrow one ends at $k_Sa=0.5$, and $k_Sr$ stays below $2$
-in it, so the phase is never taken out. The wide one ends at $k_Sh=0.5$, about six cells to the S wavelength, where the stored table
-ends. There $k_Sr$ reaches $24$ and, at the highest frequencies, the phase is taken out for every pair of cells that do not touch.
+in it. The wide one ends at $k_Sh=0.5$, about six cells to the S wavelength, where the stored table
+ends. There $k_Sr$ reaches $24$.
 Table~\ref{tab:sweep} compares four ways to form the blocks:
 \begin{itemize}
 \item \emph{quadrature} at every frequency, with nothing repeated that need not be;
 \item \emph{table and quadrature}: the touching blocks from the table of universal moments, the others by quadrature;
-\item \emph{table and series}: the touching blocks from the table, the others from the two series, Eqs.~\eqref{eq:kseries}
-and~\eqref{eq:phaseblock};
+\item \emph{table and series}: the touching blocks from the table, the others from the series with the
+phase taken out, Eq.~\eqref{eq:phaseblock};
 \item \emph{sampling}: quadrature at a few frequencies only, the $13$ to $37$ Chebyshev points of the sweep, and interpolation of every
 block between them. It uses neither the table nor a series. A block is a smooth function of the frequency, and the number of points
 it needs grows with $k_Sr$.
@@ -1276,41 +1289,72 @@ it needs grows with $k_Sr$.
 $n$ & route & once & each & $256$ & $1024$ & once & each & $256$ & $1024$ \\
  & & (s) & (ms) & (s) & (s) & (s) & (ms) & (s) & (s) \\
 \midrule
-$6$ & quadrature & $1.8$ & $180$ & $48$ & $186$ & $1.9$ & $252$ & $66$ & $260$ \\
- & table and quadrature & none & $107$ & $27$ & $110$ & none & $129$ & $33$ & $132$ \\
- & table and series & $0.8$ & $11$ & $3.7$ & $12$ & $2.3$ & $21$ & $7.6$ & $23$ \\
- & sampling & $4.1$ & $0.8$ & $4.2$ & $4.8$ & $7.5$ & $1.0$ & $7.8$ & $8.6$ \\
+$6$ & quadrature & $1.6$ & $178$ & $47$ & $184$ & $2.2$ & $238$ & $63$ & $246$ \\
+ & table and quadrature & none & $109$ & $28$ & $112$ & none & $124$ & $32$ & $127$ \\
+ & table and series & $0.4$ & $12$ & $3.5$ & $13$ & $0.9$ & $28$ & $8.1$ & $30$ \\
+ & sampling & $3.8$ & $0.7$ & $4.0$ & $4.6$ & $7.8$ & $1.0$ & $8.1$ & $8.9$ \\
 \addlinespace
-$10$ & quadrature & $2.2$ & $396$ & $104$ & $407$ & $2.6$ & $454$ & $119$ & $468$ \\
- & table and quadrature & none & $313$ & $80$ & $320$ & none & $321$ & $82$ & $328$ \\
- & table and series & $2.6$ & $19$ & $7.5$ & $22$ & $12$ & $32$ & $20$ & $45$ \\
- & sampling & $6.9$ & $2.9$ & $7.6$ & $9.8$ & $14$ & $5.2$ & $16$ & $20$ \\
+$10$ & quadrature & $2.0$ & $383$ & $100$ & $394$ & $1.7$ & $445$ & $116$ & $458$ \\
+ & table and quadrature & none & $304$ & $78$ & $311$ & none & $308$ & $79$ & $315$ \\
+ & table and series & $1.7$ & $21$ & $7.0$ & $23$ & $5.0$ & $28$ & $12$ & $33$ \\
+ & sampling & $6.7$ & $2.8$ & $7.4$ & $9.5$ & $14$ & $5.1$ & $15$ & $19$ \\
 \addlinespace
-$14$ & quadrature & $2.4$ & $669$ & $174$ & $688$ & $2.8$ & $667$ & $173$ & $686$ \\
- & table and quadrature & none & $586$ & $150$ & $600$ & none & $575$ & $147$ & $588$ \\
- & table and series & $8.4$ & $36$ & $18$ & $46$ & $24$ & $42$ & $34$ & $66$ \\
- & sampling & $11$ & $9.1$ & $13$ & $20$ & $24$ & $22$ & $30$ & $46$ \\
+$14$ & quadrature & $2.1$ & $785$ & $203$ & $806$ & $2.1$ & $895$ & $231$ & $919$ \\
+ & table and quadrature & none & $695$ & $178$ & $712$ & none & $717$ & $184$ & $734$ \\
+ & table and series & $4.3$ & $37$ & $14$ & $42$ & $10$ & $54$ & $24$ & $66$ \\
+ & sampling & $11$ & $9.3$ & $14$ & $21$ & $28$ & $21$ & $33$ & $49$ \\
 \bottomrule
 \end{tabular}
 \caption{The cost of all the coupling blocks of a grid over a frequency sweep, by four routes, for cells of degree one. `Once' is what a route pays
-for the grid before the first frequency, `each' its cost at one frequency, the mean of four across the sweep, and the last two columns of
-each sweep are the totals over $256$ and $1024$ frequencies. The universal moments of the touching blocks are read from the
-stored table, and their cost is not charged to any one model. The solve, repeated at each frequency, is not included.}
+for the grid before the first frequency, `each' its cost at one frequency, the mean of four across the sweep, each the fastest of three
+runs, and the last two columns of each sweep are the totals over $256$ and $1024$ frequencies. The universal moments of the touching blocks are read from the
+stored table, and their cost is not charged to any one model. The solve, repeated at each frequency, is not included. The times of one route vary by up to
+a third from one run of the whole table to the next.}
 \label{tab:sweep}
 \end{table}
 
-The four routes give the same blocks to $7\times10^{-15}$ of their norm. Three things can be read from the table. First, storing pays. Over $1024$
-frequencies the table and the series are $10$ to $18$ times cheaper than quadrature at every frequency, and over $256$ still
-$5.0$ to $14$ times. Second, most of that gain comes from the cells that do not touch, which are the most numerous. The table alone,
+The four routes give the same blocks to $2.6\times10^{-15}$ of their norm. Three things can be read from the table. First, storing pays. Over $1024$
+frequencies the table and the series are $8.3$ to $19$ times cheaper than quadrature at every frequency, and over $256$ still
+$7.8$ to $15$ times. Second, most of that gain comes from the cells that do not touch, which are the most numerous. The table alone,
 with quadrature for the others, gains $1.1$ to $2.0$ times. Third, sampling is the cheapest over a long sweep, by
-$1.4$ to $2.7$ times against the series over $1024$ frequencies. Over $256$ the two lie within a factor of $1.3$ of each other. A
+$1.3$ to $3.3$ times against the series over $1024$ frequencies. Over $256$ the two lie within a factor of $1.4$ of each other. A
 speed-up over quadrature at every frequency is thus no argument for a series, because plain interpolation gives a larger one. For cells
-of degree two, on the smallest grid, the series gains $5.3$ to $5.4$ times over $1024$ frequencies and sampling $21$ to $27$.
+of degree two, on the smallest grid, the series gains $5.9$ to $6.2$ times over $1024$ frequencies and sampling
+$20$ to $27$.
 
-The series keeps two advantages over sampling. It stores $2.5$ to $3.5$ times fewer numbers, and it holds the frequency as a
-power, which \S\ref{sec:applications} uses. Our code for its integrals is interpreted and that for the quadrature is compiled, so the
-time paid once could be reduced. In a whole calculation the gain is diluted by the solve. For the graded sphere at $n=14$, over the
-wide sweep, a frequency takes $1.4$\,s with the table and quadrature and $0.9$\,s with the table and the series.
+\paragraph{Memory, and the whole calculation.} Two things that Table~\ref{tab:sweep} does not show favour the series. The first is memory.
+On the grids of the table the series stores $5.7$ to $9.7$ times fewer numbers than sampling, and the ratio grows with the grid. Sampling
+needs more frequencies as $k_Sr$ grows, while the number of terms of the series depends on $k_Sh$ alone. Table~\ref{tab:memory} gives the
+sizes for sweeps to $k_Sh=0.5$. At $n=40$ and degree one the series fits in the memory of an ordinary computer and sampling does not.
+Sampling could be made leaner by the same step, taking the phase out of the P and of the S part before interpolating each, as
+\citet{DirckxHuybrechsMeerbergen2022} do for the single phase of acoustics. We have not tried it.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ccccc}
+\toprule
+ & \multicolumn{2}{c}{degree one} & \multicolumn{2}{c}{degree two} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$n$ & series (GB) & sampling (GB) & series (GB) & sampling (GB) \\
+\midrule
+$14$ & $0.1$ & $1.1$ & $1.0$ & $9.4$ \\
+$24$ & $0.5$ & $6.7$ & $4.5$ & $59$ \\
+$40$ & $2.3$ & $40$ & $20$ & $354$ \\
+\bottomrule
+\end{tabular}
+\caption{The memory taken by what is stored for a sweep to $k_Sh=0.5$ on a grid $n$ cells across, in units of $10^9$ bytes, computed from the
+number of stored values. The series has $25$ terms on every grid. Sampling needs $37$, $50$ and
+$68$ frequencies on the three.}
+\label{tab:memory}
+\end{table}
+
+The second is the solve, which dilutes any gain in the blocks. For the graded sphere at $n=14$ and degree one, over the wide sweep, one frequency
+with its solve takes $1.54$\,s with the table and quadrature, $0.93$\,s with the table and the series and
+$0.92$\,s with sampled blocks. Over $1024$ frequencies, with what is paid once, the last two differ by $1$ per cent. In a whole
+calculation the series is thus as fast as sampling, with a fraction of its memory. It also holds the frequency as a power, which
+\S\ref{sec:applications} uses. Our code for its integrals is interpreted and that for the quadrature is compiled, so the time paid
+once could be reduced.
 
 For the touching blocks alone, the table is seven to nine times cheaper than quadrature at each frequency at degree one, and about five
 times at degree two. Even so, one model would need three to four thousand frequencies to repay the moments of degree one. They are worth
@@ -1745,7 +1789,7 @@ points per axis quadrature has no error left but rounding either. So both stop a
 $3\times10^{-16}$ to $4\times10^{-15}$ (Table~\ref{tab:accuracy}). The closed forms are the closer at degree one, by up to three times,
 and quadrature at degree two, by up to two. Neither difference matters in practice.
 \item \emph{Speed.} The stored moments are several times cheaper than quadrature at every frequency. But quadrature at a few
-frequencies, with interpolation between them, is cheaper still over a long sweep, and uses no closed form (\S\ref{sec:sweep}).
+frequencies, with interpolation between them, is cheaper still over a long sweep, and uses no closed form. It pays for that in memory (\S\ref{sec:sweep}).
 \item \emph{Reuse at every frequency.} This comes from the series in the wavenumber, not from the closed forms. Gauss rules
 could compute the coefficients of that series once, and they would serve every frequency just as well. So does interpolation
 between sampled frequencies, within the sweep that was sampled.
@@ -1795,9 +1839,9 @@ of the distance, up to about the $44$th at $k_Sh=1$ against the $31$st at $0.5$,
 Beyond the table the blocks can be integrated by quadrature, with the same accuracy.
 \item The series in the wavenumber is not the fastest way through a long sweep. With the phase taken out, the distance between the
 cells no longer limits its accuracy, and it is several times cheaper than quadrature at every frequency. Interpolation between
-sampled frequencies is cheaper still over a long sweep (\S\ref{sec:sweep}). What the series offers is the exact power of the frequency
-and smaller storage. The solves of \S\S\ref{sec:applications} and~\ref{sec:irregular} use the first series or the Gauss rule for the
-cells that do not touch.
+sampled frequencies forms the blocks faster still over a long sweep, although with the solve included the two cost the same
+(\S\ref{sec:sweep}). What the series offers is the exact power of the frequency and far smaller storage. The solves of \S\S\ref{sec:applications} and~\ref{sec:irregular} use the series
+about $r=0$, Eq.~\eqref{eq:kseries}, or the Gauss rule for the cells that do not touch.
 \item The background is homogeneous. In a stratified one the part of its Green's tensor that is singular within a layer is
 the one treated here. The part reflected at an interface is another matter \citep{NestorInterface2026}.
 \end{itemize}
@@ -1982,7 +2026,8 @@ Derivatives in the offset, Eqs.~\eqref{eq:offset} to \eqref{eq:lowering}, and th
 \path{Mathematica/CubeIntegrals_Tests.wl}$^\dagger$ \\
 Self and face contact, \S\ref{sec:accuracy}, Table~\ref{tab:accuracy} & \path{scripts/audit_self_face_contact.py}$^\dagger$ \\
 Complete touching blocks and their cost & \path{scripts/measure_galerkin_near_blocks.py}$^\dagger$ \\
-Cost of a sweep, Table~\ref{tab:sweep}; the touching blocks alone & \path{scripts/measure_sweep_routes.py}$^\dagger$;
+Cost of a sweep, Table~\ref{tab:sweep}; memory and whole solves, Table~\ref{tab:memory}; the touching blocks alone &
+\path{scripts/measure_sweep_routes.py}$^\dagger$; \path{scripts/measure_sampled_solves.py}$^\dagger$;
 \path{scripts/measure_sweep_against_fastest_quadrature.py}$^\dagger$;
 \path{scripts/check_touching_points.py}$^\dagger$ \\
 Cost and range of the single cell, \S\S\ref{sec:closedinverse}, \ref{sec:sweep} &

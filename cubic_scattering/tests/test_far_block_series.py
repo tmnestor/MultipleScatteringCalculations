@@ -88,16 +88,24 @@ def test_the_terms_of_the_phase_series_do_not_grow_with_the_distance() -> None:
     assert blocks.phase_series_terms(blocks.PHASE_SERIES_KH_MAX) <= blocks.PHASE_SERIES_T_MAX + 1
 
 
-def test_the_two_series_cover_each_other() -> None:
-    """At low frequency only the plain series holds; the choice between them holds at every frequency."""
+def test_the_constant_taken_out_of_the_weights_contributes_nothing() -> None:
+    """r0 psi_0 + psi_1 = 1, so the second family's coefficients obey r0 B_0 + B_1 = 0: the weights of those two
+    terms may be changed by any multiple of (r0, 1)."""
+    offset = (4, 3, 2)
+    b0, b1 = blocks.far_phase_coefficients(offset)[:2, 1]
+    r0 = 2.0 * float(np.linalg.norm(offset))
+    assert np.linalg.norm(r0 * b0 + b1) < 1e-13 * np.linalg.norm(b1)
+
+
+@pytest.mark.parametrize("ks_h", [1e-6, 1e-4, 0.01, 0.0625, 0.15, 0.5, 1.0])
+def test_the_phase_series_holds_at_every_frequency(ks_h: float) -> None:
     off, h = (4, 3, 2), 1.0
-    low = 1e-4 * REF.beta / h
-    want = blocks.coupling_block(off, h, low, REF)
-    assert _rel(blocks.far_block_phase_series(off, h, low, REF), want) > 1e-12
-    for ks_h in (1e-4, 0.0625, 0.15, 0.5, 1.0):
-        omega = ks_h * REF.beta / h
-        want = blocks.coupling_block(off, h, omega, REF)
-        assert _rel(blocks.distant_block_series(off, h, omega, REF), want) < 5e-15
+    omega = ks_h * REF.beta / h
+    want = blocks.coupling_block(off, h, omega, REF)
+    got = blocks.far_block_phase_series(off, h, omega, REF)
+    assert _rel(got, want) < 5e-15
+    # the radiation is far smaller than the block at low frequency, and is right on its own
+    assert _rel(got.imag, want.imag) < 5e-15
 
 
 def test_the_phase_series_refuses_what_it_cannot_reach() -> None:
@@ -113,5 +121,5 @@ def test_the_record_of_the_phase_series() -> None:
     record = json.loads(path.read_text())
     rows = [r for field in record["accuracy"].values() for r in field]
     assert max(r["k_S_r_max"] for r in rows) > 500.0
-    assert max(r["errors"]["chosen"] for r in rows) < 3e-14
-    assert max(r["errors"]["chosen"] for r in rows if r["k_S_h"] <= 0.5) < 5e-15
+    assert max(r["errors"]["phase"] for r in rows) < 3e-14
+    assert max(r["errors"]["phase"] for r in rows if r["k_S_h"] <= 0.5) < 5e-15

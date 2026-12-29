@@ -9,9 +9,10 @@ import pytest
 from cubic_scattering import MaterialContrast, ReferenceMedium
 from cubic_scattering.graded_voxel import blocks
 from cubic_scattering.graded_voxel.distant_sweep import (
-    DERIVATIVES,
+    STORED,
     DistantBlockSweep,
-    plain_series_terms,
+    _reduced,
+    store_shape,
 )
 from cubic_scattering.graded_voxel.fft import canonical_blocks, solve_graded_sphere_fft
 
@@ -35,21 +36,23 @@ def sweep() -> DistantBlockSweep:
     return DistantBlockSweep(5, H, REF, _omega(1.0))
 
 
-def test_there_are_35_derivatives_to_order_four() -> None:
-    assert len(DERIVATIVES) == 35
+def test_ten_of_the_35_derivatives_follow_from_the_others() -> None:
+    """d_2^2 = Laplacian - d_0^2 - d_1^2, checked on exp(p . x): d^a gives p^a and the Laplacian p . p."""
+    every = [(a, b, c) for a in range(5) for b in range(5) for c in range(5) if a + b + c <= 4]
+    assert (len(every), len(STORED)) == (35, 25)
+    p = np.array([0.7, -1.3, 0.4])
+    for a in every:
+        parts = _reduced(a)
+        assert all(index in STORED for index, _ in parts)
+        total = sum(c * np.prod(p ** np.array(index)) * (p @ p) ** m for (index, m), c in parts.items())
+        assert total == pytest.approx(np.prod(p ** np.array(a)), rel=1e-13)
 
 
-@pytest.mark.parametrize("ks_h", [1e-4, 0.01, 0.13, 0.2, 0.47, 1.0])
+@pytest.mark.parametrize("ks_h", [1e-6, 1e-4, 0.01, 0.13, 0.47, 1.0])
 def test_the_blocks_are_those_of_the_quadrature(sweep: DistantBlockSweep, ks_h: float) -> None:
-    """One set of integrals, a cell size other than one, and both series: before, across and past the change."""
+    """One set of integrals and one series, from the static limit up, at a cell size other than one."""
     want = blocks.coupling_blocks_far_lattice(5, H, _omega(ks_h), REF)
     assert _worst(sweep.blocks(_omega(ks_h)), want) < 5e-15
-
-
-def test_some_frequency_uses_both_series(sweep: DistantBlockSweep) -> None:
-    ks_r = 0.2 * sweep.reach
-    assert ks_r.min() < blocks.PHASE_SERIES_FROM < ks_r.max()
-    assert sweep.first_phase == 0
 
 
 def test_the_blocks_of_degree_two() -> None:
@@ -59,18 +62,9 @@ def test_the_blocks_of_degree_two() -> None:
         assert _worst(sweep.blocks(_omega(ks_h)), want) < 5e-15
 
 
-def test_a_low_sweep_never_takes_the_phase_out() -> None:
-    sweep = DistantBlockSweep(4, H, REF, _omega(0.05))
-    assert sweep.first_phase == len(sweep.offsets)
-    assert sweep.phase.size == 0
-    want = blocks.coupling_blocks_far_lattice(4, H, _omega(0.05), REF)
-    assert _worst(sweep.blocks(_omega(0.05)), want) < 1e-14
-
-
 def test_threads_change_nothing() -> None:
     one, two = (DistantBlockSweep(4, H, REF, _omega(0.5), workers=w) for w in (1, 2))
-    np.testing.assert_array_equal(one.plain, two.plain)
-    np.testing.assert_array_equal(one.phase, two.phase)
+    np.testing.assert_array_equal(one.integrals, two.integrals)
 
 
 def test_the_solver_gives_the_same_answer() -> None:
@@ -108,16 +102,12 @@ def test_what_it_was_not_made_for_is_refused(sweep: DistantBlockSweep) -> None:
 
 
 def test_too_much_memory_is_refused_before_the_work(sweep: DistantBlockSweep) -> None:
-    with pytest.raises(ValueError, match="12.5 GB, over budget_bytes.*Fix: solve without a sweep object"):
+    with pytest.raises(ValueError, match="4.5 GB, over budget_bytes.*Fix: solve without a sweep object"):
         DistantBlockSweep(24, H, REF, _omega(0.5), n_source=35, n_test=10)
     # the size that is checked is the size that is taken
+    assert sweep.integrals.shape == store_shape(5, 1.0)
     with pytest.raises(ValueError, match="over budget_bytes"):
         DistantBlockSweep(5, H, REF, _omega(1.0), budget_bytes=sweep.nbytes - 1)
-
-
-def test_the_plain_stopping_rule_keeps_five_terms_at_least() -> None:
-    assert plain_series_terms(1e-6, 1e-14) == 5
-    assert plain_series_terms(2.0, 1e-14) == 24
 
 
 def test_the_record_of_the_sweeps() -> None:
@@ -126,14 +116,11 @@ def test_the_record_of_the_sweeps() -> None:
     record = json.loads(path.read_text())
     assert [(g["n_sub"], g["n_test"]) for g in record["grids"]] == [(6, 4), (10, 4), (14, 4), (6, 10)]
     for grid in record["grids"]:
-        assert grid["narrow"]["offsets_with_phase_taken_out"] == 0
-        assert grid["wide"]["offsets_with_phase_taken_out"] == grid["wide"]["offsets"]
         for row in (grid["narrow"], grid["wide"]):
             assert max(row["largest_difference"].values()) < 1e-14
             long = row["totals_s"]["1024"]
             assert long["sampling"] < long["series"] < long["mixed"] < long["quadrature"]
             assert row["stored_MB"]["series"] < row["stored_MB"]["sampling"]
-    assert 1.5 < record["solves"]["quadrature_over_series"] < 2.2
 
 
 def test_the_points_the_touching_blocks_need() -> None:

@@ -8,7 +8,7 @@ import pytest
 
 from cubic_scattering import MaterialContrast, ReferenceMedium
 from cubic_scattering.graded_voxel.fft import canonical_blocks, solve_graded_sphere_fft
-from cubic_scattering.graded_voxel.sampled_sweep import SampledBlockSweep, sample_points
+from cubic_scattering.graded_voxel.sampled_sweep import SampledBlockSweep, sample_points, store_shape
 
 REF = ReferenceMedium(alpha=5000.0, beta=3000.0, rho=2500.0)
 CON = MaterialContrast(Dlambda=2.0e9, Dmu=1.0e9, Drho=100.0)
@@ -79,7 +79,8 @@ def test_what_it_was_not_made_for_is_refused(sweep: SampledBlockSweep) -> None:
         SampledBlockSweep(4, H, REF, 0.0)
 
 
-def test_too_much_memory_is_refused_before_the_work() -> None:
+def test_too_much_memory_is_refused_before_the_work(sweep: SampledBlockSweep) -> None:
+    assert (len(sweep.nodes), *sweep.shape) == store_shape(4, 0.5)
     with pytest.raises(ValueError, match="GB, over budget_bytes.*Fix: use distant_sweep.DistantBlockSweep"):
         SampledBlockSweep(40, H, REF, _omega(0.5))
 
@@ -92,3 +93,6 @@ def test_the_record_of_the_solves() -> None:
     each = record["mean_whole_s"]
     assert each["sampling"] < each["quadrature"]
     assert each["series"] < each["quadrature"]
+    assert abs(each["series"] / each["sampling"] - 1.0) < 0.1
+    for row in record["storage"]:
+        assert row["sampling_GB"] > 9.0 * row["series_GB"]
