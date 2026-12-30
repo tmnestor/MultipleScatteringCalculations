@@ -13362,6 +13362,400 @@
    "spans": [],
    "finest": null
   },
+  "neighbour-irregular-one-constant": {
+   "description": "Irregular body of three ellipsoids, constant cells, norm of the far-field error in nine directions, against quadratic cells, 0",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.00610702356507936,
+    0.0036977196488397995,
+    0.0017512452672492583,
+    0.0010077457970865298
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.7440196746683467
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.8432885775262888
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.9209092837870851
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-irregular-one-corrected": {
+   "description": "Irregular body of three ellipsoids, corrected cells, norm of the far-field error in nine directions, against quadratic cells, 0",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    41.0,
+    53.0
+   ],
+   "error": [
+    0.000920039510823562,
+    0.0003032693488687429,
+    6.405908279549563e-05,
+    1.9320708172452593e-05,
+    5.896421792709424e-06,
+    2.30062624984617e-06
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 3.8577143699399206
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 3.8346469117164994
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.166503435422153
+    },
+    {
+     "from": 32.0,
+     "to": 41.0,
+     "order": 4.78877567012182
+    },
+    {
+     "from": 41.0,
+     "to": 53.0,
+     "order": 3.6661143821188236
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-irregular-three-constant": {
+   "description": "Irregular body of three ellipsoids, constant cells, norm of the far-field error in nine directions, against quadratic cells, 1",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.03213804731685399,
+    0.018226027168630123,
+    0.00816005667665335,
+    0.004600684652057143
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.9715860684740214
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.9819202837316028
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.9919419375451641
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-irregular-three-corrected": {
+   "description": "Irregular body of three ellipsoids, corrected cells, norm of the far-field error in nine directions, against quadratic cells, 1",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    41.0,
+    53.0
+   ],
+   "error": [
+    0.0015508356593304338,
+    0.0004965250946628376,
+    0.00010563721245183197,
+    3.2823574266217506e-05,
+    1.1525574219377509e-05,
+    3.977985547492256e-06
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 3.9589369078236873
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 3.8169087661253736
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.063039816906757
+    },
+    {
+     "from": 32.0,
+     "to": 41.0,
+     "order": 4.22286464138423
+    },
+    {
+     "from": 41.0,
+     "to": 53.0,
+     "order": 4.143788948125963
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-irregular-threestrong-constant": {
+   "description": "Irregular body of three ellipsoids, constant cells, norm of the far-field error in nine directions, against quadratic cells, 2",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.045137714023034764,
+    0.026993881212773702,
+    0.012633814130473013,
+    0.007245326613966009
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.7870696815324423
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.8724998103977597
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.9327593816646316
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-irregular-threestrong-corrected": {
+   "description": "Irregular body of three ellipsoids, corrected cells, norm of the far-field error in nine directions, against quadratic cells, 2",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    41.0,
+    53.0
+   ],
+   "error": [
+    0.003761632198430136,
+    0.0014135017409963254,
+    0.0002854064415244854,
+    8.011838727962346e-05,
+    2.104433149730303e-05,
+    1.226037126444576e-05
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 3.4023073469702543
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 3.945866368967434
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.416016897891014
+    },
+    {
+     "from": 32.0,
+     "to": 41.0,
+     "order": 5.3941851116340915
+    },
+    {
+     "from": 41.0,
+     "to": 53.0,
+     "order": 2.104469250538449
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-irregular-weakone-corrected": {
+   "description": "Irregular body of three ellipsoids, contrast times 1e-7, corrected cells, against the exact first-order field, 0",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    41.0,
+    53.0
+   ],
+   "error": [
+    1.6305953272233442e-05,
+    3.6697241913464237e-06,
+    1.0900187303581547e-06,
+    3.6616878569909646e-07,
+    1.3324551789323573e-07,
+    5.436890919632124e-08
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 5.184242983325189
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 2.993899112001174
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 3.7918795543388857
+    },
+    {
+     "from": 32.0,
+     "to": 41.0,
+     "order": 4.078908213505726
+    },
+    {
+     "from": 41.0,
+     "to": 53.0,
+     "order": 3.491747787748745
+    }
+   ],
+   "pairs": [
+    {
+     "from": 12,
+     "to": 53,
+     "order": 3.8397399128168157
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-irregular-weakthree-corrected": {
+   "description": "Irregular body of three ellipsoids, contrast times 1e-7, corrected cells, against the exact first-order field, 1",
+   "produced_by": "scripts/measure_neighbour_correction_irregular.py",
+   "source": "scripts/measure_neighbour_correction_irregular.json",
+   "source_sha256": "475a5e78162ca7d7ebb30f39f1dd369e247caf5a125983bac31e5c034c9e4571",
+   "n": [
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    41.0,
+    53.0
+   ],
+   "error": [
+    0.001342900841706731,
+    0.0004418474647007016,
+    9.054939218037292e-05,
+    2.8570102439607384e-05,
+    1.0627165665503949e-05,
+    3.803617747771215e-06
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 3.864066435794693
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 3.909261775071624
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.009755144433121
+    },
+    {
+     "from": 32.0,
+     "to": 41.0,
+     "order": 3.9903267741042177
+    },
+    {
+     "from": 41.0,
+     "to": 53.0,
+     "order": 4.002265042146258
+    }
+   ],
+   "pairs": [
+    {
+     "from": 12,
+     "to": 53,
+     "order": 3.949571098332588
+    }
+   ],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
   "stratbg-below-uniform-p0": {
    "description": "Layer in two half-spaces, interface below_layer, profile const, degree 0, r = p",
    "produced_by": "scripts/measure_layer_stratified_background.py",

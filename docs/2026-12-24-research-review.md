@@ -905,7 +905,21 @@ This bears on the Error paper's advice that in a smooth medium effort pays in th
 corrected constant cells are the cheapest of the four.
 
 *Limits.* A smooth body. On the sharp sphere with volume fractions the order stays one, and the error is a third to two fifths smaller. No proof that the modified equations are
-stable; none of the seven cases showed trouble. One geometry. *Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar
+stable; none of the seven cases showed trouble.
+
+*A second body, 31 December 2026* (`scripts/measure_neighbour_correction_irregular.py`). The irregular body of the Integrals paper: three overlapping tilted ellipsoids, no symmetry, one lobe softer than the
+background, and contrasts in lambda, mu and rho that vary in different ways, all smooth. No exact solution, so the reference is quadratic cells on 18 across, whose own error is about 3e-6 (2e-5 at four times the contrast):
+
+| $k_Sa$ | contrast | constant, 32 across | corrected, 32 across | order of corrected, 16 to 24 | linear on 16 against corrected, equal unknowns |
+| --- | --- | --- | --- | --- | --- |
+| 1 | x 1 | 1.0e-3 | 1.9e-5 | 3.83 | 3.9 times larger |
+| 3 | x 1 | 4.6e-3 | 3.3e-5 | 3.82 | 2.7 times larger |
+| 3 | x 4 | 7.3e-3 | 8.0e-5 | 3.95 | 4.8 times larger |
+
+With the contrast divided by 1e7 the exact first-order field is the reference, and shares nothing with the cells: order 3.84 and 3.95 from 12 to 53 across at $k_Sa=1$ and 3. At $k_Sa=1$ the order between neighbouring grids is erratic there
+(3.0 to 5.2), at errors below 2e-5. Times not compared on this body.
+
+*Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar
 Lippmann-Schwinger equation in two dimensions on a uniform grid with a fast Fourier product, for smooth media, at orders 4 to 10. Fourth order takes one corrected
 weight, that of the singular point itself, and tenth order 25. They say that the approach extends to the kernel 1/r in three dimensions; a kernel as singular as the
 strain of a stress, 1/r^3, is not discussed. Wu and Martinsson (2021, arXiv 2007.02512; main sections read) extend it to boundary integrals on curved surfaces, with weakly singular kernels

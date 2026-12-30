@@ -2056,7 +2056,7 @@ adding to the source of each cell a term made from the differences between it an
 \emph{constant cells with neighbour correction} are derived in Appendix~\ref{app:proof}. On the graded sphere with a core of $a/2$ they are of fourth order
 at every contrast tried, and at $k_Sa=2$ and equal error their whole solve is faster than that of linear cells, and faster than that of quadratic cells down to an error of
 $7\times10^{-7}$ at the standard contrast (Table~\ref{tab:neighbourcost}). So the degree is the better use of unknowns among uncorrected cells, but in a smooth
-medium at ordinary accuracy it need not be the cheapest road. The evidence is one body. At a sharp surface the correction does not restore the order, and what is said
+medium at ordinary accuracy it need not be the cheapest road. The order was found again on a second smooth body, one without symmetry; the times are for the sphere alone. At a sharp surface the correction does not restore the order, and what is said
 above of a medium that jumps stands.
 
 \subsection{The two bases must be matched}\label{sec:which}
@@ -2243,8 +2243,8 @@ The leading error at any contrast and frequency, from the exact fields (Appendix
 & derived, without a bound on the rest; in three dimensions $p=r=0$ and $1$ and one smooth body; needs the exact fields, so not a prediction before the solve \\
 \addlinespace
 Constant cells with neighbour correction: fourth order in a smooth medium (Appendix~\ref{app:proof})
-& solved grids to $32$ cells across in five cases, contrasts to $32$ times the standard; whole solves timed against linear and quadratic cells
-& the order is measured and stability is not proved; one body; first order still at a sharp surface; times at one frequency, of one program \\
+& solved grids: five cases of the graded sphere, contrasts to $32$ times the standard, and three of an irregular body; whole solves timed against linear and quadratic cells
+& the order is measured and stability is not proved; two smooth bodies, timed on the sphere alone; first order still at a sharp surface; times at one frequency, of one program \\
 \addlinespace
 Layer: the error of second order is the projection error of the medium (\S\ref{sec:hetero})
 & exact in the long-wave limit; to $1.3\%$ for nine pairs $(p,r)$
@@ -2288,7 +2288,7 @@ comparable down to a crossover when it samples the medium at its centre \\
 \end{tabular}
 \end{table}
 
-\paragraph{What remains.} The bodies tested in three dimensions are spheres in a whole space. Four things lie outside
+\paragraph{What remains.} The bodies on which the law is tested in three dimensions are spheres in a whole space. Four things lie outside
 the evidence. A strong contrast of speed has not been tried, and a body softer than its surroundings only once
 (Table~\ref{tab:sizeany}). When most of the response is nonlinear the error is known from the exact fields
 (Appendix~\ref{app:proof}), and nothing is offered that gives it before the solve. Cells that end at a sharp surface, which restore the
@@ -2319,7 +2319,7 @@ is not known before the solve.
 
 The law says where effort pays. In a smooth medium it pays in the degree: at $300\,000$ unknowns a degree-one grid has
 an error $8$ to $130$ times smaller than a grid of constant cells. That is for cells used as they come. A term from the six neighbours of each cell makes constant cells of fourth order in a smooth
-medium, with no more unknowns, and on the one body tried they were then the cheapest of the three degrees down to an error of $7\times10^{-7}$ at the standard contrast. At a sharp surface whose cut cells hold the volume
+medium, with no more unknowns, and on the one body where they were timed they were then the cheapest of the three degrees down to an error of $7\times10^{-7}$ at the standard contrast. At a sharp surface whose cut cells hold the volume
 fraction of the medium, or its projection, the second term falls only as the first power of the cell and overtakes the
 first; the scheme is then of first order at every degree tried, and degree and cell size are interchangeable. Cells
 that end at the surface restore the order $2p+2$ of a smooth medium, on the same grid and with as many unknowns, down to a floor set by how finely the coupling between them is integrated. Small
@@ -2988,10 +2988,21 @@ faster below an error of $7\times10^{-7}$, or $1.5\times10^{-6}$ if the coupling
 the smallest error they reached. The corrected cells take the least memory wherever it was measured for both. These times belong to one program: the building of the blocks takes three fifths to three quarters of
 a large quadratic solve and could be made cheaper, and a sweep of frequencies, which was not timed, would share part of it.
 
+The correction was then tried on a body that is not a sphere (\path{scripts/measure_neighbour_correction_irregular.py}). It is the irregular body of the companion paper
+\citep{NestorIntegrals2026}: three overlapping ellipsoids, tilted and of different sizes, one of them softer than the background. The contrasts fall to zero smoothly at the edge of each,
+and those of $\lambda$, $\mu$ and $\rho$ vary in different ways through the body, so that $\bD$ is no longer one profile times a constant operator, as it is on the sphere. There is no exact solution, and two
+references take its place. The first is a grid of quadratic cells, $18$ across. Its own error, extrapolated at sixth order from its difference from $14$ across, is about $3\times10^{-6}$ at the body's contrast and $2\times10^{-5}$ at four times it. The error is
+the norm of the difference over the P and S amplitudes in nine directions, relative to the norm of the amplitudes. At $k_Sa=1$ and $3$, and at $k_Sa=3$ with four times the contrast, the order of the corrected cells between $16$ and $24$ across is
+$\ord{neighbour-irregular-one-corrected:16-24}$, $\ord{neighbour-irregular-three-corrected:16-24}$ and $\ord{neighbour-irregular-threestrong-corrected:16-24}$, where that of
+uncorrected ones is $\ord{neighbour-irregular-one-constant:16-24}$, $\ord{neighbour-irregular-three-constant:16-24}$ and $\ord{neighbour-irregular-threestrong-constant:16-24}$.
+At the unknowns of linear cells on $16$ across their error, interpolated between grids, is $2.7$ to $4.8$ times smaller than that of those cells. The second reference is the exact field of first order in the contrast, for the body with its contrast divided by $10^{7}$. It shares nothing with the cells, and
+against it the order from $12$ to $53$ across is $\ord{neighbour-irregular-weakone-corrected:12-53}$ at $k_Sa=1$ and $\ord{neighbour-irregular-weakthree-corrected:12-53}$ at $k_Sa=3$. Between neighbouring grids it is steady at $k_Sa=3$ and
+uneven at $k_Sa=1$, from $\ord{neighbour-irregular-weakone-corrected:16-24}$ to $\ord{neighbour-irregular-weakone-corrected:12-16}$, where the errors are below $2\times10^{-5}$. The times were not compared on this body.
+
 Three limits apply. The body must be smooth on the scale of the cells. On the sharp sphere of the same size, whose cut cells hold the volume fraction, the corrected cells converge at an order near one
 ($\ord{neighbour-sharpweak-corrected:24-32}$ at the standard contrast and $\ord{neighbour-sharpeight-corrected:24-32}$ at eight times it), as any cells do there once the second term leads
 (\S\ref{sec:overtaking}); the error on $32$ across is still lower, by $35\%$ and $40\%$. The bound of
-Eq.~\eqref{eq:stability} does not cover it, because $M$ is not small on a pattern that alternates between cells; none of the cases run showed any trouble. And it has been tried on one body.
+Eq.~\eqref{eq:stability} does not cover it, because $M$ is not small on a pattern that alternates between cells; none of the cases run showed any trouble. And two smooth bodies are few, with the cost known on one of them.
 
 High order on a uniform grid from a correction of a few near entries is not new. For the scalar equation in a smooth medium \citet{DuanRokhlin2009} correct the trapezoidal rule near the singularity of the kernel,
 in two dimensions, where one corrected entry gives fourth order and $25$ give tenth, and state that the approach extends to three. \citet{WuMartinsson2021} do the same for boundary integrals on curved surfaces, with a
@@ -3041,7 +3052,7 @@ Stratified reference against Kennett's recursion & $10^{-14}$ \\
 Contrast varying within a cell, Eq.~\eqref{eq:graded} & $8$ cases, linear and smooth profiles; closed forms tested one by one to $2\times10^{-16}$ \\
 Order at any contrast, Appendix~\ref{app:proof} & proof; the identity to $10^{-14}$, nine pairs $(p,r)$, three contrasts \\
 Size of the error in three dimensions, Eqs.~\eqref{eq:size0}, \eqref{eq:size1} & five cases of the graded sphere, Table~\ref{tab:sizeany}; fields to $6\times10^{-9}$ \\
-Constant cells with neighbour correction, Eq.~\eqref{eq:neighbour} & five smooth cases, Table~\ref{tab:neighbour}; two with a sharp surface; the correction coded twice, to round-off \\
+Constant cells with neighbour correction, Eq.~\eqref{eq:neighbour} & five smooth cases, Table~\ref{tab:neighbour}; three of an irregular smooth body; two with a sharp surface; the correction coded twice, to round-off \\
 Projection-error law, Eq.~\eqref{eq:defectlaw} & nine pairs $(p,r)$ to $1.3\%$; departure as $(kD)^2$; pairing symbolic, nine pairs \\
 Stratified background, Eq.~\eqref{eq:gstrat}, normal incidence & orders $2$, $4$, $6$; first-order term to $5\times10^{-16}$; law to $10^{-4}$ at $kD=0.012$ \\
 Stratified background at $20^\circ$, Eq.~\eqref{eq:reverb}, Table~\ref{tab:strat} & orders $2$, $4$, $6$ in $36$ cases; background reflection against Kennett to $5\times10^{-15}$ \\

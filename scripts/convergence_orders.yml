@@ -429,6 +429,29 @@ sequences:
     expand:
       case: {weak: ka2_scale1, eight: ka2_scale8, strong: ka2_scale32, softer: ka2_scale-7, short: ka4_scale8, sharpweak: ka2_scale1_sharp, sharpeight: ka2_scale8_sharp}
       arm: {plain: plain, corrected: built_in}
+  # ---- The same on an irregular smooth body (Error paper, app:proof) ----
+  neighbour-irregular-{case}-{arm}:
+    description: Irregular body of three ellipsoids, {arm} cells, norm of the far-field error in nine directions, against quadratic cells, {case}
+    produced_by: scripts/measure_neighbour_correction_irregular.py
+    source: scripts/measure_neighbour_correction_irregular.json
+    n: "full[{case}].{arm}[*].n"
+    error: "full[{case}].{arm}[*].error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {case: {one: 0, three: 1, threestrong: 2}, arm: [constant, corrected]}
+  neighbour-irregular-weak{case}-corrected:
+    description: Irregular body of three ellipsoids, contrast times 1e-7, corrected cells, against the exact first-order field, {case}
+    produced_by: scripts/measure_neighbour_correction_irregular.py
+    source: scripts/measure_neighbour_correction_irregular.json
+    n: "weak[{case}].corrected[*].n"
+    error: "weak[{case}].corrected[*].error"
+    pairs: [[12, 53]]
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {case: {one: 0, three: 1}}
   # ---- Layer in a background of two half-spaces, normal incidence (Error paper, app:strat) ----
   stratbg-{interface}-{profile}-p{p}:
     description: Layer in two half-spaces, interface {interface}, profile {profile}, degree {p}, r = p
