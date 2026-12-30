@@ -772,10 +772,10 @@ scheme with cells of high degree inside and constant laminate cells at the surfa
 ### 10.3 Prove the law for the layer, and cite the neighbours
 
 **Result, 30 December 2026.** The order $2\min(p,r)+2$ follows from an exact identity in a few lines, in three dimensions and for
-elastic waves as well as for the layer, given a smooth medium and a stable scheme. For the layer the leading error follows in closed
+elastic waves as well as for the layer, given a smooth medium. For the layer the leading error follows in closed
 form at any strength of contrast, where the Error paper has it at first order only. Both were tested on an elastic layer with a profile
 that varies, against an integration of the wave equation (`scripts/check_error_identity.py`). The factor of the second term
-in three dimensions is not proved by this, and nothing has been added to the paper.
+in three dimensions is not proved by this. The Error paper has it as Appendix E.
 
 *The identity.* Write the equation as $u=b+Kfu$ and the measured response as $R=\langle a,fu\rangle$, with $f$ the contrast, $K$ the
 background's operator, $a$ the incident field of the reciprocal experiment and $\langle\,,\rangle$ without a conjugate. The scheme
@@ -796,8 +796,11 @@ which is the matching rule.
 *What it assumes.* (1) $f$, $u$ and $v$ have $\max(p,r)+1$ derivatives inside every cell. A surface that cuts cells breaks this: $f_h-f$ is
 then of order one on a share of the volume proportional to $d$, and the order is one, as measured. (2) $K$ is bounded on $L^2$. This holds for
 the elastic operator with its strain rows, although its kernel is strongly singular. (3) $(1-FK)^{-1}$ is bounded as the cells
-shrink. For the scalar equation this follows from uniqueness, because $K$ is compact. For the elastic one $K$ is not compact, and it is
-proved here only for a contrast small enough that $\|K\|\,\|f_h\|<1$. For a strong contrast it is an assumption.
+shrink. This was first left as an assumption for a strong elastic contrast, and is now proved. In the static limit $-K$ times the stiffness of
+the background is an orthogonal projector in the energy product, so on the cells it is self-adjoint with its spectrum in $[0,1]$, and the inverse
+is at most $1+\|s\|/c$, $s$ the relative contrast and $c\le1$ the least ratio of the total stiffness to the background's. The rest of $K$ is compact.
+What remains to be assumed is a positive total stiffness and an equation with one solution. The bound was tested on the package's blocks,
+2 to 4 cells across and at both degrees (`scripts/check_static_projector.py`).
 
 *The leading term of the layer.* For $r=p$, with $q=p+1$, $\varphi$ the profile, $D_i$ the contrasts ($\omega^2\Delta\rho$ and $\Delta M$),
 $u_i,v_i$ the displacement and the strain of the two exact fields, and $\varepsilon,\varepsilon_v$ the strains,
@@ -820,7 +823,8 @@ strain entry. In the long-wave limit at second order in the contrast the express
 The departure from one falls by about four at each halving. On two cells and the soft layer the leading term is no guide at all.
 
 *What it does not show.* It is the duality argument, which is standard (Pierce and Giles, 2000), applied to a scheme that also
-replaces the medium, and no search has been made for the identity in this form. In three dimensions it gives the order and not
+replaces the medium. Five web searches on 30 December, not a survey, did not find the identity in this form; the nearest are Bannister, Hewett and
+Gibbs (2026) for the order in the scalar equation and Brisard and Legoll (2014, arXiv 1411.0330) for stability with constant cells in static conduction. In three dimensions it gives the order and not
 the constant. That the second term is the nonlinear fraction times the projection error times a factor of order one rests, as before, on the Error
 paper's derivation at second order and on its measurements. The text below is as first written.
 

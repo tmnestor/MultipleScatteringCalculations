@@ -2406,7 +2406,7 @@ of the cell's factor or of the matched-degree rule, and no elastic volume scheme
 The order $2p+2$ of the far field is not among the new results: for the scalar equation it is the
 superconvergence of a linear functional of a Galerkin solution, proved by \citet{Bannister2026}, who also
 bound the order on a mesh that a jump of the medium cuts (\S\ref{sec:jump}). What is added here to the
-order is the size of the error. The survey
+order is its proof for the elastic equation in a smooth medium, by the same principle (Appendix~\ref{app:proof}), and the size of the error. The survey
 rests on some forty searches and on the opening pages of most of the works cited.
 \end{itemize}
 
@@ -2455,6 +2455,7 @@ cells of several sizes is \path{cubic_scattering/graded_voxel/octree_fft.py}, wi
 \path{scripts/measure_t2_law_3d.py} (dense scheme) and \path{scripts/measure_t2_quadratic_forms.py} (direct
 evaluation), each with its results stored beside it; Table~\ref{tab:nu} is
 \path{scripts/measure_octree_nu_estimate.py}; the terms of higher order are
+\path{scripts/check_error_identity.py} and \path{scripts/check_static_projector.py} (Appendix~\ref{app:proof}),
 \path{scripts/measure_layer_t3_law.py}, \path{scripts/measure_t3_law_3d.py} and
 \path{scripts/measure_t3_tensor_forms.py}, with the closed form of the third term derived in
 \path{Mathematica/AdaptiveOctree_F3.wl} and evaluated by \path{scripts/measure_f3_closed_form.py};

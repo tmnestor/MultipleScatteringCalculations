@@ -98,7 +98,8 @@ number of unknowns is better spent on smaller cells or on a higher degree (\S\re
 \S\ref{sec:gain} asks what the Galerkin form of the cells, whose coupling is a double integral, gains over point
 matching, whose coupling is a single one. The answer is cheap order, and not accuracy at equal degree.
 
-The second term is derived for its leading part and measured for the whole; it is not proved. The bodies on which
+The order is proved for smooth media, on the layer and in three dimensions (Appendix~\ref{app:proof}). The second term is derived for its
+leading part and measured for the whole; it is not proved. The bodies on which
 it is measured are spheres whose contrast depends on the radius alone. \S\ref{sec:status} sets each result beside
 its evidence and its limits.
 
@@ -130,8 +131,8 @@ boundary of the body. The order $2p+2$ is therefore not new here. The doubling i
 methods, in which the error of a functional is bounded by the product of the errors of the solution and of its
 adjoint \citep{Pierce2000}. The bounds of \citeauthor{Bannister2026} give orders and not constants, they
 are expressed through the regularity of the solution, and the refractive index is integrated exactly on every
-element. What this paper adds is the size of the error, the elastic case, and the rule that matches the basis of the
-medium to that of the field. We have found no earlier statement of the two-term law
+element. What this paper adds is the size of the error, the elastic case, for which Appendix~\ref{app:proof} proves the order in a smooth medium, and the
+rule that matches the basis of the medium to that of the field. We have found no earlier statement of the two-term law
 (Supplement~\S\ref{sec:statusfull}).
 
 \paragraph{This paper.} \S\ref{sec:setting}
@@ -829,6 +830,7 @@ $2$ with a linear contrast has the error of the voxel of degree $1$ to within $0
 the contrast this is what one expects: the contrast's projection error is orthogonal to the polynomials
 of degree $r$, so against the smooth product of the incident and adjoint fields it contributes at
 $O(h^{2r+2})$. To keep order $2p+2$ the contrast must be represented to the degree of the field.
+Appendix~\ref{app:proof} proves the order at any strength of contrast, and gives the leading error in closed form.
 \begin{table}[htbp]
 \centering
 \caption{A contrast that varies within the cells: the field of each voxel to Legendre degree $p$, its
@@ -1162,7 +1164,9 @@ the adjoint solution's, the adjoint being the problem whose source is the functi
 functional is the far field in one direction, and its adjoint solution is, by reciprocity, the field of a wave sent
 in from that direction. At first order both solutions are plane waves, each cell misses of each the part of degree
 $p+1$ and above, and the error is the product of what it misses. \citeauthor{Pierce2000} estimate such products from
-computed solutions, to correct the functional; here the product is known in closed form. Both equations are
+computed solutions, to correct the functional; here the product is known in closed form. Beyond first order the same
+structure survives as an exact identity, Eq.~\eqref{eq:erroridentity}, from which the order follows in three dimensions too. Both
+equations are
 derived symbolically, and the solver obeys them to $9\times10^{-7}$ on a homogeneous cube, where the
 uncorrected fields differ by up to $14\%$ (Supplement~\S\ref{sec:twotermdetail}).
 
@@ -2219,7 +2223,11 @@ result & evidence & limits \\
 \midrule
 Layer: order $\min(2p+2,2r+2)$, constants $1/12$, $1/720$, $1/100800$ (\S\S\ref{sec:fourth}, \ref{sec:hetero})
 & exact solution; symbolic for $p=0$ to $5$; two implementations; P, SV and SH; whole-space and stratified backgrounds
-& the constants are for a uniform layer at first order in the contrast; contrasts of up to $15\%$ in density and moduli; the order $2p+2$ is known for the scalar equation \\
+& the constants in this form are for a uniform layer at first order in the contrast; the order $2p+2$ is known for the scalar equation \\
+\addlinespace
+The same order in three dimensions, and the layer's leading error at any contrast (Appendix~\ref{app:proof})
+& proved from an exact identity; the identity to round-off for nine pairs $(p,r)$ at three contrasts; the bound on the inverse on the solver's own blocks
+& smooth media of positive stiffness; the size of the error in the layer only; the principle is that of duality, which is standard \\
 \addlinespace
 Layer: the error of second order is the projection error of the medium (\S\ref{sec:hetero})
 & exact in the long-wave limit; to $1.3\%$ for nine pairs $(p,r)$
@@ -2280,8 +2288,8 @@ determined what error a given pair of bases leaves, and has shown that it can be
 On a layer of cubes, where nothing else is approximated, the scheme converges at order $\min(2p+2,2r+2)$ for a
 wavefield of degree $p$ and a contrast of degree $r$, with leading error $c_p(kd)^{2p+2}$ in closed form in a uniform
 layer. The error of second order in the contrast is the relative projection error of the medium at the lower of the two
-degrees, so the two bases must be matched. A sphere whose contrast falls smoothly to zero converges at the orders the
-layer predicts.
+degrees, so the two bases must be matched. The order is the same in three dimensions for any smooth medium, which we prove, and a sphere whose
+contrast falls smoothly to zero converges at it.
 
 In three dimensions the error of the scattered field is two terms. The first is the error made in scattering once, from
 one pass over the cells. The second is the nonlinear fraction of the response, times the relative projection error of
@@ -2715,6 +2723,124 @@ symbolically for all nine pairs, and the projection errors are computed exactly
 \FloatBarrier
 
 
+\section{The order of the scheme, proved}\label{app:proof}
+
+This appendix proves the order of Eq.~\eqref{eq:graded} for the scheme of Eq.~\eqref{eq:system}, in three dimensions as well as on
+the layer, for a contrast that varies smoothly and of any strength that leaves the medium stable. It then gives the leading
+error of the layer at any contrast. The argument is short because the scheme is the exact equation with another operator in the place of
+the contrast, and its error is therefore an exact expression.
+
+\paragraph{The error as an identity.} Write $K$ for the integral operator with the kernel $\bK$ and $\bD$ for multiplication by the
+contrast, and $\langle\chi,\psi\rangle$ for the integral over the body of the sum over the nine components of $\chi\psi$, without a conjugate. The state
+solves $\psi=\psi^0+K\bD\psi$. A component of the scattered displacement at an observer $\bx_o$, or of the far field in one direction, is
+\begin{equation}\label{eq:readout}
+  u=\langle\chi^0,\bD\psi\rangle ,
+\end{equation}
+with $\chi^0(\mathbf y)$ the corresponding row of $\bK(\bx_o-\mathbf y)$, or of its far-field limit: by reciprocity, a wave sent in from the
+observer. On the layer it is the row $(g,g')$ of Eq.~\eqref{eq:born1}. A cell holds the contrast $\bD_h=\Pi_r\bD$ and the
+field $\Pi_p\psi$, with $\Pi_q$ the $L^2$ projection onto the polynomials of degree at most $q$ in each cell, and it keeps their product whole.
+The scheme is therefore the exact equation with $\bD$ replaced by the operator
+\begin{equation}
+  F=\bD_h\Pi_p ,\qquad u^{\mathrm{scheme}}=\langle\chi^0,\,F(1-KF)^{-1}\psi^0\rangle .
+\end{equation}
+Since $\bD(1-K\bD)^{-1}=(1-\bD K)^{-1}\bD$, and the same for $F$, the difference of the two responses is
+\begin{equation}\label{eq:erroridentity}
+  u^{\mathrm{scheme}}-u=\langle\chi_h,\,(F-\bD)\,\psi\rangle,\qquad \chi_h=\chi^0+K^{T}F^{T}\chi_h ,
+\end{equation}
+with nothing neglected: $\psi$ is the exact state and $\chi_h$ the scheme's own solution for the wave sent in from the observer. Let
+$\chi=\chi^0+K^{T}\bD\chi$ be the exact one. Then $\chi_h-\chi=(1-K^{T}F^{T})^{-1}K^{T}(F^{T}-\bD)\chi$, and
+\begin{equation}\label{eq:errorsplit}
+\begin{aligned}
+  u^{\mathrm{scheme}}-u={}&\langle\chi,(\bD_h-\bD)\,\psi\rangle
+  -\langle(1-\Pi_p)(\bD_h\chi),\,(1-\Pi_p)\psi\rangle\\
+  &+\langle(F^{T}-\bD)\chi,\ K(1-FK)^{-1}(F-\bD)\,\psi\rangle .
+\end{aligned}
+\end{equation}
+The first term is what the cells lose of the medium, the second what they lose of the field, and the third what the two losses do to each
+other.
+
+\paragraph{The order.} \emph{Let $\bD$ be smooth, let the total stiffness be positive definite and let Eq.~\eqref{eq:ls} have one solution. Then
+the scattered field of the scheme converges at order $\min(2p+2,2r+2)$ in the side of the cells.}
+
+A smooth medium of positive stiffness has smooth fields, so $\psi$ and $\chi$ have as many derivatives as are needed. In the first term
+of Eq.~\eqref{eq:errorsplit} $\bD_h-\bD$ is orthogonal in each cell to the polynomials of degree $r$, so each product $\chi_i\psi_j$ may be
+replaced by the part of it that these miss. Both factors are then $O(d^{r+1})$ and the term is $O(d^{2r+2})$. The second term is
+a product of two errors of projection at degree $p$, and is $O(d^{2p+2})$. In the third, $(F-\bD)\psi=(\bD_h-\bD)\Pi_p\psi-\bD(1-\Pi_p)\psi$ is
+$O(d^{\min(p,r)+1})$ in $L^2$, and $(F^{T}-\bD)\chi$ likewise. $K$ is bounded on $L^2$, although the kernel of its strain rows is strongly singular. If
+the inverse is bounded too, as shown next, the term is $O(d^{2\min(p,r)+2})$, which completes the proof.
+
+\paragraph{The inverse stays bounded.} This is not automatic. A discretisation of a strongly singular equation can be unstable where the
+equation itself is well posed \citep{Costabel2023}. For the Galerkin scheme with constant cells, in the static and periodic
+problem of homogenisation and for conduction, \citet{BrisardLegoll2014} prove stability for contrasts that are bounded away from zero and commute with the
+background. Written for the state, the property follows in a few lines, for any degree and without those two
+conditions. In the static limit the strain radiated by a stress $m$ is $-\boldsymbol\Gamma m$, and $\boldsymbol\Gamma\mathbf C_0$, with
+$\mathbf C_0$ the stiffness of the background, is the projector onto the strains that derive from a displacement. It is orthogonal in the energy
+product $\int\varepsilon:\mathbf C_0:\varepsilon'\,\dd V$. The projection $\Pi_p$ is orthogonal in the same product, because $\mathbf C_0$ is
+uniform. The operator that the cells see, $Q=\Pi_p\boldsymbol\Gamma\mathbf C_0\Pi_p$, is then self-adjoint with its spectrum in $[0,1]$. Let
+$s=\mathbf C_0^{-1}\Delta\mathbf C$ be the relative contrast, with $1+s\ge c>0$ and $c\le1$: the total stiffness is at least $c$ times the background's in
+every strain. Then $Q^{1/2}sQ^{1/2}\ge-(1-c)$ and
+\begin{equation}\label{eq:stability}
+  (1+Qs)^{-1}=1-Q^{1/2}\bigl(1+Q^{1/2}sQ^{1/2}\bigr)^{-1}Q^{1/2}s,\qquad
+  \bigl\lVert(1+Qs)^{-1}\bigr\rVert\le1+\frac{\lVert s\rVert}{c} ,
+\end{equation}
+whatever the size of the cells, the degree $p$ and the sign of the contrast. This is the static scheme when the contrast is constant in each
+cell ($r=0$), sharp surfaces included. When the contrast varies within the cells, $s$ becomes $\Pi_ps_h\Pi_p$, with $s_h$ the contrast as held,
+and there is a further term $(1-\Pi_p)s_h\Pi_p$. The first obeys the same bound once $1+s_h\ge c$, and the second is $O(d)$ for a smooth medium. A fit that overshoots
+across a jump can break the condition $1+s_h\ge c$, which is the inadmissible medium of \S\ref{sec:strong}.
+
+At a finite frequency $K$ is the static operator plus a remainder $K_c$ whose kernel is at most weakly singular, so that $K_c$ is compact on a bounded
+body. Let $S_h$ and $S$ be the operators $1+\boldsymbol\Gamma F$ and $1+\boldsymbol\Gamma\bD$ on the strains. The inverses of $S_h$ are bounded and
+converge to that of $S$ on each function, and compactness turns this into convergence in norm of $S_h^{-1}K_cF$ to $S^{-1}K_c\bD$. The limit of
+$S_h^{-1}(1-KF)=1-S_h^{-1}K_cF$ is $S^{-1}(1-K\bD)$, which has an inverse because the equation has one solution. So $1-KF$ has a bounded inverse for all
+cells small enough, and with it $1-FK$.
+
+We tested the bound on the coupling blocks of the package, for cubes of $2$ to $4$ cells a side with constant and with linear
+fields (\path{scripts/check_static_projector.py}). $Q$ is symmetric to round-off, and its spectrum lies between $0.003$ and $0.998$. With total stiffnesses drawn cell by
+cell between $0.02$ and $50$ times the background's, the inverse is at most $25$ in the energy norm. The bound is safe and far from sharp.
+
+\paragraph{The leading error of the layer at any contrast.} On the layer the fields are smooth inside each cell, and the leading
+part of Eq.~\eqref{eq:errorsplit} follows in closed form. Two functions $a$ and $b$ lose
+$\sum\int(1-\Pi_p)a\,(1-\Pi_p)b\,\dd z=c_pd^{2p+2}\int a^{(p+1)}b^{(p+1)}\,\dd z$ to leading order, with $c_p$ the constants of Eq.~\eqref{eq:cp}. In
+the third term the losses change sign within every cell, so that only the local part of the kernel, $-\delta(z)/M_P$, acts on them. Let
+$q=p+1=r+1$, let $D_1=\omega^2\Delta\rho$ and $D_2=\Delta M$ multiply the profile $f(z)$, and let $\psi=(\psi_1,\psi_2)$ and $\chi=(\chi_1,\chi_2)$ be the exact
+states, displacement and strain, inside the layer. Then
+\begin{equation}\label{eq:leadinganycontrast}
+\begin{aligned}
+  u^{\mathrm{scheme}}-u\simeq-c_pd^{2p+2}\Bigl\{&\sum_{i=1}^{2}D_i\!\int_0^D\!\Bigl[\bigl((f\chi_i)^{(q)}-f^{(q)}\chi_i\bigr)\psi_i^{(q)}
+  +f^{(q)}(\chi_i\psi_i)^{(q)}\Bigr]\dd z\\
+  &+\frac{\Delta M^2}{M_P}\int_0^D(f\chi_2)^{(q)}\bigl[f^{(q)}\psi_2+f\,\psi_2^{(q)}\bigr]\dd z\Bigr\}.
+\end{aligned}
+\end{equation}
+At first order in the contrast, in a uniform layer, this is the error of Table~\ref{tab:ratio}. In the long-wave limit at second order it is
+$-\cE_pT_2$, which is the law of Eq.~\eqref{eq:defectlaw} with its sign: the scheme makes $T_2$ too small. It is an error known from the exact fields and not before the solve, so it does not replace the law. What
+it adds is that the constants $c_p$ govern a strong contrast too.
+
+\begin{table}[htbp]
+\centering
+\caption{The leading error of Eq.~\eqref{eq:leadinganycontrast} against the error of the scheme, on $16$ cells: the modulus of their ratio less one. The layer has
+$kD=2$ and the profile $f(z)=0.6+0.4\sin(2.3z/D+0.4)$, and the contrasts are the fractions of the background's density and modulus that multiply it.}\label{tab:anycontrast}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+contrast & $\Delta\rho/\rho$ & $\Delta M/M_P$ & $p=r=0$ & $p=r=1$ & $p=r=2$ \\
+\midrule
+weak & $+0.01$ & $+0.01$ & $1.3\times10^{-2}$ & $5.6\times10^{-5}$ & $9.5\times10^{-4}$ \\
+strong, stiffer & $+0.5$ & $+2$ & $1.4\times10^{-3}$ & $5.5\times10^{-4}$ & $6.0\times10^{-4}$ \\
+strong, softer & $+0.5$ & $-0.5$ & $1.8\times10^{-2}$ & $3.1\times10^{-3}$ & $5.2\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:anycontrast} tests it for a profile that varies within the cells, against exact fields whose reflection agrees with an integration of
+the wave equation to $10^{-13}$ (\path{scripts/check_error_identity.py}). The departures fall by about four each time the cells are halved. In the same runs
+the identity of Eq.~\eqref{eq:erroridentity} and the three terms of Eq.~\eqref{eq:errorsplit} equal the error of the scheme to $10^{-14}$ of the response, for all nine
+pairs $p,r\le2$ and all three contrasts, and the order between $8$ and $16$ cells is within $0.2$ of $\min(2p+2,2r+2)$ throughout.
+
+\paragraph{What the proof does not give.} In three dimensions it gives the order and not the size of the error. The second term of Eq.~\eqref{eq:twoterm}, the
+nonlinear fraction times the projection error times a factor of order one, still rests on the derivation of \S\ref{sec:factor3d} and on the measurements. A
+surface that cuts cells is outside the theorem, for there $\bD_h-\bD$ is of order one on a share of the volume proportional to $d$. Cells that end at the surface
+(\S\ref{sec:overtaking}) have smooth contrast in each, and the identity holds for them, but the fields at a curved surface are smooth only on each side of it and the coupling is
+approximated, which the proof does not cover.
+
 \section{The evidence for each result, and where to reproduce it}\label{app:evidence}
 
 Table~\ref{tab:evidence} lists each result with the evidence for it. The notebooks and scripts that reproduce
@@ -2749,6 +2875,7 @@ Independent implementation of Eq.~\eqref{eq:bloch} & $1.1\times10^{-15}$, 40 cas
 Random stratified layer, \S\ref{sec:hetero} & orders $2$ and $4$, P and S, normal and $20^\circ$ \\
 Stratified reference against Kennett's recursion & $10^{-14}$ \\
 Contrast varying within a cell, Eq.~\eqref{eq:graded} & $8$ cases, linear and smooth profiles; closed forms tested one by one to $2\times10^{-16}$ \\
+Order at any contrast, Appendix~\ref{app:proof} & proof; the identity to $10^{-14}$, nine pairs $(p,r)$, three contrasts \\
 Projection-error law, Eq.~\eqref{eq:defectlaw} & nine pairs $(p,r)$ to $1.3\%$; departure as $(kD)^2$; pairing symbolic, nine pairs \\
 Stratified background, Eq.~\eqref{eq:gstrat}, normal incidence & orders $2$, $4$, $6$; first-order term to $5\times10^{-16}$; law to $10^{-4}$ at $kD=0.012$ \\
 Stratified background at $20^\circ$, Eq.~\eqref{eq:reverb}, Table~\ref{tab:strat} & orders $2$, $4$, $6$ in $36$ cases; background reflection against Kennett to $5\times10^{-15}$ \\
