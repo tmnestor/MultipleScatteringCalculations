@@ -78,6 +78,8 @@ class GradedVoxelResult:
     psi: NDArray  # (N, 4, 9), or (N, 10, 9) for p = 2: coefficients of the state
     p: int
     r: int
+    # (N, 9): what the neighbours add to each cell's uniform source (neighbour_correction); None without it
+    neighbour_source: NDArray | None = None
 
 
 def solve_graded_sphere(

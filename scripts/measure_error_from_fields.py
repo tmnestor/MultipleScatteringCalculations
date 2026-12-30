@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The size of the scheme's error in three dimensions, from the exact fields, at any contrast and frequency.
 
-THE CLAIM. The error of the Galerkin scheme is, exactly (Appendix E of the Error paper, Eq. errorsplit),
+THE CLAIM. The error of the Galerkin scheme is, exactly (the Error paper, eq:errorsplit),
 
     u_scheme - u = <chi, (D_h - D) psi> - <(1-P)(D_h chi), (1-P) psi> + <(F^T - D) chi, K (1 - F K)^-1 (F - D) psi>,
 

@@ -876,13 +876,27 @@ graded sphere, largest error over the six amplitudes at 32 cells across, with th
 
 Built in, the error at 32 across falls by 76 to 980. Against linear cells on 16 across (`measure_error_from_fields.py`), and at the same number of unknowns (constant
 cells on 25.4 across, interpolated), its error is 2 to 23 times smaller; on the same grid, with a quarter of the unknowns, it is between 4 times larger and 4 times smaller.
-Whole times have not been compared. This bears on the Error paper's advice that in a smooth medium effort pays in the degree.
+It is an option of the solver, `neighbour_correction` of `solve_graded_sphere_fft`, for constant cells only.
+Whole solves at one frequency (`scripts/measure_corrected_solver_times.py`), interpolated to equal error:
+
+| contrast | error | corrected: time, unknowns, stored kernel | linear: time, unknowns, stored kernel |
+| --- | --- | --- | --- |
+| x 1 | 1e-4 | 1.4 s, 26 000, 2 MB | 1.0 s, 42 000, 21 MB |
+| x 1 | 1e-5 | 5.3 s, 117 000, 5 MB | 4.6 s, 210 000, 108 MB |
+| x 8 | 1e-4 | 2.0 s, 36 000, 2 MB | 4.0 s, 130 000, 73 MB |
+| x 8 | 3e-5 | 4.6 s, 83 000, 4 MB | 8.5 s, 316 000, 151 MB |
+
+So in these runs the stored kernel is always more than ten times smaller, and time is saved at the strong contrast and not at the standard one. More than four fifths of its time goes on the coupling blocks,
+of which it uses one function in four and one source in ten. This bears on the Error paper's advice that in a smooth medium effort pays in the degree.
 
 *Limits.* A smooth body. On the sharp sphere with volume fractions the order stays one, and the error is a third to two fifths smaller. No proof that the modified equations are
-stable; none of the seven cases showed trouble. One geometry. *Is it new?* The kind of result is not: local corrections that raise the order on a
-uniform grid with a fast Fourier product are well known for the scalar equation in smooth media (Duan and Rokhlin, 2009; Wu and Martinsson, 2021, arXiv 2007.02512). Four
-searches found none for elastic waves, whose kernel is strongly singular here, nor one derived from the error of a Galerkin scheme. Those papers have
-not been read, and must be before anything is claimed.
+stable; none of the seven cases showed trouble. One geometry. *Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar
+Lippmann-Schwinger equation in two dimensions on a uniform grid with a fast Fourier product, for smooth media, at orders 4 to 10. Fourth order takes one corrected
+weight, that of the singular point itself, and tenth order 25. They say that the approach extends to the kernel 1/r in three dimensions; a kernel as singular as the
+strain of a stress, 1/r^3, is not discussed. Wu and Martinsson (2021, arXiv 2007.02512; main sections read) extend it to boundary integrals on curved surfaces, with weakly singular kernels
+and a proof; it is not a volume method. Both correct the quadrature of the kernel from its singularity. Here the kernel is integrated exactly, and what is corrected is the
+error of the output of a Galerkin scheme, through the contrast. Four searches found neither the elastic case nor this derivation, and they are not a survey. In a
+smooth medium the fair rival is therefore a corrected quadrature of high order for the elastic kernel, which the searches did not find, and not linear cells alone.
 
 **Why.** The law is the result most likely to be used by others, and at present it rests on closed-form
 constants and measurements. A proof, even for the layer at normal incidence alone, would change what

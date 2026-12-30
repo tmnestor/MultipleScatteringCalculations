@@ -121,12 +121,15 @@ def monomial_fourier(n: int, q: NDArray) -> NDArray:
 
 def cell_source_coefficients(res: GradedVoxelResult) -> NDArray:
     """S[cell, c, :]: each cell's source as sum_c S_c m_c(xi), shape (N, n_source, 9)."""
-    return np.array(
+    coef = np.array(
         [
             np.einsum("cbij,bj->ci", source_expansion(d, psi.shape[0]), psi)
             for d, psi in zip(res.delta, res.psi, strict=True)
         ]
     )
+    if res.neighbour_source is not None:
+        coef[:, 0] += res.neighbour_source  # the first monomial is the constant
+    return coef
 
 
 def source_moments(res: GradedVoxelResult, k_vec: NDArray, coef: NDArray | None = None) -> NDArray:
@@ -153,8 +156,7 @@ def _node_sources(res: GradedVoxelResult, n_gauss: int) -> tuple[NDArray, NDArra
     ww = np.einsum("i,j,k->ijk", w, w, w).ravel()
     ms = monomials(SOURCE_EXPONENTS_QUARTIC, xi)  # (35, G)
     pts, srcs = [], []
-    for c, d, psi in zip(res.centres, res.delta, res.psi, strict=True):
-        coef = np.einsum("cbij,bj->ci", source_expansion(d, psi.shape[0]), psi)  # (n_source, 9)
+    for c, coef in zip(res.centres, cell_source_coefficients(res), strict=True):  # coef (n_source, 9)
         srcs.append((ms[: len(coef)].T @ coef) * (ww * res.h**3)[:, None])
         pts.append(c + res.h * xi)
     return np.concatenate(pts), np.concatenate(srcs)

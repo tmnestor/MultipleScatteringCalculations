@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Constant cells with their own leading error taken out: fourth order from differences between neighbours.
 
-THE IDEA. The leading error of constant cells in a smooth body is a local integral over the two exact fields (Eq. size0 of the Error
-paper's Appendix E, tested by ``measure_error_from_fields.py``),
+THE IDEA. The leading error of constant cells in a smooth body is a local integral over the two exact fields (eq:size0 of the Error
+paper, app:proof, tested by ``measure_error_from_fields.py``),
 
     u_scheme - u = -(h^2/3) sum_j int { f d_j chi . D0 . d_j psi + d_j f d_j (chi . D0 . psi) + d_j (f D0 chi) . G_j . d_j (f D0 psi) } dV,
 
