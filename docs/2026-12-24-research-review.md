@@ -775,7 +775,7 @@ scheme with cells of high degree inside and constant laminate cells at the surfa
 elastic waves as well as for the layer, given a smooth medium. For the layer the leading error follows in closed
 form at any strength of contrast, where the Error paper has it at first order only. Both were tested on an elastic layer with a profile
 that varies, against an integration of the wave equation (`scripts/check_error_identity.py`). The Error paper has it as Appendix E. The size of the
-error in three dimensions was derived from the same identity later that day, for constant and linear cells (below); that is not in the paper.
+error in three dimensions was derived from the same identity later that day, for constant and linear cells (below), and is in the same appendix.
 
 *The identity.* Write the equation as $u=b+Kfu$ and the measured response as $R=\langle a,fu\rangle$, with $f$ the contrast, $K$ the
 background's operator, $a$ the incident field of the reciprocal experiment and $\langle\,,\rangle$ without a conjugate. The scheme
@@ -854,7 +854,7 @@ to the largest predicted error of its degree:
 | 2 | x -7 (softer body) | 0.40 | 0.8% | 4.0% |
 | 4 | x 8 | 0.32 | 1.1% | 4.1% |
 
-Every miss falls about as the square of the cell. This accounts for the factor at a large nonlinear fraction, which the Error paper leaves open, and
+Every miss falls about as the square of the cell. This accounts for the error at a large nonlinear fraction, which the Error paper had left open, and
 is the first test of a softer body. Limits: a leading term, derived and not proved with a bound on what is left out; a smooth body only; equal degrees
 of field and medium; not degree two, whose lost pattern is odd and can have a projection on the linear functions. The exact fields are
 needed, so it does not predict the error before a solve. The two-term law does, roughly. A first attempt with fields solved on a grid of

@@ -1911,9 +1911,10 @@ Up to eight times the contrast, $91\%$ in $\lambda$ and a third in the shear mod
 sevenfold and $F$ moves by a tenth at most: the law holds while about a fifth of the response is nonlinear. Beyond
 that $F$ falls, to between $0.80$ and $0.99$ at $16$ times and between $0.64$ and $0.89$ at $32$, so the law
 overstates the second term by a factor of up to $1.6$. A form linear in $\nu$ cannot remain exact as $\nu$
-approaches one, and no closed form is offered for what replaces it. The scheme itself converges at every contrast
+approaches one. What replaces it, for constant and linear cells, is an integral of the exact fields over the body
+(Appendix~\ref{app:proof}); it gives the error at $32$ times the contrast, but not before the solve. The scheme itself converges at every contrast
 that was run, and the number of products with the matrix is set by the contrast and not by the grid. Every contrast
-in the sweep is positive. Neither a body softer than the background nor a strong contrast of speed was tried.
+in the sweep is positive; Table~\ref{tab:sizeany} has one body softer than the background. A strong contrast of speed was not tried.
 
 \paragraph{The Gibbs overshoot in a cut cell.} The entries marked \emph{refused} are not failures of the
 solver. A cell of degree one or two holds the fit of the medium by its polynomials in the mean square,
@@ -2225,9 +2226,13 @@ Layer: order $\min(2p+2,2r+2)$, constants $1/12$, $1/720$, $1/100800$ (\S\S\ref{
 & exact solution; symbolic for $p=0$ to $5$; two implementations; P, SV and SH; whole-space and stratified backgrounds
 & the constants in this form are for a uniform layer at first order in the contrast; the order $2p+2$ is known for the scalar equation \\
 \addlinespace
-The same order in three dimensions, and the layer's leading error at any contrast (Appendix~\ref{app:proof})
+The same order in three dimensions, at any contrast (Appendix~\ref{app:proof})
 & proved from an exact identity; the identity to round-off for nine pairs $(p,r)$ at three contrasts; the bound on the inverse on the solver's own blocks
-& smooth media of positive stiffness; the size of the error in the layer only; the principle is that of duality, which is standard \\
+& smooth media of positive stiffness; the principle is that of duality, which is standard \\
+\addlinespace
+The leading error at any contrast and frequency, from the exact fields (Appendix~\ref{app:proof})
+& layer: to $2\%$ on $16$ cells, $p=0$ to $2$; graded sphere: to $1.3\%$ on $32$ constant cells across and $7\%$ on $24$ linear ones, up to a nonlinear fraction of one
+& derived, without a bound on the rest; in three dimensions $p=r=0$ and $1$ and one smooth body; needs the exact fields, so not a prediction before the solve \\
 \addlinespace
 Layer: the error of second order is the projection error of the medium (\S\ref{sec:hetero})
 & exact in the long-wave limit; to $1.3\%$ for nine pairs $(p,r)$
@@ -2256,7 +2261,7 @@ Order $2p+2$ at a sharp surface with cells that end there (\S\ref{sec:overtaking
 \addlinespace
 Strong contrast (\S\ref{sec:strong})
 & to a tenth up to $8$ times the standard contrast
-& overstates the second term by up to $1.6$ at $32$ times; positive contrasts only, weak in speed; degrees one and
+& the law overstates the second term by up to $1.6$ at $32$ times; positive contrasts only, weak in speed; degrees one and
 two inadmissible at a sharp surface from $11.8$ and $6.9$ times \\
 \addlinespace
 Degree or cell size, chosen beforehand (\S\ref{sec:degree})
@@ -2272,8 +2277,9 @@ comparable down to a crossover when it samples the medium at its centre \\
 \end{table}
 
 \paragraph{What remains.} The bodies tested in three dimensions are spheres in a whole space. Four things lie outside
-the evidence. A strong contrast of speed, and a body softer than its surroundings, have not been tried. No form is
-offered for the second term when most of the response is nonlinear. Cells that end at a sharp surface, which restore the
+the evidence. A strong contrast of speed has not been tried, and a body softer than its surroundings only once
+(Table~\ref{tab:sizeany}). When most of the response is nonlinear the error is known from the exact fields
+(Appendix~\ref{app:proof}), and nothing is offered that gives it before the solve. Cells that end at a sharp surface, which restore the
 order $2p+2$ there (\S\ref{sec:overtaking}), have been tried on a uniform sphere only. And the stratified background, in which the law
 holds for a layer of voxels at normal and at oblique incidence (\S\ref{sec:hetero}), has not been tested with a body of
 finite lateral extent, where the image of a voxel in an interface it touches is singular. That last is the setting for
@@ -2296,7 +2302,8 @@ one pass over the cells. The second is the nonlinear fraction of the response, t
 the medium, times a factor of order one that is in closed form for a body small against the wavelength and, for
 constant and degree-one cells, at any frequency. The nonlinear fraction itself takes two products with the matrix of a
 coarse grid. The law holds to about a tenth while less than a fifth of the response is nonlinear, and overstates the
-second term beyond.
+second term beyond. There the leading error of constant and linear cells is an integral of the exact fields over the body, which holds at every contrast tried but
+is not known before the solve.
 
 The law says where effort pays. In a smooth medium it pays in the degree: at $300\,000$ unknowns a degree-one grid has
 an error $8$ to $130$ times smaller than a grid of constant cells. At a sharp surface whose cut cells hold the volume
@@ -2723,12 +2730,12 @@ symbolically for all nine pairs, and the projection errors are computed exactly
 \FloatBarrier
 
 
-\section{The order of the scheme, proved}\label{app:proof}
+\section{The order of the scheme, proved, and the size of its error}\label{app:proof}
 
 This appendix proves the order of Eq.~\eqref{eq:graded} for the scheme of Eq.~\eqref{eq:system}, in three dimensions as well as on
 the layer, for a contrast that varies smoothly and of any strength that leaves the medium stable. It then gives the leading
 error of the layer at any contrast. The argument is short because the scheme is the exact equation with another operator in the place of
-the contrast, and its error is therefore an exact expression.
+the contrast, and its error is therefore an exact expression. The last part derives the leading error in three dimensions, again at any contrast, and tests it.
 
 \paragraph{The error as an identity.} Write $K$ for the integral operator with the kernel $\bK$ and $\bD$ for multiplication by the
 contrast, and $\langle\chi,\psi\rangle$ for the integral over the body of the sum over the nine components of $\chi\psi$, without a conjugate. The state
@@ -2835,8 +2842,75 @@ the wave equation to $10^{-13}$ (\path{scripts/check_error_identity.py}). The de
 the identity of Eq.~\eqref{eq:erroridentity} and the three terms of Eq.~\eqref{eq:errorsplit} equal the error of the scheme to $10^{-14}$ of the response, for all nine
 pairs $p,r\le2$ and all three contrasts, and the order between $8$ and $16$ cells is within $0.2$ of $\min(2p+2,2r+2)$ throughout.
 
-\paragraph{What the proof does not give.} In three dimensions it gives the order and not the size of the error. The second term of Eq.~\eqref{eq:twoterm}, the
-nonlinear fraction times the projection error times a factor of order one, still rests on the derivation of \S\ref{sec:factor3d} and on the measurements. A
+\paragraph{The size of the error in three dimensions.} For cells of equal degrees $p=r=0$ or $1$ the leading part of
+Eq.~\eqref{eq:errorsplit} is a local integral over the body, at any contrast and any frequency. The first two terms are products of what the
+cells lose of smooth functions. To leading order a cell of half-width $h$ loses a sawtooth along each axis when $p=0$, and the
+quadratics $\xi_i^2-1/3$ and $\xi_i\xi_j$ of the local coordinates when $p=1$, whose mean squares are known. The third term holds
+the inverse $(1-FK)^{-1}$, and with it every further scattering between the cells. It simplifies for these two degrees. What the cells lose
+repeats from cell to cell with no mean, its size changing slowly over the body. $K$ acts on such a pattern, to leading order, as the static operator
+$-\boldsymbol\Gamma$. Since $\boldsymbol\Gamma(\hat{\boldsymbol\xi})$ of Eq.~\eqref{eq:mfactor} is the same for a direction and its reverse, the strain that results repeats too,
+has no mean, and is odd in the cell where the pattern is odd and even where it is even. For $p=0$ the cell holds only the mean, which is zero. For $p=1$ the
+pattern is even, and an even function with no mean has no projection on the constant or on the three linear functions. So the cells see nothing of the
+strain, $FK$ gives zero, and the inverse acts as one.
+
+Let the contrasts be $f\Delta\rho$ and $f\Delta\mathbf C$, with $f$ the profile. Let $\mathbf u,\boldsymbol\varepsilon$ be the exact displacement and strain,
+and $\mathbf u^{o},\boldsymbol\varepsilon^{o}$ those for the plane wave of unit amplitude sent in from the observer; $\chi$ is the second pair with its strain reversed
+in sign. Write
+\begin{equation}
+  B=\omega^2\Delta\rho\,\mathbf u^{o}\!\cdot\mathbf u-\boldsymbol\varepsilon^{o}\!:\Delta\mathbf C:\boldsymbol\varepsilon ,\qquad
+  \boldsymbol\tau=f\,\Delta\mathbf C:\boldsymbol\varepsilon,\qquad \boldsymbol\tau^{o}=f\,\Delta\mathbf C:\boldsymbol\varepsilon^{o},
+\end{equation}
+and $B[\partial,\partial']$ for $B$ with the derivative $\partial$ on the fields of the observer's wave and $\partial'$ on those of the incident wave. For constant cells
+\begin{equation}\label{eq:size0}
+  u^{\mathrm{scheme}}-u\simeq\frac{h^2}{3}\sum_{j=1}^{3}\int\Bigl\{-f\,B[\partial_j,\partial_j]-\partial_jf\,\partial_jB
+  +\partial_j\boldsymbol\tau^{o}\!:\boldsymbol\Gamma(\mathbf e_j):\partial_j\boldsymbol\tau\Bigr\}\,\dd V .
+\end{equation}
+For linear cells, with $\partial_{ij}=\partial_i\partial_j$,
+\begin{equation}\label{eq:size1}
+\begin{aligned}
+  u^{\mathrm{scheme}}-u&\simeq h^4\Bigl\{\frac1{45}\sum_{i}I_{ii}+\frac19\sum_{i<j}I_{ij}\Bigr\},\\
+  I_{ij}&=\int\Bigl\{-f\,B[\partial_{ij},\partial_{ij}]-\partial_if\,B[\partial_j,\partial_{ij}]-\partial_jf\,B[\partial_i,\partial_{ij}]
+  -\partial_{ij}f\,\partial_{ij}B\\
+  &\qquad\quad+\partial_{ij}\boldsymbol\tau^{o}\!:\boldsymbol\Gamma_{ij}:\Delta\mathbf C:\bigl(\boldsymbol\varepsilon\,\partial_{ij}f+f\,\partial_{ij}\boldsymbol\varepsilon\bigr)\Bigr\}\,\dd V .
+\end{aligned}
+\end{equation}
+Here $\boldsymbol\Gamma_{ii}=\boldsymbol\Gamma(\mathbf e_i)$, and $\boldsymbol\Gamma_{ij}$ is the average of $\boldsymbol\Gamma$ over the lattice of the $(i,j)$ plane that
+gives $M_{ij}$ in Eq.~\eqref{eq:F1}. The products of first derivatives are missing from the last bracket because the cell keeps the product of the two linear fits whole. For constant cells the part of
+second order in the contrast is the one that Eq.~\eqref{eq:Fdyn} gives, divided there by $T_2$ and $\cE$. The terms beyond it enter through the exact fields alone: the formula itself does not grow with the contrast.
+
+\begin{table}[htbp]
+\centering
+\caption{The leading error of Eqs.~\eqref{eq:size0} and \eqref{eq:size1} against the error of the scheme on a graded sphere with a core of $a/2$, an incident P
+wave. \emph{Multiple} is the number by which the contrast of \S\ref{sec:convergence} is multiplied, negative for a body softer and lighter than its
+surroundings, and $\nu$ is the nonlinear fraction of the exact response. The other entries are the largest difference between the two errors over the outgoing P and SV waves
+at $0.2$, $0.89$ and $1.91$\,rad, in per cent of the largest leading error, by degree and number of cells across.}\label{tab:sizeany}
+\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+ & & & \multicolumn{3}{c}{constant cells} & \multicolumn{2}{c}{linear cells} \\
+$k_Sa$ & multiple & $\nu$ & $8$ & $16$ & $32$ & $16$ & $24$ \\
+\midrule
+$2$ & $1$ & $0.055$ & $1.9$ & $0.52$ & $0.14$ & $6.1$ & $2.8$ \\
+$2$ & $8$ & $0.39$ & $12$ & $3.3$ & $0.88$ & $8.8$ & $4.1$ \\
+$2$ & $32$ & $1.0$ & $17$ & $4.6$ & $1.3$ & $14$ & $6.6$ \\
+$2$ & $-7$ & $0.40$ & $9.5$ & $3.1$ & $0.82$ & $8.0$ & $4.0$ \\
+$4$ & $8$ & $0.32$ & $15$ & $4.0$ & $1.1$ & $8.9$ & $4.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:sizeany} tests both (\path{scripts/measure_error_from_fields.py}). The fields inside the sphere are those of the radial equations and owe nothing to the
+scheme; the far field that they radiate agrees with the exact one to $6\times10^{-9}$. No constant is fitted. Read the third row. At $32$ times the contrast the response to first
+order is wrong by as much as the response itself, and the leading error still gives the error of $32$ constant cells across to $1.3\%$ and that of $24$ linear cells to
+$6.6\%$. In every row the difference falls about as the square of the cell, as the next term of an expansion in even powers would. The fourth row is a body softer than its
+surroundings, with $\lambda$ less by $80\%$, the shear modulus by $31\%$ and the density by $28\%$, and it does as well as the stiffer body of the second row, whose nonlinear
+fraction is about the same.
+
+Equations~\eqref{eq:size0} and \eqref{eq:size1} need the exact fields, so they do not give the error before the solve, as the two-term law does. They account for the error where that law
+fails: at a large nonlinear fraction the two exact fields inside the body are no longer near the plane waves, and no one number such as $\nu$ stands for them.
+
+\paragraph{What is not proved.} The order is proved; the size in three dimensions is derived, with no bound on what the leading term leaves out. It is derived for equal degrees $0$ and
+$1$ only. For $p=2$ the pattern is odd, the strain it gives can have a projection on the linear functions, and the inverse no longer drops out. The second term of
+Eq.~\eqref{eq:twoterm}, the nonlinear fraction times the projection error times a factor of order one, still rests on the derivation of \S\ref{sec:factor3d} and on the measurements. A
 surface that cuts cells is outside the theorem, for there $\bD_h-\bD$ is of order one on a share of the volume proportional to $d$. Cells that end at the surface
 (\S\ref{sec:overtaking}) have smooth contrast in each, and the identity holds for them, but the fields at a curved surface are smooth only on each side of it and the coupling is
 approximated, which the proof does not cover.
@@ -2876,6 +2950,7 @@ Random stratified layer, \S\ref{sec:hetero} & orders $2$ and $4$, P and S, norma
 Stratified reference against Kennett's recursion & $10^{-14}$ \\
 Contrast varying within a cell, Eq.~\eqref{eq:graded} & $8$ cases, linear and smooth profiles; closed forms tested one by one to $2\times10^{-16}$ \\
 Order at any contrast, Appendix~\ref{app:proof} & proof; the identity to $10^{-14}$, nine pairs $(p,r)$, three contrasts \\
+Size of the error in three dimensions, Eqs.~\eqref{eq:size0}, \eqref{eq:size1} & five cases of the graded sphere, Table~\ref{tab:sizeany}; fields to $6\times10^{-9}$ \\
 Projection-error law, Eq.~\eqref{eq:defectlaw} & nine pairs $(p,r)$ to $1.3\%$; departure as $(kD)^2$; pairing symbolic, nine pairs \\
 Stratified background, Eq.~\eqref{eq:gstrat}, normal incidence & orders $2$, $4$, $6$; first-order term to $5\times10^{-16}$; law to $10^{-4}$ at $kD=0.012$ \\
 Stratified background at $20^\circ$, Eq.~\eqref{eq:reverb}, Table~\ref{tab:strat} & orders $2$, $4$, $6$ in $36$ cases; background reflection against Kennett to $5\times10^{-15}$ \\
