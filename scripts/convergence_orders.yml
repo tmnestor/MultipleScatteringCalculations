@@ -475,6 +475,40 @@ sequences:
     spans: []
     finest_above: null
     expand: {case: {one: 0, three: 1}}
+  # ---- The steps of the proof for corrected cells (Error paper, app:proof) ----
+  corrected-lemma-constant-{part}:
+    description: A smooth stress, the field radiated by what constant cells lose of it (field) and its projection on them (seen), root mean square
+    produced_by: scripts/check_corrected_cells.py
+    source: scripts/check_corrected_cells.json
+    n: "lemma[*?degree=0].n"
+    error: "lemma[*?degree=0].{part}"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {part: [field, seen]}
+  corrected-lemma-linear-{part}:
+    description: A smooth stress, the field radiated by what linear cells lose of it (field) and its projection on them (seen), root mean square
+    produced_by: scripts/check_corrected_cells.py
+    source: scripts/check_corrected_cells.json
+    n: "lemma[*?degree=1].n"
+    error: "lemma[*?degree=1].{part}"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {part: [field, seen]}
+  corrected-position-{case}:
+    description: Irregular body at first order in the contrast, corrected cells, signed error averaged over eight positions of the grid, {case}
+    produced_by: scripts/check_corrected_cells.py
+    source: scripts/check_corrected_cells.json
+    n: "position[{case}].rows[*].n"
+    error: "position[{case}].rows[*].mean"
+    pairs: []
+    fit: null
+    spans: [[12, 40]]
+    finest_above: null
+    expand: {case: {constant-one: 0, linear-one: 1, linear-three: 2}}
   # ---- Layer in a background of two half-spaces, normal incidence (Error paper, app:strat) ----
   stratbg-{interface}-{profile}-p{p}:
     description: Layer in two half-spaces, interface {interface}, profile {profile}, degree {p}, r = p

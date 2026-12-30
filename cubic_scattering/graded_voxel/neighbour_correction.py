@@ -11,7 +11,9 @@ G_j = Gamma(e_j) the static strain operator along the axis. The matrix-vector pr
 measurements: scripts/measure_corrected_constant_cells.py, where the same terms are written face by face.
 
 That is ``NeighbourCorrection``. ``LinearNeighbourCorrection`` does the same for linear cells, whose leading error holds second derivatives
-(scripts/measure_corrected_linear_cells.py). Both orders are measured and not proved.
+(scripts/measure_corrected_linear_cells.py). The Error paper (app:proof) proves both orders for a smooth contrast that is not too soft.
+Do not correct constant cells in a body very much softer than its surroundings: with both moduli a tenth of the background's the norm
+of the static inverse is 5000 on 6 cells a side, against 8 without the correction (scripts/check_corrected_cells.py). Linear cells stay as stable there as without the correction.
 
 The body must be smooth on the scale of the cells. At a sharp surface the order stays one, whatever the cut cells hold.
 """

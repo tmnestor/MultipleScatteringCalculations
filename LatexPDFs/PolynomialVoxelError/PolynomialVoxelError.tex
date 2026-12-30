@@ -34,7 +34,7 @@ holds to about a tenth while under a fifth of the response is nonlinear. It pred
 at a sharp surface whose cut cells hold the volume fraction, as solved grids confirm;
 cells that end there restore order $2p+2$.
 With one small solve, it names the best of three degrees at equal unknowns in $44$ of
-$45$ comparisons. In a smooth medium, a term from neighbouring cells raises the measured order by two. Given the same cell means, a
+$45$ comparisons. In a smooth medium, a term from neighbouring cells raises the order by two. Given the same cell means, a
 degree-one Galerkin cell needs $7.5$ to $25$ times fewer unknowns than a point-matching cell; its gain is cheap
 order, not accuracy at equal degree.
 \end{abstract}
@@ -1934,7 +1934,7 @@ not tested.
 \section{Degree or cell size, chosen beforehand}\label{sec:degree}
 
 The error of a grid can be lowered in three ways: by smaller cells, by a higher degree in each cell, and in a smooth medium by a
-correction from the neighbouring cells. The first two cost unknowns, and the law ranks them beforehand. The third costs none, and rests on measurement.
+correction from the neighbouring cells. The first two cost unknowns, and the law ranks them beforehand. The third costs none. Its order is proved, and when it is worth taking rests on measurement.
 
 A fixed number of unknowns can be spent on more cells, or on more polynomials in each cell.
 A constant cell has $9$ unknowns, a cell of degree one $36$ and a cell of degree two $90$, so for the same
@@ -2057,7 +2057,7 @@ known in advance. Here the second term is the projection error of the \emph{medi
 
 \paragraph{Cell size, degree, or the neighbours.} The comparison so far is between cells used as they come. In a smooth medium the leading error of constant and of linear cells can be taken out, by
 adding to the source of each cell a term made from the differences between it and its six neighbours. The unknowns stay the same and there is no second solve. Appendix~\ref{app:proof} derives these \emph{cells with neighbour
-correction}. The order rises by two: to four for constant cells and to six for linear ones. This was measured on the graded sphere with a core of $a/2$ and on a smooth body without symmetry, and is not proved.
+correction}. The order rises by two: to four for constant cells and to six for linear ones. Appendix~\ref{app:proof} proves it for a smooth contrast that is not too soft, and it was measured on the graded sphere with a core of $a/2$ and on a body without symmetry.
 
 The reason is simple. A higher degree stores in each cell how the field varies across it. In a smooth medium the neighbours hold most of that already, and the correction reads it from them. At $k_Sa=2$ on the graded
 sphere, and at equal error, constant cells so corrected are solved sooner than linear cells without a correction (Table~\ref{tab:neighbourcost}), of the same order. Linear cells so corrected are solved sooner than quadratic cells without
@@ -2066,7 +2066,7 @@ one, again of the same order, though only because their coupling blocks are chea
 So the three choices are these.
 \begin{itemize}
 \item \emph{A smooth medium.} Correct first, then choose the degree by the accuracy asked. Corrected constant cells serve ordinary accuracy. The degree pays once more when the accuracy asked is high: at the standard contrast corrected
-linear cells are the faster below an error of about $5\times10^{-6}$. At eight times that contrast constant cells were the faster at every error that both reached, to $1.1\times10^{-6}$.
+linear cells are the faster below an error of about $5\times10^{-6}$. At eight times that contrast constant cells were the faster at every error that both reached, to $1.1\times10^{-6}$. Constant cells should not be corrected in a body very much softer than its surroundings, where they become unstable; linear cells may be (Appendix~\ref{app:proof}).
 \item \emph{A smooth medium, without the correction.} The degree is the better use of the unknowns, as the law says beforehand. Quadratic cells need the fewest unknowns of all the cells compared here at errors of $10^{-5}$ and below.
 \item \emph{A surface that cuts the cells.} The correction does not restore the order, and what is said above of a medium that jumps stands.
 \end{itemize}
@@ -2253,11 +2253,11 @@ The same order in three dimensions, at any contrast (Appendix~\ref{app:proof})
 \addlinespace
 The leading error at any contrast and frequency, from the exact fields (Appendix~\ref{app:proof})
 & layer: to $2\%$ on $16$ cells, $p=0$ to $2$; graded sphere: to $1.3\%$ on $32$ constant cells across and $7\%$ on $24$ linear ones, up to a nonlinear fraction of one
-& derived, without a bound on the rest; in three dimensions $p=r=0$ and $1$ and one smooth body; needs the exact fields, so not a prediction before the solve \\
+& derived; in three dimensions $p=r=0$ and $1$, with the order of the rest proved for a smooth contrast, and tested on one smooth body; needs the exact fields, so not a prediction before the solve \\
 \addlinespace
 Neighbour correction: constant cells of fourth order and linear cells of sixth in a smooth medium (\S\ref{sec:choice}, Appendix~\ref{app:proof})
 & solved grids: five cases of the graded sphere, contrasts to $32$ times the standard, and an irregular body; whole solves timed against linear and quadratic cells
-& the orders are measured and stability is not proved; two smooth bodies, timed on the sphere alone; constant cells still of first order at a sharp surface, linear ones not tried there; times at one frequency, of one program \\
+& proved for a contrast with all its derivatives and under a condition on softness; two bodies, timed on the sphere alone; corrected constant cells unstable in a very soft body; constant cells still of first order at a sharp surface, linear ones not tried there; times at one frequency, of one program \\
 \addlinespace
 Layer: the error of second order is the projection error of the medium (\S\ref{sec:hetero})
 & exact in the long-wave limit; to $1.3\%$ for nine pairs $(p,r)$
@@ -2332,7 +2332,7 @@ is not known before the solve.
 
 The law says where effort pays. In a smooth medium, among cells without a correction, it pays in the degree: at $300\,000$ unknowns a degree-one grid has
 an error $8$ to $130$ times smaller than a grid of constant cells. But there are three choices there and not two. A term from the six neighbours of each cell raises the order by two at no cost
-in unknowns, to four for constant cells and six for linear ones, as measured on two bodies. The trade between cell size and degree then begins again between corrected cells. On the one body where they were timed, constant cells were the faster at ordinary
+in unknowns, to four for constant cells and six for linear ones, which we prove for a smooth contrast that is not too soft. The trade between cell size and degree then begins again between corrected cells. On the one body where they were timed, constant cells were the faster at ordinary
 accuracy, and linear ones below an error of about $5\times10^{-6}$ at the standard contrast. At a sharp surface whose cut cells hold the volume
 fraction of the medium, or its projection, the second term falls only as the first power of the cell and overtakes the
 first; the scheme is then of first order at every degree tried, and degree and cell size are interchangeable. Cells
@@ -2948,7 +2948,7 @@ where the inner sum is over the neighbours on the two sides, one that lies outsi
 $h^2/3$ over the square of the distance $2h$ between centres. The correction replaces $F$ by $F+M$, both in the system that is solved and in the source that
 radiates the scattered field. We call the result \emph{constant cells with neighbour correction}. It adds no unknown and no
 second solve, and the product with the coupling kernel is the same; only a sum over neighbours is added to it. What is left of the error should be of fourth order in a
-smooth medium. That is an expectation from the orders of the terms, and the measurements bear it out.
+smooth medium. That is proved below, after the measurements.
 
 \begin{table}[htbp]
 \centering
@@ -3011,7 +3011,7 @@ $\ord{neighbour-irregular-one-corrected:16-24}$, $\ord{neighbour-irregular-three
 uncorrected ones is $\ord{neighbour-irregular-one-constant:16-24}$, $\ord{neighbour-irregular-three-constant:16-24}$ and $\ord{neighbour-irregular-threestrong-constant:16-24}$.
 At the unknowns of linear cells on $16$ across their error, interpolated between grids, is $2.7$ to $4.8$ times smaller than that of those cells. The second reference is the exact field of first order in the contrast, for the body with its contrast divided by $10^{7}$. It shares nothing with the cells, and
 against it the order from $12$ to $53$ across is $\ord{neighbour-irregular-weakone-corrected:12-53}$ at $k_Sa=1$ and $\ord{neighbour-irregular-weakthree-corrected:12-53}$ at $k_Sa=3$. Between neighbouring grids it is steady at $k_Sa=3$ and
-uneven at $k_Sa=1$, from $\ord{neighbour-irregular-weakone-corrected:16-24}$ to $\ord{neighbour-irregular-weakone-corrected:12-16}$, where the errors are below $2\times10^{-5}$. The times were not compared on this body.
+uneven at $k_Sa=1$, from $\ord{neighbour-irregular-weakone-corrected:16-24}$ to $\ord{neighbour-irregular-weakone-corrected:12-16}$, where the errors are below $2\times10^{-5}$; the reason is given with the proof. The times were not compared on this body.
 
 \paragraph{Linear cells with neighbour correction.} Equation~\eqref{eq:size1} serves linear cells in the same way. It holds second derivatives, and a linear cell already holds first ones, its
 slopes. With $b_i$ the coefficient of the local coordinate $\xi_i$ in a cell, and $b_i^{\pm j}$ the same in its neighbours on the two sides along axis $j$, the differences
@@ -3027,7 +3027,7 @@ are right to second order, and so are those of the contrast, which is zero where
 \end{aligned}
 \end{equation}
 with $w_{ii}=1/45$ and $w_{ij}=1/9$ for $i<j$, the letters $a$, $b$, $c$ and $e$ summed over the nine components of the state, and $\boldsymbol\Gamma_{ij}$ on the strain rows as in Eq.~\eqref{eq:size1}. It is minus the
-error that equation gives. As before $F$ becomes $F+M$, with no unknown added and the same product with the kernel. What is left should be of sixth order.
+error that equation gives. As before $F$ becomes $F+M$, with no unknown added and the same product with the kernel. What is left is of sixth order, as the proof below shows.
 
 \begin{table}[htbp]
 \centering
@@ -3049,7 +3049,7 @@ $4$ & $8$ & $3.8\times10^{-5}$ & $\ord{neighbour-linear-short-plain:18-25}$ & $8
 \end{table}
 Table~\ref{tab:neighbourlinear} gives the result (\path{scripts/measure_corrected_linear_cells.py}). The order is still rising towards six on the finest grids. On $25$ cells across the correction lowers the error by
 $3.5$ to $7.7$ times. On the irregular body, against its exact field of first order in the contrast, the order between $16$ and $24$ across is $\ord{neighbour-linear-irregular-three:16-24}$ at $k_Sa=3$. At $k_Sa=1$ it is
-$\ord{neighbour-linear-irregular-one:12-16}$ from $12$ to $16$ and falls to $\ord{neighbour-linear-irregular-one:16-24}$ from $16$ to $24$, where the error is $2\times10^{-8}$. A tighter tolerance of the solver does not change that, and we cannot explain it.
+$\ord{neighbour-linear-irregular-one:12-16}$ from $12$ to $16$ and falls to $\ord{neighbour-linear-irregular-one:16-24}$ from $16$ to $24$, where the error is $2\times10^{-8}$. A tighter tolerance of the solver does not change that; the reason is given with the proof.
 
 \begin{table}[htbp]
 \centering
@@ -3080,17 +3080,70 @@ incident waves at one frequency, the two should therefore cost about the same; t
 $5\times10^{-6}$, or $1.3\times10^{-6}$ counting the iterations alone. At eight times that contrast constant cells were the faster down to $1.1\times10^{-6}$, the smallest error that both reached. The memory of the corrected linear cells
 was not measured.
 
+\paragraph{The orders of the corrected cells, proved.} With the correction the scheme is still the exact equation with another operator in the place of the contrast, now $F_M=F+M$, and Eq.~\eqref{eq:erroridentity} holds
+for it as it stands. \emph{Let $\bD$ have derivatives of every order and vanish outside the cells, let Eq.~\eqref{eq:ls} have one solution, and let the condition of Eq.~\eqref{eq:cellcondition} hold at every point of the
+body. Then the scattered field converges at order $4$ for constant cells with neighbour correction and at order $6$ for linear ones.} The proof has three steps.
+
+\emph{What the cells see of the field that their loss radiates.} Let $g$ be smooth. Expanded about each point, $(1-\Pi_p)g$ is a sum of terms $h^mP(\bx/h)\,a(\bx)$, where $P$ repeats from cell to cell and $a$ is a
+derivative of $g$, and the terms of lowest order, $m=p+1$, have no mean over a cell. The Fourier series of such a $P$ holds only waves $\mathrm e^{\mathrm i\mathbf G\cdot\bx/h}$ with $\mathbf G\ne0$. On one of them times $a$, $K$ acts as its transform at the
+wavenumbers $\mathbf G/h+\mathbf q$, with $\mathbf q$ those of $a$. That transform is $-\boldsymbol\Gamma(\mathbf G)$ and terms in rising powers of $h$, so that
+\begin{equation}\label{eq:patternfield}
+  K(Pa)=Q_0a+h\,Q_1\partial a+\dots ,
+\end{equation}
+where each $Q_m$ repeats like $P$ and has no mean, $Q_0$ is even or odd in the cell as $P$ is, and each power of $h$ changes that parity. The wavenumbers $\mathbf q$ above order $1/h$ add less than any power of $h$, since $a$ is smooth and $K$ is bounded on
+$L^2$. Now project on the cells. The mean over a cell of $Q_0a$ is $O(h)$, because $Q_0$ has none. When $p=1$ the leading $P$ is even, $Q_0$ is even too, and the slopes of $Q_0a$ are $O(h)$ as well. The field that the loss radiates is thus $O(h^{p+1})$, but
+$\Pi_pK(1-\Pi_p)g=O(h^{p+2})$ for $p=0$ and $1$. Only the leading pattern was used, so the same is true of any loss $h^{p+1}Pa+O(h^{p+2})$ whose $P$ has no mean and, for $p=1$, is even.
+
+\emph{The error.} Let $\ell=(F_M-\bD)\psi$ and $\ell^{o}=(F_M^{T}-\bD)\chi$ be what the scheme loses of the two exact waves. Both are losses of that kind. For constant cells $\ell$ is $-(1-\Pi_0)(\bD\psi)$ and terms of $O(h^2)$. For linear cells the products of slopes are kept, and $\ell$ is
+$-h^2$ times the patterns $\xi_i^2-\frac13$ and $\xi_i\xi_j$, with the second derivatives of $\bD$ and of $\psi$ as in Eq.~\eqref{eq:size1}, and terms of $O(h^3)$. The identity becomes
+\begin{equation}\label{eq:errorsplitM}
+\begin{aligned}
+  u^{\mathrm{scheme}}-u={}&\langle\chi,\ell\rangle+\langle\ell^{o},K\ell\rangle+\langle K^{T}\ell^{o},F_MK\ell\rangle\\
+  &+\langle F_M^{T}K^{T}\ell^{o},\ (1-KF_M)^{-1}KF_MK\ell\rangle .
+\end{aligned}
+\end{equation}
+Both $M$ and $M^{T}$ act on the cells' polynomials and give polynomials, and $M\psi=O(h^{p+2})$. By the first step $F_MK\ell$ is $O(h^{p+2})$, and so is $F_M^{T}K^{T}\ell^{o}$, in which for $p=1$ the slope of $\bD_h$ multiplies a field of $O(h^2)$ by a further $h$. The
+last two terms are products of two such quantities, the last one if the inverse is bounded, and are $O(h^{2p+4})$. So are the parts of the second term that hold $M$. There remain $\langle\chi,(F-\bD)\psi\rangle+\langle\chi,M\psi\rangle$ and the second term without $M$. Each is
+a sum over cells of smooth functions times polynomials of the local coordinates. Odd powers of $h$ drop out by parity, a sum over cells differs from the integral by less than any power of $h$, and the terms of order $h^{2p+2}$ cancel, since $M$ was
+made from them. What is left is $O(h^{2p+4})$. With $M=0$ the same steps show that Eqs.~\eqref{eq:size0} and \eqref{eq:size1} are the leading error with a remainder of $O(h^{2p+4})$.
+
+\emph{The inverse stays bounded.} In the static limit Eq.~\eqref{eq:stability} serves again, with the form of $M$ added to that of $s$; $M$ is symmetric but for terms of $O(h)$. For constant cells its form in the strains is, to the same order,
+\begin{equation}
+  \frac{(2h)^3}{12}\sum_{\text{faces}}\bigl\{[\boldsymbol\varepsilon]:\Delta\mathbf C:[\boldsymbol\varepsilon]+[\boldsymbol\tau]:\boldsymbol\Gamma(\mathbf e_j):[\boldsymbol\tau]\bigr\},\qquad\boldsymbol\tau=\Delta\mathbf C:\boldsymbol\varepsilon ,
+\end{equation}
+with $[\cdot]$ the jump across the face, whose normal is $\mathbf e_j$. The second term is never negative, and the first is negative only where the body is softer than its surroundings. Since the form joins neighbours alone and $\Delta\mathbf C$ varies slowly, it may be taken with
+$\Delta\mathbf C$ fixed at its value at a point. A pattern with the phase $\theta_j$ from cell to cell along axis $j$ then gives $1+s+\frac13\sum_jt_j(s+s\gamma_js)$, with $t_j=\frac12(1-\cos\theta_j)$ between $0$ and $1$. Here $s=\mathbf C_0^{-1/2}\Delta\mathbf C\,\mathbf C_0^{-1/2}$, and
+$\gamma_j=\mathbf C_0^{1/2}\boldsymbol\Gamma(\mathbf e_j)\mathbf C_0^{1/2}$ is a projector. The least value is at a corner, where each $t_j$ is $0$ or $1$. For linear cells the differences of the slopes that enter $M$ have at most a tenth of the energy of the strain. So it is enough that
+\begin{equation}\label{eq:cellcondition}
+\begin{aligned}
+  \text{constant cells:}\quad&1+s+\tfrac13\textstyle\sum_{j\in J}(s+s\gamma_js)\ge c>0\ \text{ for every set $J$ of axes;}\\
+  \text{linear cells:}\quad&1+s\ge c\ \text{ and }\ 1+\tfrac{11}{10}s\ge c>0 .
+\end{aligned}
+\end{equation}
+A body nowhere softer than its surroundings meets both. The passage to a finite frequency is the one given above, since $M$ and $M^{T}$ are bounded and tend to zero on every fixed function.
+
+\paragraph{The proof tested.} Each step was checked by itself (\path{scripts/check_corrected_cells.py}). For a smooth stress, with $K$ exact, the field that the loss radiates falls at orders $\ord{corrected-lemma-constant-field:24-32}$ and $\ord{corrected-lemma-linear-field:16-24}$ for constant and
+linear cells on the finest grids, and what the cells see of it at $\ord{corrected-lemma-constant-seen:24-32}$ and $\ord{corrected-lemma-linear-seen:16-24}$, still rising towards $2$ and $3$. The condition holds in all five cases of Table~\ref{tab:neighbour}. For the softer body the left-hand sides are at least
+$0.02$ for constant cells and $0.37$ for linear ones, so constant cells meet it only just. The irregular body at four times its contrast does not meet it for constant cells ($-0.32$), though the solves there behaved: the condition is enough, and it is not necessary.
+
+It is not idle either. On a cube of $6$ constant cells a side, of one material whose moduli are both half the background's, the static inverse has the norm $2.6$ with the correction and $2.0$ without. When both moduli are a tenth of the background's, the norms are $5000$ and $8$.
+Constant cells should therefore not be corrected in a body very much softer than its surroundings. For linear cells the norms there are $9.9$ and $9.8$, on $4$ cells a side.
+
+The theorem asks for more smoothness than the bodies measured here have, which is two continuous derivatives. For these a sum over cells differs from the integral by a small part that depends on where the grid lies. That is why the order on the irregular body is uneven at
+$k_Sa=1$. We averaged the error, with its sign, over the eight grids that differ by half a cell along each axis. At $k_Sa=1$ the order for constant cells between neighbouring grids, from $12$ to $40$ across, is then between $\ord{corrected-position-constant-one:lo:12-40}$ and $\ord{corrected-position-constant-one:hi:12-40}$. For linear
+cells at $k_Sa=3$ it is between $\ord{corrected-position-linear-three:lo:12-40}$ and $\ord{corrected-position-linear-three:hi:12-40}$. For linear cells at $k_Sa=1$ the scatter over the eight grids is comparable with the mean error, and no order can be read from one position of the grid.
+
 \paragraph{Limits, and earlier work.} Three limits apply to both corrections. The body must be smooth on the scale of the cells. On the sharp sphere of the same size, whose cut cells hold the volume fraction, corrected constant cells converge at an order near one
 ($\ord{neighbour-sharpweak-corrected:24-32}$ at the standard contrast and $\ord{neighbour-sharpeight-corrected:24-32}$ at eight times it), as any cells do there once the second term leads
-(\S\ref{sec:overtaking}); the error on $32$ across is still lower, by $35\%$ and $40\%$. Linear ones were not tried there. The bound of
-Eq.~\eqref{eq:stability} does not cover either, because $M$ is not small on a pattern that alternates between cells; none of the cases run showed any trouble. And two smooth bodies are few, with the cost known on one of them.
+(\S\ref{sec:overtaking}); the error on $32$ across is still lower, by $35\%$ and $40\%$. Linear ones were not tried there. The body must
+not be too soft: $M$ is not small on a pattern that alternates between cells, and Eq.~\eqref{eq:cellcondition} replaces the condition of Eq.~\eqref{eq:stability}. None of the bodies run showed any trouble. And two smooth bodies are few, with the cost known on one of them.
 
 High order on a uniform grid from a correction of a few near entries is not new. For the scalar equation in a smooth medium \citet{DuanRokhlin2009} correct the trapezoidal rule near the singularity of the kernel,
 in two dimensions, where one corrected entry gives fourth order and $25$ give tenth, and state that the approach extends to three. \citet{WuMartinsson2021} do the same for boundary integrals on curved surfaces, with a
 proof. Those corrections repair the integration of a weakly singular kernel. Here the kernel is strongly singular and is integrated exactly, and what is corrected is the error of the Galerkin scheme, through the
 contrast. We have not found the elastic case, in a search that was not a survey.
 
-\paragraph{What is not proved.} The order is proved; the size in three dimensions is derived, with no bound on what the leading term leaves out, and the fourth and sixth orders of the neighbour corrections are measured. The size is derived for equal degrees $0$ and
+\paragraph{What is not proved.} The orders are proved, with the correction and without it. The size of the error in three dimensions, and the order of what its leading term leaves out, are proved for a contrast with all its derivatives, which is more than the bodies measured here have, and for equal degrees $0$ and
 $1$ only. For $p=2$ the pattern is odd, the strain it gives can have a projection on the linear functions, and the inverse no longer drops out. The second term of
 Eq.~\eqref{eq:twoterm}, the nonlinear fraction times the projection error times a factor of order one, still rests on the derivation of \S\ref{sec:factor3d} and on the measurements. A
 surface that cuts cells is outside the theorem, for there $\bD_h-\bD$ is of order one on a share of the volume proportional to $d$. Cells that end at the surface
@@ -3135,6 +3188,7 @@ Order at any contrast, Appendix~\ref{app:proof} & proof; the identity to $10^{-1
 Size of the error in three dimensions, Eqs.~\eqref{eq:size0}, \eqref{eq:size1} & five cases of the graded sphere, Table~\ref{tab:sizeany}; fields to $6\times10^{-9}$ \\
 Constant cells with neighbour correction, Eq.~\eqref{eq:neighbour} & five smooth cases, Table~\ref{tab:neighbour}; three of an irregular smooth body; two with a sharp surface; the correction coded twice, to round-off \\
 Linear cells with neighbour correction, Eq.~\eqref{eq:neighbourlinear} & five smooth cases, Table~\ref{tab:neighbourlinear}; an irregular smooth body at two frequencies \\
+Orders $4$ and $6$ of corrected cells, Appendix~\ref{app:proof} & proof; its lemma, its condition and the position of the grid checked one by one \\
 Projection-error law, Eq.~\eqref{eq:defectlaw} & nine pairs $(p,r)$ to $1.3\%$; departure as $(kD)^2$; pairing symbolic, nine pairs \\
 Stratified background, Eq.~\eqref{eq:gstrat}, normal incidence & orders $2$, $4$, $6$; first-order term to $5\times10^{-16}$; law to $10^{-4}$ at $kD=0.012$ \\
 Stratified background at $20^\circ$, Eq.~\eqref{eq:reverb}, Table~\ref{tab:strat} & orders $2$, $4$, $6$ in $36$ cases; background reflection against Kennett to $5\times10^{-15}$ \\

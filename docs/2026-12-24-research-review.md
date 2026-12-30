@@ -930,7 +930,7 @@ linear cells (eq:size1 of the Error paper) holds second derivatives, and differe
 | 2 | x -7 | 2.8e-5 | 3.6e-6 | 9.0e-7 | 5.68 |
 | 4 | x 8 | 3.8e-5 | 8.1e-6 | 2.0e-6 | 5.76 |
 
-On the irregular body with its contrast times 1e-7 the order is 6.07 and 6.15 at $k_Sa=3$. At $k_Sa=1$ it is 6.33 and then 3.33, at an error of 2e-8; a tighter solver tolerance does not change that, and it is not explained.
+On the irregular body with its contrast times 1e-7 the order is 6.07 and 6.15 at $k_Sa=3$. At $k_Sa=1$ it is 6.33 and then 3.33, at an error of 2e-8; a tighter solver tolerance does not change that; the reason is the position of the grid (see the proof below).
 
 Whole solves at one frequency, seconds at equal error, all three timed in one run:
 
@@ -944,11 +944,22 @@ Whole solves at one frequency, seconds at equal error, all three timed in one ru
 | x 8 | 3e-6 | 6.9 | 11.8 | 17.1 |
 
 So corrected linear cells are faster than quadratic ones, also of sixth order, at every error that both reached. Against corrected constant cells they win below about 5e-6 at the standard contrast, and nowhere in the range run
-at eight times it. The degree does pay in a smooth medium when both degrees are corrected; what does not pay is a degree raised without the neighbours. Not proved: the order, and stability. One sphere timed. Memory not measured. Second
+at eight times it. The degree does pay in a smooth medium when both degrees are corrected; what does not pay is a degree raised without the neighbours. One sphere timed. Memory not measured. Second
 derivatives from the cell means, or from a mixture that cancels the error of the differences, lower the error by about 30 per cent at most and were not kept.
 
 The lead over quadratic cells (1.4 to 1.6 times) lies in building the coupling blocks. The iterations alone take about the same time, quadratic cells up to 13 per cent less, and quadratic cells need about 30 per cent fewer unknowns: where the blocks are
 used again, as for many incident waves, the two should cost about the same (not timed). In the Error paper since 31 December 2026 (Appendix E; Section 8.2 and the conclusions give the advice as three choices: cell size, degree, neighbours).
+
+*Both orders proved, 31 December 2026* (Appendix E of the Error paper, `eq:patternfield` to `eq:cellcondition`; each step checked in `scripts/check_corrected_cells.py`). For a contrast with all its derivatives, vanishing outside the cells and not too soft,
+corrected constant cells are of order 4 and corrected linear cells of order 6. The error identity holds with F + M in the place of F. What the cells lose repeats from cell to cell with no mean, so the field it radiates is seen by the cells one order smaller
+than it is, and every term beyond the one that M cancels is a product of two such quantities. The same steps give eq:size0 and eq:size1 a remainder of order 2p + 4, which had been missing.
+
+- *Stability has a condition.* A body nowhere softer than its surroundings needs none. Otherwise, for constant cells, 1 + s + (1/3) sum over any set of axes of (s + s g_j s) must stay positive; for linear cells 1 + 1.1 s. It is enough and not necessary: the irregular body
+  at four times its contrast fails it for constant cells (-0.32) and behaved.
+- *A real limit.* Corrected constant cells are unstable in a very soft body. With both moduli a tenth of the background's the static inverse on 6 cells a side has the norm 5000, against 8 without the correction. Corrected linear cells are as stable as uncorrected ones. The solver does
+  not check for this; its documentation says so.
+- *The uneven order explained.* The proof puts an integral for a sum over cells. The irregular body has two continuous derivatives only, so that a small part of the error depends on where the grid lies. Averaged with its sign over eight positions, the order is 3.95 to 4.07 for constant cells at
+  $k_Sa=1$ and 5.9 to 6.1 for linear cells at $k_Sa=3$. For linear cells at $k_Sa=1$ the scatter is comparable with the mean.
 
 *Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar
 Lippmann-Schwinger equation in two dimensions on a uniform grid with a fast Fourier product, for smooth media, at orders 4 to 10. Fourth order takes one corrected
