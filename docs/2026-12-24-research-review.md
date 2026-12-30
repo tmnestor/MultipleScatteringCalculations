@@ -774,8 +774,8 @@ scheme with cells of high degree inside and constant laminate cells at the surfa
 **Result, 30 December 2026.** The order $2\min(p,r)+2$ follows from an exact identity in a few lines, in three dimensions and for
 elastic waves as well as for the layer, given a smooth medium. For the layer the leading error follows in closed
 form at any strength of contrast, where the Error paper has it at first order only. Both were tested on an elastic layer with a profile
-that varies, against an integration of the wave equation (`scripts/check_error_identity.py`). The factor of the second term
-in three dimensions is not proved by this. The Error paper has it as Appendix E.
+that varies, against an integration of the wave equation (`scripts/check_error_identity.py`). The Error paper has it as Appendix E. The size of the
+error in three dimensions was derived from the same identity later that day, for constant and linear cells (below); that is not in the paper.
 
 *The identity.* Write the equation as $u=b+Kfu$ and the measured response as $R=\langle a,fu\rangle$, with $f$ the contrast, $K$ the
 background's operator, $a$ the incident field of the reciprocal experiment and $\langle\,,\rangle$ without a conjugate. The scheme
@@ -824,9 +824,41 @@ The departure from one falls by about four at each halving. On two cells and the
 
 *What it does not show.* It is the duality argument, which is standard (Pierce and Giles, 2000), applied to a scheme that also
 replaces the medium. Five web searches on 30 December, not a survey, did not find the identity in this form; the nearest are Bannister, Hewett and
-Gibbs (2026) for the order in the scalar equation and Brisard and Legoll (2014, arXiv 1411.0330) for stability with constant cells in static conduction. In three dimensions it gives the order and not
+Gibbs (2026) for the order in the scalar equation and Brisard and Legoll (2014, arXiv 1411.0330) for stability with constant cells in static conduction. The proof gives the order in three dimensions and not
 the constant. That the second term is the nonlinear fraction times the projection error times a factor of order one rests, as before, on the Error
 paper's derivation at second order and on its measurements. The text below is as first written.
+
+*The size of the error in three dimensions, 30 December 2026.* For cells with $p=r=0$ or 1 the leading part of the identity is a local integral over the
+body. The first two parts are products of what the cells lose of smooth functions, whose mean squares are known. In the third, what is lost
+repeats from cell to cell with no mean, and $K$ acts on it as the static operator $-\Gamma$. The result repeats too and keeps the parity of the
+pattern, so for these two degrees it has no projection on the cells' polynomials: $FK$ annihilates it, the inverse $(1-FK)^{-1}$ acts as one,
+and no cell problem is left to solve. With $\psi=(\mathbf u,\varepsilon)$ the exact field, $\psi^o$ the exact field for the wave sent in from the
+observer, $\langle\psi^o,\psi\rangle=\omega^2\Delta\rho\,\mathbf u^o\cdot\mathbf u-\varepsilon^o:\Delta C:\varepsilon$, $\tau=\varphi\,\Delta C:\varepsilon$ and $h$ the
+half-width of the cell, for constant cells
+
+$$R_h-R\simeq\frac{h^2}{3}\sum_{j=1}^3\int\bigl[-\varphi\langle\partial_j\psi^o,\partial_j\psi\rangle-\partial_j\varphi\,\partial_j\langle\psi^o,\psi\rangle
++\partial_j\tau^o:\Gamma(\mathbf e_j):\partial_j\tau\bigr]\mathrm dV .$$
+
+Linear cells have the same form with second derivatives, $h^4/45$ along each axis and $h^4/9$ for each pair, $\Gamma$ averaged over the plane's lattice.
+It holds at any frequency and any contrast; the paper's factor $F$ is its part of second order in the contrast.
+
+Tested on the graded sphere (core $a/2$, P wave in, P and SV out at three angles) with exact fields from the radial equations, which
+give the exact far field to 6e-9. Nothing is fitted (`scripts/measure_error_from_fields.py`). The largest miss over the six amplitudes, relative
+to the largest predicted error of its degree:
+
+| $k_Sa$ | contrast | nonlinear fraction | constant cells, 32 across | linear cells, 24 across |
+| --- | --- | --- | --- | --- |
+| 2 | x 1 | 0.055 | 0.14% | 2.8% |
+| 2 | x 8 | 0.39 | 0.9% | 4.1% |
+| 2 | x 32 | 1.00 | 1.3% | 6.6% |
+| 2 | x -7 (softer body) | 0.40 | 0.8% | 4.0% |
+| 4 | x 8 | 0.32 | 1.1% | 4.1% |
+
+Every miss falls about as the square of the cell. This accounts for the factor at a large nonlinear fraction, which the Error paper leaves open, and
+is the first test of a softer body. Limits: a leading term, derived and not proved with a bound on what is left out; a smooth body only; equal degrees
+of field and medium; not degree two, whose lost pattern is odd and can have a projection on the linear functions. The exact fields are
+needed, so it does not predict the error before a solve. The two-term law does, roughly. A first attempt with fields solved on a grid of
+degree-two cells failed for linear cells, because their second derivatives had not converged.
 
 **Why.** The law is the result most likely to be used by others, and at present it rests on closed-form
 constants and measurements. A proof, even for the layer at normal incidence alone, would change what
