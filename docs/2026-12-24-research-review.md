@@ -771,6 +771,59 @@ scheme with cells of high degree inside and constant laminate cells at the surfa
 
 ### 10.3 Prove the law for the layer, and cite the neighbours
 
+**Result, 30 December 2026.** The order $2\min(p,r)+2$ follows from an exact identity in a few lines, in three dimensions and for
+elastic waves as well as for the layer, given a smooth medium and a stable scheme. For the layer the leading error follows in closed
+form at any strength of contrast, where the Error paper has it at first order only. Both were tested on an elastic layer with a profile
+that varies, against an integration of the wave equation (`scripts/check_error_identity.py`). The factor of the second term
+in three dimensions is not proved by this, and nothing has been added to the paper.
+
+*The identity.* Write the equation as $u=b+Kfu$ and the measured response as $R=\langle a,fu\rangle$, with $f$ the contrast, $K$ the
+background's operator, $a$ the incident field of the reciprocal experiment and $\langle\,,\rangle$ without a conjugate. The scheme
+holds the medium $f_h=\Pi_rf$ and the field $\Pi_pu$, and keeps their product whole. It therefore solves the same equation with $f$ replaced by
+$F=f_h\Pi_p$, and its response is $R_h=\langle a,F(1-KF)^{-1}b\rangle$. From $f(1-Kf)^{-1}=(1-fK)^{-1}f$, and the same for $F$,
+
+$$R_h-R=\langle v_h,(F-f)u\rangle,\qquad v_h=a+K^TF^Tv_h .$$
+
+Nothing is neglected: $u$ is the exact field and $v_h$ the scheme's own adjoint field. With $v=a+K^Tfv$ the exact adjoint field,
+
+$$R_h-R=\langle f_h-f,\,uv\rangle-\langle(1-\Pi_p)(f_hv),\,(1-\Pi_p)u\rangle+\langle(F^T-f)v,\,K(1-FK)^{-1}(F-f)u\rangle .$$
+
+*The orders.* In the first term $f_h-f$ is orthogonal to the polynomials of degree $r$ in each cell, so $uv$ may be replaced by its own
+projection error: order $2r+2$. The second is a product of two projection errors of degree $p$: order $2p+2$. In the third, $(F-f)u$ and
+$(F^T-f)v$ are each of order $\min(p,r)+1$ in $L^2$, and $K(1-FK)^{-1}$ is bounded: order $2\min(p,r)+2$. The sum is of order $2\min(p,r)+2$,
+which is the matching rule.
+
+*What it assumes.* (1) $f$, $u$ and $v$ have $\max(p,r)+1$ derivatives inside every cell. A surface that cuts cells breaks this: $f_h-f$ is
+then of order one on a share of the volume proportional to $d$, and the order is one, as measured. (2) $K$ is bounded on $L^2$. This holds for
+the elastic operator with its strain rows, although its kernel is strongly singular. (3) $(1-FK)^{-1}$ is bounded as the cells
+shrink. For the scalar equation this follows from uniqueness, because $K$ is compact. For the elastic one $K$ is not compact, and it is
+proved here only for a contrast small enough that $\|K\|\,\|f_h\|<1$. For a strong contrast it is an assumption.
+
+*The leading term of the layer.* For $r=p$, with $q=p+1$, $\varphi$ the profile, $D_i$ the contrasts ($\omega^2\Delta\rho$ and $\Delta M$),
+$u_i,v_i$ the displacement and the strain of the two exact fields, and $\varepsilon,\varepsilon_v$ the strains,
+
+$$R_h-R\simeq-c_pd^{2p+2}\Bigl\{\sum_iD_i\!\int\!\bigl[\bigl((\varphi v_i)^{(q)}-\varphi^{(q)}v_i\bigr)u_i^{(q)}+\varphi^{(q)}(u_iv_i)^{(q)}\bigr]\mathrm dx
++\frac{\Delta M^2}{M_0}\!\int(\varphi\varepsilon_v)^{(q)}\bigl[\varphi^{(q)}\varepsilon+\varphi\varepsilon^{(q)}\bigr]\mathrm dx\Bigr\}.$$
+
+The constants $c_p$ are those of the first-order error of a uniform layer. The last integral comes from the delta function in the kernel's
+strain entry. In the long-wave limit at second order in the contrast the expression reduces to the relative projection error, the paper's law.
+
+*The test.* Three contrasts, nine pairs $(p,r)$, 2 to 16 cells. The identity and its three parts equal the error of the scheme to
+1e-14 of the response or better. Every order on the finest pair of grids is within 0.2 of the law. The error divided by the leading term, at 16 cells:
+
+| Contrast (density, modulus) | p = r = 0 | p = r = 1 | p = r = 2 |
+| --- | --- | --- | --- |
+| weak (+0.01, +0.01) | 1.0134 + 0.0015i | 1.0001 - 0.0000i | 0.9990 + 0.0000i |
+| strong, stiffer (+0.5, +2) | 1.0014 - 0.0000i | 1.0005 - 0.0003i | 0.9994 + 0.0000i |
+| strong, softer (+0.5, -0.5) | 0.9893 - 0.0147i | 1.0029 + 0.0011i | 0.9957 - 0.0029i |
+
+The departure from one falls by about four at each halving. On two cells and the soft layer the leading term is no guide at all.
+
+*What it does not show.* It is the duality argument, which is standard (Pierce and Giles, 2000), applied to a scheme that also
+replaces the medium, and no search has been made for the identity in this form. In three dimensions it gives the order and not
+the constant. That the second term is the nonlinear fraction times the projection error times a factor of order one rests, as before, on the Error
+paper's derivation at second order and on its measurements. The text below is as first written.
+
 **Why.** The law is the result most likely to be used by others, and at present it rests on closed-form
 constants and measurements. A proof, even for the layer at normal incidence alone, would change what
 kind of result it is. The same work would connect the papers to literatures they do not cite, whose
