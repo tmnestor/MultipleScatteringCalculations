@@ -2,6 +2,8 @@
 
 import json
 import sys
+import time
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +12,10 @@ import pytest
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import check_corrected_cells as proof  # noqa: E402
+
+from cubic_scattering import MaterialContrast  # noqa: E402
+from cubic_scattering.graded_voxel.neighbour_correction import stability_margin  # noqa: E402
+from cubic_scattering.graded_voxel.site import contrast_operator  # noqa: E402
 
 RECORD = json.loads((SCRIPTS / "check_corrected_cells.json").read_text())
 
@@ -88,3 +94,53 @@ def test_no_solve_is_needed_at_first_order() -> None:
         got = m.amplitudes(proof.first_order(lobes, omega, 8, degree), m.DIRECTIONS)
         want = m.amplitudes(m.solve(lobes, omega, 8, degree, True), m.DIRECTIONS)
         assert m.relative(got, want) < 1e-6
+
+
+def _cells(shares: list[tuple[float, float]]) -> np.ndarray:
+    return np.array([contrast_operator(a * proof.LAM, b * proof.MU, 0.0, 1.0) for a, b in shares])
+
+
+def test_the_margin_is_the_condition_of_the_proof() -> None:
+    """Against the script's own coding of it; the worst cell is found among harmless ones."""
+    for soft in ((-0.6, -0.6), (-0.9, -0.9), (-0.2, -0.8), (-0.95, -0.55)):
+        margin, cell = stability_margin(_cells([(0.0, 0.0), (3.0, 1.0), soft, (-0.3, -0.3)]), proof.REF)
+        want = proof.condition(proof.relative_contrast(soft[0] * proof.LAM, soft[1] * proof.MU), 0)
+        assert cell == 2 and margin == pytest.approx(want, abs=1e-12)
+
+
+def test_bodies_that_are_not_soft_are_passed_without_the_margin() -> None:
+    assert stability_margin(_cells([(0.0, 0.0), (30.0, 30.0), (-0.49, -0.49)]), proof.REF) == (np.inf, -1)
+    rng = np.random.default_rng(6)  # and rightly: 1 + 2 min(s, 0) bounds the margin from below
+    for lam, mu in rng.uniform(-0.99, 1.0, size=(40, 2)):
+        s = proof.relative_contrast(lam * proof.LAM, mu * proof.MU)
+        assert proof.condition(s, 0) >= 1.0 + 2.0 * min(np.linalg.eigvalsh(s)[0], 0.0) - 1e-12
+
+
+def test_the_margin_is_cheap_on_a_large_grid() -> None:
+    cells = np.repeat(_cells([(0.5, 0.5)]), 100_000, axis=0)
+    t0 = time.perf_counter()
+    stability_margin(cells, proof.REF)
+    assert time.perf_counter() - t0 < 2.0
+
+
+def _solve(share: float, p: int, corrected: bool) -> list[str]:
+    from cubic_scattering.graded_voxel.fft import solve_graded_sphere_fft
+    from cubic_scattering.graded_voxel.site import BatchProfile
+
+    body = BatchProfile(lambda x: np.exp(-((np.linalg.norm(x, axis=-1) / (0.5 * proof.RADIUS)) ** 4)))
+    x = np.array([1.0, 0.0, 0.0])
+    contrast = MaterialContrast(-share * proof.LAM, -share * proof.MU, 0.0)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        solve_graded_sphere_fft(
+            proof.REF.beta / proof.RADIUS, proof.RADIUS, proof.REF, contrast, 6, body, x, x, "P", p=p, r=p,
+            gmres_tol=1e-4, neighbour_correction=corrected,
+        )  # fmt: skip
+    return [str(w.message) for w in caught if "stability margin" in str(w.message)]
+
+
+def test_the_solver_warns_of_a_soft_body_and_of_no_other() -> None:
+    (message,) = _solve(0.8, 0, True)
+    for part in ("Where:", "Should look like:", "Fix:", "p=1, r=1"):
+        assert part in message
+    assert not _solve(0.4, 0, True) and not _solve(0.8, 0, False) and not _solve(0.8, 1, True)

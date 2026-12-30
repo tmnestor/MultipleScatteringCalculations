@@ -956,8 +956,8 @@ than it is, and every term beyond the one that M cancels is a product of two suc
 
 - *Stability has a condition.* A body nowhere softer than its surroundings needs none. Otherwise, for constant cells, 1 + s + (1/3) sum over any set of axes of (s + s g_j s) must stay positive; for linear cells 1 + 1.1 s. It is enough and not necessary: the irregular body
   at four times its contrast fails it for constant cells (-0.32) and behaved.
-- *A real limit.* Corrected constant cells are unstable in a very soft body. With both moduli a tenth of the background's the static inverse on 6 cells a side has the norm 5000, against 8 without the correction. Corrected linear cells are as stable as uncorrected ones. The solver does
-  not check for this; its documentation says so.
+- *A real limit.* Corrected constant cells are unstable in a very soft body. With both moduli a tenth of the background's the static inverse on 6 cells a side has the norm 5000, against 8 without the correction. Corrected linear cells are as stable as uncorrected ones. The solver
+  warns where the condition fails for constant cells (`stability_margin`).
 - *The uneven order explained.* The proof puts an integral for a sum over cells. The irregular body has two continuous derivatives only, so that a small part of the error depends on where the grid lies. Averaged with its sign over eight positions, the order is 3.95 to 4.07 for constant cells at
   $k_Sa=1$ and 5.9 to 6.1 for linear cells at $k_Sa=3$. For linear cells at $k_Sa=1$ the scatter is comparable with the mean.
 

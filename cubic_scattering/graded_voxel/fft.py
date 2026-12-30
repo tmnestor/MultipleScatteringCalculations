@@ -23,6 +23,7 @@ total number of iterations is bounded explicitly as restart * max_cycles.
 
 import itertools
 import time
+import warnings
 from collections.abc import Callable
 from functools import lru_cache
 from pathlib import Path
@@ -44,7 +45,7 @@ from .basis import (
 from .blocks import NEAR_STORE_MAX_KH, coupling_block, coupling_blocks_far_lattice, near_block_series
 from .distant_sweep import BlockSweep
 from .kernel import point_kernel_backend
-from .neighbour_correction import LinearNeighbourCorrection, NeighbourCorrection
+from .neighbour_correction import LinearNeighbourCorrection, NeighbourCorrection, stability_margin
 from .site import cell_contrast_coefficients_all
 from .solver import GradedVoxelResult, field_sizes, plane_wave_moments
 
@@ -593,7 +594,8 @@ def solve_graded_sphere_fft(
     few per cent (scripts/measure_sampled_solves.py).  ``neighbour_correction``, for constant or linear cells (p = r = 0 or 1)
     in a body that is smooth on the scale of the cells, adds to each cell's source a term from its six neighbours that takes out the
     leading error of the far field: fourth order in place of second, or sixth in place of fourth, for the same product with the
-    kernel. At a sharp surface the order stays one.  See ``neighbour_correction.py``.
+    kernel. At a sharp surface the order stays one. Constant cells so corrected can be unstable in a body much softer than its
+    surroundings, and a warning says where that is not excluded.  See ``neighbour_correction.py``.
 
     Raises:
         ValueError: when ``neighbour_correction`` is asked of cells other than p = r = 0 or 1, or ``cell_delta`` has another shape.
@@ -633,6 +635,18 @@ def solve_graded_sphere_fft(
                 f"solve_graded_sphere_fft: cell_delta returned shape {delta.shape}, not {want}: one 9 x 9 "
                 "operator for each cell and contrast function. Fix: return cut_cell.cut_cell_contrasts(...) "
                 "or an array of that shape."
+            )
+    if neighbour_correction and p == 0:
+        margin, cell = stability_margin(delta[:, 0], ref)
+        if margin <= 0.0:
+            warnings.warn(
+                "solve_graded_sphere_fft: constant cells with neighbour_correction may be unstable, because the body is much softer than "
+                f"its surroundings: the stability margin is {margin:.2f}. Where: the cell centred at "
+                f"{np.array2string(centres[cell], precision=4)} m. Should look like: a margin above 0 in every cell "
+                "(neighbour_correction.stability_margin); below it the solve may still be sound, but nothing guarantees it. "
+                "Fix: pass p=1, r=1, whose correction stays stable, or neighbour_correction=False, or compare two grids.",
+                UserWarning,
+                stacklevel=2,
             )
     e_cells = source_expansions(delta, n_field, nc, na)  # (N, nc, na, 9, 9)
     # the blocks hold the functions the solve uses and no others: for constant cells one, not 40. A sweep may have been made with more

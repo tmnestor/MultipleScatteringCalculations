@@ -13,11 +13,14 @@ measurements: scripts/measure_corrected_constant_cells.py, where the same terms 
 That is ``NeighbourCorrection``. ``LinearNeighbourCorrection`` does the same for linear cells, whose leading error holds second derivatives
 (scripts/measure_corrected_linear_cells.py). The Error paper (app:proof) proves both orders for a smooth contrast that is not too soft.
 Do not correct constant cells in a body very much softer than its surroundings: with both moduli a tenth of the background's the norm
-of the static inverse is 5000 on 6 cells a side, against 8 without the correction (scripts/check_corrected_cells.py). Linear cells stay as stable there as without the correction.
+of the static inverse is 5000 on 6 cells a side, against 8 without the correction (scripts/check_corrected_cells.py). Linear cells stay
+as stable there as without the correction. ``stability_margin`` gives the condition of the proof for constant cells, and the solver warns
+where it is not met.
 
 The body must be smooth on the scale of the cells. At a sharp surface the order stays one, whatever the cut cells hold.
 """
 
+import itertools
 import math
 
 import numpy as np
@@ -40,6 +43,50 @@ def static_strain_along_axis(ref: ReferenceMedium) -> NDArray:
         for j in set(axes):
             out[j, 3 + entry] = 1.0 / (ref.lam + 2.0 * ref.mu) if axes[0] == axes[1] else 0.5 / ref.mu
     return out
+
+
+def stability_margin(delta: NDArray, ref: ReferenceMedium) -> tuple[float, int]:
+    """How far constant cells with the correction are from losing their proof of stability: the least margin and its cell.
+
+    With s = C0^-1/2 dC C0^-1/2 the relative contrast of a cell and g_j = C0^1/2 Gamma(e_j) C0^1/2, the margin is the least eigenvalue of
+    1 + s + (1/3) sum_{j in J} (s + s g_j s) over the sets J of axes (the Error paper, eq:cellcondition). Above zero in every cell the
+    corrected scheme is stable for cells small enough. The condition is sufficient and not necessary: below zero nothing is proved.
+
+    No margin is below 1 + 2 min(s, 0), so cells with s > -1/2 are not at risk. When every cell is so, which a factorisation shows
+    at little cost, the margin is not computed and infinity is returned with cell -1.
+
+    Args:
+        delta: The constant contrast operator of each cell, (N, 9, 9), in the package's convention. An imaginary part is left out.
+        ref: Background medium.
+    """
+    weight = np.array([1.0, 1.0, 1.0, 0.5, 0.5, 0.5])  # from the package's stress to the energy
+    background = np.diag([2.0 * ref.mu] * 3 + [ref.mu] * 3)
+    background[:3, :3] += ref.lam
+    values, vectors = np.linalg.eigh(background)
+    root = (vectors * np.sqrt(values)) @ vectors.T
+    inverse = (vectors / np.sqrt(values)) @ vectors.T
+    s = inverse @ (weight[:, None] * np.real(delta[:, 3:, 3:])) @ inverse
+    s = 0.5 * (s + np.swapaxes(s, 1, 2))
+    one = np.eye(6)
+    try:
+        np.linalg.cholesky(s + 0.5 * one)
+    except np.linalg.LinAlgError:
+        pass
+    else:
+        return math.inf, -1
+    soft = np.flatnonzero(np.linalg.eigvalsh(s)[:, 0] <= -0.5)
+    if not len(soft):  # at the limit of the factorisation
+        return math.inf, -1
+    s = s[soft]
+    faces = [
+        (s + s @ (root @ np.diag(g[3:] / weight) @ root) @ s) / 3.0 for g in static_strain_along_axis(ref)
+    ]
+    least = np.full(len(soft), math.inf)
+    for picks in itertools.product((0.0, 1.0), repeat=3):
+        form = one + s + sum(t * face for t, face in zip(picks, faces, strict=True))
+        least = np.minimum(least, np.linalg.eigvalsh(form)[:, 0])
+    worst = int(np.argmin(least))
+    return float(least[worst]), int(soft[worst])
 
 
 class NeighbourCorrection:
