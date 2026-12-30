@@ -860,6 +860,30 @@ of field and medium; not degree two, whose lost pattern is odd and can have a pr
 needed, so it does not predict the error before a solve. The two-term law does, roughly. A first attempt with fields solved on a grid of
 degree-two cells failed for linear cells, because their second derivatives had not converged.
 
+*Constant cells of fourth order, 30 December 2026.* The scheme's own fields are right to second order, and so are their differences between neighbouring cells.
+On those the integral above is a sum over the faces between cells, and it can be taken out of the answer
+(`scripts/measure_corrected_constant_cells.py`). It is linear in the observer's wave, so one further solve does it for all observers together (deferred).
+It also needs no further solve: the same terms, which join each cell to its six neighbours, are added to the contrast before the solve (built in). On the
+graded sphere, largest error over the six amplitudes at 32 cells across, with the order between 24 and 32 in brackets:
+
+| $k_Sa$ | contrast | constant cells | deferred | built in | products, constant and built in |
+| --- | --- | --- | --- | --- | --- |
+| 2 | x 1 | 1.9e-3 (2.00) | 5.5e-6 (4.18) | 5.4e-6 (4.20) | 7, 7 |
+| 2 | x 8 | 2.2e-3 (1.99) | 3.3e-5 (3.85) | 1.0e-5 (4.07) | 12, 12 |
+| 2 | x 32 | 4.0e-3 (1.97) | 8.0e-5 (3.77) | 2.4e-5 (4.13) | 19, 25 |
+| 2 | x -7 | 2.6e-3 (1.98) | 3.6e-5 (3.85) | 2.7e-6 (4.06) | 13, 13 |
+| 4 | x 8 | 2.6e-3 (2.00) | 3.8e-5 (3.84) | 3.4e-5 (3.87) | 12, 13 |
+
+Built in, the error at 32 across falls by 76 to 980. Against linear cells on 16 across (`measure_error_from_fields.py`), and at the same number of unknowns (constant
+cells on 25.4 across, interpolated), its error is 2 to 23 times smaller; on the same grid, with a quarter of the unknowns, it is between 4 times larger and 4 times smaller.
+Whole times have not been compared. This bears on the Error paper's advice that in a smooth medium effort pays in the degree.
+
+*Limits.* A smooth body. On the sharp sphere with volume fractions the order stays one, and the error is a third to two fifths smaller. No proof that the modified equations are
+stable; none of the seven cases showed trouble. One geometry. *Is it new?* The kind of result is not: local corrections that raise the order on a
+uniform grid with a fast Fourier product are well known for the scalar equation in smooth media (Duan and Rokhlin, 2009; Wu and Martinsson, 2021, arXiv 2007.02512). Four
+searches found none for elastic waves, whose kernel is strongly singular here, nor one derived from the error of a Galerkin scheme. Those papers have
+not been read, and must be before anything is claimed.
+
 **Why.** The law is the result most likely to be used by others, and at present it rests on closed-form
 constants and measurements. A proof, even for the layer at normal incidence alone, would change what
 kind of result it is. The same work would connect the papers to literatures they do not cite, whose

@@ -1,0 +1,74 @@
+{
+ "ka_s": 2.0,
+ "scale": 32.0,
+ "sharp": false,
+ "theta": [
+  0.2,
+  0.89,
+  1.91
+ ],
+ "rows": [
+  {
+   "n": 8,
+   "cells": 408,
+   "kernel_s": 0.6119182088878006,
+   "plain": 0.0537575352340756,
+   "plain_products": 19,
+   "deferred": 0.007966044538777011,
+   "deferred_products": 20,
+   "adjoint": 0.007966044539482743,
+   "adjoint_less_deferred": 4.893898025417141e-11,
+   "built_in": 0.0036798682160538044,
+   "built_in_products": 24,
+   "seconds": 0.9674415839836001
+  },
+  {
+   "n": 12,
+   "cells": 1280,
+   "kernel_s": 0.7231207920704037,
+   "plain": 0.026318009852752948,
+   "plain_products": 19,
+   "deferred": 0.0026250474156721388,
+   "deferred_products": 21,
+   "built_in": 0.0011233879808273846,
+   "built_in_products": 25,
+   "seconds": 1.4853236670605838
+  },
+  {
+   "n": 16,
+   "cells": 2776,
+   "kernel_s": 1.432959167053923,
+   "plain": 0.01532432931588781,
+   "plain_products": 19,
+   "deferred": 0.001037819739792518,
+   "deferred_products": 21,
+   "built_in": 0.00041463617026814406,
+   "built_in_products": 25,
+   "seconds": 3.381859292043373
+  },
+  {
+   "n": 24,
+   "cells": 8816,
+   "kernel_s": 4.210318540921435,
+   "plain": 0.006975736151428728,
+   "plain_products": 19,
+   "deferred": 0.00023807500963852696,
+   "deferred_products": 21,
+   "built_in": 7.891441766114151e-05,
+   "built_in_products": 25,
+   "seconds": 11.47734533296898
+  },
+  {
+   "n": 32,
+   "cells": 19760,
+   "kernel_s": 8.14543066592887,
+   "plain": 0.0039592787721317415,
+   "plain_products": 19,
+   "deferred": 8.040138677011468e-05,
+   "deferred_products": 21,
+   "built_in": 2.404611799216481e-05,
+   "built_in_products": 25,
+   "seconds": 16.57474600011483
+  }
+ ]
+}
