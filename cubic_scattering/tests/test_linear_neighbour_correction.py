@@ -15,10 +15,13 @@ from cubic_scattering.graded_voxel.neighbour_correction import (
     static_strain_of_pattern,
 )
 
+from .test_neighbour_correction import _number, _paper_rows
+
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import measure_corrected_linear_cells as linear  # noqa: E402
 import measure_error_from_fields as fields  # noqa: E402
+from measure_corrected_solver_times import overtaken  # noqa: E402
 
 REF = linear.REF
 RECORD = json.loads((SCRIPTS / "measure_corrected_linear_cells.json").read_text())
@@ -114,3 +117,55 @@ def test_the_record_of_costs() -> None:
                 assert got["corrected_linear"]["seconds"] < got["quadratic"]["seconds"]
                 compared += 1
         assert compared >= 3
+
+
+def test_the_tables_in_the_paper_are_the_record() -> None:
+    shorts = ("weak", "eight", "strong", "softer", "short")
+    rows = _paper_rows("tab:neighbourlinear")
+    assert len(rows) == len(shorts)
+    for row, case, short in zip(rows, RECORD["sphere"], shorts, strict=True):
+        plain, corrected = case["linear"][-1], case["corrected_linear"]
+        assert [r["n"] for r in (plain, *corrected[1:])] == [25, 25, 32]
+        assert [r["unknowns"] for r in corrected[1:]] == [351540, 711360]
+        assert (float(row[0]), float(row[1])) == (case["ka_s"], case["scale"])
+        want = [float(f"{r['error']:.1e}") for r in (plain, *corrected[1:])]
+        assert [_number(row[i]) for i in (2, 4, 6)] == want
+        arms = ("plain:18-25", "corrected:18-25", "corrected:25-32")
+        assert [row[i] for i in (3, 5, 7)] == [f"\\ord{{neighbour-linear-{short}-{arm}}}" for arm in arms]
+    rows, scale = _paper_rows("tab:neighbourlinearcost"), 0.0
+    assert len(rows) == 8
+    record = {case["scale"]: case["at_equal_error"] for case in RECORD["cost"]}
+    for first, error, *entries in rows:
+        scale = float(first) if first else scale
+        got = record[scale][f"{_number(error):g}"]
+        ways = [got[way] for way in ("corrected_constant", "corrected_linear", "quadratic")]
+        want = [w and w[key] for key in ("seconds", "solve_s") for w in ways]
+        for entry, value in zip(entries, want, strict=True):
+            assert (entry == "--") == (value is None)
+            if value is not None:
+                assert float(entry) == float(f"{value:.2f}" if value < 1 else f"{value:.1f}")
+
+
+def test_what_the_paper_says_of_the_costs() -> None:
+    """The factors and crossings quoted in the text beside the tables."""
+    gains = [c["linear"][-1]["error"] / c["corrected_linear"][1]["error"] for c in RECORD["sphere"]]
+    assert [round(f(gains), 1) for f in (min, max)] == [3.5, 7.7]
+    both = [
+        (got["quadratic"], got["corrected_linear"])
+        for case in RECORD["cost"]
+        for got in case["at_equal_error"].values()
+        if got["quadratic"] and got["corrected_linear"]
+    ]
+    whole = [q["seconds"] / c["seconds"] for q, c in both]
+    assert 1.35 < min(whole) and max(whole) < 1.6
+    assert all(0.8 < q["solve_s"] / c["solve_s"] < 1.1 for q, c in both)
+    assert all(0.67 < q["unknowns"] / c["unknowns"] < 0.72 for q, c in both)
+    weak, strong = (case["rows"] for case in RECORD["cost"])
+    ways = ("corrected_constant", "corrected_linear")
+    for cost, error in (("seconds", 5e-6), ("solve_s", 1.3e-6)):
+        assert overtaken(*(weak[w] for w in ways), cost)["measured"] == pytest.approx(error, rel=0.06)
+    assert overtaken(weak["corrected_constant"], weak["quadratic"], "seconds")["measured"] == pytest.approx(
+        9e-7, rel=0.05
+    )
+    found = overtaken(*(strong[w] for w in ways), "seconds")
+    assert "measured" not in found and found["smallest_common_error"] == pytest.approx(1.1e-6, rel=0.05)

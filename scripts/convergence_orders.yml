@@ -452,6 +452,29 @@ sequences:
     spans: []
     finest_above: null
     expand: {case: {one: 0, three: 1}}
+  # ---- Linear cells without and with the neighbour correction (Error paper, tab:neighbourlinear) ----
+  neighbour-linear-{case}-{arm}:
+    description: Graded sphere, core a/2, linear cells, {arm}, largest error of six far-field amplitudes, case {case}
+    produced_by: scripts/measure_corrected_linear_cells.py
+    source: scripts/measure_corrected_linear_cells.json
+    n: "sphere[{case}].{arm}[*].n"
+    error: "sphere[{case}].{arm}[*].error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {case: {weak: 0, eight: 1, strong: 2, softer: 3, short: 4}, arm: {plain: linear, corrected: corrected_linear}}
+  neighbour-linear-irregular-{case}:
+    description: Irregular body of three ellipsoids, contrast times 1e-7, corrected linear cells, against the exact first-order field, {case}
+    produced_by: scripts/measure_corrected_linear_cells.py
+    source: scripts/measure_corrected_linear_cells.json
+    n: "irregular_weak[{case}].corrected_linear[*].n"
+    error: "irregular_weak[{case}].corrected_linear[*].error"
+    pairs: []
+    fit: null
+    spans: []
+    finest_above: null
+    expand: {case: {one: 0, three: 1}}
   # ---- Layer in a background of two half-spaces, normal incidence (Error paper, app:strat) ----
   stratbg-{interface}-{profile}-p{p}:
     description: Layer in two half-spaces, interface {interface}, profile {profile}, degree {p}, r = p

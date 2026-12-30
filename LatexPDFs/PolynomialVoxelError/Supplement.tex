@@ -2393,8 +2393,8 @@ converges at every contrast run, and the products of the solve rise from $7$ or 
 and not with the grid. Measured on the fits alone, with nothing solved: the Gibbs overshoot of a cut
 cell of degree one or two, which does not fall with the cell size and which makes the fitted medium
 inadmissible from $11.8$ and $6.9$ times the contrast. At a large nonlinear fraction the error of constant and linear cells follows from the exact fields
-(Appendix~\ref{app:proof}, Table~\ref{tab:sizeany}), for a body softer than its surroundings too; taken out of constant cells through their neighbours, it leaves them of fourth order
-(Table~\ref{tab:neighbour}). Not established: the stability of cells so corrected; a form of the
+(Appendix~\ref{app:proof}, Table~\ref{tab:sizeany}), for a body softer than its surroundings too; taken out through the neighbouring cells, it leaves constant cells of fourth order
+(Table~\ref{tab:neighbour}) and linear cells of sixth (Table~\ref{tab:neighbourlinear}). Not established: the stability of cells so corrected; a form of the
 second term there that is known before the solve; the size of the error at degree two; a strong contrast of
 speed; whether the scheme's error suffers where the fitted medium is inadmissible;
 and a cut cell that keeps it admissible.
@@ -2461,7 +2461,8 @@ evaluation), each with its results stored beside it; Table~\ref{tab:nu} is
 \path{scripts/measure_error_from_fields.py} (Appendix~\ref{app:proof}), with
 Tables~\ref{tab:neighbour} and \ref{tab:neighbourcost} from \path{scripts/measure_corrected_constant_cells.py} and
 \path{scripts/measure_corrected_solver_times.py}, and the irregular body from
-\path{scripts/measure_neighbour_correction_irregular.py},
+\path{scripts/measure_neighbour_correction_irregular.py}, Tables~\ref{tab:neighbourlinear} and \ref{tab:neighbourlinearcost} from
+\path{scripts/measure_corrected_linear_cells.py},
 \path{scripts/measure_layer_t3_law.py}, \path{scripts/measure_t3_law_3d.py} and
 \path{scripts/measure_t3_tensor_forms.py}, with the closed form of the third term derived in
 \path{Mathematica/AdaptiveOctree_F3.wl} and evaluated by \path{scripts/measure_f3_closed_form.py};

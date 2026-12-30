@@ -928,7 +928,7 @@ linear cells (eq:size1 of the Error paper) holds second derivatives, and differe
 | 2 | x 8 | 2.5e-5 | 4.7e-6 | 1.1e-6 | 5.74 |
 | 2 | x 32 | 5.1e-5 | 1.5e-5 | 3.7e-6 | 5.53 |
 | 2 | x -7 | 2.8e-5 | 3.6e-6 | 9.0e-7 | 5.68 |
-| 4 | x 8 | 3.9e-5 | 8.1e-6 | 2.0e-6 | 5.76 |
+| 4 | x 8 | 3.8e-5 | 8.1e-6 | 2.0e-6 | 5.76 |
 
 On the irregular body with its contrast times 1e-7 the order is 6.07 and 6.15 at $k_Sa=3$. At $k_Sa=1$ it is 6.33 and then 3.33, at an error of 2e-8; a tighter solver tolerance does not change that, and it is not explained.
 
@@ -945,7 +945,10 @@ Whole solves at one frequency, seconds at equal error, all three timed in one ru
 
 So corrected linear cells are faster than quadratic ones, also of sixth order, at every error that both reached. Against corrected constant cells they win below about 5e-6 at the standard contrast, and nowhere in the range run
 at eight times it. The degree does pay in a smooth medium when both degrees are corrected; what does not pay is a degree raised without the neighbours. Not proved: the order, and stability. One sphere timed. Memory not measured. Second
-derivatives from the cell means, or from a mixture that cancels the error of the differences, lower the error by about 30 per cent at most and were not kept. Not in the paper.
+derivatives from the cell means, or from a mixture that cancels the error of the differences, lower the error by about 30 per cent at most and were not kept.
+
+The lead over quadratic cells (1.4 to 1.6 times) lies in building the coupling blocks. The iterations alone take about the same time, quadratic cells up to 13 per cent less, and quadratic cells need about 30 per cent fewer unknowns: where the blocks are
+used again, as for many incident waves, the two should cost about the same (not timed). In the Error paper since 31 December 2026 (Appendix E; Section 8.2 and the conclusions give the advice as three choices: cell size, degree, neighbours).
 
 *Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar
 Lippmann-Schwinger equation in two dimensions on a uniform grid with a fast Fourier product, for smooth media, at orders 4 to 10. Fourth order takes one corrected

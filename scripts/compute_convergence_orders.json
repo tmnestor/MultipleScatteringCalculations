@@ -13756,6 +13756,355 @@
    "spans": [],
    "finest": null
   },
+  "neighbour-linear-weak-plain": {
+   "description": "Graded sphere, core a/2, linear cells, linear, largest error of six far-field amplitudes, case 0",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0
+   ],
+   "error": [
+    1.770192008374833e-05,
+    4.784435319137066e-06
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 3.982614637778779
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-weak-corrected": {
+   "description": "Graded sphere, core a/2, linear cells, corrected_linear, largest error of six far-field amplitudes, case 0",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0,
+    32.0
+   ],
+   "error": [
+    3.948962953439293e-06,
+    6.19248850743076e-07,
+    1.47740851195301e-07
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 5.639811660738751
+    },
+    {
+     "from": 25.0,
+     "to": 32.0,
+     "order": 5.805100164292168
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-eight-plain": {
+   "description": "Graded sphere, core a/2, linear cells, linear, largest error of six far-field amplitudes, case 1",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0
+   ],
+   "error": [
+    9.114439334878e-05,
+    2.5352729772185628e-05
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 3.8951072761591816
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-eight-corrected": {
+   "description": "Graded sphere, core a/2, linear cells, corrected_linear, largest error of six far-field amplitudes, case 1",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0,
+    32.0
+   ],
+   "error": [
+    2.9160647198240958e-05,
+    4.718142003433022e-06,
+    1.1444264940692938e-06
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 5.544543297898158
+    },
+    {
+     "from": 25.0,
+     "to": 32.0,
+     "order": 5.738114715209218
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-strong-plain": {
+   "description": "Graded sphere, core a/2, linear cells, linear, largest error of six far-field amplitudes, case 2",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0
+   ],
+   "error": [
+    0.00017966122685288783,
+    5.1147012302953595e-05
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 3.8245155864100213
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-strong-corrected": {
+   "description": "Graded sphere, core a/2, linear cells, corrected_linear, largest error of six far-field amplitudes, case 2",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0,
+    32.0
+   ],
+   "error": [
+    8.138099086690778e-05,
+    1.4568116011754043e-05,
+    3.722023712221556e-06
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 5.236788781038972
+    },
+    {
+     "from": 25.0,
+     "to": 32.0,
+     "order": 5.527697261803214
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-softer-plain": {
+   "description": "Graded sphere, core a/2, linear cells, linear, largest error of six far-field amplitudes, case 3",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0
+   ],
+   "error": [
+    0.00010159383182879112,
+    2.8207587457961416e-05
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 3.900687849069364
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-softer-corrected": {
+   "description": "Graded sphere, core a/2, linear cells, corrected_linear, largest error of six far-field amplitudes, case 3",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0,
+    32.0
+   ],
+   "error": [
+    2.255421649745057e-05,
+    3.644199312753478e-06,
+    8.967719063679213e-07
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 5.548745181724341
+    },
+    {
+     "from": 25.0,
+     "to": 32.0,
+     "order": 5.679696855159346
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-short-plain": {
+   "description": "Graded sphere, core a/2, linear cells, linear, largest error of six far-field amplitudes, case 4",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0
+   ],
+   "error": [
+    0.0001382717051765783,
+    3.8487655780529705e-05
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 3.8930509400755997
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-short-corrected": {
+   "description": "Graded sphere, core a/2, linear cells, corrected_linear, largest error of six far-field amplitudes, case 4",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    18.0,
+    25.0,
+    32.0
+   ],
+   "error": [
+    5.048617230590136e-05,
+    8.101196525861925e-06,
+    1.9551724473879936e-06
+   ],
+   "successive": [
+    {
+     "from": 18.0,
+     "to": 25.0,
+     "order": 5.569756654509784
+    },
+    {
+     "from": 25.0,
+     "to": 32.0,
+     "order": 5.758457924799387
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-irregular-one": {
+   "description": "Irregular body of three ellipsoids, contrast times 1e-7, corrected linear cells, against the exact first-order field, 0",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    12.0,
+    16.0,
+    24.0
+   ],
+   "error": [
+    5.888584879180339e-07,
+    9.532177298955744e-08,
+    2.4687584036675874e-08
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 6.32965283033034
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 3.331871913916655
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-linear-irregular-three": {
+   "description": "Irregular body of three ellipsoids, contrast times 1e-7, corrected linear cells, against the exact first-order field, 1",
+   "produced_by": "scripts/measure_corrected_linear_cells.py",
+   "source": "scripts/measure_corrected_linear_cells.json",
+   "source_sha256": "7a7f643323427c11db5fcf7fccb1a6cbf68886ab2c27c978a7ad37ddfe2eccd4",
+   "n": [
+    12.0,
+    16.0,
+    24.0
+   ],
+   "error": [
+    4.007738553125109e-05,
+    6.988760831531374e-06,
+    5.775183549816113e-07
+   ],
+   "successive": [
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 6.070969057258544
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 6.14927959748925
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
   "stratbg-below-uniform-p0": {
    "description": "Layer in two half-spaces, interface below_layer, profile const, degree 0, r = p",
    "produced_by": "scripts/measure_layer_stratified_background.py",
