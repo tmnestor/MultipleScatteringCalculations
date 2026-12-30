@@ -82,7 +82,7 @@ def test_the_size_of_the_stored_kernel() -> None:
 
 
 def test_the_record_of_times() -> None:
-    """What the notes quote: less memory at any error, and less time at the strong contrast only."""
+    """What the notes quote: less memory and less time at any error, most at the strong contrast."""
     record = json.loads((SCRIPTS / "measure_corrected_solver_times.json").read_text())["contrasts"]
     weak, strong = (c["at_equal_error"] for c in record)
     for some in (weak, strong):
@@ -90,5 +90,6 @@ def test_the_record_of_times() -> None:
             if got["linear"] and got["corrected"]:
                 assert got["corrected"]["unknowns"] < got["linear"]["unknowns"]
                 assert got["corrected"]["kernel_MB"] < got["linear"]["kernel_MB"] / 10
-    assert strong["0.0001"]["corrected"]["seconds"] < 0.7 * strong["0.0001"]["linear"]["seconds"]
-    assert weak["0.0001"]["corrected"]["seconds"] > weak["0.0001"]["linear"]["seconds"]
+    for some, factor in ((weak, 2.0), (strong, 4.0)):
+        got = some["0.0001"]
+        assert factor * got["corrected"]["seconds"] < got["linear"]["seconds"]

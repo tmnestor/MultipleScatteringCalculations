@@ -91,9 +91,9 @@ def monomials(exps: tuple[Exponent, ...], xi: NDArray) -> NDArray:
 
 
 def source_exponents(n_source: int) -> tuple[Exponent, ...]:
-    """The source monomials: 10 (degree <= 2), 20 (degree <= 3) or 35 (degree <= 4)."""
-    if n_source not in (10, 20, 35):
-        raise ValueError(f"source_exponents: n_source must be 10, 20 or 35, got {n_source}")
+    """The source monomials: 1 (the constant), 10 (degree <= 2), 20 (degree <= 3) or 35 (degree <= 4)."""
+    if n_source not in (1, 10, 20, 35):
+        raise ValueError(f"source_exponents: n_source must be 1, 10, 20 or 35, got {n_source}")
     return SOURCE_EXPONENTS_QUARTIC[:n_source]
 
 
@@ -169,3 +169,22 @@ def source_expansion(delta: NDArray, n_field: int = 4) -> NDArray:
     """
     delta = np.asarray(delta, dtype=complex)
     return np.einsum("cab,aij->cbij", product_table(delta.shape[0], n_field), delta)
+
+
+def source_expansions(deltas: NDArray, n_field: int, n_source: int, n_used: int) -> NDArray:
+    """``source_expansion(d, n_field)[:n_source, :n_used]`` for every cell at once.
+
+    Args:
+        deltas: The contrast coefficients of the cells, (N, 4 or 10, 9, 9).
+        n_field: As in ``source_expansion``.
+        n_source: How many source monomials to keep.
+        n_used: How many field functions to keep.
+
+    Returns:
+        Shape (N, n_source, n_used, 9, 9).
+    """
+    n, n_contrast = deltas.shape[:2]
+    table = product_table(n_contrast, n_field)[:n_source, :, :n_used]
+    table = table.transpose(0, 2, 1).reshape(-1, n_contrast).astype(complex)
+    out = table @ np.asarray(deltas, dtype=complex).reshape(n, n_contrast, 81)
+    return out.reshape(n, n_source, n_used, 9, 9)

@@ -38,7 +38,7 @@ from .basis import (
     contrast_values,
     gram_test,
     monomials,
-    source_expansion,
+    source_expansions,
     source_exponents,
 )
 from .blocks import NEAR_STORE_MAX_KH, coupling_block, coupling_blocks_far_lattice, near_block_series
@@ -634,7 +634,11 @@ def solve_graded_sphere_fft(
                 "operator for each cell and contrast function. Fix: return cut_cell.cut_cell_contrasts(...) "
                 "or an array of that shape."
             )
-    e_cells = np.array([source_expansion(d, n_field)[:nc, :na] for d in delta])  # (N, nc, na, 9, 9)
+    e_cells = source_expansions(delta, n_field, nc, na)  # (N, nc, na, 9, 9)
+    # the blocks hold the functions the solve uses and no others: for constant cells one, not 40. A sweep may have been made with more
+    n_src, n_fun = nc, na
+    if sweep is not None and (sweep.n_source, sweep.n_test) != (nc, na):
+        n_src, n_fun = n_source, n_field
     npad = 2 * n_sub - 1
     rows, cols = na * 9, nc * 9
     # the compiled backend stores the kernel at the canonical k only (the cube group in Fourier space);
@@ -645,17 +649,17 @@ def solve_graded_sphere_fft(
         # as a grid of n_eff cells whose blocks beyond the real offsets are zero
         npad = fast_odd_size(2 * n_sub - 1)
         n_eff = (npad + 1) // 2
-        canonical = canonical_blocks(n_sub, h, omega, ref, n_source, n_field, sweep)
+        canonical = canonical_blocks(n_sub, h, omega, ref, n_src, n_fun, sweep)
         k0 = canonical[(0, 0, 0)][:na, :nc]
         zero = np.zeros_like(canonical[(0, 0, 0)])
         for key in _orbit_arrays(n_eff)[3]:
             canonical.setdefault(key, zero)
         kh = canonical_transformed_kernel(canonical, n_eff, na, nc, kernel_dtype, kernel_path)
-        tables = fourier_symmetry_tables(n_eff, na, nc, n_source, n_field)
+        tables = fourier_symmetry_tables(n_eff, na, nc, n_src, n_fun)
         del canonical
     elif blocks is None:
         # the canonical blocks alone; the kernel assembled from them a group of rows at a time
-        canonical = canonical_blocks(n_sub, h, omega, ref, n_source, n_field, sweep)
+        canonical = canonical_blocks(n_sub, h, omega, ref, n_src, n_fun, sweep)
         kh = transformed_kernel(canonical, n_sub, na, nc, kernel_dtype, kernel_path)
         k0 = canonical[(0, 0, 0)][:na, :nc]
         del canonical

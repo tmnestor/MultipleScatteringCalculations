@@ -881,13 +881,14 @@ Whole solves at one frequency (`scripts/measure_corrected_solver_times.py`), int
 
 | contrast | error | corrected: time, unknowns, stored kernel | linear: time, unknowns, stored kernel |
 | --- | --- | --- | --- |
-| x 1 | 1e-4 | 1.4 s, 26 000, 2 MB | 1.0 s, 42 000, 21 MB |
-| x 1 | 1e-5 | 5.3 s, 117 000, 5 MB | 4.6 s, 210 000, 108 MB |
-| x 8 | 1e-4 | 2.0 s, 36 000, 2 MB | 4.0 s, 130 000, 73 MB |
-| x 8 | 3e-5 | 4.6 s, 83 000, 4 MB | 8.5 s, 316 000, 151 MB |
+| x 1 | 1e-4 | 0.38 s, 26 000, 2 MB | 0.92 s, 42 000, 21 MB |
+| x 1 | 1e-5 | 1.6 s, 117 000, 5 MB | 4.1 s, 210 000, 108 MB |
+| x 8 | 1e-4 | 0.66 s, 36 000, 2 MB | 3.4 s, 130 000, 73 MB |
+| x 8 | 3e-5 | 1.5 s, 83 000, 4 MB | 7.4 s, 316 000, 151 MB |
 
-So in these runs the stored kernel is always more than ten times smaller, and time is saved at the strong contrast and not at the standard one. More than four fifths of its time goes on the coupling blocks,
-of which it uses one function in four and one source in ten. This bears on the Error paper's advice that in a smooth medium effort pays in the degree.
+So at equal error the corrected cells take about 2.5 times less time at the standard contrast and 5 times less at the strong one, with a stored kernel more than ten times smaller.
+In a first run they were slower than linear cells at the standard contrast, because the solver built blocks of four functions and ten sources for them and used one of each.
+It now builds what it uses, which made their whole solves about three times faster (2.8 to 3.8) with the same errors. Batching the expansion of the contrast over the cells made linear cells about a tenth faster too. This bears on the Error paper's advice that in a smooth medium effort pays in the degree.
 
 *Limits.* A smooth body. On the sharp sphere with volume fractions the order stays one, and the error is a third to two fifths smaller. No proof that the modified equations are
 stable; none of the seven cases showed trouble. One geometry. *Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar

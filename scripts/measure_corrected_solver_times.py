@@ -14,7 +14,7 @@ runs, the ways taken in turn. The memory is that of the stored kernel, the large
 ``at_equal_error`` interpolates, along each way's own line of log(error), the time, the unknowns and the kernel that an error takes. An error
 that a way did not reach is left out rather than extrapolated.
 
-Run:  OMP_NUM_THREADS=8 python -u scripts/measure_corrected_solver_times.py        (about four minutes; run nothing else meanwhile)
+Run:  OMP_NUM_THREADS=8 python -u scripts/measure_corrected_solver_times.py        (a little over two minutes; run nothing else meanwhile)
 Writes measure_corrected_solver_times.json beside this script.
 """
 
