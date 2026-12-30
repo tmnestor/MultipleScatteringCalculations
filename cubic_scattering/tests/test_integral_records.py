@@ -176,17 +176,14 @@ def test_the_table_of_the_phase_series_is_the_record() -> None:
                 assert float(printed.replace("\\times10^{", "e").rstrip("}")) == float(f"{want:.1e}")
     assert [blocks.phase_series_terms(k) for k in (0.0625, 0.5, 1.0, 2.0)] == [15, 25, 32, 44]
     every = [r for field in record["accuracy"].values() for r in field]
-    assert max(r["errors"]["chosen"] for r in every if r["k_S_h"] <= 1.0) < 6e-15
-    assert max(r["errors"]["chosen"] for r in every) < 2.35e-14
-    at_switch = [r for r in record["switch"] if r["k_S_r_max"] == record["switch_at"]]
-    assert len(at_switch) == 3
-    assert max(max(r["plain"], r["phase"]) for r in at_switch) < 2e-15
+    assert max(r["errors"]["phase"] for r in every if r["k_S_h"] <= 1.0) < 6e-15
+    assert max(r["errors"]["phase"] for r in every) < 2.35e-14
 
 
 def test_the_cost_of_the_phase_series_is_the_record() -> None:
-    """An offset on its own repays its coefficients after about 60 to 100 frequencies at degree one."""
+    """An offset on its own repays its coefficients after about 65 to 110 frequencies at degree one."""
     record = stored("measure_phase_series")["cost"]["degree one"]
     repaid = [r["coefficients_phase_s"] / (r["gauss_block_s"] - r["phase_block_s"]) for r in record]
-    assert 55 < min(repaid)
-    assert max(repaid) < 100
+    assert 60 < min(repaid)
+    assert max(repaid) < 115
     assert max(r["phase_block_s"] for r in record) < 1e-3

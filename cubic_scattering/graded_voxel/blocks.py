@@ -974,8 +974,6 @@ def far_block_series(
 #: the highest power t of k kept in ``far_phase_coefficients``: enough for k_S h up to 2
 PHASE_SERIES_T_MAX = 45
 PHASE_SERIES_KH_MAX = 2.0
-#: the k_S r (r the largest separation) from which ``distant_block_series`` takes the phase out
-PHASE_SERIES_FROM = 2.0
 
 
 @cache
@@ -1073,6 +1071,40 @@ def phase_series_terms(ks_h: float, tol: float = 1e-14) -> int:
     return t
 
 
+def _exp_minus_two_terms(z: NDArray) -> NDArray:
+    """exp(i z) - 1 - i z for real z, without cancellation at small z."""
+    series, term = np.zeros(z.shape, dtype=complex), np.ones(z.shape, dtype=complex)
+    for n in range(1, 20):
+        term = term * 1j * z / n
+        if n > 1:
+            series += term
+    return np.where(np.abs(z) < 1.0, series, np.expm1(1j * z) - 1j * z)
+
+
+def phase_series_weights(
+    ks_h: float, kp_h: float, r0: NDArray, n_terms: int
+) -> tuple[NDArray, NDArray, NDArray]:
+    """The weights of psi_t = (r - r0)^t / r in g_S, in g_P and in (g_S - g_P) / k_S^2, each (len(r0), n_terms).
+
+    Lengths are in units of h. In g_k the weight is exp(i k r0) (i k)^t / t!. In the third function the terms
+    t = 0 and 1 lose digits when k r0 is small, for the weights nearly cancel and are divided by k_S^2. What
+    cancels does nothing: the t = 0 term of g_S - g_P is zero, and r0 psi_0 + psi_1 = 1 is a constant, whose
+    derivatives vanish, and only derivatives of this function enter the propagator. So that constant is taken
+    out of the two weights exactly, exp(i z) becoming exp(i z) - 1 - i z in the first and exp(i z) - 1 in the
+    second. The weights are then sound at every frequency, down to the static limit.
+    """
+    t = np.arange(n_terms)
+    unit = 1j**t / np.array([float(math.factorial(i)) for i in t])
+    r0 = np.asarray(r0, dtype=float).reshape(-1, 1)
+    z_s, z_p = ks_h * r0, kp_h * r0
+    shear = np.exp(1j * z_s) * unit * ks_h**t
+    compression = np.exp(1j * z_p) * unit * kp_h**t
+    difference = (shear - compression) / ks_h**2
+    difference[:, :1] = (_exp_minus_two_terms(z_s) - _exp_minus_two_terms(z_p)) / ks_h**2
+    difference[:, 1:2] = 1j * (ks_h * np.expm1(1j * z_s) - kp_h * np.expm1(1j * z_p)) / ks_h**2
+    return shear, compression, difference
+
+
 def far_block_phase_series(
     offset: tuple[int, int, int],
     h: float,
@@ -1089,52 +1121,27 @@ def far_block_phase_series(
 
     ``far_block_series`` expands about r = 0: its terms grow like (k r)^t / t! before they cancel, and the
     digits go with them. Here |r - r0| <= 2 sqrt(3) h, so the terms neither grow nor multiply with the
-    distance. The coefficients are still independent of the frequency; each wave speed carries its own
-    phase. In the difference g_S - g_P the two phases cancel when k_S r is small, and the digits lost are
-    those of (k_S r)^-2: there the plain series is the one to use (``distant_block_series`` chooses).
+    distance. The coefficients are still independent of the frequency; each wave speed carries its own phase
+    (``phase_series_weights``). For a whole grid over a sweep use ``distant_sweep.DistantBlockSweep``.
 
     Raises:
         ValueError: when the offset touches, or the coefficients do not reach ``tol`` at this frequency.
     """
     if coeffs is None:
         coeffs = far_phase_coefficients(tuple(offset), n_source, n_test)
-    k_p, k_s = omega / ref.alpha, omega / ref.beta
-    n_terms = phase_series_terms(abs(k_s) * h, tol)
+    ks_h, kp_h = omega / ref.beta * h, omega / ref.alpha * h
+    n_terms = phase_series_terms(abs(ks_h), tol)
     if n_terms > len(coeffs):
         raise ValueError(
-            f"far_block_phase_series: k_S h = {abs(k_s) * h:.2f} needs {n_terms} terms for tol = {tol:g}, and the "
+            f"far_block_phase_series: k_S h = {abs(ks_h):.2f} needs {n_terms} terms for tol = {tol:g}, and the "
             f"coefficients hold {len(coeffs)}. Fix: use coupling_block (Gauss) at this frequency, or coefficients "
             f"with a larger t_max."
         )
-    r0 = 2.0 * h * float(np.linalg.norm(offset))
-    t = np.arange(n_terms)
-    factorial = np.array([float(math.factorial(i)) for i in t])
-    shear = np.exp(1j * k_s * r0) * (1j * k_s * h) ** t / factorial
-    compression = np.exp(1j * k_p * r0) * (1j * k_p * h) ** t / factorial
-    w = np.stack([shear, (shear - compression) / (k_s * h) ** 2], axis=1)
-    w *= h**5 / (4.0 * np.pi * ref.mu)
+    r0 = np.array([2.0 * float(np.linalg.norm(offset))])
+    shear, _, difference = phase_series_weights(ks_h, kp_h, r0, n_terms)
+    w = np.stack([shear[0], difference[0]], axis=1) * h**5 / (4.0 * np.pi * ref.mu)
     out = np.tensordot(w, coeffs[:n_terms], axes=([0, 1], [0, 1])) * h ** (-_far_component_order())
     return _to_field_rows(out.reshape(n_test, n_source, 9, 9))
-
-
-def distant_block_series(
-    offset: tuple[int, int, int],
-    h: float,
-    omega: float,
-    ref: ReferenceMedium,
-    n_source: int = 10,
-    n_test: int = 4,
-) -> NDArray:
-    """K[a, c] of a non-touching offset from frequency-independent coefficients, at any distance.
-
-    The plain series while k_S r is below PHASE_SERIES_FROM, r the largest separation of two points of the
-    cells, and the series with the phase taken out from there on.
-    """
-    r_max = (2.0 * float(np.linalg.norm(offset)) + 2.0 * math.sqrt(3.0)) * h
-    series = (
-        far_block_series if abs(omega) / ref.beta * r_max < PHASE_SERIES_FROM else far_block_phase_series
-    )
-    return series(offset, h, omega, ref, n_source, n_test)
 
 
 def coupling_block(
