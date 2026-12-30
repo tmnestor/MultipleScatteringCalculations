@@ -919,6 +919,34 @@ background, and contrasts in lambda, mu and rho that vary in different ways, all
 With the contrast divided by 1e7 the exact first-order field is the reference, and shares nothing with the cells: order 3.84 and 3.95 from 12 to 53 across at $k_Sa=1$ and 3. At $k_Sa=1$ the order between neighbouring grids is erratic there
 (3.0 to 5.2), at errors below 2e-5. Times not compared on this body.
 
+*The same correction for linear cells: sixth order, 31 December 2026* (`scripts/measure_corrected_linear_cells.py`; `LinearNeighbourCorrection`; the solver's `neighbour_correction` with p = r = 1). The leading error of
+linear cells (eq:size1 of the Error paper) holds second derivatives, and differences of the neighbours' slopes give them to second order. No further unknowns, solves or products. Error, and order from the grid before:
+
+| $k_Sa$ | contrast | linear, 25 across | corrected, 25 across | corrected, 32 across | order, 25 to 32 |
+| --- | --- | --- | --- | --- | --- |
+| 2 | x 1 | 4.8e-6 | 6.2e-7 | 1.5e-7 | 5.81 |
+| 2 | x 8 | 2.5e-5 | 4.7e-6 | 1.1e-6 | 5.74 |
+| 2 | x 32 | 5.1e-5 | 1.5e-5 | 3.7e-6 | 5.53 |
+| 2 | x -7 | 2.8e-5 | 3.6e-6 | 9.0e-7 | 5.68 |
+| 4 | x 8 | 3.9e-5 | 8.1e-6 | 2.0e-6 | 5.76 |
+
+On the irregular body with its contrast times 1e-7 the order is 6.07 and 6.15 at $k_Sa=3$. At $k_Sa=1$ it is 6.33 and then 3.33, at an error of 2e-8; a tighter solver tolerance does not change that, and it is not explained.
+
+Whole solves at one frequency, seconds at equal error, all three timed in one run:
+
+| contrast | error | corrected constant | corrected linear | quadratic |
+| --- | --- | --- | --- | --- |
+| x 1 | 1e-5 | 1.6 | 1.8 | 2.7 |
+| x 1 | 3e-6 | 3.6 | 3.3 | 4.7 |
+| x 1 | 1e-6 | 7.9 | 5.7 | 8.1 |
+| x 1 | 5e-7 | 13.0 | 8.1 | 11.8 |
+| x 8 | 1e-5 | 2.8 | 6.2 | 9.6 |
+| x 8 | 3e-6 | 6.9 | 11.8 | 17.1 |
+
+So corrected linear cells are faster than quadratic ones, also of sixth order, at every error that both reached. Against corrected constant cells they win below about 5e-6 at the standard contrast, and nowhere in the range run
+at eight times it. The degree does pay in a smooth medium when both degrees are corrected; what does not pay is a degree raised without the neighbours. Not proved: the order, and stability. One sphere timed. Memory not measured. Second
+derivatives from the cell means, or from a mixture that cancels the error of the differences, lower the error by about 30 per cent at most and were not kept. Not in the paper.
+
 *Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar
 Lippmann-Schwinger equation in two dimensions on a uniform grid with a fast Fourier product, for smooth media, at orders 4 to 10. Fourth order takes one corrected
 weight, that of the singular point itself, and tenth order 25. They say that the approach extends to the kernel 1/r in three dimensions; a kernel as singular as the

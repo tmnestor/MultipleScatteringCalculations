@@ -64,12 +64,12 @@ def test_the_result_carries_the_added_source() -> None:
     assert _solve(4, False).neighbour_source is None
     result = _solve(4, True)
     again = NeighbourCorrection(result.grid_idx, result.delta[:, 0], cells.REF).source(result.psi[:, 0])
-    assert np.array_equal(result.neighbour_source, again)
+    assert np.array_equal(result.neighbour_source, again[:, None])
 
 
-def test_it_is_refused_for_cells_that_are_not_constant() -> None:
+def test_it_is_refused_for_quadratic_cells() -> None:
     with pytest.raises(ValueError, match="constant cells") as caught:
-        _solve(4, True, p=1)
+        _solve(4, True, p=2)
     for part in ("Where:", "Should look like:", "Fix:"):
         assert part in str(caught.value)
 

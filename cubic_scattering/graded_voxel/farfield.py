@@ -128,7 +128,9 @@ def cell_source_coefficients(res: GradedVoxelResult) -> NDArray:
         ]
     )
     if res.neighbour_source is not None:
-        coef[:, 0] += res.neighbour_source  # the first monomial is the constant
+        coef[:, : res.neighbour_source.shape[1]] += (
+            res.neighbour_source
+        )  # the first monomials are 1, xi_0, xi_1, xi_2
     return coef
 
 

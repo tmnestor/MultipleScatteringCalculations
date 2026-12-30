@@ -1,4 +1,4 @@
-"""The correction that makes cells of constant field and contrast fourth order in a smooth body.
+"""Corrections from the neighbouring cells: constant cells of fourth order and linear cells of sixth, in a smooth body.
 
 In a smooth body the far field of constant cells is wrong at second order, and the leading part of the error is a local integral over the
 exact fields (the Error paper, app:proof). The scheme's own fields give that integral to fourth order from differences between
@@ -10,8 +10,13 @@ operator of the cell, psi its state and s = D psi, and primes for the neighbour 
 G_j = Gamma(e_j) the static strain operator along the axis. The matrix-vector product with the kernel is unchanged. Derivation, checks and
 measurements: scripts/measure_corrected_constant_cells.py, where the same terms are written face by face.
 
+That is ``NeighbourCorrection``. ``LinearNeighbourCorrection`` does the same for linear cells, whose leading error holds second derivatives
+(scripts/measure_corrected_linear_cells.py). Both orders are measured and not proved.
+
 The body must be smooth on the scale of the cells. At a sharp surface the order stays one, whatever the cut cells hold.
 """
+
+import math
 
 import numpy as np
 from numpy.typing import NDArray
@@ -73,3 +78,96 @@ class NeighbourCorrection:
             inner += g * (self.count[:, j, None] * s - beside) - 0.5 * (psi_padded[a] + psi_padded[b])
         out += (self.delta @ inner[..., None])[..., 0]
         return out / 12.0
+
+
+_CATALAN = 0.915965594177219015
+#: the six quadratic patterns that linear cells lose, xi_i^2 - 1/3 and xi_i xi_j, and their mean squares over 4
+_PATTERNS = ((0, 0, 1 / 45), (1, 1, 1 / 45), (2, 2, 1 / 45), (0, 1, 1 / 9), (0, 2, 1 / 9), (1, 2, 1 / 9))
+
+
+def static_strain_of_pattern(ref: ReferenceMedium, i: int, j: int) -> NDArray:
+    """G_ij, shape (9, 9): the static strain, with its sign changed, of a stress that repeats from cell to cell as the pattern (i, j).
+
+    Gamma averaged over the harmonics (m, n) of the pattern, of energies 1 / (m n)^2. For i = j they all lie along the axis. In a plane
+    the averages of the direction cosines are <n_i^2> = 1/2 and <n_i^2 n_j^2> = (zeta(2) G - zeta(4)) / zeta(2)^2, G Catalan's constant.
+    """
+    lam, mu = ref.lam, ref.mu
+    two, four = np.zeros((3, 3)), np.zeros((3, 3, 3, 3))
+    if i == j:
+        two[i, i] = four[i, i, i, i] = 1.0
+    else:
+        z2, z4 = math.pi**2 / 6, math.pi**4 / 90
+        mixed = (z2 * _CATALAN - z4) / z2**2
+        for a, b in ((i, j), (j, i)):
+            two[a, a] = 0.5
+            four[a, a, a, a] = 0.5 - mixed
+            four[a, a, b, b] = four[a, b, a, b] = four[a, b, b, a] = mixed
+    eye = np.eye(3)
+    gamma = (
+        sum(np.einsum(s, eye, two) for s in ("ac,bd->abcd", "ad,bc->abcd", "bc,ad->abcd", "bd,ac->abcd"))
+        / (4 * mu)
+        - (lam + mu) / (mu * (lam + 2 * mu)) * four
+    )
+    out = np.zeros((9, 9))
+    for row, (a, b) in enumerate(_ENTRIES):
+        for col, (c, d) in enumerate(_ENTRIES):
+            out[3 + row, 3 + col] = gamma[a, b, c, d] * (1.0 if a == b else 2.0)
+    return out
+
+
+class LinearNeighbourCorrection:
+    """The same for cells of linear field and contrast (p = r = 1): sixth order in place of fourth.
+
+    The leading error (the Error paper, eq:size1) holds second derivatives of the fields and of the contrast. They come from the slopes
+    of the neighbouring cells, h^2 d_ij psi = (b_i(+j) - b_i(-j) + b_j(+i) - b_j(-i)) / 8, with b the cell's slopes in its local
+    coordinates. The field differences of a cell with a neighbour missing on either side are left out; the contrast is zero there.
+
+    Args:
+        grid_idx: Integer position of each cell in the grid, (N, 3).
+        delta: The linear contrast of each cell, (N, 4, 9, 9): its mean and its slopes.
+        ref: Background medium.
+    """
+
+    def __init__(self, grid_idx: NDArray, delta: NDArray, ref: ReferenceMedium) -> None:
+        n = len(grid_idx)
+        number = np.full(tuple(grid_idx.max(axis=0) + 3), n)
+        number[tuple(grid_idx.T + 1)] = np.arange(n)
+        self.pairs = [
+            (number[tuple((grid_idx + 1 + step).T)], number[tuple((grid_idx + 1 - step).T)])
+            for step in np.eye(3, dtype=int)
+        ]
+        self.both = [((a < n) & (b < n))[:, None] for a, b in self.pairs]
+        self.delta = delta
+        self.static = [static_strain_of_pattern(ref, i, j) for i, j, _ in _PATTERNS]
+        self.curvature = [
+            (self._across(delta[:, 1 + i], j) + self._across(delta[:, 1 + j], i)) / 8.0
+            for i, j, _ in _PATTERNS
+        ]
+
+    def _across(self, values: NDArray, axis: int) -> NDArray:
+        """The value on the far side less that on the near side, zero where there is no cell."""
+        padded = np.concatenate([values, np.zeros((1, *values.shape[1:]), dtype=values.dtype)])
+        a, b = self.pairs[axis]
+        return padded[a] - padded[b]
+
+    def source(self, psi: NDArray) -> NDArray:
+        """What the neighbours add to the source of each cell, (N, 4, 9): coefficients of 1 and of the three local coordinates."""
+        out = np.zeros_like(psi)
+        for (i, j, weight), static, second in zip(_PATTERNS, self.static, self.curvature, strict=True):
+            bend = (
+                self.both[j] * self._across(psi[:, 1 + i], j)
+                + self.both[i] * self._across(psi[:, 1 + j], i)
+            ) / 8.0
+
+            def on(matrix: NDArray, vector: NDArray) -> NDArray:
+                return (matrix @ vector[..., None])[..., 0]
+
+            lost = on(second, psi[:, 0]) + on(self.delta[:, 0], bend)
+            strained = bend + lost @ static.T
+            out[:, 0] += weight * on(second, strained)
+            out[:, 1 + i] += 3 * weight * (on(second, psi[:, 1 + j]) + on(self.delta[:, 1 + j], strained))
+            out[:, 1 + j] += 3 * weight * (on(second, psi[:, 1 + i]) + on(self.delta[:, 1 + i], strained))
+            whole = lost + on(self.delta[:, 0], lost @ static.T)
+            out[:, 1 + i] -= 3 * weight / 8.0 * self._across(self.both[j] * whole, j)
+            out[:, 1 + j] -= 3 * weight / 8.0 * self._across(self.both[i] * whole, i)
+        return out

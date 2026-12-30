@@ -44,7 +44,7 @@ from .basis import (
 from .blocks import NEAR_STORE_MAX_KH, coupling_block, coupling_blocks_far_lattice, near_block_series
 from .distant_sweep import BlockSweep
 from .kernel import point_kernel_backend
-from .neighbour_correction import NeighbourCorrection
+from .neighbour_correction import LinearNeighbourCorrection, NeighbourCorrection
 from .site import cell_contrast_coefficients_all
 from .solver import GradedVoxelResult, field_sizes, plane_wave_moments
 
@@ -590,20 +590,20 @@ def solve_graded_sphere_fft(
     isotropic or not (``cut_cell.cut_cell_contrasts``).  ``sweep``, when given, supplies blocks made once
     for a sweep of frequencies: ``distant_sweep.DistantBlockSweep``, or ``sampled_sweep.SampledBlockSweep``, which
     needs no series but stores ten times as much or more. With the solve included the two cost the same to a
-    few per cent (scripts/measure_sampled_solves.py).  ``neighbour_correction``, for constant cells (p = r = 0) in a body
-    that is smooth on the scale of the cells, adds to each cell's source a term from its six neighbours that takes out the leading
-    error of the far field: fourth order in place of second for the same product with the kernel. At a sharp surface the order stays
-    one.  See ``neighbour_correction.py``.
+    few per cent (scripts/measure_sampled_solves.py).  ``neighbour_correction``, for constant or linear cells (p = r = 0 or 1)
+    in a body that is smooth on the scale of the cells, adds to each cell's source a term from its six neighbours that takes out the
+    leading error of the far field: fourth order in place of second, or sixth in place of fourth, for the same product with the
+    kernel. At a sharp surface the order stays one.  See ``neighbour_correction.py``.
 
     Raises:
-        ValueError: when ``neighbour_correction`` is asked of cells that are not constant, or ``cell_delta`` has another shape.
+        ValueError: when ``neighbour_correction`` is asked of cells other than p = r = 0 or 1, or ``cell_delta`` has another shape.
         RuntimeError: when GMRES does not reach ``gmres_tol`` within restart * max_cycles iterations.
     """
-    if neighbour_correction and (p, r) != (0, 0):
+    if neighbour_correction and (p, r) not in ((0, 0), (1, 1)):
         raise ValueError(
-            f"solve_graded_sphere_fft: neighbour_correction holds for constant cells, p = r = 0, not p = {p}, r = {r}: it removes "
-            "the leading error of that cell alone. Where: the arguments of the call. Should look like: "
-            "solve_graded_sphere_fft(..., p=0, r=0, neighbour_correction=True). Fix: pass p=0 and r=0, or leave the correction out."
+            f"solve_graded_sphere_fft: neighbour_correction holds for constant cells, p = r = 0, and linear cells, p = r = 1, not "
+            f"p = {p}, r = {r}: it removes the leading error of those two alone. Where: the arguments of the call. Should look like: "
+            "solve_graded_sphere_fft(..., p=1, r=1, neighbour_correction=True). Fix: pass p = r = 0 or 1, or leave the correction out."
         )
     t_start = time.perf_counter()
     h_cell = radius / n_sub
@@ -682,14 +682,21 @@ def solve_graded_sphere_fft(
         from .kernel_fortran import apply_canonical_fortran, apply_hat_fortran
 
     products = [0]
-    correction = NeighbourCorrection(grid_idx, delta[:, 0], ref) if neighbour_correction else None
+    beside: Callable[[NDArray], NDArray] | None = (
+        None  # (N, na, 9) states to the (N, 1 or 4, 9) first source coefficients
+    )
+    if neighbour_correction and p == 0:
+        constant = NeighbourCorrection(grid_idx, delta[:, 0], ref)
+        beside = lambda states: constant.source(states[:, 0])[:, None]  # noqa: E731
+    elif neighbour_correction:
+        beside = LinearNeighbourCorrection(grid_idx, delta, ref).source
 
     def matvec(x: NDArray) -> NDArray:
         products[0] += 1
         psi = x.reshape(n, na, 9)
         src = np.einsum("ncbij,nbj->nci", e_cells, psi).reshape(n, cols)
-        if correction is not None:
-            src = src + correction.source(psi[:, 0])
+        if beside is not None:
+            src[:, : 9 * na] += beside(psi).reshape(n, -1)
         m9psi = np.einsum("ab,nbi->nai", m9, psi).reshape(n, rows)
         if canonical_k:  # point-major, so that each Fourier point's sources and results are contiguous
             grid = np.zeros((npad, npad, npad, cols), dtype=complex)
@@ -745,5 +752,5 @@ def solve_graded_sphere_fft(
         )
     full = np.zeros((n, n_field, 9), dtype=complex)
     full[:, :na] = sol.reshape(n, na, 9)
-    extra = correction.source(full[:, 0]) if correction is not None else None
+    extra = beside(full[:, :na]) if beside is not None else None
     return GradedVoxelResult(centres, grid_idx, h, omega, ref, delta, full, p, r, extra)

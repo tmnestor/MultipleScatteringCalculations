@@ -78,7 +78,7 @@ class GradedVoxelResult:
     psi: NDArray  # (N, 4, 9), or (N, 10, 9) for p = 2: coefficients of the state
     p: int
     r: int
-    # (N, 9): what the neighbours add to each cell's uniform source (neighbour_correction); None without it
+    # (N, 1 or 4, 9): what the neighbours add to the coefficients of 1 and xi_i in each cell's source (neighbour_correction); None without it
     neighbour_source: NDArray | None = None
 
 
