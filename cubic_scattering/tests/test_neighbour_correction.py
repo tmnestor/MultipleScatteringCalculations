@@ -1,6 +1,7 @@
 """The neighbour correction of the solver: constant cells of fourth order (graded_voxel/neighbour_correction.py)."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -116,3 +117,69 @@ def test_the_record_of_times() -> None:
     for c in record:  # sixth order, and the exact field still below it
         a, b = c["rows"]["quadratic"][-2:]
         assert 5.3 < np.log(a["error"] / b["error"]) / np.log(b["n"] / a["n"]) < 6.2
+
+
+def _paper_rows(label: str) -> list[list[str]]:
+    text = (SCRIPTS.parent / "LatexPDFs/PolynomialVoxelError/PolynomialVoxelError.tex").read_text()
+    body = text.split(rf"\label{{{label}}}")[1].split(r"\midrule", 1)[1].split(r"\bottomrule")[0]
+    lines = [line for line in body.replace(r"\midrule", "").splitlines() if "&" in line]
+    return [[c.strip(" $") for c in line.replace(r"\\", "").split("&")] for line in lines]
+
+
+def _number(cell: str) -> float:
+    return float(re.sub(r"(?:([\d.]+)\\times)?10\^\{(-?\d+)\}", lambda m: f"{m[1] or 1}e{m[2]}", cell))
+
+
+def test_the_table_of_errors_in_the_paper_is_the_record() -> None:
+    names = {
+        "weak": "ka2_scale1",
+        "eight": "ka2_scale8",
+        "strong": "ka2_scale32",
+        "softer": "ka2_scale-7",
+        "short": "ka4_scale8",
+    }
+    rows = _paper_rows("tab:neighbour")
+    assert len(rows) == len(names)
+    for (ka, scale, plain, order, products, corrected, order_c, products_c, linear), (short, name) in zip(
+        rows, names.items(), strict=True
+    ):
+        record = json.loads((SCRIPTS / f"measure_corrected_constant_cells_{name}.json").read_text())
+        last = record["rows"][-1]
+        scheme = json.loads((SCRIPTS / f"measure_error_from_fields_{name}.json").read_text())["scheme"]
+        want = next(r["relative_error"] for r in scheme if (r["p"], r["n"]) == (1, 24))
+        assert (float(ka), float(scale), last["n"], 9 * last["cells"]) == (
+            record["ka_s"],
+            record["scale"],
+            32,
+            177840,
+        )
+        assert (order, order_c) == (
+            f"\\ord{{neighbour-{short}-plain:24-32}}",
+            f"\\ord{{neighbour-{short}-corrected:24-32}}",
+        )
+        assert (int(products), int(products_c)) == (last["plain_products"], last["built_in_products"])
+        got = [_number(c) for c in (plain, corrected, linear)]
+        assert got == [float(f"{x:.1e}") for x in (last["plain"], last["built_in"], want)]
+
+
+def test_the_table_of_costs_in_the_paper_is_the_record() -> None:
+    record = {
+        c["scale"]: c["at_equal_error"]
+        for c in json.loads((SCRIPTS / "measure_corrected_solver_times.json").read_text())["contrasts"]
+    }
+    rows = _paper_rows("tab:neighbourcost")
+    assert len(rows) == 7
+    scale = 0.0
+    for first, error, *entries in rows:
+        scale = float(first) if first else scale
+        got = record[scale][f"{_number(error):g}"]
+        ways = [got[way] or {} for way in ("corrected", "linear", "quadratic")]
+        want = [w.get("seconds") for w in ways] + [
+            w["peak_MB"] / 1e3 if "peak_MB" in w else None for w in ways
+        ]
+        for cell, value in zip(entries, want, strict=True):
+            assert (cell == "--") == (value is None)
+            if value is not None:
+                assert float(cell) == pytest.approx(
+                    value, abs=0.005 if value < 1 and "." in cell and len(cell) > 3 else 0.051
+                )

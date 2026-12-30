@@ -12718,6 +12718,650 @@
    "spans": [],
    "finest": null
   },
+  "neighbour-weak-plain": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, plain, largest error of six far-field amplitudes, case ka2_scale1",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale1.json",
+   "source_sha256": "4532f6a3ff6397841dfd07f5619366dd92618409635f85445445ec4568327459",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.029637509898710397,
+    0.013313914682986611,
+    0.0075159171949575315,
+    0.003348644399147737,
+    0.001885191003739463
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 1.9736126840301995
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.9875643827775271
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.9939260892836135
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.997088167725019
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-weak-corrected": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, built_in, largest error of six far-field amplitudes, case ka2_scale1",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale1.json",
+   "source_sha256": "4532f6a3ff6397841dfd07f5619366dd92618409635f85445445ec4568327459",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.002317412397726069,
+    0.0003740399721017621,
+    0.00010520466671871454,
+    1.7957880755458824e-05,
+    5.369994935252784e-06
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 4.498152346376664
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 4.409225081030525
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 4.3601251168721955
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.196306298245195
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-eight-plain": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, plain, largest error of six far-field amplitudes, case ka2_scale8",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale8.json",
+   "source_sha256": "9a023e1484d387a7ad396f8be74d86a076a0d0c549e14cab6e7e7187de9b2c69",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.03350880453420261,
+    0.015178477273634252,
+    0.008595091921700194,
+    0.003838438335280077,
+    0.002162767223330255
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 1.9531391352753733
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.9767902711809635
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.9881506869133974
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.9941356505106445
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-eight-corrected": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, built_in, largest error of six far-field amplitudes, case ka2_scale8",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale8.json",
+   "source_sha256": "9a023e1484d387a7ad396f8be74d86a076a0d0c549e14cab6e7e7187de9b2c69",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.0030232987124677517,
+    0.000564671070051143,
+    0.00017210404964830878,
+    3.2115333544243854e-05,
+    9.949612869828294e-06
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 4.138112959375578
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 4.1300597595886455
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 4.1403455033917185
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.073246357493362
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-strong-plain": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, plain, largest error of six far-field amplitudes, case ka2_scale32",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale32.json",
+   "source_sha256": "f47fc9de6d148b4865663114cd296b52361ad87cc5dd623a8cdd27b764356794",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.0537575352340756,
+    0.026318009852752948,
+    0.01532432931588781,
+    0.006975736151428728,
+    0.0039592787721317415
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 1.7615088035931483
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.8798939005143849
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.9409903281735865
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.968756614916507
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-strong-corrected": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, built_in, largest error of six far-field amplitudes, case ka2_scale32",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale32.json",
+   "source_sha256": "f47fc9de6d148b4865663114cd296b52361ad87cc5dd623a8cdd27b764356794",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.0036798682160538044,
+    0.0011233879808273846,
+    0.00041463617026814406,
+    7.891441766114151e-05,
+    2.404611799216481e-05
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 2.9263377164242326
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 3.4645987324283123
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 4.091689913324348
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.13091564900762
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-softer-plain": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, plain, largest error of six far-field amplitudes, case ka2_scale-7",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale-7.json",
+   "source_sha256": "277ee904c76ab607d236724724e5cc09c24c1fe678f33f9eca8d6e91ebddaad2",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.038710428407643334,
+    0.01800685717112481,
+    0.010350479102275028,
+    0.004678732336690211,
+    0.002648049327099014
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 1.8876011203567298
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.924763075672409
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.9582587695648284
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.9785867579396963
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-softer-corrected": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, built_in, largest error of six far-field amplitudes, case ka2_scale-7",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale-7.json",
+   "source_sha256": "277ee904c76ab607d236724724e5cc09c24c1fe678f33f9eca8d6e91ebddaad2",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.002304998623676592,
+    0.00026630954428661583,
+    6.414478890680182e-05,
+    8.671422501957755e-06,
+    2.698320949498618e-06
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 5.322717004834057
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 4.948227971178069
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 4.935344535776449
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 4.057962771573371
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-short-plain": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, plain, largest error of six far-field amplitudes, case ka4_scale8",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka4_scale8.json",
+   "source_sha256": "9c7aab750d10f815ed8a99a29f7d56f89dba0172260c54dd6e8fca74eef5f92c",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.040221998148469267,
+    0.018334309574566745,
+    0.01036928604072094,
+    0.004624816395404422,
+    0.002604782773771316
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 1.937626452191697
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.9810965920545922
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.9913217766649558
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.9955619182385151
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-short-corrected": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, built_in, largest error of six far-field amplitudes, case ka4_scale8",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka4_scale8.json",
+   "source_sha256": "9c7aab750d10f815ed8a99a29f7d56f89dba0172260c54dd6e8fca74eef5f92c",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.007257105485427995,
+    0.0013346528422987396,
+    0.0004731905300325851,
+    0.0001036621838868819,
+    3.40641555005751e-05
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 4.17621592387477
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 3.6044247236710345
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 3.7447383476477554
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 3.868477787818292
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-sharpweak-plain": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, plain, largest error of six far-field amplitudes, case ka2_scale1_sharp",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale1_sharp.json",
+   "source_sha256": "2fc2736c32bfa2c7dcb847975a64dbb26463c23980629dbfbd2b03b36f6fd2ee",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.026143361563705544,
+    0.012091357233638448,
+    0.0070062601984287355,
+    0.0032871215488012658,
+    0.001945072129419847
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 1.9017774003084755
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.8968399770835074
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.8664782139828522
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.823934342702017
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-sharpweak-corrected": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, built_in, largest error of six far-field amplitudes, case ka2_scale1_sharp",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale1_sharp.json",
+   "source_sha256": "2fc2736c32bfa2c7dcb847975a64dbb26463c23980629dbfbd2b03b36f6fd2ee",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.011850659851671724,
+    0.0041801874180940665,
+    0.0027083761442651022,
+    0.0017043858775593458,
+    0.0012632084344883785
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 2.5699559505429237
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 1.508633583459908
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.1422546121414487
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.0412536073811878
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-sharpeight-plain": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, plain, largest error of six far-field amplitudes, case ka2_scale8_sharp",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale8_sharp.json",
+   "source_sha256": "b19f4bfd258927dd0e710d7af582423f5156416b6c660b5457a5d9605bd72a12",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.05980751656797851,
+    0.041622783045329806,
+    0.03198672680451284,
+    0.021664912791106217,
+    0.016328016545093867
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 0.8939947093243797
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 0.9153391279237035
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 0.9609384180117383
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 0.9830699168535528
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
+  "neighbour-sharpeight-corrected": {
+   "description": "Graded sphere, core a/2 (sharp where the name says so), constant cells, built_in, largest error of six far-field amplitudes, case ka2_scale8_sharp",
+   "produced_by": "scripts/measure_corrected_constant_cells.py",
+   "source": "scripts/measure_corrected_constant_cells_ka2_scale8_sharp.json",
+   "source_sha256": "b19f4bfd258927dd0e710d7af582423f5156416b6c660b5457a5d9605bd72a12",
+   "n": [
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0
+   ],
+   "error": [
+    0.042888466505315664,
+    0.027651633624995814,
+    0.020784906126052494,
+    0.01318018093286235,
+    0.009723053557085722
+   ],
+   "successive": [
+    {
+     "from": 8.0,
+     "to": 12.0,
+     "order": 1.082505316684335
+    },
+    {
+     "from": 12.0,
+     "to": 16.0,
+     "order": 0.9922681305850969
+    },
+    {
+     "from": 16.0,
+     "to": 24.0,
+     "order": 1.123432794444997
+    },
+    {
+     "from": 24.0,
+     "to": 32.0,
+     "order": 1.057467825929258
+    }
+   ],
+   "pairs": [],
+   "fit": null,
+   "spans": [],
+   "finest": null
+  },
   "stratbg-below-uniform-p0": {
    "description": "Layer in two half-spaces, interface below_layer, profile const, degree 0, r = p",
    "produced_by": "scripts/measure_layer_stratified_background.py",

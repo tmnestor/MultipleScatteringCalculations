@@ -876,7 +876,8 @@ graded sphere, largest error over the six amplitudes at 32 cells across, with th
 
 Built in, the error at 32 across falls by 76 to 980. Against linear cells on 16 across (`measure_error_from_fields.py`), and at the same number of unknowns (constant
 cells on 25.4 across, interpolated), its error is 2 to 23 times smaller; on the same grid, with a quarter of the unknowns, it is between 4 times larger and 4 times smaller.
-It is an option of the solver, `neighbour_correction` of `solve_graded_sphere_fft`, for constant cells only.
+It is an option of the solver, `neighbour_correction` of `solve_graded_sphere_fft`, for constant cells only. The Error paper has had it since 31 December 2026, as
+'constant cells with neighbour correction' (Appendix E, with its cost, limits and earlier work; Sections 8.2, 10 and 11 qualify the advice on degree).
 Whole solves at one frequency (`scripts/measure_corrected_solver_times.py`), interpolated to equal error. Each entry is the time, then the
 peak memory that the whole solve adds to the process (a dash: not measured on grids so small, or the error not reached):
 

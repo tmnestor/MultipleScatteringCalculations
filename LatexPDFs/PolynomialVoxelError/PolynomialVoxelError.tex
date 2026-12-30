@@ -1936,8 +1936,8 @@ A fixed number of unknowns can be spent on more cells, or on more polynomials in
 A constant cell has $9$ unknowns, a cell of degree one $36$ and a cell of degree two $90$, so for the same
 unknowns a grid of degree-one cells has a quarter of the cells of a constant grid, each $1.6$ times as
 wide, and a grid of degree-two cells a tenth, each $2.15$ times as wide. The law says which spending gives the
-smaller error, before the fine grids are solved. The answer is the degree where the medium is smooth, and either
-where it jumps.
+smaller error, before the fine grids are solved. Between cells used as they come, the answer is the degree where the medium is smooth, and either
+where it jumps. In a smooth medium there is a third way, a correction from the neighbouring cells, and it comes last (\S\ref{sec:choice}).
 
 \subsection{One constant for every degree}\label{sec:oneconstant}
 
@@ -2050,6 +2050,14 @@ towards a singularity gives exponential convergence for problems with piecewise 
 \citep{Guo1986,Babuska1994}, and for the scalar volume integral equation the two refinements have been analysed
 \emph{a priori} \citep{Bannister2026}. In both the rates are set by the smoothness of the solution, which is not
 known in advance. Here the second term is the projection error of the \emph{medium}, which is.
+
+\paragraph{A third way in a smooth medium.} The comparison so far is between cells used as they come. In a smooth medium the leading error of constant cells can be taken out of them, by
+adding to the source of each cell a term made from the differences between it and its six neighbours. The unknowns stay the same and there is no second solve. These
+\emph{constant cells with neighbour correction} are derived in Appendix~\ref{app:proof}. On the graded sphere with a core of $a/2$ they are of fourth order
+at every contrast tried, and at $k_Sa=2$ and equal error their whole solve is faster than that of linear cells, and faster than that of quadratic cells down to an error of
+$7\times10^{-7}$ at the standard contrast (Table~\ref{tab:neighbourcost}). So the degree is the better use of unknowns among uncorrected cells, but in a smooth
+medium at ordinary accuracy it need not be the cheapest road. The evidence is one body. At a sharp surface the correction does not restore the order, and what is said
+above of a medium that jumps stands.
 
 \subsection{The two bases must be matched}\label{sec:which}
 
@@ -2195,7 +2203,7 @@ the cell integral, or that does not match the single site's closure, leaves a st
 does not fall as the voxels shrink (\S\ref{sec:point}); the scheme converges to the wrong limit, and refinement cannot
 reveal it. And no polarisability, however chosen, can make a uniform-field voxel better than second order, because its
 error has opposite signs in reflection and transmission (Eq.~\eqref{eq:errorR}): what improves one worsens the other.
-What removes the error is a richer internal field.
+What removes the error is a richer internal field, or in a smooth medium a term that takes the missing variation from the neighbouring cells (Appendix~\ref{app:proof}).
 
 \paragraph{Other methods, and cost.} The voxel of degree $p$ is close kin to the spectral element of seismology. The
 two share a Galerkin condition on polynomial bases, and differ as a differential formulation from an integral one, and
@@ -2233,6 +2241,10 @@ The same order in three dimensions, at any contrast (Appendix~\ref{app:proof})
 The leading error at any contrast and frequency, from the exact fields (Appendix~\ref{app:proof})
 & layer: to $2\%$ on $16$ cells, $p=0$ to $2$; graded sphere: to $1.3\%$ on $32$ constant cells across and $7\%$ on $24$ linear ones, up to a nonlinear fraction of one
 & derived, without a bound on the rest; in three dimensions $p=r=0$ and $1$ and one smooth body; needs the exact fields, so not a prediction before the solve \\
+\addlinespace
+Constant cells with neighbour correction: fourth order in a smooth medium (Appendix~\ref{app:proof})
+& solved grids to $32$ cells across in five cases, contrasts to $32$ times the standard; whole solves timed against linear and quadratic cells
+& the order is measured and stability is not proved; one body; first order still at a sharp surface; times at one frequency, of one program \\
 \addlinespace
 Layer: the error of second order is the projection error of the medium (\S\ref{sec:hetero})
 & exact in the long-wave limit; to $1.3\%$ for nine pairs $(p,r)$
@@ -2306,7 +2318,8 @@ second term beyond. There the leading error of constant and linear cells is an i
 is not known before the solve.
 
 The law says where effort pays. In a smooth medium it pays in the degree: at $300\,000$ unknowns a degree-one grid has
-an error $8$ to $130$ times smaller than a grid of constant cells. At a sharp surface whose cut cells hold the volume
+an error $8$ to $130$ times smaller than a grid of constant cells. That is for cells used as they come. A term from the six neighbours of each cell makes constant cells of fourth order in a smooth
+medium, with no more unknowns, and on the one body tried they were then the cheapest of the three degrees down to an error of $7\times10^{-7}$ at the standard contrast. At a sharp surface whose cut cells hold the volume
 fraction of the medium, or its projection, the second term falls only as the first power of the cell and overtakes the
 first; the scheme is then of first order at every degree tried, and degree and cell size are interchangeable. Cells
 that end at the surface restore the order $2p+2$ of a smooth medium, on the same grid and with as many unknowns, down to a floor set by how finely the coupling between them is integrated. Small
@@ -2735,7 +2748,7 @@ symbolically for all nine pairs, and the projection errors are computed exactly
 This appendix proves the order of Eq.~\eqref{eq:graded} for the scheme of Eq.~\eqref{eq:system}, in three dimensions as well as on
 the layer, for a contrast that varies smoothly and of any strength that leaves the medium stable. It then gives the leading
 error of the layer at any contrast. The argument is short because the scheme is the exact equation with another operator in the place of
-the contrast, and its error is therefore an exact expression. The last part derives the leading error in three dimensions, again at any contrast, and tests it.
+the contrast, and its error is therefore an exact expression. The last part derives the leading error in three dimensions, again at any contrast, tests it, and uses it to correct constant cells.
 
 \paragraph{The error as an identity.} Write $K$ for the integral operator with the kernel $\bK$ and $\bD$ for multiplication by the
 contrast, and $\langle\chi,\psi\rangle$ for the integral over the body of the sum over the nine components of $\chi\psi$, without a conjugate. The state
@@ -2908,7 +2921,84 @@ fraction is about the same.
 Equations~\eqref{eq:size0} and \eqref{eq:size1} need the exact fields, so they do not give the error before the solve, as the two-term law does. They account for the error where that law
 fails: at a large nonlinear fraction the two exact fields inside the body are no longer near the plane waves, and no one number such as $\nu$ stands for them.
 
-\paragraph{What is not proved.} The order is proved; the size in three dimensions is derived, with no bound on what the leading term leaves out. It is derived for equal degrees $0$ and
+\paragraph{Constant cells with neighbour correction.} Equation~\eqref{eq:size0} can also be used to remove the error it describes. The exact fields in it may
+be replaced by those of the scheme, which are right to second order, and its derivatives by differences between neighbouring cells. The integral is then a sum
+over the faces between cells, bilinear in the states of the two waves, so it can be written as $-\langle\chi,M\psi\rangle$ with $M$ an
+operator that joins each cell to its six neighbours. Let $\bD_\ell$ be the mean contrast held by cell $\ell$, $\psi_\ell$ its state, and $\ell'$ the
+neighbour across a face normal to axis $j$. Then
+\begin{equation}\label{eq:neighbour}
+  (M\psi)_\ell=\frac1{12}\sum_{j=1}^{3}\sum_{\ell'}\Bigl\{\tfrac12(\bD_\ell+\bD_{\ell'})(\psi_\ell-\psi_{\ell'})+(\bD_\ell-\bD_{\ell'})\psi_\ell
+  +\bD_\ell\,\boldsymbol\Gamma(\mathbf e_j)\bigl(\bD_\ell\psi_\ell-\bD_{\ell'}\psi_{\ell'}\bigr)\Bigr\},
+\end{equation}
+where the inner sum is over the neighbours on the two sides, one that lies outside the grid being left out, and $\boldsymbol\Gamma$ acts on the strain rows alone. The factor is
+$h^2/3$ over the square of the distance $2h$ between centres. The correction replaces $F$ by $F+M$, both in the system that is solved and in the source that
+radiates the scattered field. We call the result \emph{constant cells with neighbour correction}. It adds no unknown and no
+second solve, and the product with the coupling kernel is the same; only a sum over neighbours is added to it. What is left of the error should be of fourth order in a
+smooth medium. That is an expectation from the orders of the terms, and the measurements bear it out.
+
+\begin{table}[htbp]
+\centering
+\caption{Constant cells without and with the neighbour correction of Eq.~\eqref{eq:neighbour}, on the graded sphere and for the cases of Table~\ref{tab:sizeany}. \emph{Error}: the
+largest over the six amplitudes, relative to the largest amplitude, on $32$ cells across ($177\,840$ unknowns). \emph{Order}: the apparent order between $24$ and $32$ across.
+\emph{Products}: the products with the coupling matrix that the solve took. The last column is the error of linear cells on $24$ across, with $317\,376$ unknowns.}\label{tab:neighbour}
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{constant} & \multicolumn{3}{c}{with neighbour correction} & linear \\
+$k_Sa$ & multiple & error & order & products & error & order & products & error \\
+\midrule
+$2$ & $1$ & $1.9\times10^{-3}$ & $\ord{neighbour-weak-plain:24-32}$ & $7$ & $5.4\times10^{-6}$ & $\ord{neighbour-weak-corrected:24-32}$ & $7$ & $5.6\times10^{-6}$ \\
+$2$ & $8$ & $2.2\times10^{-3}$ & $\ord{neighbour-eight-plain:24-32}$ & $12$ & $9.9\times10^{-6}$ & $\ord{neighbour-eight-corrected:24-32}$ & $12$ & $3.0\times10^{-5}$ \\
+$2$ & $32$ & $4.0\times10^{-3}$ & $\ord{neighbour-strong-plain:24-32}$ & $19$ & $2.4\times10^{-5}$ & $\ord{neighbour-strong-corrected:24-32}$ & $25$ & $6.0\times10^{-5}$ \\
+$2$ & $-7$ & $2.6\times10^{-3}$ & $\ord{neighbour-softer-plain:24-32}$ & $13$ & $2.7\times10^{-6}$ & $\ord{neighbour-softer-corrected:24-32}$ & $13$ & $3.3\times10^{-5}$ \\
+$4$ & $8$ & $2.6\times10^{-3}$ & $\ord{neighbour-short-plain:24-32}$ & $12$ & $3.4\times10^{-5}$ & $\ord{neighbour-short-corrected:24-32}$ & $13$ & $4.5\times10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:neighbour} gives the result (\path{scripts/measure_corrected_constant_cells.py}). In every row the order rises from two to about four and the error on the same grid falls,
+by a factor between $76$ and $980$. It is then below that of linear cells with $1.8$ times the unknowns, by little in the first row and by $12$ times in the fourth. The number of products
+hardly changes except at $32$ times the contrast, where it rises from $19$ to $25$.
+
+\begin{table}[htbp]
+\centering
+\caption{The cost of a whole solve at one frequency and at equal error, for constant cells with neighbour correction (\emph{corrected}), linear cells and quadratic cells ($p=r=2$), on the
+graded sphere at $k_Sa=2$. \emph{Multiple} is that of the contrast. Each entry is interpolated in the logarithms between two grids. \emph{Time} includes the coupling blocks, on eight threads of an
+Apple M1 Pro. \emph{Memory} is what the solve adds to the peak of the process. A dash marks an error beyond the grids run, which reach $63$, $25$ and
+$18$ cells across, or a grid too small for its memory to be measured.}\label{tab:neighbourcost}
+\small
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{time (s)} & \multicolumn{3}{c}{memory (GB)} \\
+multiple & error & corrected & linear & quadratic & corrected & linear & quadratic \\
+\midrule
+$1$ & $10^{-4}$ & $0.34$ & $0.77$ & $0.93$ & -- & $0.6$ & -- \\
+ & $10^{-5}$ & $1.5$ & $3.6$ & $2.6$ & $0.7$ & $1.8$ & $1.5$ \\
+ & $10^{-6}$ & $7.6$ & -- & $8.2$ & $2.1$ & -- & $2.7$ \\
+ & $5\times10^{-7}$ & $12.7$ & -- & $11.9$ & $2.8$ & -- & $3.5$ \\
+\midrule
+$8$ & $10^{-4}$ & $0.58$ & $2.8$ & $2.7$ & -- & $1.4$ & $1.5$ \\
+ & $10^{-5}$ & $2.7$ & -- & $9.0$ & $0.9$ & -- & $2.5$ \\
+ & $3\times10^{-6}$ & $6.6$ & -- & $16.1$ & $1.7$ & -- & $3.9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Fewer unknowns need not mean less time, so Table~\ref{tab:neighbourcost} compares whole solves (\path{scripts/measure_corrected_solver_times.py}). At an error of $10^{-4}$ the corrected cells take
+less than half the time of linear cells at the standard contrast and about a fifth at eight times that contrast. Quadratic cells are of sixth order and must win in the end. At the standard contrast they become the
+faster below an error of $7\times10^{-7}$, or $1.5\times10^{-6}$ if the coupling blocks are not counted. At eight times the contrast they are still $2.3$ times slower at $2.4\times10^{-6}$,
+the smallest error they reached. The corrected cells take the least memory wherever it was measured for both. These times belong to one program: the building of the blocks takes three fifths to three quarters of
+a large quadratic solve and could be made cheaper, and a sweep of frequencies, which was not timed, would share part of it.
+
+Three limits apply. The body must be smooth on the scale of the cells. On the sharp sphere of the same size, whose cut cells hold the volume fraction, the corrected cells converge at an order near one
+($\ord{neighbour-sharpweak-corrected:24-32}$ at the standard contrast and $\ord{neighbour-sharpeight-corrected:24-32}$ at eight times it), as any cells do there once the second term leads
+(\S\ref{sec:overtaking}); the error on $32$ across is still lower, by $35\%$ and $40\%$. The bound of
+Eq.~\eqref{eq:stability} does not cover it, because $M$ is not small on a pattern that alternates between cells; none of the cases run showed any trouble. And it has been tried on one body.
+
+High order on a uniform grid from a correction of a few near entries is not new. For the scalar equation in a smooth medium \citet{DuanRokhlin2009} correct the trapezoidal rule near the singularity of the kernel,
+in two dimensions, where one corrected entry gives fourth order and $25$ give tenth, and state that the approach extends to three. \citet{WuMartinsson2021} do the same for boundary integrals on curved surfaces, with a
+proof. Those corrections repair the integration of a weakly singular kernel. Here the kernel is strongly singular and is integrated exactly, and what is corrected is the error of the Galerkin scheme, through the
+contrast. We have not found the elastic case, in a search that was not a survey.
+
+\paragraph{What is not proved.} The order is proved; the size in three dimensions is derived, with no bound on what the leading term leaves out, and the fourth order of the neighbour correction is measured. The size is derived for equal degrees $0$ and
 $1$ only. For $p=2$ the pattern is odd, the strain it gives can have a projection on the linear functions, and the inverse no longer drops out. The second term of
 Eq.~\eqref{eq:twoterm}, the nonlinear fraction times the projection error times a factor of order one, still rests on the derivation of \S\ref{sec:factor3d} and on the measurements. A
 surface that cuts cells is outside the theorem, for there $\bD_h-\bD$ is of order one on a share of the volume proportional to $d$. Cells that end at the surface
@@ -2951,6 +3041,7 @@ Stratified reference against Kennett's recursion & $10^{-14}$ \\
 Contrast varying within a cell, Eq.~\eqref{eq:graded} & $8$ cases, linear and smooth profiles; closed forms tested one by one to $2\times10^{-16}$ \\
 Order at any contrast, Appendix~\ref{app:proof} & proof; the identity to $10^{-14}$, nine pairs $(p,r)$, three contrasts \\
 Size of the error in three dimensions, Eqs.~\eqref{eq:size0}, \eqref{eq:size1} & five cases of the graded sphere, Table~\ref{tab:sizeany}; fields to $6\times10^{-9}$ \\
+Constant cells with neighbour correction, Eq.~\eqref{eq:neighbour} & five smooth cases, Table~\ref{tab:neighbour}; two with a sharp surface; the correction coded twice, to round-off \\
 Projection-error law, Eq.~\eqref{eq:defectlaw} & nine pairs $(p,r)$ to $1.3\%$; departure as $(kD)^2$; pairing symbolic, nine pairs \\
 Stratified background, Eq.~\eqref{eq:gstrat}, normal incidence & orders $2$, $4$, $6$; first-order term to $5\times10^{-16}$; law to $10^{-4}$ at $kD=0.012$ \\
 Stratified background at $20^\circ$, Eq.~\eqref{eq:reverb}, Table~\ref{tab:strat} & orders $2$, $4$, $6$ in $36$ cases; background reflection against Kennett to $5\times10^{-15}$ \\
