@@ -10,7 +10,7 @@ import pytest
 from cubic_scattering import MaterialContrast
 from cubic_scattering.graded_voxel.farfield import graded_far_field
 from cubic_scattering.graded_voxel.fft import (
-    canonical_blocks,
+    _orbit_arrays,
     canonical_transformed_kernel,
     solve_graded_sphere_fft,
 )
@@ -74,22 +74,45 @@ def test_it_is_refused_for_cells_that_are_not_constant() -> None:
 
 
 def test_the_size_of_the_stored_kernel() -> None:
-    for n, degree, na, nc in ((4, 0, 1, 1), (4, 1, 4, 10)):
+    for n, degree, na, nc in ((4, 0, 1, 1), (4, 1, 4, 10), (3, 2, 10, 35)):
         n_eff = (fast_odd_size(2 * n - 1) + 1) // 2
-        blocks = canonical_blocks(n_eff, 1.0, 1.0, cells.REF, 10, 4)
+        blocks = {key: np.zeros((na, nc, 9, 9), dtype=complex) for key in _orbit_arrays(n_eff)[3]}
         kernel = canonical_transformed_kernel(blocks, n_eff, na, nc, np.complex128, None)
         assert kernel.nbytes == times.kernel_bytes(n, degree)
 
 
+def _line(slope: float, at_one: float, errors: tuple[float, ...]) -> list[dict]:
+    return [{"error": e, "seconds": at_one * e**-slope} for e in errors]
+
+
+def test_where_one_cost_overtakes_another() -> None:
+    """Costs e^-1 and 100 e^-1/2 meet at e = 1e-4."""
+    errors = (1e-1, 1e-2, 1e-3, 1e-4, 1e-5)
+    found = times.overtaken(_line(1.0, 1.0, errors), _line(0.5, 100.0, errors), "seconds")
+    assert found["measured"] == pytest.approx(1e-4, rel=0.05) and "extrapolated" not in found
+    found = times.overtaken(_line(1.0, 1.0, errors[:3]), _line(0.5, 100.0, errors[:3]), "seconds")
+    assert found["extrapolated"] == pytest.approx(1e-4, rel=1e-6) and "measured" not in found
+    found = times.overtaken(_line(0.5, 1.0, errors), _line(1.0, 100.0, errors), "seconds")
+    assert "measured" not in found and "extrapolated" not in found
+
+
 def test_the_record_of_times() -> None:
-    """What the notes quote: less memory and less time at any error, most at the strong contrast."""
+    """What the notes quote of the four kinds of cell."""
     record = json.loads((SCRIPTS / "measure_corrected_solver_times.json").read_text())["contrasts"]
     weak, strong = (c["at_equal_error"] for c in record)
-    for some in (weak, strong):
+    for some, factor in ((weak, 2.0), (strong, 4.0)):
         for got in some.values():
             if got["linear"] and got["corrected"]:
-                assert got["corrected"]["unknowns"] < got["linear"]["unknowns"]
                 assert got["corrected"]["kernel_MB"] < got["linear"]["kernel_MB"] / 10
-    for some, factor in ((weak, 2.0), (strong, 4.0)):
-        got = some["0.0001"]
-        assert factor * got["corrected"]["seconds"] < got["linear"]["seconds"]
+                assert got["corrected"]["seconds"] < got["linear"]["seconds"]
+        assert factor * some["0.0001"]["corrected"]["seconds"] < some["0.0001"]["linear"]["seconds"]
+        for got in some.values():
+            if got["quadratic"] and got["corrected"] and "peak_MB" in got["corrected"]:
+                assert got["corrected"]["peak_MB"] < got["quadratic"]["peak_MB"]
+    over_weak, over_strong = (c["overtaken"]["seconds"] for c in record)
+    assert 4e-7 < over_weak["measured"] < 1e-6
+    assert "measured" not in over_strong and over_strong["ratio_there"] > 2.0
+    assert record[0]["overtaken"]["solve_s"]["measured"] == pytest.approx(1.5e-6, rel=0.1)
+    for c in record:  # sixth order, and the exact field still below it
+        a, b = c["rows"]["quadratic"][-2:]
+        assert 5.3 < np.log(a["error"] / b["error"]) / np.log(b["n"] / a["n"]) < 6.2

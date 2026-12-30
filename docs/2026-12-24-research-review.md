@@ -877,18 +877,31 @@ graded sphere, largest error over the six amplitudes at 32 cells across, with th
 Built in, the error at 32 across falls by 76 to 980. Against linear cells on 16 across (`measure_error_from_fields.py`), and at the same number of unknowns (constant
 cells on 25.4 across, interpolated), its error is 2 to 23 times smaller; on the same grid, with a quarter of the unknowns, it is between 4 times larger and 4 times smaller.
 It is an option of the solver, `neighbour_correction` of `solve_graded_sphere_fft`, for constant cells only.
-Whole solves at one frequency (`scripts/measure_corrected_solver_times.py`), interpolated to equal error:
+Whole solves at one frequency (`scripts/measure_corrected_solver_times.py`), interpolated to equal error. Each entry is the time, then the
+peak memory that the whole solve adds to the process (a dash: not measured on grids so small, or the error not reached):
 
-| contrast | error | corrected: time, unknowns, stored kernel | linear: time, unknowns, stored kernel |
-| --- | --- | --- | --- |
-| x 1 | 1e-4 | 0.38 s, 26 000, 2 MB | 0.92 s, 42 000, 21 MB |
-| x 1 | 1e-5 | 1.6 s, 117 000, 5 MB | 4.1 s, 210 000, 108 MB |
-| x 8 | 1e-4 | 0.66 s, 36 000, 2 MB | 3.4 s, 130 000, 73 MB |
-| x 8 | 3e-5 | 1.5 s, 83 000, 4 MB | 7.4 s, 316 000, 151 MB |
+| contrast | error | corrected constant | linear | quadratic |
+| --- | --- | --- | --- | --- |
+| x 1 | 1e-4 | 0.34 s, - | 0.77 s, 0.6 GB | 0.93 s, - |
+| x 1 | 1e-5 | 1.5 s, 0.7 GB | 3.6 s, 1.8 GB | 2.6 s, 1.5 GB |
+| x 1 | 3e-6 | 3.5 s, 1.2 GB | - | 4.7 s, 1.8 GB |
+| x 1 | 1e-6 | 7.6 s, 2.1 GB | - | 8.2 s, 2.7 GB |
+| x 1 | 5e-7 | 12.7 s, 2.8 GB | - | 11.9 s, 3.5 GB |
+| x 8 | 1e-4 | 0.58 s, - | 2.8 s, 1.4 GB | 2.7 s, 1.5 GB |
+| x 8 | 1e-5 | 2.7 s, 0.9 GB | - | 9.0 s, 2.5 GB |
+| x 8 | 3e-6 | 6.6 s, 1.7 GB | - | 16.1 s, 3.9 GB |
 
-So at equal error the corrected cells take about 2.5 times less time at the standard contrast and 5 times less at the strong one, with a stored kernel more than ten times smaller.
-In a first run they were slower than linear cells at the standard contrast, because the solver built blocks of four functions and ten sources for them and used one of each.
-It now builds what it uses, which made their whole solves about three times faster (2.8 to 3.8) with the same errors. Batching the expansion of the contrast over the cells made linear cells about a tenth faster too. This bears on the Error paper's advice that in a smooth medium effort pays in the degree.
+*Where quadratic cells win.* At the standard contrast they become the faster below an error of 7e-7, and below 1.5e-6 if the blocks are taken as free and the solve
+alone is counted. At the strong contrast they are still 2.3 times slower at 2.4e-6, the smallest error they reached; from the slopes of the last two grids they would
+overtake near 1e-7, which is an extrapolation. The corrected cells took the least memory at every error reached. Their stored kernel is more than ten times smaller than that of linear cells, but
+that is not the saving of a whole solve, which is about 2.5 times: the cells' own operators and the working arrays count too.
+
+*What the times depend on.* The corrected cells first lost to linear cells at the standard contrast, because the solver built blocks of four functions and ten sources for
+them and used one of each; building only what is used made them about three times faster (2.8 to 3.8) with the same errors. Three fifths to three quarters of a large quadratic solve goes on
+its blocks and kernel, a part that has not been trimmed in the same way, and which a sweep of frequencies would share. A sweep has not been timed.
+
+This bears on the Error paper's advice that in a smooth medium effort pays in the degree: on this body that holds only below an error of about 7e-7 at the standard contrast, and lower still at the strong one. Above it, the
+corrected constant cells are the cheapest of the four.
 
 *Limits.* A smooth body. On the sharp sphere with volume fractions the order stays one, and the error is a third to two fifths smaller. No proof that the modified equations are
 stable; none of the seven cases showed trouble. One geometry. *Is it new?* The kind of result is not. Duan and Rokhlin (2008, Yale report 1401; main sections read) solve the scalar
