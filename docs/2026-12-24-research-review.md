@@ -1115,9 +1115,22 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
 | Time: one solve; one gradient for all the parameters | 96 s; 123 s (13 and 14 products) |
 | Error of the single-scattering (Born) gradient, body at half its contrast, data from the whole body | 13 %; its direction has a cosine of 0.993 with the right one |
 
-- *What it does not show.* One body, one wave and one frequency. No inversion has been run, and the noise-free data came from the same solver. The Born gradient keeps the interface in the field that
+- *What it does not show.* One body, one wave and one frequency, with noise-free data from the same solver. The Born gradient keeps the interface in the field that
   arrives and in the field sent back; it is wrong by 13 % here, which is modest. Stronger and larger bodies were not tried.
 - *Limits.* Field and contrast of degree 0 or 1 with the matrix-free operator. Receivers must be clear of every cell of the grid, not only of the body. The exchanged products hold as much memory again in mode factors.
+- *A small inversion* (`scripts/measure_interface_inversion.py`): the ellipsoid recovered from its scattered field at 32 receivers, for ten P and SV waves and two frequencies (0.95 and 1.59 Hz), with 3 %
+  noise. The data come from cells of 0.2 km; the inversion has cells of 0.4 km and 735 unknowns, starts from the two half-spaces alone and is smoothed. Misfit over the number of data (the true body itself gives 1.20 on
+  the inversion's grid), and relative error of the model (0.136 is the least these unknowns allow):
+
+| | At the true body's misfit | At the least model error | Solves |
+| --- | --- | --- | --- |
+| Single scattering throughout | never reached: 4.4 at best | misfit 5.89, error 0.312 | none |
+| Multiple scattering in the data, single-scattering Jacobian | 1.16, 0.263 | 1.10, 0.255 | 620 |
+| Multiple scattering in both | 1.17, 0.266 | 1.09, 0.251 | 3412 |
+
+- *What it says.* The predicted data need the multiple scattering; the derivative, for this body, does not, and the Jacobian at zero contrast costs a fifth of the solves. All three put the body in its place but too
+  compact, with 1.6 to 1.8 times the true change of mu at its centre. One moderate body and one draw of the noise; whether the exact Jacobian pays for a stronger body is open.
+- *Written up* in Section 10 of the report `LatexPDFs/reports/AdjointStateGradients`; in no paper.
 - *Cost over a sweep.* The set-up (218 s here) serves every frequency; the operator (136 s) and the exchanged products (18 s) are built once a frequency and serve every wave and every step of an inversion.
 
 ## 11. Literature to add

@@ -13,7 +13,7 @@ from cubic_scattering import interface_spectral as isp
 from cubic_scattering.effective_contrasts import ReferenceMedium
 from cubic_scattering.graded_voxel.basis import gram_test
 from cubic_scattering.graded_voxel.solver import field_sizes
-from cubic_scattering.interface_gradient import LinearisedScattering
+from cubic_scattering.interface_gradient import LinearisedScattering, jacobian, receiver_rows
 
 A = ReferenceMedium(5.0, 3.0, 2.5)
 B = ReferenceMedium(6.5, 3.6, 2.8)
@@ -147,6 +147,27 @@ def test_the_gauss_newton_hessian():
     assert (h_dm * dm).sum() > 0
     up, down = (lin(op, truth + s * dm, one).misfit(observed)[0] for s in (step, -step))
     assert (h_dm * dm).sum() == pytest.approx((up + down) / step**2, rel=1e-4)
+
+
+def test_the_whole_jacobian_of_two_waves():
+    """Each wave's rows are its own derivative, and the stored map to the receivers changes nothing."""
+    op, m, one = made_up(1, 0), model_of(0), POINTS[:1]
+    rows = receiver_rows(op, one)
+    other = (-WAVE[0], 0.0, "SV")
+    waves = [LinearisedScattering(op, m, *w, one, tol=1e-13, rows=rows) for w in (WAVE, other)]
+    np.testing.assert_allclose(waves[0].data, lin(op, m, one).data, rtol=1e-9)
+    before = waves[0].products
+    jac, dm = jacobian(waves, workers=2), model_of(0, seed=7)
+    assert waves[0].products > before
+    assert jac.shape == (2, 1, 3, 6, 1, 3)
+    for j, wave in zip(jac, waves, strict=True):
+        np.testing.assert_allclose(np.tensordot(j, dm, axes=3), wave.jvp(dm), rtol=1e-9)
+    with pytest.raises(ValueError, match="receiver_rows"):
+        jacobian([lin(op, m, one)])
+    with pytest.raises(ValueError, match="share"):
+        jacobian([waves[0], LinearisedScattering(op, 2 * m, *WAVE, one, rows=rows)])
+    with pytest.raises(ValueError, match="rows must have shape"):
+        LinearisedScattering(op, m, *WAVE, POINTS, rows=rows)
 
 
 def test_a_model_of_the_wrong_shape_is_refused():

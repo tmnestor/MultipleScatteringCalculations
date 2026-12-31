@@ -23,6 +23,7 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{array}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
@@ -61,7 +62,7 @@
 \large Waveform-inversion gradients through the Foldy--Lax solve,\\
 and their Dietrich--Kormendi limit}
 \author{Tod Nestor}
-\date{25 September 2026 \quad(design note; see \S\ref{sec:status} for what is validated)}
+\date{25 September 2026; \S\ref{sec:three} added 31 December 2026\\(design note; see \S\ref{sec:status} for what is validated)}
 
 \begin{document}
 \maketitle
@@ -90,6 +91,10 @@ is implemented (\nolinkurl{sweep_gradient.py}) and passes a six-rung validation 
 invalid, since $\Tz$ is not holomorphic in its contrast), an absolute check of the Born limit
 against the exact thin-layer reflection, a dot-product test, and a Taylor test against the
 nonlinear misfit. The last two reach spectral radius $0.74$--$0.80$.
+Section \ref{sec:three} carries the gradient to three dimensions, for a body across a welded interface
+solved by Galerkin cells: one transposed solve again serves every parameter, and it agrees with the forward
+derivative to $3\times10^{-11}$. In a small inversion there the predicted data need the multiple scattering,
+but the Jacobian does not: the one of single scattering recovers the body as well, for a fifth of the solves.
 \end{abstract}
 
 \bigskip
@@ -773,6 +778,191 @@ $\operatorname{spr}\approx0.36$ with physical $\Tz$ and $\operatorname{spr}\appr
 the Rayleigh cube's validity (\S\ref{sec:a4}).
 
 %==============================================================================
+\section{Three dimensions: the layered Galerkin solver}\label{sec:three}
+%==============================================================================
+
+The sections above treat the $2\tfrac12$-D sweep solver and the cube T-matrix. This one carries the
+gradient to three dimensions, for a body across a welded interface between two half-spaces, solved
+by the Galerkin cells of the Interface paper (\nolinkurl{interface_solver.py}). The argument is that of
+\S\ref{sec:voxgrad} and \S\ref{sec:selfadj}. Two things are simpler: the unknown is the field itself
+and not an exciting field, so no T-matrix has to be differentiated, and the operator is linear in the
+model, so its derivative is exact. The code is \nolinkurl{interface_gradient.py}.
+
+\subsection{Model, data and derivative}\label{sec:three-derivative}
+
+\paragraph{Model.} In a cell $n$ of half-width $h$, with local coordinates
+$\boldsymbol\xi\in[-1,1]^3$, the changes of $\lambda$, $\mu$ and $\rho$ against the medium of the cell's
+own side are $\sum_a m_{na\ell}Q_a(\boldsymbol\xi)$, $\ell=1,2,3$, with $Q_a$ the products of Legendre
+polynomials: $1$ alone, or $1,\xi_z,\xi_x,\xi_y$. The contrast operator
+$\Delta_n(\boldsymbol\xi)=\sum_{a\ell}m_{na\ell}Q_a(\boldsymbol\xi)\,\mathbf D_\ell$, with $\mathbf D_\ell$ the
+$9\times9$ operator of a unit change, takes the displacement and strain to a force and a stress.
+
+\paragraph{Data.} The field in the cell is $\sum_b\psi_{nb}Q_b$. Its source,
+$\Delta_n$ times the field, is a polynomial with the coefficients $\mathbf E\psi$ on the monomials
+$m_c(\boldsymbol\xi)$, and $\mathbf E$ is linear in $m$. With $\mathbf M$ the Gram matrix of the $Q_a$,
+$\mathbf K$ the coupling blocks, which hold the direct, reflected and transmitted waves between cells,
+$\mathbf b$ the moments of the field of the two half-spaces without the body, and $\mathbf R$ the map
+from the sources to the receivers, the scattered displacement $d$ is
+\begin{equation}\label{eq:three-forward}
+  \mathbf A\,\psi=\mathbf b,\qquad \mathbf A=\mathbf M-\mathbf K\mathbf E,\qquad d=\mathbf R\,\mathbf E\,\psi .
+\end{equation}
+
+\paragraph{Derivative.} A change $\delta m$ changes $\mathbf E$ by $\delta\mathbf E$ and the data by
+\begin{equation}\label{eq:three-jvp}
+  \delta d=\mathbf R\bigl[\,\delta\mathbf E\,\psi+\mathbf E\,\mathbf A^{-1}\mathbf K\,\delta\mathbf E\,\psi\,\bigr].
+\end{equation}
+The first term is the source that the change makes in the field already there; the second is the
+scattering of that source's own field by the rest of the body. For weights $g$ on the data, with
+every transpose taken without a conjugate,
+\begin{equation}\label{eq:three-vjp}
+  g^{\T}\delta d=\Lambda^{\T}\,\delta\mathbf E\,\psi,\qquad
+  \Lambda=\mathbf R^{\T}g+\mathbf K^{\T}y,\qquad
+  \mathbf A^{\T}y=\mathbf E^{\T}\mathbf R^{\T}g .
+\end{equation}
+One transposed solve therefore serves every parameter, each of which costs one product of two fields
+in its own cell. For the misfit $\tfrac12\sum|d-d^{\mathrm{obs}}|^2$ the weights are the conjugate of the residual
+and the gradient is the real part, as in \eqref{eq:grad}. The product of the Gauss--Newton Hessian with
+a change $\delta m$ is \eqref{eq:three-jvp} followed by \eqref{eq:three-vjp}.
+
+\subsection{The transposed coupling needs no new operator}\label{sec:three-transpose}
+
+The $9\times9$ propagator $\mathbf P$ of the layered medium obeys the law \eqref{eq:laws} with the same weight,
+$\mathbf P(\mathbf x,\mathbf x')^{\T}=\mathbf W_{\pm}\mathbf P(\mathbf x',\mathbf x)\mathbf W_{\pm}^{-1}$. The block that couples the source
+monomial $m_c$ of cell $n$ to the test function $Q_a$ of cell $m$ is the double integral of
+$Q_a\mathbf P\,m_c$ over the two cells, so that
+\begin{equation}\label{eq:three-exchange}
+  \bigl(\mathbf K_{mn}[Q_a,m_c]\bigr)^{\T}=\mathbf W_{\pm}\,\mathbf K_{nm}[m_c,Q_a]\,\mathbf W_{\pm}^{-1}:
+\end{equation}
+the transpose is the coupling itself with the test and source functions exchanged. The plane-wave parts
+of the matrix-free product are therefore built by the code that builds the product, with the numbers of
+test and source functions exchanged; the stored parts are transposed as they stand. Likewise
+$\mathbf R^{\T}g$ is $\mathbf W_{\pm}$ times the field that point sources $\mathbf W_{\pm}^{-1}g$ at the receivers
+send into the body, by the direct path and by way of the interface. In code it is the
+transpose of the same sum over lateral wavenumbers, with the same nodes, so that the two agree to rounding and not
+only to the accuracy of the quadrature.
+
+\subsection{The derivative, measured}\label{sec:three-measured}
+
+The quick tests (\nolinkurl{test_interface_gradient.py}) use a coupling with random entries and the size
+of a real one, because the algebra holds for any coupling, with the real map to the receivers. The
+measurement (\nolinkurl{measure_interface_gradient.py}) uses the real one on the body
+with which the solver was compared with SPECFEM3D: a smooth ellipsoid centred on the interface, with
+half-axes of $1.2$, $1.2$ and $0.8$\,km and, at its core, $8$\,GPa more in $\lambda$ and in $\mu$ and
+$0.3$\,g\,cm$^{-3}$ more in $\rho$. Medium A, from which the wave comes, has $\alpha=5.0$ and $\beta=3.0$\,km\,s$^{-1}$ and
+$\rho=2.5$\,g\,cm$^{-3}$, and medium B has $6.5$, $3.6$ and $2.8$. A P wave of $3.18$\,Hz arrives at $20^\circ$ from the normal, and eight receivers lie
+around the body. On $12\times12\times8$ cells with field and contrast of degree one there are $13\,824$ parameters.
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{0.62\textwidth}L{0.30\textwidth}@{}}
+\toprule
+Check & Result \\
+\midrule
+Transposes of the low band, high band and march, against the products &
+  $5\times10^{-12}$, $3\times10^{-12}$, $1\times10^{-12}$ \\
+\eqref{eq:three-vjp} against \eqref{eq:three-jvp}, one random direction and random weights & $3.1\times10^{-11}$ \\
+Central differences of whole solves against \eqref{eq:three-jvp}, step halved once &
+  $2.32\times10^{-4}$, then $5.79\times10^{-5}$: a factor of $4.00$ \\
+One solve; one gradient for all the parameters & $96$\,s; $123$\,s \\
+Products with the coupling, solve and gradient & $13$ and $14$ \\
+Gradient of single scattering against the exact one, body at half its contrast &
+  $13\%$ off, cosine $0.993$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The first row is a dot-product test of each plane-wave part, with random sources and weights. The second is the test
+A4 and the third the test A5 for this solver. The differences are of second order, so that halving the
+step should divide their error by four, and it does. In the last row the misfit is that of the body at half its contrast
+against the data of the whole body. The gradient of single scattering takes the field of the two
+half-spaces for $\psi$ and $\mathbf R^{\T}g$ for $\Lambda$; it keeps the interface in both and leaves out only
+the scattering between cells and within each.
+
+\subsection{A small inversion}\label{sec:three-inversion}
+
+The derivative is of use if a body can be recovered with it. The question here is what multiple scattering
+is worth in that: in the predicted data, and in the derivative. The script is
+\nolinkurl{measure_interface_inversion.py}.
+
+\paragraph{Data.} The body is the ellipsoid of \S\ref{sec:three-measured}, between the same two half-spaces. Ten
+plane waves arrive out of medium A: P at $25^\circ$ and SV at $20^\circ$ from the normal, each from four
+sides, and each at normal incidence. The $32$ receivers form a square of $4\times4$, $3.6$\,km wide, at $1.8$\,km on each
+side of the interface, and record the three components of the scattered displacement at $\omega=6$ and
+$10$\,rad\,s$^{-1}$ ($0.95$ and $1.59$\,Hz): $3840$ real numbers. The data are computed on $12\times12\times8$ cells of $0.2$\,km, with a contrast
+linear in each cell, and Gaussian noise of $3\%$ of the root mean square of each frequency's data is added.
+
+\paragraph{Unknowns.} The inversion has cells of twice that side, $0.4$\,km, in a box of $3.2\times3.2\times2.4$\,km, so that it
+does not invert its own output. The unknowns are the changes of $\lambda$, $\mu$ and $\rho$ at the
+$7\times7\times5$ inner corners of the cells, joined linearly and zero on the box: $735$ numbers, collected in $m$ in units of
+$8$\,GPa, $8$\,GPa and $0.3$\,g\,cm$^{-3}$. Each cell takes the projection of that field on $1,\xi_z,\xi_x,\xi_y$. With this contrast the grid's own
+error, for the true body, is $0.43$ of the noise. With a contrast uniform in each cell it would be $4.3$ times the noise, and
+even the true body would not fit the data.
+
+\paragraph{Method.} The two half-spaces are known and the starting model has no body. The inversion minimises
+\begin{equation}\label{eq:three-objective}
+  \sum_i\frac{(d_i-d_i^{\mathrm{obs}})^2}{\sigma_i^2}+\alpha\,|\mathbf D m|^2 ,
+\end{equation}
+where $i$ runs over the real and imaginary parts, $\sigma_i$ is the standard deviation of their noise, and $\mathbf D m$ holds the
+differences between neighbouring corners. The weight $\alpha$ falls from $10^3$ in steps of $\sqrt{10}$, with
+at most two Gauss--Newton steps at each, and each solution starts the next. With so few receivers the whole Jacobian is formed: one transposed solve
+\eqref{eq:three-vjp} for each receiver and component serves all ten waves (\nolinkurl{jacobian}). Three ways
+are compared, with the same data, weights and $\mathbf D$:
+\begin{itemize}
+\item \emph{single scattering}: predicted data and Jacobian both of single scattering, a linear problem;
+\item \emph{single-scattering Jacobian}: predicted data with all multiple scattering, but the Jacobian at zero
+  contrast, computed once;
+\item \emph{exact Jacobian}: both with all multiple scattering.
+\end{itemize}
+
+\paragraph{What is compared.} The \emph{misfit} is the first sum of \eqref{eq:three-objective} over the number of data.
+The noise alone would give $1$; with the grid's own error the true body gives $1.20$. A fit much below that is a fit to noise and grid error.
+The \emph{error of the model} is the root mean square of its difference from the truth over that of the truth.
+The nodal model nearest to the truth has an error of $0.136$, the least that these unknowns allow. Two choices of
+$\alpha$ are listed: the largest at which the misfit falls to that of the true body, and the one of least model error,
+which only a test with a known answer can find and which shows each way at its best.
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{0.27\textwidth}L{0.21\textwidth}L{0.21\textwidth}L{0.21\textwidth}@{}}
+\toprule
+& At the true body's misfit: misfit, model error & At the least model error: misfit, model error & Solves, forward and transposed \\
+\midrule
+Single scattering & never reached; $4.4$ at the least $\alpha$ & $5.89$, $0.312$ & none \\
+Single-scattering Jacobian & $1.16$, $0.263$ & $1.10$, $0.255$ & $620$ \\
+Exact Jacobian & $1.17$, $0.266$ & $1.09$, $0.251$ & $3412$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_inversion}
+\caption{The small inversion. Top: the change of $\mu$ over its value at the core of the body, on the plane $y=0$.
+Truth is the true body as the cells of the inversion hold it. The next three are the models marked by the
+filled or enlarged symbols below: at the true body's misfit where that is reached, and for single scattering, which never reaches it, at
+its least model error. The outline is the edge of the true body and the broken line the interface. Bottom: the
+error of the model against the misfit. Each symbol is one weight $\alpha$, which falls from right to left along each curve; the
+vertical line is the misfit of the true body. The curve of single scattering goes on to an error of $2.7$, beyond the frame.}
+\label{fig:three-inversion}
+\end{figure}
+
+\paragraph{Result.} Multiple scattering is needed in the predicted data. For the true body single scattering misses the data by
+$18\%$, six times the noise, and no model fits with it: the misfit stays above $4.4$, and when $\alpha$ is lowered
+further the model turns the missing scattering into structure and its error grows nearly ninefold. In the derivative, multiple scattering is worth almost
+nothing here. The Jacobian at zero contrast reaches the same misfit with the same model error, for less than a
+fifth of the solves. That agrees with the last row of the table of \S\ref{sec:three-measured}: the gradient of single
+scattering has almost the right direction, and with the right residual a nearly right direction is enough. The exact Jacobian does fit more
+closely in the end, to $0.97$ against $1.03$, but by then both are fitting the noise and both models are worse.
+
+All three ways put the body in its place (Figure~\ref{fig:three-inversion}, top), across the interface. All three also make it too compact: at its centre the recovered change of $\mu$ is
+$1.6$ to $1.8$ times the true one, and the flat core comes out as a peak. The smoothing and the wavelengths, between $1.9$ and $6.8$\,km, against a body of
+$2.4\times2.4\times1.6$\,km, are the likely causes; the present test does not separate them.
+
+\paragraph{Limits.} This is one body, one draw of the noise and a known background, with receivers close to the body on both sides of it. The
+data come from the same solver on a finer grid, not from an independent code. The body scatters moderately; a
+stronger one, for which the Jacobian at zero contrast may point the wrong way, was not tried.
+
+%==============================================================================
 \section{Status}\label{sec:status}
 %==============================================================================
 
@@ -798,6 +988,8 @@ Taylor test of $\nabla\mathsf{M}$ against the nonlinear misfit & \meas, slope 2.
 Reference-layer gradient & 1-D term gated elsewhere; coupling terms \unval & \S\ref{sec:ref} \\
 \midrule
 Gradient code, 2\textonehalf-D, one $k_y$ node & built; passes A0--A5 & \S\ref{sec:impl} \\
+Gradient code, 3-D layered Galerkin solver & built; \meas, $3\times10^{-11}$ & \S\ref{sec:three-measured} \\
+Inversion in three dimensions & one small synthetic case & \S\ref{sec:three-inversion} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -812,7 +1004,8 @@ strong multiple scattering.
 What the ladder does not cover is equally specific:
 \begin{itemize}
 \item the sum over $k_y$ nodes, which is the caller's (\S\ref{sec:voxgrad});
-\item the 3-D solver, and reference-layer parameters beyond the 1-D term (\S\ref{sec:ref});
+\item the 3-D sweep solver (\S\ref{sec:three} treats another, the layered Galerkin solver), and
+  reference-layer parameters beyond the 1-D term (\S\ref{sec:ref});
 \item $\Tz$ other than the Rayleigh cube: the resonance composite satisfies the law but has no
   derivative in the gradient code, and the Galerkin $\Tz$ is untested;
 \item physical $\Tz$ at $\operatorname{spr}$ above about $0.36$, which lies outside the Rayleigh cube's validity;
@@ -850,7 +1043,9 @@ the operator's scale (\S\ref{sec:a1b}).
 \nolinkurl{scripts/gate_t0_reciprocity.py}, \nolinkurl{scripts/gate_a1_sweep_reciprocity.py},
 \nolinkurl{scripts/gate_a1b_receiver_transpose.py},
 \nolinkurl{scripts/gate_a2_t0_derivative.py}, \nolinkurl{scripts/gate_a3_dk_limit.py},
-\nolinkurl{scripts/gate_a4_dot_product.py} and \nolinkurl{scripts/gate_a5_taylor.py}.
+\nolinkurl{scripts/gate_a4_dot_product.py} and \nolinkurl{scripts/gate_a5_taylor.py}, and those of
+\S\ref{sec:three} from \nolinkurl{scripts/measure_interface_gradient.py},
+\nolinkurl{scripts/measure_interface_inversion.py} and \nolinkurl{scripts/plot_interface_inversion.py}.
 Values quoted from other notes are reproducible from the gates those notes cite.}
 
 \end{document}
