@@ -4,6 +4,8 @@ set -euo pipefail
 cd "${1:?case folder}"
 code=${2:?SPECFEM3D folder}/${3:-bin}
 np=$(awk "/^NPROC /{print \$3}" DATA/Par_file)
+# One machine: shared memory only. Open MPI would otherwise load UCX, which crashes at start-up on Graviton (libucm, Ubuntu 26.04).
+export OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,sm
 rm -rf OUTPUT_FILES DATABASES_MPI
 mkdir -p OUTPUT_FILES DATABASES_MPI
 for step in xmeshfem3D xgenerate_databases xspecfem3D; do

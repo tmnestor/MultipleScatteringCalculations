@@ -19,7 +19,7 @@ cd "$root"
 failed=0
 while read -r run; do
   case "$run" in *"$only"*) ;; *) continue ;; esac
-  bash "$here/run_case.sh" "$here/runs/$run" $code bin < /dev/null || failed=1
+  bash "$here/run_case.sh" "$here/runs/$run" $code bin < /dev/null || { failed=1; break; }
 done < <(python "$here/make_case.py")
 PYTHONPATH="$root:$root/scripts" python "$here/check_exact.py" "$record"
 exit $failed
