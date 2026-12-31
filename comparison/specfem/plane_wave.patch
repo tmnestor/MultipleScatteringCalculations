@@ -1,0 +1,63 @@
+diff --git a/src/specfem3D/couple_with_injection.f90 b/src/specfem3D/couple_with_injection.f90
+index dd560ae..5b4ff6c 100644
+--- a/src/specfem3D/couple_with_injection.f90
++++ b/src/specfem3D/couple_with_injection.f90
+@@ -858,6 +858,8 @@
+   real(kind=CUSTOM_REAL)                                    :: height,two_mul
+   complex(kind=CUSTOM_CMPLX)                                :: eta_p,eta_s
+   complex(kind=CUSTOM_CMPLX)                                :: MM,bot_vec(4),G_mat(4,4)
++  complex(kind=CUSTOM_CMPLX)                                :: sum_s,dif_s,sum_p,dif_p
++  real(kind=CUSTOM_REAL)                                    :: two_mul_top
+   real(kind=CUSTOM_REAL),parameter                          :: THRESHOLD_VS = 1.0e-6
+   integer                                                   :: ilayer_ac
+ 
+@@ -892,7 +894,7 @@
+   !! number of points for resampled vector
+   npoints2 = NP_RESAMP*(npts2-1)+1
+ 
+-  dt_fk = 1.0_CUSTOM_REAL/(df*(npts2-1))
++  dt_fk = 1.0_CUSTOM_REAL/(df*npts2)
+   f_Nyquist = 1.0_CUSTOM_REAL/(2.0_CUSTOM_REAL * dt)    ! Nyquist frequency of specfem time serie
+ 
+   ! user output
+@@ -1049,6 +1051,8 @@
+     ! for C_2 = sin(inc) (u=[cos(inc), sin(inc)])
+     C_1 = amplitude_fk * ray_p * vs(nlayer)                   ! amp. of incoming S in the bot. layer
+     eta_s = sqrt(1.0/vs(nlayer)**2 - ray_p**2)                ! vertical slowness for lower layer
++    ! Comparison patch: the time delay below reads eta_p, which was never set for an incident S wave
++    eta_p = eta_s
+ 
+     if (myrank == 0 ) write(IMAIN,*) '  Incoming S :  C_1,  ray_p, eta = ', C_1, ray_p, eta_s
+   endif
+@@ -1111,6 +1115,21 @@
+       Qmat = Qmat_I
+     endif
+ 
++    ! Comparison patch: the top layer is a half-space and no wave comes down in it. Rows 3 and 4, which hold the
++    ! traction that vanishes at a free surface, are replaced by twice the amplitudes of the down-going S and P waves:
++    ! E^-1 N, with the E matrix of layer 1.
++    if (.not. have_fluid_layer) then
++      two_mul_top = 2.0 * rho(1) * vs(1) * vs(1)
++      do j = 1,4
++        sum_p = (N_mat(4,j) / two_mul_top - N_mat(1,j)) / (gamma1(1) - 1.0)
++        dif_s = N_mat(1,j) - sum_p
++        sum_s = (N_mat(3,j) / two_mul_top - N_mat(2,j)) / (gamma1(1) - 1.0)
++        dif_p = N_mat(2,j) - sum_s
++        N_mat(3,j) = sum_s - dif_s * ray_p / eta_beta(1)
++        N_mat(4,j) = sum_p - dif_p * ray_p / eta_alpha(1)
++      enddo
++    endif
++
+     ! determine coefs in half space
+     if (.not. have_fluid_layer) then
+       ! inverse matrix
+@@ -1690,7 +1709,8 @@
+   NF_FOR_STORING  =   2**NF_FOR_STORING
+ 
+   ! now we have this new time window
+-  tmax_fk = dt_min_fk * (NF_FOR_FFT - 1)
++  ! Comparison patch: N samples of the discrete transform span N steps, not N - 1
++  tmax_fk = dt_min_fk * NF_FOR_FFT
+ 
+   ! step in frequency for fk
+   df = 1.0 / tmax_fk

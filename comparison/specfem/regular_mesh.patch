@@ -1,0 +1,26 @@
+diff --git a/src/generate_databases/calc_jacobian.f90 b/src/generate_databases/calc_jacobian.f90
+index 21ae760..99db825 100644
+--- a/src/generate_databases/calc_jacobian.f90
++++ b/src/generate_databases/calc_jacobian.f90
+@@ -203,7 +203,7 @@
+   double precision :: dist1_sq,dist2_sq,dist3_sq
+   double precision :: threshold
+   double precision,parameter :: threshold_percentage = 1.e-5
+-  double precision,parameter :: threshold_zero = 1.e-25
++  double precision,parameter :: threshold_zero = 1.d-14  ! comparison patch: 1.e-25 is below the rounding of double precision
+ 
+   logical :: eqx1,eqx2,eqx3,eqx4,eqx5,eqx6
+   logical :: eqy1,eqy2,eqy3,eqy4,eqy5,eqy6
+diff --git a/src/generate_databases/create_regions_mesh.f90 b/src/generate_databases/create_regions_mesh.f90
+index a5a5f45..6245db4 100644
+--- a/src/generate_databases/create_regions_mesh.f90
++++ b/src/generate_databases/create_regions_mesh.f90
+@@ -1029,7 +1029,7 @@ contains
+   real(kind=CUSTOM_REAL), dimension(NGLLX,NGLLY,NGLLZ) :: xix_reg,xiy_reg,xiz_reg,etax_reg,etay_reg,etaz_reg, &
+                                                           gammax_reg,gammay_reg,gammaz_reg,jacobian_reg
+   double precision, dimension(NGNOD) :: xelm,yelm,zelm
+-  double precision,parameter :: threshold_zero = 1.e-25
++  double precision,parameter :: threshold_zero = 1.d-14  ! comparison patch: 1.e-25 is below the rounding of double precision
+ 
+   ! stats
+   real(kind=CUSTOM_REAL) :: jacobian_min,jacobian_min_glob,jacobian_max,jacobian_max_glob
