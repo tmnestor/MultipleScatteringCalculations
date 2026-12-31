@@ -2801,12 +2801,25 @@ only for $\lvert\Delta M\rvert<M_P$. For the layer with its modulus alone varied
 each parameter taken relative to its background value, and the ratio falls as $kD$. At normal incidence the field
 of a thin layer is therefore much closer to linear in the compliance than in the modulus. The harmonic mean, which
 restores the order for a cell cut by an interface (\S\ref{sec:overtaking}), is the mean of the compliance.
-In three dimensions the local term depends on the direction of
-the strain, and whether another parameter would remove it has not been examined. Equation~\eqref{eq:born2separate},
+Equation~\eqref{eq:born2separate},
 its counterpart in transmission and the cancellation agree with the second derivative of the exact layer to
 $10^{-21}$ at three frequencies. With the modulus of the whole layer raised by half, the reflection of the exact
 layer differs from the term linear in $\gamma$ by $0.4\%$, $2\%$ and $4\%$ at $kD=0.024$, $0.12$ and $0.24$, and from
 the term linear in $\Delta M$ by $50\%$ at all three (\path{scripts/check_layer_second_derivative.py}).
+
+In three dimensions the local term depends on the direction of the strain, and it takes two parameters to remove it.
+Let $\kappa=\lambda+\tfrac23\mu$ be the bulk modulus, let $\kappa_0$ and $\mu_0$ belong to the background, so that
+$M_P=\kappa_0+\tfrac43\mu_0$, and let $\mu_*=\mu_0(9\kappa_0+8\mu_0)/[6(\kappa_0+2\mu_0)]$. At distances $r$ short against the
+wavelength, the strain that a source of stress scatters consists of a term at the source itself, which is given by the tensor of
+\citet{Eshelby1957} for a sphere, and a part that falls as $1/r^3$. Summed as in Eq.~\eqref{eq:localsum}, the scatterings repeated
+at one point are exactly linear in $1/(\kappa+\tfrac43\mu_0)$ and in $1/(\mu+\mu_*)$. If the bulk modulus alone varies, the
+dilatation has no part in $1/r^3$. The first parameter is then the compliance $1/M$ of the layer, and in the long-wave limit it
+leaves no second-order term for a body of any shape; this is the variable in which \citet{Hill1963} found
+the effective bulk modulus of a composite of uniform shear modulus. If the shear modulus varies, the part in $1/r^3$ remains and
+depends on the shape: it adds nothing to $T_2$ when the contrast depends only on the distance from a centre, and up to $14\%$ of
+$T_2$ in the smooth spheroids tested. For an exact uniform sphere of radius $a$ at $k_Sa=0.05$, the second derivative is $1.04$
+times the first for $\kappa$ and $0.99$ times for $\mu$, each relative to its background value, and $0.0004$ and $0.0009$ times for the
+two parameters (\path{scripts/check_spatial_scattering_series.py}).
 
 \FloatBarrier
 

@@ -54,7 +54,11 @@ from .graded_voxel.blocks import (
     near_block_series,
 )
 from .graded_voxel.fft import _transform, signed_permutations
-from .graded_voxel.site import cell_contrast_coefficients
+from .graded_voxel.site import (
+    BatchProfile,
+    cell_contrast_coefficients,
+    cell_contrast_coefficients_all,
+)
 from .graded_voxel.solver import field_sizes
 from .stratified_march import interface_rt, mode_family, receiver_moments
 
@@ -581,15 +585,48 @@ def _whole_space(off, h, omega, ref, n_source, n_test, cache, far=None) -> NDArr
 # ---------------------------------------------------------------------------
 
 
+@dataclass(frozen=True)
+class GradedBody:
+    """A body whose medium varies within the cells: at x the contrast is ``profile(x)`` times that of the side.
+
+    The contrast of a side is taken against that side's medium.  One contrast on both sides adds the same change to
+    both media; ``above`` = T - A and ``below`` = T - B, of a medium T, make the body T wherever the profile is 1.
+
+    Args:
+        profile: Points (z, x, y) in km, shape (M, 3), to the M values of the profile.
+        above: The contrast in medium A (z < 0).
+        below: The contrast in medium B (z >= 0).
+    """
+
+    profile: BatchProfile
+    above: MaterialContrast
+    below: MaterialContrast
+
+
 def cell_contrasts(
     grid: InterfaceGrid,
     omega: float,
-    contrasts: list[MaterialContrast | None],
+    contrasts: list[MaterialContrast | None] | GradedBody,
     r: int = 0,
 ) -> NDArray:
-    """Each cell's contrast operator coefficients against its own side's medium, shape (N, 4|10, 9, 9); a
-    ``None`` contrast is a cell of the reference medium (a receiver)."""
+    """Each cell's contrast operator coefficients against its own side's medium, shape (N, 4|10, 9, 9).
+
+    A list gives each cell one contrast, uniform in it; ``None`` is a cell of the reference medium (a receiver).
+    A ``GradedBody`` is projected onto the polynomials of degree r in each cell, as in the whole-space solver, and a
+    fit that leaves the range of rocks is refused.
+    """
     n_contrast = 10 if r == 2 else 4
+    if isinstance(contrasts, GradedBody):
+        graded = np.zeros((len(grid.idx), n_contrast, 9, 9), dtype=complex)
+        for side, body, ref in (
+            (grid.in_above, contrasts.above, grid.above),
+            (~grid.in_above, contrasts.below, grid.below),
+        ):
+            if side.any():
+                graded[side] = cell_contrast_coefficients_all(
+                    contrasts.profile, grid.centres[side], grid.h, body, ref, omega, r
+                )
+        return graded
     out = np.zeros((len(grid.idx), n_contrast, 9, 9), dtype=complex)
     for m, (c, ctr) in enumerate(zip(grid.centres, contrasts, strict=True)):
         if ctr is not None:
@@ -655,7 +692,7 @@ def apply_coupling(
 def solve_interface(
     couplings: InterfaceCouplings,
     omega: float,
-    contrasts: list[MaterialContrast | None],
+    contrasts: list[MaterialContrast | None] | GradedBody,
     kx: float,
     ky: float,
     wave: str,
@@ -668,7 +705,8 @@ def solve_interface(
     Args:
         couplings: The grid's interface set-up (n_source, n_test must suit p and r: ``field_sizes``).
         omega: Angular frequency (rad/s, km and km/s units as the media).
-        contrasts: Each cell's contrast against its side's medium, None for a cell of the reference medium.
+        contrasts: Each cell's contrast against its side's medium, None for a cell of the reference medium; or a
+            ``GradedBody``, whose contrast varies within the cells (r = 1 or 2 to keep the variation).
         kx, ky: The incident wave's lateral wavenumbers.
         wave: "P", "SV" or "SH", down-going in A.
         p: Field degree (0, 1, 2).
@@ -1098,7 +1136,7 @@ class MatrixFreeOperator:
 def solve_interface_gmres(
     couplings: InterfaceCouplings,
     omega: float,
-    contrasts: list[MaterialContrast | None],
+    contrasts: list[MaterialContrast | None] | GradedBody,
     kx: float,
     ky: float,
     wave: str,

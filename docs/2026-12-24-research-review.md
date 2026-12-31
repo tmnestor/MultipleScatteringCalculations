@@ -682,7 +682,7 @@ SPECFEM3D's speed is taken from one published run on another ARM processor, in s
 and only in single precision: its source says double is not supported on GPUs, and its absorbing layer is [reported not to work there](https://arxiv.org/html/2609.03644). Our layered solver has no GPU version. The L4 becomes worth its price for a much larger model. The whole comparison,
 with checks and a finer mesh, should stay below US$20.
 
-*What must be added to our solver.*
+*What must be added to our solver* (both done on 31 December 2026, see below).
 
 1. A contrast that varies within the cell. `cell_contrasts` takes one value for each cell, which gives second order only in a graded body.
 2. Receivers away from the body. The solver returns fields in its cells, and a cell without contrast serves as a receiver; this has not been tried for a plane of them outside the body.
@@ -698,6 +698,42 @@ with checks and a finer mesh, should stay below US$20.
 pinned to one commit.
 
 The comparison code goes on a branch of its own; this review and the solver stay on `main`.
+
+**Steps 1 and 2 are done, 31 December 2026: SPECFEM3D agrees with the exact solutions.** Branch `specfem-comparison`, folder `comparison/specfem`, results in
+`check_exact.json` there. Relative errors at the three frequencies (1.59, 3.18 and 4.77 Hz):
+
+| Case | Element, time step | 1.59 Hz | 3.18 Hz | 4.77 Hz |
+| --- | --- | --- | --- | --- |
+| Two half-spaces, P | 333 m, extrapolated to step zero | 2.1e-06 | 4.8e-05 | 7.6e-04 |
+| Two half-spaces, SV | 333 m, extrapolated to step zero | 1.0e-05 | 3.0e-04 | 2.8e-03 |
+| Graded sphere, scattered field, boundary at 6 km | 250 m, extrapolated to step zero | 2.9e-03 | 1.7e-03 | 2.2e-03 |
+| Graded sphere, scattered field, boundary at 8 km | 250 m, 0.002 s | 3.9e-04 | 2.8e-03 | 9.2e-03 |
+
+- *What limits it.* The time step at the higher frequencies, with an error of second order that extrapolation removes; at the lowest frequency, waves
+  sent back by the absorbing boundary. Moving the boundary from 6 to 8 km took that error from 0.30 % to 0.04 %. The two remedies have not yet been used together.
+- *What this means for step 4.* The outside code can be trusted to about 0.3 % at all three frequencies now, and probably better with the larger box and two time steps.
+- *Four changes were needed* in the version used: a free surface on top of every layered model, the period of the Fourier transform, a variable that is not
+  set for an S wave, and a tolerance too small for a mesh of cubes. The patches and two traps are described in the folder's README.
+- *Cost.* 22 runs in 57 minutes on 8 Graviton cores, about US$0.65 for the machine including its idle time.
+
+**Step 3 is done, 31 December 2026: the layered solver has both additions.**
+
+- *A contrast that varies within the cell.* `GradedBody` in `cubic_scattering/interface_solver.py`: a profile times one contrast on each side of the interface.
+- *Receivers outside the body.* `scattered_field` in `cubic_scattering/interface_receivers.py`: displacement and strain at any point on either side, at least one half-width of a cell from the body.
+  It agrees with the solver's own receiver cells to 1e-6, and displacement and traction are continuous across the interface to 1e-7.
+- *Convergence.* An ellipsoid with a graded shell across the interface, contrast 0.3, five receivers outside (`scripts/measure_interface_graded_body.py`, results beside it):
+
+| Field, contrast in a cell | Error with 4, 6, 8, 12 cells across | Order from the differences between three grids |
+| --- | --- | --- |
+| constant, constant | 2.3e-02, 9.6e-03, 5.3e-03, not run | 2.30 |
+| linear, constant | 3.0e-02, 1.2e-02, 6.8e-03, not run | 2.26 |
+| linear, linear | 2.9e-03, 5.8e-04, 2.0e-04, 3.9e-05 | 4.04 (4, 6, 8), 3.61 (6, 8, 12) |
+
+The expected orders are 2, 2 and 4. The errors are taken against the linear cells extrapolated from 8 and 12 across; the orders need no reference. The dip to 3.61 belongs to the body and not to the interface: a graded sphere
+in a uniform medium, solved by the whole-space solver and compared with its exact field, gives 4.13 and 3.52 on the same grids, then 3.72 and 3.86 on finer ones (`scripts/measure_graded_body_control.py`).
+So on these grids the interface is no less accurate than the uniform medium; the approach to 4 on finer grids was seen only there.
+
+Step 4 has not been started.
 
 ### 10.2 Cells cut by a surface: averages fail to restore the order, cells that end at the surface do it
 

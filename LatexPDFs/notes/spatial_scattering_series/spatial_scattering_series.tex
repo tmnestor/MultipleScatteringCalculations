@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+
+% the shared files are two folders up, and are named as ../shared by one another
+\makeatletter\def\input@path{{../}}\makeatother
+\input{../shared/preamble}
+\fancyhead[L]{\small\itshape The scattering series in space}
+\fancyhead[R]{\small\itshape Working note}
+
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bxi}{\boldsymbol{\xi}}
+\newcommand{\bn}{\hat{\mathbf{r}}}
+\newcommand{\be}{\boldsymbol{\varepsilon}}
+\newcommand{\bG}{\boldsymbol{\Gamma}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bK}{\mathbf{K}}
+
+\title{\bfseries The Scattering Series in Space\\[4pt]
+\large What is scattered twice at one point of an elastic body}
+\author{T. M. Nestor}
+\date{Working note, 31 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{The question and the answer}
+
+The appendix on the layer in the Error paper (\texttt{app:borndefect} in \path{PolynomialVoxelError.tex}) writes the field of a layer as a series in the
+contrast, for one lateral wavenumber. Its first term is the first derivative of the field with respect to the medium,
+and twice its second term is the second derivative. Part of the second term is scattered twice at a single
+depth, and that part disappears when the medium is described by the compliance $1/M$ of the layer instead of its
+modulus $M=\lambda+2\mu$. The appendix states what happens in three dimensions. This note
+derives it, by writing the same two terms in space for a body of any shape.
+\begin{enumerate}
+  \item In space the second term has three parts: scattering twice at one \emph{point}, scattering between two points
+  through a static strain that falls as $1/r^3$, and scattering between two points through waves.
+  \item The part at one point is absorbed exactly, at every order, by two parameters: $1/(\kappa+\tfrac43\mu_0)$ for the
+  bulk modulus $\kappa$ and $1/(\mu+\zeta_0)$ for the shear modulus $\mu$, with $\zeta_0$ given in
+  Eq.~\eqref{eq:zeta}.
+  \item For a contrast of $\kappa$ alone there is no $1/r^3$ part. The parameter is then the compliance $1/M$ of
+  the layer, and it serves a body of any shape.
+  \item For a contrast of $\mu$ the $1/r^3$ part remains and depends on the shape. No single parameter removes it from
+  every body.
+  \item Density has no point term and no $1/r^3$ part.
+\end{enumerate}
+Section~\ref{sec:known} says which of these are known results.
+
+\section{The two terms}
+
+The background is uniform and isotropic, with density $\rho_0$, bulk modulus $\kappa_0$, shear modulus $\mu_0$ and
+$M_P=\kappa_0+\tfrac43\mu_0$. The body differs from it by $\Delta\rho(\bx)$ and by the stiffness
+$\Delta\bC(\bx)$, and the time dependence is $\mathrm{e}^{-\mathrm{i}\omega t}$. Let $\mathbf{u}^0$ and $\be^0$ be the
+displacement and strain of the incident wave, and $\mathbf{u}^{\mathrm r}$ and $\be^{\mathrm r}$ those of the wave that
+the receiver would send into the background. The first term of the scattered field at the receiver is
+\begin{equation}\label{eq:T1}
+  T_1=\int\bigl[\omega^2\Delta\rho\,\mathbf{u}^{\mathrm r}\!\cdot\mathbf{u}^0
+      -\be^{\mathrm r}:\Delta\bC:\be^0\bigr]\,\dd^3x .
+\end{equation}
+Each point of the body scatters once and alone. For the second term the incident wave is replaced by the
+wave scattered once. For a contrast of stiffness only,
+\begin{equation}\label{eq:T2}
+  T_2=-\iint\be^{\mathrm r}(\bx):\Delta\bC(\bx):\bK(\bx-\bx'):\Delta\bC(\bx'):\be^0(\bx')\,\dd^3x'\,\dd^3x ,
+\end{equation}
+where $\bK(\br)$ is the strain at $\br$ caused by a unit source of stress at the origin.
+
+\section{The kernel in space}
+
+At wavelengths long compared with the distance, the equation of static equilibrium gives $\bK$ in wavenumbers as
+$-\bG(\hat{\bxi})$, a function of the direction $\hat{\bxi}$ of the wavenumber and not of its size:
+\begin{equation}\label{eq:gamma}
+  \Gamma_{ijkl}(\hat{\bxi})=\frac{1}{\mu_0}\Bigl[\tfrac14\bigl(\delta_{ik}\hat\xi_j\hat\xi_l+\delta_{jk}\hat\xi_i\hat\xi_l
+  +\delta_{il}\hat\xi_j\hat\xi_k+\delta_{jl}\hat\xi_i\hat\xi_k\bigr)-\hat\xi_i\hat\xi_j\hat\xi_k\hat\xi_l\Bigr]
+  +\frac{\hat\xi_i\hat\xi_j\hat\xi_k\hat\xi_l}{M_P}.
+\end{equation}
+A constant in wavenumbers is a delta function in space, and a function of direction with zero mean is a kernel in
+$1/r^3$ with zero mean over every sphere. Splitting $\bG$ into its mean over directions $\bP_0$ and the rest gives
+\begin{equation}\label{eq:split}
+  \bK(\br)=-\bP_0\,\delta(\br)+\frac{\mathbf{k}(\bn)}{r^3}+\text{(terms of order $\omega^2/r$ and weaker)},\qquad
+  \int\mathbf{k}(\bn)\,\dd\Omega=0,
+\end{equation}
+where the integral of the second term leaves out a small sphere round the source. The mean is
+\begin{equation}\label{eq:zeta}
+  \bP_0=\frac{1}{3M_P}\,\mathbf{J}+\frac{1}{2(\mu_0+\zeta_0)}\,\mathbf{D},\qquad
+  \zeta_0=\frac{\mu_0\,(9\kappa_0+8\mu_0)}{6\,(\kappa_0+2\mu_0)},
+\end{equation}
+with $\mathbf{J}$ the projector onto the isotropic part of a strain and $\mathbf{D}$ that onto its deviator. It is
+Eshelby's tensor for a sphere, divided by the stiffness of the background. If a small region of another shape is
+left out, both $\bP_0$ and the integral change and their sum does not. The sphere is
+convenient because $\mathbf{k}$ integrates to zero over each shell round the source, so a contrast that is uniform near a point
+adds nothing there.
+
+\section{Scattering repeated at one point}
+
+Keep only the point term of Eq.~\eqref{eq:split}. The scattering repeated at one point is then a geometric series, as
+it is at one depth in the layer, and with the first scattering it gives the source
+\begin{equation}\label{eq:local}
+  \Delta\bC-\Delta\bC:\bP_0:\Delta\bC+\dots=\Delta\bC:\bigl(\mathbf{I}+\bP_0:\Delta\bC\bigr)^{-1}.
+\end{equation}
+For $\Delta\bC=3\Delta\kappa\,\mathbf{J}+2\Delta\mu\,\mathbf{D}$ the two parts separate:
+\begin{align}
+  \frac{\Delta\kappa}{1+\Delta\kappa/M_P}&=M_P^2\Bigl[\frac{1}{\kappa_0+\frac43\mu_0}-\frac{1}{\kappa+\frac43\mu_0}\Bigr],
+  \label{eq:kappa}\\
+  \frac{\Delta\mu}{1+\Delta\mu/(\mu_0+\zeta_0)}&=(\mu_0+\zeta_0)^2\Bigl[\frac{1}{\mu_0+\zeta_0}-\frac{1}{\mu+\zeta_0}\Bigr].
+  \label{eq:mu}
+\end{align}
+Each is exactly linear in the parameter in its brackets. With these parameters the second derivative has no
+point term, and neither has any higher one.
+
+\paragraph{Bulk modulus.} The isotropic source $\mathbf{I}$ gives $\bG:\mathbf{I}=\hat{\bxi}\hat{\bxi}/M_P$, whose trace is
+$1/M_P$ in every direction. The dilatation caused by an isotropic source is therefore zero away from the source, and a
+contrast of $\kappa$ alone has no $1/r^3$ part between its points. Where the shear modulus is $\mu_0$ everywhere,
+$\kappa+\tfrac43\mu_0$ is $M$, and Eq.~\eqref{eq:kappa} is the sum \texttt{eq:localsum} of the Error paper. In the static limit it holds for a
+body of any shape.
+
+\paragraph{Shear modulus.} The deviator of $\bG$ depends on direction, so points of the body act on one another through
+$\mathbf{k}/r^3$. In a body whose contrast depends only on the distance from its centre this adds nothing to the
+second term in the static limit, because the mean of $\mathbf{k}$ over directions is zero. In any other body something is left.
+
+\paragraph{Density.} A force causes a displacement in $1/r$ and a strain in $1/r^2$. Both can be integrated through the
+source, so neither has a point term. The second derivative with respect to density is a wave effect, smaller than
+the first by a factor of order $(k_Sa)^2$ for a body of radius $a$, where $k_S$ is the shear wavenumber.
+
+\section{The layer again: one depth is not one point}
+
+Every wavenumber of a layer at normal incidence is along $z$, so the point term of the layer is
+$\bG(\hat{\mathbf z})$, whose compressional component is $1/M_P$. The same component of $\bP_0$ is
+$1/(9M_P)+1/[3(\mu_0+\zeta_0)]$, which for the background of the next section is $0.570/M_P$. Of what the
+layer scatters twice at one depth, then, $57\%$ is scattered twice at one point. The other $43\%$ passes between
+different points of the same depth through the $1/r^3$ part. The compliance absorbs both in a layer
+because all its points at one depth are alike.
+
+\section{Checks}\label{sec:checks}
+
+All are made by \path{scripts/check_spatial_scattering_series.py}, for a background with $\alpha=5000$\,m\,s$^{-1}$,
+$\beta=3000$\,m\,s$^{-1}$ and $\rho_0=2500$\,kg\,m$^{-3}$, and stored beside it. Equation~\eqref{eq:zeta} agrees with the mean of
+Eq.~\eqref{eq:gamma} by quadrature to $2\times10^{-15}$. The mean of the kernel over a sphere, and the dilatation away from an
+isotropic source, vanish to $10^{-15}$.
+
+\paragraph{The exact sphere.} Table~\ref{tab:sphere} takes the exact field scattered by a uniform sphere and differentiates it
+numerically. For either modulus the second derivative is as large as the first at every frequency. The long-wave
+values expected from Eqs.~\eqref{eq:kappa} and \eqref{eq:mu} are $2\kappa_0/M_P=1.040$ and $2\mu_0/(\mu_0+\zeta_0)=0.992$. The simple
+compliances $1/\kappa$ and $1/\mu$ do no better than the moduli. For the new parameters the second derivative
+is a thousandth of the first or less at $k_Sa=0.05$, and it grows as $(k_Sa)^2$, as that for density does: only waves are left.
+\begin{table}[htbp]
+\centering
+\caption{The size of the second derivative of the far field of an exact uniform sphere of radius $a$, divided by that of
+the first. Each row varies one parameter, relative to the modulus or density of the background, and all rows for one modulus
+have the same first derivative. The size is the root sum of squares over P and SV waves, incident and scattered, at
+seven angles.}\label{tab:sphere}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+parameter & $k_Sa=0.05$ & $0.1$ & $0.2$ & $0.4$\\
+\midrule
+$\kappa$ & $1.04$ & $1.04$ & $1.05$ & $1.06$\\
+$1/\kappa$ & $0.960$ & $0.959$ & $0.954$ & $0.937$\\
+$1/(\kappa+\frac43\mu_0)$ & $0.00037$ & $0.0015$ & $0.0060$ & $0.024$\\
+\midrule
+$\mu$ & $0.993$ & $0.995$ & $1.01$ & $1.04$\\
+$1/\mu$ & $1.01$ & $1.00$ & $0.994$ & $0.956$\\
+$1/(\mu+\zeta_0)$ & $0.00087$ & $0.0035$ & $0.014$ & $0.055$\\
+\midrule
+$\rho$ & $0.0016$ & $0.0063$ & $0.025$ & $0.100$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain holds at a large contrast. With the shear modulus of the sphere three times that of the background and $k_Sa=0.1$, the
+term linear in $\mu$ is wrong by $99\%$ of the exact field and the term linear in $1/(\mu+\zeta_0)$ by $0.17\%$. For the bulk
+modulus the two figures are $104\%$ and $0.07\%$.
+
+\paragraph{Other shapes.} Table~\ref{tab:shapes} takes smooth spheroids with the contrast
+$\exp[-z^2/c^2-(x^2+y^2)/a^2]$, compressed along $z$ in the static limit, and gives the share of $T_2$ that is left
+when a parameter has absorbed its own point term. The bulk modulus leaves nothing for any shape. The shear modulus
+leaves up to $14\%$ with the parameter of the sphere. The compliance of the layer is right only for a very flat body.
+\begin{table}[htbp]
+\centering
+\caption{The part of the second term left by each choice of parameter, divided by the whole second term, for a smooth spheroid
+of half-axes $c$ along $z$ and $a$ across it. For $\kappa$ either choice leaves less than $10^{-15}$. A negative value means that
+the parameter takes away too much.}\label{tab:shapes}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$c/a$ & $1$ & $0.5$ & $0.2$ & $0.1$ & $0.01$ & $0.001$\\
+\midrule
+$\mu$, parameter of the sphere & $0$ & $0.141$ & $0.144$ & $0.095$ & $-0.014$ & $-0.031$\\
+$\mu$, parameter of the layer & $0.032$ & $0.169$ & $0.172$ & $0.124$ & $0.019$ & $0.002$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The second term by distance.} Figure~\ref{fig:reach} adds up $T_2$ in space for the same spheroids and a contrast of
+$\mu$: first the point term, then the pairs of points in order of the distance between them. For the sphere the point term is
+everything. For the flatter bodies it is $86\%$ to $90\%$, and the $1/r^3$ part brings the rest from pairs
+up to about $2a$ apart, passing above the total on the way because $\mathbf{k}$ has both signs. The sum over all pairs
+equals the value found from the wavenumbers alone to $10^{-11}$, which tests Eq.~\eqref{eq:split} as a whole.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.78\textwidth, height=6.4cm, xmin=0.01, xmax=5, ymin=0.84, ymax=1.14,
+  xlabel={distance between the two points, in units of $a$}, ylabel={share of $T_2$},
+  legend pos=south east, legend cell align=left, log ticks with fixed point]
+\addplot[black, dotted, thick] coordinates {(0.01,1)(5,1)};
+\addlegendentry{$c/a=1$}
+\addplot[black, dashed, thick, mark=o, mark options=solid] coordinates {(0.01,0.8588)(0.03,0.859)(0.1,0.861)(0.2,0.8673)(0.3,0.8773)
+  (0.5,0.9045)(0.7,0.9348)(1,0.972)(1.5,0.9985)(2,1.0014)(3,1.0001)(5,1)};
+\addlegendentry{$c/a=0.5$}
+\addplot[black, thick, mark=square*] coordinates {(0.01,0.8559)(0.03,0.8573)(0.1,0.8725)(0.2,0.9149)(0.3,0.9654)
+  (0.5,1.0346)(0.7,1.049)(1,1.033)(1.5,1.0101)(2,1.0024)(3,1.0001)(5,1)};
+\addlegendentry{$c/a=0.2$}
+\addplot[black, dash dot, thick, mark=triangle, mark options=solid] coordinates {(0.01,0.9056)(0.03,0.9116)(0.1,0.9696)(0.2,1.0719)(0.3,1.1153)
+  (0.5,1.093)(0.7,1.0571)(1,1.0257)(1.5,1.0064)(2,1.0014)(3,1)(5,1)};
+\addlegendentry{$c/a=0.1$}
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{The share of the second term that comes from pairs of points closer than the distance on the horizontal axis, the point
+term included, for a contrast of $\mu$ in smooth spheroids of half-axes $c$ and $a$ in the static limit. The left
+edge is almost the point term alone.}\label{fig:reach}
+\end{figure}
+
+\section{What is known and what is open}\label{sec:known}
+
+The split of Eq.~\eqref{eq:split} and the tensor $\bP_0$ are classical \citep{Eshelby1957}. That $1/(\kappa+\frac43\mu)$ is
+the natural variable where the shear modulus is uniform goes back to \citet{Hill1963}, who found the effective bulk modulus of such a
+material in closed form. Series for the moduli of composites that leave out a sphere and expand in fractions built from the moduli are due
+to \citet{Torquato1997}. That higher derivatives of the field are repeated scatterings is proved for acoustic waves by
+\citet{WuZheng2014}. The closest earlier work has been found by search and not yet read in full, so this note claims nothing as
+new. What it adds to that appendix is the reading of the layer's term as a part at one point and a part between points,
+with the sizes of both.
+
+Two questions are open.
+\begin{enumerate}
+  \item Whether an inversion for $1/(\kappa+\frac43\mu_0)$ and $1/(\mu+\zeta_0)$ needs fewer iterations than one for the moduli. The
+  second derivative is nearly gone only for bodies that are small against the wavelength, and in a large
+  body scattering between points grows with its size.
+  \item What the point term becomes for one cube of the solver. The shear part of the cube's tensor has two values, one for each kind of
+  shear, instead of the single $1/[2(\mu_0+\zeta_0)]$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem[Eshelby(1957)]{Eshelby1957} J.~D. Eshelby, The determination of the elastic field of an ellipsoidal inclusion, and related
+problems, \emph{Proc. R. Soc. Lond. A} 241 (1957) 376--396.
+\bibitem[Hill(1963)]{Hill1963} R. Hill, Elastic properties of reinforced solids: some theoretical principles, \emph{J. Mech. Phys.
+Solids} 11 (1963) 357--372.
+\bibitem[Torquato(1997)]{Torquato1997} S. Torquato, Effective stiffness tensor of composite media. I. Exact series expansions,
+\emph{J. Mech. Phys. Solids} 45 (1997) 1421--1448.
+\bibitem[Wu and Zheng(2014)]{WuZheng2014} R.-S. Wu, Y. Zheng, Non-linear partial derivative and its De Wolf approximation for non-linear
+seismic inversion, \emph{Geophys. J. Int.} 196 (2014) 1827--1843.
+\end{thebibliography}
+\end{document}

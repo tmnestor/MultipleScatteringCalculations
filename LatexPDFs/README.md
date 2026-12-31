@@ -136,6 +136,7 @@ Technical reports of the stratified-background programme.
 | `psvsh_optical_theorem/` | 25 Sep 2026 | The P-SV-SH optical theorem: forward amplitude, flux weights, extinction |
 | `psvsh_reciprocity/` | 25 Sep 2026 | P-SV-SH reciprocity: mode conversion, flux normalisation, the T-matrix metric |
 | `psvsh_unitarity/` | 25 Sep 2026 | P-SV-SH unitarity: energy flux, open channels, the Kennett recursion |
+| `spatial_scattering_series/` | 31 Dec 2026 | The series of the Error paper, `app:borndefect`, in space: what is scattered twice at one point, the parameters that absorb it for the bulk and the shear modulus, and what the shape of the body leaves |
 | `spectral_9x9/` | 9 Mar 2026 | The 9x9 lattice propagator by horizontal residues |
 | `fragments/` | 7 Mar, 25 Sep 2026 | Two short write-ups (the spectral Green's tensor checked by inverse FFT; the horizontal Green's tensor by Cartesian residues) and a bibliography on the Redheffer star product |
 
