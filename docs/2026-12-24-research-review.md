@@ -699,6 +699,25 @@ pinned to one commit.
 
 The comparison code goes on a branch of its own; this review and the solver stay on `main`.
 
+**Steps 1 and 2 are done, 31 December 2026: SPECFEM3D agrees with the exact solutions.** Branch `specfem-comparison`, folder `comparison/specfem`, results in
+`check_exact.json` there. Relative errors at the three frequencies (1.59, 3.18 and 4.77 Hz):
+
+| Case | Element, time step | 1.59 Hz | 3.18 Hz | 4.77 Hz |
+| --- | --- | --- | --- | --- |
+| Two half-spaces, P | 333 m, extrapolated to step zero | 2.1e-06 | 4.8e-05 | 7.6e-04 |
+| Two half-spaces, SV | 333 m, extrapolated to step zero | 1.0e-05 | 3.0e-04 | 2.8e-03 |
+| Graded sphere, scattered field, boundary at 6 km | 250 m, extrapolated to step zero | 2.9e-03 | 1.7e-03 | 2.2e-03 |
+| Graded sphere, scattered field, boundary at 8 km | 250 m, 0.002 s | 3.9e-04 | 2.8e-03 | 9.2e-03 |
+
+- *What limits it.* The time step at the higher frequencies, with an error of second order that extrapolation removes; at the lowest frequency, waves
+  sent back by the absorbing boundary. Moving the boundary from 6 to 8 km took that error from 0.30 % to 0.04 %. The two remedies have not yet been used together.
+- *What this means for step 4.* The outside code can be trusted to about 0.3 % at all three frequencies now, and probably better with the larger box and two time steps.
+- *Four changes were needed* in the version used: a free surface on top of every layered model, the period of the Fourier transform, a variable that is not
+  set for an S wave, and a tolerance too small for a mesh of cubes. The patches and two traps are described in the folder's README.
+- *Cost.* 22 runs in 57 minutes on 8 Graviton cores, about US$0.65 for the machine including its idle time.
+
+Steps 3 and 4 have not been started.
+
 ### 10.2 Cells cut by a surface: averages fail to restore the order, cells that end at the surface do it
 
 **Result, 29 December 2026.** The order $2p+2$ of a smooth medium is restored at a sharp surface on the regular grid, for
