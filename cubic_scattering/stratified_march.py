@@ -38,6 +38,10 @@ from .sweep_kernels import _branch
 #: Pairing of the engineering-stress source entries with the engineering-strain state.
 SOURCE_PAIRING = np.array([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 0.5, 0.5])
 
+#: Reciprocity of the 9 x 9 propagator, P(x, x')^T = S P(x', x) S^-1 with S this diagonal: a stress source and a
+#: strain receiver exchange with a change of sign, and the engineering shear strains carry their factor 1/2
+RECIPROCITY = SOURCE_PAIRING * np.array([1.0] * 3 + [-1.0] * 6)
+
 
 def mode_states(k_vec: NDArray, pol: NDArray) -> NDArray:
     """Batched ``sweep_modes.mode_state``: (u, engineering strain) of plane waves, shape (N, 9).

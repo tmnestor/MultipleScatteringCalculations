@@ -44,8 +44,10 @@ from .effective_contrasts import MaterialContrast, ReferenceMedium
 from .graded_voxel.basis import (
     SOURCE_EXPONENTS,
     SOURCE_EXPONENTS_QUARTIC,
+    field_in_monomials,
     gram_test,
     source_expansion,
+    source_expansions,
 )
 from .graded_voxel.blocks import (
     coupling_block,
@@ -60,7 +62,7 @@ from .graded_voxel.site import (
     cell_contrast_coefficients_all,
 )
 from .graded_voxel.solver import field_sizes
-from .stratified_march import interface_rt, mode_family, receiver_moments
+from .stratified_march import RECIPROCITY, interface_rt, mode_family, receiver_moments
 
 # the field functions of the solver and of the interface blocks are the same, in the same order
 assert [tuple(e) for e in SOURCE_EXPONENTS] == [
@@ -769,6 +771,7 @@ class LateralOperator:
             )
         g = couplings.grid
         self.grid, self.p, self.r = g, p, r
+        self.omega = omega
         na, n_field, _, n_source = field_sizes(p, r)
         if couplings.n_source < n_source or couplings.n_test < n_field:
             raise ValueError(
@@ -858,6 +861,25 @@ class LateralOperator:
             out[cells] = y[:, self.pos[cells, 0], self.pos[cells, 1]].T
         return out.reshape(len(src), self.na, 9)
 
+    def _convolve_transposed(self, y: NDArray) -> NDArray:
+        """The transpose of ``_convolve`` (no conjugate): y (N, na * 9) to (N, n_source, 9).
+
+        sum_p K(p - q)^T y(p) is the same product with the forward and inverse transforms exchanged."""
+        cols = self.n_source * 9
+        out = np.zeros((len(y), cols), dtype=complex)
+        spec = {}
+        for zr, cells in self.by_layer.items():
+            grid = np.zeros((y.shape[1],) + self.shape, dtype=complex)
+            grid[:, self.pos[cells, 0], self.pos[cells, 1]] = y[cells].T
+            spec[zr] = np.fft.ifft2(grid, axes=(1, 2)).reshape(y.shape[1], -1)
+        for zs, cells in self.by_layer.items():
+            acc = np.zeros((cols, spec[zs].shape[1]), dtype=complex)
+            for zr in self.by_layer:
+                acc += np.einsum("rcf,rf->cf", self.kernels[zr, zs], spec[zr])
+            x = np.fft.fft2(acc.reshape((cols,) + self.shape), axes=(1, 2))
+            out[cells] = x[:, self.pos[cells, 0], self.pos[cells, 1]].T
+        return out.reshape(len(y), self.n_source, 9)
+
 
 class MatrixFreeOperator:
     """``LateralOperator``'s product with no kernel stored per pair of depth layers (scaling plan S5).
@@ -933,6 +955,8 @@ class MatrixFreeOperator:
             lp,
             sap.TUNED_RULE,
         )
+        self._eps, self._cache = eps, cache
+        self._low_nodes = (kx, ky, w)
         self.low = sap.TwoSidedProduct(
             zu,
             zu,
@@ -954,6 +978,7 @@ class MatrixFreeOperator:
         reach = max(max(k[2], k[3]) for k in couplings.classes) // 2
         n_grid = scipy.fft.next_fast_len(reach + 1 + couplings.split_pad)
         kx, ky, w = sap.high_band_nodes(n_grid, h, couplings.q0h, band, lp)
+        self._high_nodes, self._high_lattice = (kx, ky, w), sap.lattice_of(kx, ky, h, n_grid)
         self.high = sap.TwoSidedProduct(
             zu,
             zu,
@@ -971,7 +996,7 @@ class MatrixFreeOperator:
             couplings.window,
             eps,
             cache=cache,
-            lattice=sap.lattice_of(kx, ky, h, n_grid),
+            lattice=self._high_lattice,
         )
 
         # the corrections: a stencil per pair of layers, over the offsets whose class carries them
@@ -996,6 +1021,8 @@ class MatrixFreeOperator:
         # beyond
         ws_cache: dict = {}
         self.sides = []
+        self._march_nodes: list = []  # per side: the medium and the march's nodes, or None
+        self._exchanged: tuple | None = None
         lat = (2 * nx - 1, 2 * ny - 1)
         for side in (
             [z for z in self.layers if z < 0],
@@ -1024,7 +1051,7 @@ class MatrixFreeOperator:
                         k[:na, :n_source].transpose(0, 2, 1, 3).reshape(na * 9, n_source * 9)
                     )
                 kernels[dz] = np.fft.fft2(kh, axes=(2, 3)).reshape(na * 9, n_source * 9, -1)
-            march = None
+            march, nodes = None, None
             if side[-1] - side[0] > stored_planes:
                 kx, ky, w, lattice = sap.whole_space_nodes(
                     2.0 * float(np.hypot(nx - 1, ny - 1)),
@@ -1037,6 +1064,7 @@ class MatrixFreeOperator:
                     qmax_h=16.0 / stored_planes,
                     rule=sap.TUNED_RULE,
                 )
+                nodes = (medium, kx, ky, w, lattice, stored_planes + 1)
                 march = sap.WholeSpaceMarch(
                     side,
                     self.shape,
@@ -1054,6 +1082,7 @@ class MatrixFreeOperator:
                     lattice=lattice,
                 )
             self.sides.append((side, kernels, march))
+            self._march_nodes.append(nodes)
 
         # the preconditioner's self blocks: the self class's interface block plus the whole-space self block
         self_keys = [(2 * z + 1, 2 * z + 1, 0, 0) for z in self.layers]
@@ -1132,6 +1161,199 @@ class MatrixFreeOperator:
             out[cells] = out_g[z][self.pos[cells, 0], self.pos[cells, 1]]
         return out
 
+    def _exchanged_products(self) -> tuple:
+        """The plane-wave products with the test and source functions exchanged, built at the first use.
+
+        By reciprocity they are the transposes of ``low``, ``high`` and the marches, up to the weight
+        ``RECIPROCITY`` on the nine components: sources in the na field functions, tested against as many
+        functions as there are source monomials.  They keep as many mode factors as the products themselves."""
+        if self._exchanged is None:
+            if self.na > 4 or self.n_source > 10:
+                raise ValueError(
+                    f"MatrixFreeOperator: the transposed product is built for p <= 1 and r <= 1, not p = {self.p}, "
+                    f"r = {self.r}.\n  Fix: use p <= 1 and r <= 1, or LateralOperator, whose transpose has any degree."
+                )
+            g, c, zu = self.grid, self.couplings, [2 * z + 1 for z in self.layers]
+
+            def two_sided(nodes, cutoff, window, lattice):
+                return sap.TwoSidedProduct(
+                    zu,
+                    zu,
+                    self.shape,
+                    *nodes,
+                    g.h,
+                    self.omega,
+                    g.above,
+                    g.below,
+                    self.na,
+                    self.n_source,
+                    cutoff,
+                    window,
+                    self._eps,
+                    cache=self._cache,
+                    lattice=lattice,
+                )
+
+            marches: list[sap.WholeSpaceMarch | None] = []
+            for (side, _, _), nodes in zip(self.sides, self._march_nodes, strict=True):
+                if nodes is None:
+                    marches.append(None)
+                    continue
+                medium, kx, ky, w, lattice, min_gap = nodes
+                marches.append(
+                    sap.WholeSpaceMarch(
+                        side,
+                        self.shape,
+                        kx,
+                        ky,
+                        w,
+                        g.h,
+                        self.omega,
+                        medium,
+                        self.na,
+                        self.n_source,
+                        self._eps,
+                        cache=self._cache,
+                        min_gap=min_gap,
+                        lattice=lattice,
+                    )
+                )
+            self._exchanged = (
+                two_sided(self._low_nodes, c.band_qh, None, None),
+                two_sided(self._high_nodes, c.q0h, c.window, self._high_lattice),
+                marches,
+            )
+        return self._exchanged
+
+    def _convolve_transposed(self, y: NDArray) -> NDArray:
+        """The transpose of ``_convolve`` (no conjugate): y (N, na * 9) to (N, n_source, 9).
+
+        The stored parts are transposed as they stand, the plane waves by reciprocity
+        (``_exchanged_products``)."""
+        na, n_source = self.na, self.n_source
+        nx, ny = self.shape
+        low, high, marches = self._exchanged_products()
+        grids = {}
+        for z, cells in self.by_layer.items():
+            gz = np.zeros((nx, ny, na, 9), dtype=complex)
+            gz[self.pos[cells, 0], self.pos[cells, 1]] = y[cells].reshape(-1, na, 9)
+            grids[z] = gz
+        waves = {z: np.zeros((nx, ny, n_source, 9), dtype=complex) for z in self.layers}
+        turned = {z: g / RECIPROCITY for z, g in grids.items()}
+        zu = {2 * z + 1: g for z, g in turned.items()}
+        lo, hi = low.apply(zu), high.apply(zu)
+        for z in self.layers:
+            waves[z] += lo[2 * z + 1] + hi[2 * z + 1]
+        for (side, _, _), march in zip(self.sides, marches, strict=True):
+            if march is not None:
+                got = march.apply({z: turned[z] for z in side})
+                for z in side:
+                    waves[z] += got[z]
+        # tested against the Legendre products Q_a; the sources are the monomials m_c = sum_a C[c, a] Q_a
+        to_monomials = np.linalg.inv(field_in_monomials(10))[:n_source, :n_source]
+        out_g = {z: np.einsum("ca,xyai->xyci", to_monomials, v) * RECIPROCITY for z, v in waves.items()}
+        for (zr, zs), st in self.stencils.items():
+            x, g = out_g[zs], grids[zr]
+            for dx, dy, blk in st:
+                rx, ry = slice(max(0, dx), min(nx, nx + dx)), slice(max(0, dy), min(ny, ny + dy))
+                sx, sy = slice(max(0, -dx), min(nx, nx - dx)), slice(max(0, -dy), min(ny, ny - dy))
+                x[sx, sy] += np.einsum("acij,xyai->xycj", blk, g[rx, ry])
+        lat = (2 * nx - 1, 2 * ny - 1)
+        spec = {
+            z: np.fft.ifft2(
+                np.pad(g.reshape(nx, ny, -1).transpose(2, 0, 1), ((0, 0), (0, nx - 1), (0, ny - 1))),
+                axes=(1, 2),
+            ).reshape(na * 9, -1)
+            for z, g in grids.items()
+        }
+        for side, kernels, _ in self.sides:
+            for z in side:
+                acc = np.zeros((n_source * 9, lat[0] * lat[1]), dtype=complex)
+                for dz, kf in kernels.items():
+                    if z + dz in spec and (z + dz) in side:
+                        acc += np.einsum("rcf,rf->cf", kf, spec[z + dz])
+                x = np.fft.fft2(acc.reshape((n_source * 9,) + lat), axes=(1, 2))
+                out_g[z] += x[:, :nx, :ny].transpose(1, 2, 0).reshape(nx, ny, n_source, 9)
+        out = np.zeros((len(y), n_source, 9), dtype=complex)
+        for z, cells in self.by_layer.items():
+            out[cells] = out_g[z][self.pos[cells, 0], self.pos[cells, 1]]
+        return out
+
+
+def solve_system(
+    op: "LateralOperator | MatrixFreeOperator",
+    delta: NDArray,
+    rhs: NDArray,
+    tol: float = 1e-11,
+    restart: int = 100,
+    max_cycles: int = 20,
+    transposed: bool = False,
+) -> tuple[NDArray, int]:
+    """(M - K E) x = rhs, or with ``transposed`` (M - K E)^T x = rhs, by GMRES with the lateral FFT products and a
+    block-Jacobi preconditioner (M - K_mm E_m)^-1, K_mm the self block with its own image.
+
+    Args:
+        op: The coupling at one frequency.
+        delta: The cells' contrast coefficients, ``cell_contrasts``.
+        rhs: Shape (N, na, 9).
+        tol, restart, max_cycles: GMRES's relative tolerance, Krylov dimension and number of restarts.
+        transposed: Solve the transposed system (no conjugate), as an adjoint field needs.
+
+    Returns:
+        x, shape (N, na, 9), and the number of products.
+
+    Raises:
+        RuntimeError: when GMRES does not reach ``tol`` within restart * max_cycles iterations.
+    """
+    from scipy.sparse.linalg import LinearOperator, gmres
+
+    n, na, n_source, m9 = len(delta), op.na, op.n_source, op.m9
+    rows = na * 9
+    e = source_expansions(delta, op.n_field, n_source, na)
+    m_full = np.kron(m9, np.eye(9))
+    pre = np.array(
+        [
+            np.linalg.inv(
+                m_full
+                - np.einsum("acij,cbjk->aibk", op.self_blocks[op.grid.idx[m, 0]], e[m]).reshape(rows, rows)
+            )
+            for m in range(n)
+        ]
+    )
+    if transposed:
+        pre = pre.transpose(0, 2, 1)
+    count = [0]
+
+    def matvec(v: NDArray) -> NDArray:
+        count[0] += 1
+        x = v.reshape(n, na, 9)
+        if transposed:  # m9 is diagonal
+            back = np.einsum("ncbij,nci->nbj", e, op._convolve_transposed(x.reshape(n, rows)))
+            return (np.einsum("ab,nbi->nai", m9, x) - back).ravel()
+        src = np.einsum("ncbij,nbj->nci", e, x).reshape(n, n_source * 9)
+        return (np.einsum("ab,nbi->nai", m9, x) - op._convolve(src)).ravel()
+
+    def precondition(v: NDArray) -> NDArray:
+        return np.einsum("nij,nj->ni", pre, v.reshape(n, rows)).ravel()
+
+    dim = n * rows
+    b = rhs.ravel()
+    sol, info = gmres(
+        LinearOperator((dim, dim), matvec=matvec, dtype=complex),
+        b,
+        x0=precondition(b),
+        M=LinearOperator((dim, dim), matvec=precondition, dtype=complex),
+        rtol=tol,
+        atol=0.0,
+        restart=restart,
+        maxiter=max_cycles,
+    )
+    if info != 0:
+        raise RuntimeError(
+            f"solve_system: GMRES did not reach rtol {tol:g} in {restart * max_cycles} iterations."
+        )
+    return sol.reshape(n, na, 9), count[0]
+
 
 def solve_interface_gmres(
     couplings: InterfaceCouplings,
@@ -1153,59 +1375,12 @@ def solve_interface_gmres(
     Raises:
         RuntimeError: when GMRES does not reach ``tol`` within restart * max_cycles iterations.
     """
-    from scipy.sparse.linalg import LinearOperator, gmres
-
     grid = couplings.grid
     op = LateralOperator(couplings, omega, p, r) if operator is None else operator
-    na, n_field, n_source = op.na, op.n_field, op.n_source
-    n = len(grid.idx)
+    na, n_field = op.na, op.n_field
     delta = cell_contrasts(grid, omega, contrasts, r)
-    e = np.array([source_expansion(d, n_field)[:n_source, :na] for d in delta])
-    rows = na * 9
-    m9 = op.m9
-
-    def matvec(v: NDArray) -> NDArray:
-        x = v.reshape(n, na, 9)
-        src = np.einsum("ncbij,nbj->nci", e, x).reshape(n, n_source * 9)
-        return (np.einsum("ab,nbi->nai", m9, x) - op._convolve(src)).ravel()
-
-    m_full = np.kron(m9, np.eye(9))
-    pre = np.array(
-        [
-            np.linalg.inv(
-                m_full
-                - np.einsum("acij,cbjk->aibk", op.self_blocks[grid.idx[m, 0]], e[m]).reshape(rows, rows)
-            )
-            for m in range(n)
-        ]
-    )
-
-    def precondition(v: NDArray) -> NDArray:
-        return np.einsum("nij,nj->ni", pre, v.reshape(n, rows)).ravel()
-
     ref = reference_moments(grid, omega, kx, ky, wave, n_field)
-    rhs = ref[:, :na].ravel()
-    dim = n * rows
-    count = [0]
-
-    def counted(v):
-        count[0] += 1
-        return matvec(v)
-
-    sol, info = gmres(
-        LinearOperator((dim, dim), matvec=counted, dtype=complex),
-        rhs,
-        x0=precondition(rhs),
-        M=LinearOperator((dim, dim), matvec=precondition, dtype=complex),
-        rtol=tol,
-        atol=0.0,
-        restart=restart,
-        maxiter=max_cycles,
-    )
-    if info != 0:
-        raise RuntimeError(
-            f"solve_interface_gmres: GMRES did not reach rtol {tol:g} in {restart * max_cycles} iterations."
-        )
-    full = np.zeros((n, n_field, 9), dtype=complex)
-    full[:, :na] = sol.reshape(n, na, 9)
-    return InterfaceResult(grid, omega, delta, ref, full, p, r), count[0]
+    sol, count = solve_system(op, delta, ref[:, :na], tol, restart, max_cycles)
+    full = np.zeros((len(grid.idx), n_field, 9), dtype=complex)
+    full[:, :na] = sol
+    return InterfaceResult(grid, omega, delta, ref, full, p, r), count

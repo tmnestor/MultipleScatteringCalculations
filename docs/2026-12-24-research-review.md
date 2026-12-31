@@ -1099,6 +1099,27 @@ proof may hold only in that limit.
 - **Gradients in three dimensions.** The adjoint-state gradients exist in 2½-D; the closed-form
   coefficients make the three-dimensional version cheap over a sweep of frequencies.
 
+**Gradients in three dimensions: done for the layered solver, 31 December 2026** (`cubic_scattering/interface_gradient.py`).
+`LinearisedScattering` gives the derivative of the scattered field at any receivers with respect to lambda, mu and rho in every cell, with their linear
+variation inside it; the gradient of a least-squares misfit; and the product of its Gauss-Newton Hessian with a change of the model.
+One more solve, of the transposed equations, serves all the parameters. Multiple scattering and the interface are in it, and nothing is linearised but the change of the model.
+
+- *No new operator.* By reciprocity the transposed coupling is the coupling with the test and source functions exchanged, up to signs and halves on the nine components, as was
+  found in 2½-D. The plane-wave parts are the existing classes with the two sizes exchanged, and agree with the transposes to 1e-12 to 5e-12; the stored parts are transposed as they stand.
+- *Measured* on the ellipsoid of the comparison with SPECFEM3D at 3.18 Hz, on 12 x 12 x 8 cells of degree one: 1,152 cells and 13,824 parameters (`scripts/measure_interface_gradient.py`):
+
+| | |
+| --- | --- |
+| Derivative by the adjoint solve against that by a forward solve, one random direction | 3e-11 |
+| Central differences of whole solves against it, step 0.4 and 0.2 | 2.3e-4, 5.8e-5: a factor of 4.0, as it should be |
+| Time: one solve; one gradient for all the parameters | 96 s; 123 s (13 and 14 products) |
+| Error of the single-scattering (Born) gradient, body at half its contrast, data from the whole body | 13 %; its direction has a cosine of 0.993 with the right one |
+
+- *What it does not show.* One body, one wave and one frequency. No inversion has been run, and the noise-free data came from the same solver. The Born gradient keeps the interface in the field that
+  arrives and in the field sent back; it is wrong by 13 % here, which is modest. Stronger and larger bodies were not tried.
+- *Limits.* Field and contrast of degree 0 or 1 with the matrix-free operator. Receivers must be clear of every cell of the grid, not only of the body. The exchanged products hold as much memory again in mode factors.
+- *Cost over a sweep.* The set-up (218 s here) serves every frequency; the operator (136 s) and the exchanged products (18 s) are built once a frequency and serve every wave and every step of an inversion.
+
 ## 11. Literature to add
 
 Searching the text and bibliographies of the live papers for each of the names below returned nothing,

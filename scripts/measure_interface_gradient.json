@@ -1,0 +1,31 @@
+{
+ "cells": 1152,
+ "parameters": 13824,
+ "omega_scaled": 40.0,
+ "times_s": {
+  "set-up, once for all frequencies": 218.4,
+  "operator at this frequency": 136.3,
+  "exchanged products, once a frequency": 18.1,
+  "one solve and its data": 96.3,
+  "one gradient": 122.7
+ },
+ "products_solve": 13,
+ "products_gradient": 14,
+ "adjoint_against_forward": 3.1292935706013934e-11,
+ "difference_steps": [
+  0.4,
+  0.2
+ ],
+ "differences_against_forward": [
+  0.00023168524219461826,
+  5.791401002549647e-05
+ ],
+ "born_gradient_relative_error": 0.13490089854692566,
+ "born_gradient_cosine": 0.9929694901426024,
+ "born_by_parameter": {
+  "lambda": 0.1762922425591736,
+  "mu": 0.13012268082951792,
+  "rho": 0.13115290943279595
+ },
+ "misfit_relative_to_data": 0.21150301841682526
+}

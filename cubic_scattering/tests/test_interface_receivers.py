@@ -95,7 +95,9 @@ def test_without_an_interface_the_field_is_the_whole_spaces(p):
     pts = np.array([[-0.05, 0.1, 0.0], [0.05, 0.3, -0.2], [-0.6, 0.1, 0.1], [0.7, -0.5, 0.4]])
     got = rec.scattered_field(res, pts)
     # every cell taken as if on the side of the receiver, directly
-    want = rec._direct(res, np.arange(len(CELLS)), pts, True, extra=4)
+    coef = rec.cell_sources(res)
+    src = rec.CellSources(res.grid, res.omega, np.arange(len(CELLS)), coef.shape[1], coef)
+    want = rec._direct(src, pts, True, extra=4)
     assert np.abs(got - want).max() < 1e-8 * np.abs(want).max()
 
 
