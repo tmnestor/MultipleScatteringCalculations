@@ -118,6 +118,8 @@ def main() -> None:
     config = load()
     rows = []
     for name, case in config["cases"].items():
+        if case["reference"] != "exact":
+            continue
         done: dict[int, dict[float, NDArray]] = {}
         for elements, step in case["runs"]:
             if finished(name, elements, step) and (

@@ -19,6 +19,7 @@ CASE_KEYS = {
     "take_off",
     "body",
     "background",
+    "reference",
     "receivers",
     "half_side",
     "arrival",
@@ -45,6 +46,11 @@ def load() -> dict:
             raise ValueError(
                 f"case {name!r}: missing or unknown keys: {wrong}. Where: {path}, cases.{name}. Should look like: the case flat-P, "
                 f"with the keys {sorted(CASE_KEYS)}. Fix: add the missing keys to cases.{name} or remove the unknown ones."
+            )
+        if case["reference"] not in ("exact", "volume-integral"):
+            raise ValueError(
+                f"case {name!r}: unknown reference {case['reference']!r}. Where: {path}, cases.{name}.reference. Should look like: "
+                "reference: exact, or reference: volume-integral. Fix: write one of the two."
             )
     return config
 

@@ -1,0 +1,45 @@
+{
+ "note": "seconds on 8 Graviton3 cores (r7g.2xlarge), 8 MPI processes, double precision, 31 December 2026",
+ "runs": {
+  "layers_n48_dt2000": {
+   "xmeshfem3D": 0.3,
+   "xgenerate_databases": 1.7,
+   "xspecfem3D": 256.8
+  },
+  "layers_n64_dt2000": {
+   "xmeshfem3D": 0.6,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 479.9
+  },
+  "layers_n64_dt1000": {
+   "xmeshfem3D": 0.5,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 924.9
+  },
+  "body_n48_dt2000": {
+   "xmeshfem3D": 0.3,
+   "xgenerate_databases": 1.7,
+   "xspecfem3D": 257.5
+  },
+  "body_n64_dt2000": {
+   "xmeshfem3D": 0.5,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 481.2
+  },
+  "body_n64_dt1000": {
+   "xmeshfem3D": 0.5,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 923.9
+  },
+  "layers-far_n72_dt2000": {
+   "xmeshfem3D": 0.7,
+   "xgenerate_databases": 5.2,
+   "xspecfem3D": 1031.5
+  },
+  "body-far_n72_dt2000": {
+   "xmeshfem3D": 0.7,
+   "xgenerate_databases": 5.2,
+   "xspecfem3D": 1025.2
+  }
+ }
+}

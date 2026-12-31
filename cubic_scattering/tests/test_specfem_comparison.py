@@ -44,7 +44,7 @@ def test_a_body_and_its_background_share_mesh_wave_and_receivers(config):
         for case in config["cases"].values()
         if case["background"]
     ]
-    assert len(pairs) == 2
+    assert len(pairs) == 4
     for body, background in pairs:
         assert body["body"] is not None and background["body"] is None
         for key in (
@@ -151,7 +151,12 @@ def test_the_transform_recovers_the_incident_pulse(config, tmp_path, monkeypatch
 
 def test_the_stored_results_cover_every_run(config):
     folder = ROOT / "comparison/specfem"
-    runs = {(name, n, float(step)) for name, case in config["cases"].items() for n, step in case["runs"]}
+    runs = {
+        (name, n, float(step))
+        for name, case in config["cases"].items()
+        if case["reference"] == "exact"
+        for n, step in case["runs"]
+    }
     rows = json.loads((folder / "check_exact.json").read_text())["rows"]
     assert runs == {(r["case"], r["elements"], float(r["step"])) for r in rows if float(r["step"]) > 0}
     assert len(json.loads((folder / "check_exact_times.json").read_text())["runs"]) == len(runs)

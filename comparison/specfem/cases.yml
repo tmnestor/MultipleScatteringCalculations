@@ -15,9 +15,13 @@ receivers:
   column: [[0, 0, -2000], [500, 300, -1000], [0, 0, -250], [0, 0, 250], [500, 300, 1000], [0, 0, 2000]]
   shell: [[1800, 0, 0], [0, 1800, 0], [0, 0, 1800], [0, 0, -1800], [1100, 1100, 1100], [-1100, 1100, -1100], [-1700, -300, 1500], [600, -2300, 400]]
 
+  # outside the body across the interface, at least 0.6 km from the interface
+  around: [[0, 0, -1500], [0, 0, 1500], [900, 600, -1200], [-900, 600, 1200], [1700, 0, -600], [1700, 0, 600], [-600, -1600, -800], [-1100, 1200, 1300]]
+
 # arrival is when the incident pulse passes the origin, duration the length of the record, both in s. SPECFEM3D's absorbing boundary sends part
 # of a scattered wave back. With the sphere the box is large enough, and the record short enough, that the scattered wave has passed every
 # receiver and nothing has yet come back from the boundary when the record ends.
+# reference is what the field is compared with: exact (check_exact.py), or volume-integral, our solver, where nothing is exact (compare_body.py).
 # background names the case without the body, whose field is taken away to leave the scattered field; null where the total field is compared.
 cases:
   flat-P:
@@ -28,6 +32,7 @@ cases:
     take_off: 20.0
     body: null
     background: null
+    reference: exact
     receivers: column
     half_side: 4000.0
     arrival: 2.3
@@ -41,6 +46,7 @@ cases:
     take_off: 20.0
     body: null
     background: null
+    reference: exact
     receivers: column
     half_side: 4000.0
     arrival: 2.3
@@ -54,6 +60,7 @@ cases:
     take_off: 20.0
     body: null
     background: null
+    reference: exact
     receivers: shell
     half_side: 6000.0
     arrival: 2.7
@@ -67,6 +74,7 @@ cases:
     take_off: 20.0
     body: {centre: [0.0, 0.0, 0.0], half_axes: [1200.0, 1200.0, 1200.0], core: 0.5, dlambda: 2.0e+9, dmu: 1.0e+9, drho: 100.0}
     background: uniform
+    reference: exact
     receivers: shell
     half_side: 6000.0
     arrival: 2.7
@@ -80,6 +88,7 @@ cases:
     take_off: 20.0
     body: null
     background: null
+    reference: exact
     receivers: shell
     half_side: 8000.0
     arrival: 3.2
@@ -93,8 +102,65 @@ cases:
     take_off: 20.0
     body: {centre: [0.0, 0.0, 0.0], half_axes: [1200.0, 1200.0, 1200.0], core: 0.5, dlambda: 2.0e+9, dmu: 1.0e+9, drho: 100.0}
     background: uniform-far
+    reference: exact
     receivers: shell
     half_side: 8000.0
     arrival: 3.2
     duration: 5.6
     runs: [[32, 0.004], [64, 0.002]]
+  layers:
+    description: Two half-spaces without a body, P wave; taken from the body to leave its scattered field
+    lower: above
+    upper: below
+    wave: p
+    take_off: 20.0
+    body: null
+    background: null
+    reference: volume-integral
+    receivers: around
+    half_side: 8000.0
+    arrival: 3.2
+    duration: 5.6
+    runs: [[48, 0.002], [64, 0.002], [64, 0.001]]
+  body:
+    description: A smooth body across the interface, P wave, against the volume-integral solver
+    lower: above
+    upper: below
+    wave: p
+    take_off: 20.0
+    body: {centre: [0.0, 0.0, 0.0], half_axes: [1200.0, 1200.0, 800.0], core: 0.5, dlambda: 8.0e+9, dmu: 8.0e+9, drho: 300.0}
+    background: layers
+    reference: volume-integral
+    receivers: around
+    half_side: 8000.0
+    arrival: 3.2
+    duration: 5.6
+    runs: [[48, 0.002], [64, 0.002], [64, 0.001]]
+  layers-far:
+    description: Two half-spaces without a body, P wave; taken from the body to leave its scattered field; larger box
+    lower: above
+    upper: below
+    wave: p
+    take_off: 20.0
+    body: null
+    background: null
+    reference: volume-integral
+    receivers: around
+    half_side: 12000.0
+    arrival: 4.2
+    duration: 6.6
+    runs: [[72, 0.002]]
+  body-far:
+    description: A smooth body across the interface, P wave, against the volume-integral solver; larger box
+    lower: above
+    upper: below
+    wave: p
+    take_off: 20.0
+    body: {centre: [0.0, 0.0, 0.0], half_axes: [1200.0, 1200.0, 800.0], core: 0.5, dlambda: 8.0e+9, dmu: 8.0e+9, drho: 300.0}
+    background: layers-far
+    reference: volume-integral
+    receivers: around
+    half_side: 12000.0
+    arrival: 4.2
+    duration: 6.6
+    runs: [[72, 0.002]]
