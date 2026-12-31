@@ -733,7 +733,20 @@ The expected orders are 2, 2 and 4. The errors are taken against the linear cell
 in a uniform medium, solved by the whole-space solver and compared with its exact field, gives 4.13 and 3.52 on the same grids, then 3.72 and 3.86 on finer ones (`scripts/measure_graded_body_control.py`).
 So on these grids the interface is no less accurate than the uniform medium; the approach to 4 on finer grids was seen only there.
 
-Step 4 has not been started.
+**Step 4 is done, 31 December 2026: the two codes agree on a body across the interface, where no exact solution exists.**
+Branch `specfem-comparison`, folder `comparison/specfem`, results in `compare_body.json` there. The body has half-axes of 1.2, 1.2 and 0.8 km and adds 8 GPa to both elastic moduli and 0.3 g/cm3 to the density
+in its core (S speed up by 10 % on one side of the interface and 5 % on the other). An inclined P wave is scattered to eight receivers outside the body, on both sides. Relative to the scattered field:
+
+| | 1.59 Hz | 3.18 Hz | 4.77 Hz |
+| --- | --- | --- | --- |
+| Error of SPECFEM3D: mesh and boundary together, upper estimates | 0.05 % | 0.20 % | 0.68 % |
+| Error of ours, 24 x 24 x 16 cells of degree one | 0.006 % | 0.04 % | 0.08 % |
+| **Difference between the two codes** | **0.03 %** | **0.05 %** | **0.10 %** |
+
+- *The test set beforehand* was a difference no larger than the measured errors together. It is met at all three frequencies, with room to spare.
+- *Our error converges as predicted.* Grids of 12, 18 and 24 cells across give orders of 4.1, 4.2 and 4.7 from their differences, where four is expected.
+- *What it does not show.* One body, one incident P wave, one contrast, and frequencies up to 3.8 S wavelengths across the body. The surface of the body is smooth; a sharp one was not tried.
+- *Cost.* Eight SPECFEM3D runs in 90 minutes on 8 Graviton cores, about US$0.85; our nine solutions about 40 minutes on the Mac.
 
 ### 10.2 Cells cut by a surface: averages fail to restore the order, cells that end at the surface do it
 
