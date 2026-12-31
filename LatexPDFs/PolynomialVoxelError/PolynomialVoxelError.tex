@@ -2650,7 +2650,11 @@ in transmission ($z_o>D$) are, for any profile,
 The first-order reflection is the Fourier transform of the profile at the wavenumber $2k$, and the
 first-order transmission its integral. In each second-order term the last integral is the local term of
 the kernel, in which both scatterings are at one point and the profile appears squared; the others are
-the two scatterings at different depths. In transmission the wave scattered twice forwards carries the
+the two scatterings at different depths. The local term contains the modulus and not the density. A
+contrast of density acts as a force, and the displacement that a force radiates is continuous where it acts; a
+contrast of modulus acts as a source of strain, and its own strain contains the $\delta(z)$ of
+$g''=-k^2g-\delta(z)/M_P$, by which the strain adjusts on the spot and keeps the traction continuous.
+In transmission the wave scattered twice forwards carries the
 contrast of velocity twice, $(a-bk^2)^2$, and the wave scattered backwards and then forwards again the
 contrast of impedance twice, $(a+bk^2)^2$. For the uniform layer ($f=1$) the integrals give
 \begin{equation}\label{eq:born1closed}
@@ -2753,6 +2757,56 @@ $4.3\times10^{-3}$, $4.8\times10^{-4}$ and $4\times10^{-5}$ at $kD=0.24$, $0.12$
 $(kD)^2$ (\path{scripts/measure_layer_bases.py}). The pairing in Eq.~\eqref{eq:defectproof} is verified
 symbolically for all nine pairs, and the projection errors are computed exactly
 (\nb{ContinuumLimit\_LayerDefect.wl}); they fall by $4^{q+1}$ for each halving of the cells.
+
+\emph{The two terms as derivatives.} In waveform inversion the medium is the unknown, and what is wanted is
+how the field changes with it. Equation~\eqref{eq:bornseries} says how: $T_1$ is the first (Fr\'echet)
+derivative of the field with respect to the medium, taken at the background and applied to the contrast, and
+$2T_2$ is the second derivative, applied to the contrast twice. That the derivatives of higher order are repeated
+scatterings is known: \citet{WuZheng2014} prove it for acoustic waves. If $u_{\mathrm{obs}}$ is a measured scattered displacement, the misfit
+$J(s)=\tfrac12\lvert u(s)-u_{\mathrm{obs}}\rvert^2$ has at the background the second derivative
+\begin{equation}\label{eq:misfit}
+  J''(0)=\lvert T_1\rvert^2-2\operatorname{Re}\bigl(u_{\mathrm{obs}}^{*}\,T_2\bigr),
+\end{equation}
+the asterisk denoting the complex conjugate. The first part is what the Gauss--Newton method keeps and the second
+what it leaves out, which \citet{Pratt1998} connect with waves scattered twice. Equation~\eqref{eq:defectlaw} is thus a statement about inversion as well:
+in the long-wave limit the relative projection error of the medium is the relative error of the second derivative
+along the profile, while the error measured in the first is smaller by two to six orders of magnitude
+(\S\ref{sec:hetero}).
+
+Two properties of the second derivative do not show in Eq.~\eqref{eq:born2explicit}, where density and modulus
+share one profile and the modulus is the parameter. First, let the two vary separately, so that
+$a(z)=\omega^2\Delta\rho(z)$ and $b(z)=\Delta M(z)$ are functions of depth. The reflection becomes
+\begin{equation}\label{eq:born2separate}
+\begin{aligned}
+  T_2^{R}=c^2\mathrm{e}^{-\mathrm{i}k(z_o+z_s)}\Bigl[&2c\int_0^D\!\!\int_z^D\bigl(a-bk^2\bigr)(z)\,
+     \bigl(a+bk^2\bigr)(z')\,\mathrm{e}^{2\mathrm{i}kz'}\,\dd z'\,\dd z\\
+     &-\frac{k^2}{M_P}\int_0^Db(z)^2\,\mathrm{e}^{2\mathrm{i}kz}\,\dd z\Bigr]:
+\end{aligned}
+\end{equation}
+the wave is scattered forwards at the shallower point, which sees the contrast of velocity, and backwards at the
+deeper one, which sees that of impedance. The products of density with modulus,
+$k^2\bigl[a(z)\,b(z')-b(z)\,a(z')\bigr]$, change sign when the two depths exchange their contrasts, and they cancel
+when the profile is common. Secondly, the local term belongs to the choice of parameter and not to the wave. Let the
+compliance $1/M$ be the parameter, and let $\gamma$ be its contrast. Then $\Delta M=-M_P^2\gamma+M_P^3\gamma^2-\dots$,
+and the part in $\gamma^2$, put into $T_1$, cancels the local term in reflection and in transmission alike; only the
+scatterings at two depths are left. The same holds at every order: the repeated scatterings at one depth
+are a geometric series, and with the first scattering they give the source
+\begin{equation}\label{eq:localsum}
+  \Delta M\Bigl[1-\frac{\Delta M}{M_P}+\Bigl(\frac{\Delta M}{M_P}\Bigr)^2-\dots\Bigr]\varepsilon^0
+    =\frac{M_P\,\Delta M}{M_P+\Delta M}\,\varepsilon^0=-M_P^2\,\gamma\,\varepsilon^0,
+\end{equation}
+which is exactly linear in $\gamma$; the sum on the right holds at any contrast, although the series converges
+only for $\lvert\Delta M\rvert<M_P$. For the layer with its modulus alone varied, at $\omega=300$\,rad\,s$^{-1}$
+($kD=0.12$), the second derivative with respect to the compliance is $0.060$ times that with respect to the modulus,
+each parameter taken relative to its background value, and the ratio falls as $kD$. At normal incidence the field
+of a thin layer is therefore much closer to linear in the compliance than in the modulus. The harmonic mean, which
+restores the order for a cell cut by an interface (\S\ref{sec:overtaking}), is the mean of the compliance.
+In three dimensions the local term depends on the direction of
+the strain, and whether another parameter would remove it has not been examined. Equation~\eqref{eq:born2separate},
+its counterpart in transmission and the cancellation agree with the second derivative of the exact layer to
+$10^{-21}$ at three frequencies. With the modulus of the whole layer raised by half, the reflection of the exact
+layer differs from the term linear in $\gamma$ by $0.4\%$, $2\%$ and $4\%$ at $kD=0.024$, $0.12$ and $0.24$, and from
+the term linear in $\Delta M$ by $50\%$ at all three (\path{scripts/check_layer_second_derivative.py}).
 
 \FloatBarrier
 
@@ -3194,6 +3248,7 @@ Stratified background, Eq.~\eqref{eq:gstrat}, normal incidence & orders $2$, $4$
 Stratified background at $20^\circ$, Eq.~\eqref{eq:reverb}, Table~\ref{tab:strat} & orders $2$, $4$, $6$ in $36$ cases; background reflection against Kennett to $5\times10^{-15}$ \\
 First-order term at $20^\circ$, Eq.~\eqref{eq:wavefactor} & $36$-pair prediction to $2\times10^{-15}$, $12$ cases, $p=0,1,2$ \\
 Projection-error law at $20^\circ$, Table~\ref{tab:obliquelaw} & $p=0,1,2$: to $6\%$ at $k_SD=0.2$, $0.6\%$ at $0.067$; graded reference by impedance march and by propagator, $10^{-12}$ \\
+Second derivative of the layer, Eq.~\eqref{eq:born2separate} & exact layer, density and modulus apart, to $10^{-21}$; local term absent for the compliance \\
 The error of $T_2$ is the single site's & same-cell part $0.998$ to $1.013$ of the law; between cells $\le0.002$ \\
 Degree $2$ at oblique incidence, Table~\ref{tab:deg2} & order $6$, P, SV and SH, against Kennett's recursion \\
 Smoothly graded sphere, \S\ref{sec:sphere} & exact solution by two routes, $2\times10^{-11}$; orders $\ord{sphere-mean-ka0.5:fit}$ and $\ord{sphere-mean-ka1:fit}$, $n_{\mathrm{sub}}=6$ to $24$ \\
