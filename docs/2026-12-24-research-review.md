@@ -1116,7 +1116,7 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
 | Error of the single-scattering (Born) gradient, body at half its contrast, data from the whole body | 13 %; its direction has a cosine of 0.993 with the right one |
 
 - *What it does not show.* One body, one wave and one frequency, with noise-free data from the same solver. The Born gradient keeps the interface in the field that
-  arrives and in the field sent back; it is wrong by 13 % here, which is modest. Stronger and larger bodies were not tried.
+  arrives and in the field sent back; it is wrong by 13 % here, which is modest. The inversions below take a stronger and a slower body; larger ones were not tried.
 - *Limits.* Field and contrast of degree 0 or 1 with the matrix-free operator. Receivers must be clear of every cell of the grid, not only of the body. The exchanged products hold as much memory again in mode factors.
 - *A small inversion* (`scripts/measure_interface_inversion.py`): the ellipsoid recovered from its scattered field at 32 receivers, for ten P and SV waves and two frequencies (0.95 and 1.59 Hz), with 3 %
   noise. The data come from cells of 0.2 km; the inversion has cells of 0.4 km and 735 unknowns, starts from the two half-spaces alone and is smoothed. Three contrasts at the core: moderate (8 GPa, 0.3 g/cm3;

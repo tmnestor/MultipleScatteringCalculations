@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """More angles and higher frequencies in the small inversion, in greyscale for print.
 
-Top: the change of mu over its value at the core of the moderate body, on the plane y = 0: the truth, and the
-body as each of the four designs of ``measure_inversion_angles_frequencies.py`` recovers it.
-Bottom: the expected error of the model by the linear theory, for the designs of ``measure_inversion_design.py``,
-each with its control, the first design with as much less noise as the richer one has more data.
+Top: the change of mu over its value at the core of the moderate body, on the plane y = 0: the truth, and
+the body as each of the four designs of ``measure_inversion_angles_frequencies.py`` recovers it.
+Bottom: the expected error of the model by the linear theory, for the designs of
+``measure_inversion_design.py``, each with its control, the first design with as much less noise as the
+richer one has more data.
 
 Run:  python scripts/plot_inversion_design.py
 Writes LatexPDFs/reports/AdjointStateGradients/figures/fig_design.pdf.
