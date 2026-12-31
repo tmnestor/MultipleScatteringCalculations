@@ -1,5 +1,6 @@
 """The inputs and the exact answers of the comparison with SPECFEM3D (comparison/specfem)."""
 
+import json
 import math
 import sys
 from pathlib import Path
@@ -146,3 +147,11 @@ def test_the_transform_recovers_the_incident_pulse(config, tmp_path, monkeypatch
     u = check_exact.spectra(config, "flat-P", 24, step)
     for f, frequency in enumerate(config["frequencies"]):
         assert np.abs(u[f] - check_exact.incident_spectrum(config, "flat-P", frequency)).max() < 1e-6
+
+
+def test_the_stored_results_cover_every_run(config):
+    folder = ROOT / "comparison/specfem"
+    runs = {(name, n, float(step)) for name, case in config["cases"].items() for n, step in case["runs"]}
+    rows = json.loads((folder / "check_exact.json").read_text())["rows"]
+    assert runs == {(r["case"], r["elements"], float(r["step"])) for r in rows if float(r["step"]) > 0}
+    assert len(json.loads((folder / "check_exact_times.json").read_text())["runs"]) == len(runs)

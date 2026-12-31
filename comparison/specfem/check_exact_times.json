@@ -1,0 +1,115 @@
+{
+ "note": "seconds on 8 Graviton3 cores (r7g.2xlarge), 8 MPI processes, double precision, 31 December 2026",
+ "runs": {
+  "flat-P_n24_dt4000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 22.6
+  },
+  "flat-P_n24_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 40.1
+  },
+  "flat-P_n32_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.6,
+   "xspecfem3D": 75.0
+  },
+  "flat-SV_n24_dt4000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 22.7
+  },
+  "flat-SV_n24_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 39.9
+  },
+  "flat-SV_n32_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.6,
+   "xspecfem3D": 75.2
+  },
+  "uniform_n24_dt4000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 15.5
+  },
+  "uniform_n24_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 25.6
+  },
+  "uniform_n32_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.6,
+   "xspecfem3D": 57.9
+  },
+  "uniform_n48_dt2000": {
+   "xmeshfem3D": 0.3,
+   "xgenerate_databases": 1.5,
+   "xspecfem3D": 182.7
+  },
+  "uniform_n48_dt1000": {
+   "xmeshfem3D": 0.3,
+   "xgenerate_databases": 1.5,
+   "xspecfem3D": 344.1
+  },
+  "uniform_n64_dt2000": {
+   "xmeshfem3D": 0.5,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 420.1
+  },
+  "sphere_n24_dt4000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 15.6
+  },
+  "sphere_n24_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.4,
+   "xspecfem3D": 25.9
+  },
+  "sphere_n32_dt2000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.6,
+   "xspecfem3D": 57.8
+  },
+  "sphere_n48_dt2000": {
+   "xmeshfem3D": 0.3,
+   "xgenerate_databases": 1.5,
+   "xspecfem3D": 182.4
+  },
+  "sphere_n48_dt1000": {
+   "xmeshfem3D": 0.3,
+   "xgenerate_databases": 1.5,
+   "xspecfem3D": 345.2
+  },
+  "sphere_n64_dt2000": {
+   "xmeshfem3D": 0.5,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 419.6
+  },
+  "uniform-far_n32_dt4000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.6,
+   "xspecfem3D": 37.5
+  },
+  "uniform-far_n64_dt2000": {
+   "xmeshfem3D": 0.5,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 482.2
+  },
+  "sphere-far_n32_dt4000": {
+   "xmeshfem3D": 0.2,
+   "xgenerate_databases": 0.6,
+   "xspecfem3D": 37.5
+  },
+  "sphere-far_n64_dt2000": {
+   "xmeshfem3D": 0.5,
+   "xgenerate_databases": 3.3,
+   "xspecfem3D": 481.0
+  }
+ }
+}
