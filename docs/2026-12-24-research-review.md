@@ -682,7 +682,7 @@ SPECFEM3D's speed is taken from one published run on another ARM processor, in s
 and only in single precision: its source says double is not supported on GPUs, and its absorbing layer is [reported not to work there](https://arxiv.org/html/2609.03644). Our layered solver has no GPU version. The L4 becomes worth its price for a much larger model. The whole comparison,
 with checks and a finer mesh, should stay below US$20.
 
-*What must be added to our solver.*
+*What must be added to our solver* (both done on 31 December 2026, see below).
 
 1. A contrast that varies within the cell. `cell_contrasts` takes one value for each cell, which gives second order only in a graded body.
 2. Receivers away from the body. The solver returns fields in its cells, and a cell without contrast serves as a receiver; this has not been tried for a plane of them outside the body.
@@ -716,7 +716,24 @@ The comparison code goes on a branch of its own; this review and the solver stay
   set for an S wave, and a tolerance too small for a mesh of cubes. The patches and two traps are described in the folder's README.
 - *Cost.* 22 runs in 57 minutes on 8 Graviton cores, about US$0.65 for the machine including its idle time.
 
-Steps 3 and 4 have not been started.
+**Step 3 is done, 31 December 2026: the layered solver has both additions.**
+
+- *A contrast that varies within the cell.* `GradedBody` in `cubic_scattering/interface_solver.py`: a profile times one contrast on each side of the interface.
+- *Receivers outside the body.* `scattered_field` in `cubic_scattering/interface_receivers.py`: displacement and strain at any point on either side, at least one half-width of a cell from the body.
+  It agrees with the solver's own receiver cells to 1e-6, and displacement and traction are continuous across the interface to 1e-7.
+- *Convergence.* An ellipsoid with a graded shell across the interface, contrast 0.3, five receivers outside (`scripts/measure_interface_graded_body.py`, results beside it):
+
+| Field, contrast in a cell | Error with 4, 6, 8, 12 cells across | Order from the differences between three grids |
+| --- | --- | --- |
+| constant, constant | 2.3e-02, 9.6e-03, 5.3e-03, not run | 2.30 |
+| linear, constant | 3.0e-02, 1.2e-02, 6.8e-03, not run | 2.26 |
+| linear, linear | 2.9e-03, 5.8e-04, 2.0e-04, 3.9e-05 | 4.04 (4, 6, 8), 3.61 (6, 8, 12) |
+
+The expected orders are 2, 2 and 4. The errors are taken against the linear cells extrapolated from 8 and 12 across; the orders need no reference. The dip to 3.61 belongs to the body and not to the interface: a graded sphere
+in a uniform medium, solved by the whole-space solver and compared with its exact field, gives 4.13 and 3.52 on the same grids, then 3.72 and 3.86 on finer ones (`scripts/measure_graded_body_control.py`).
+So on these grids the interface is no less accurate than the uniform medium; the approach to 4 on finer grids was seen only there.
+
+Step 4 has not been started.
 
 ### 10.2 Cells cut by a surface: averages fail to restore the order, cells that end at the surface do it
 
