@@ -6,7 +6,15 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from measure_interface_inversion import differences, nodes_to_cells, phases, waves_at  # noqa: E402
+from measure_interface_inversion import (
+    COARSE,
+    Problem,
+    differences,
+    grid_of,
+    nodes_to_cells,
+    phases,
+    waves_at,
+)  # noqa: E402
 
 ACROSS, DEEP = 4, 2
 
@@ -42,3 +50,15 @@ def test_data_of_two_grids_refer_to_the_same_point():
         for (kx, ky, _), phase in zip(waves_at(omega), phases(omega, side), strict=True):
             at_the_centre = np.exp(1j * (kx + ky) * (-side / 2))
             np.testing.assert_allclose(at_the_centre * phase, 1.0, rtol=1e-14)
+
+
+def test_the_least_stiffness_finds_a_corner_without_rigidity():
+    """Nothing changed gives one; mu taken to zero at one corner of one cell of medium A gives zero there."""
+    problem = Problem.__new__(Problem)
+    problem.grid, problem.core = grid_of(*COARSE[:2]), np.ones(3)
+    model = np.zeros((len(problem.grid.idx), 4, 3))
+    assert problem.least_stiffness(model) == 1.0
+    cell = int(np.flatnonzero(problem.grid.idx[:, 0] < 0)[0])
+    mu = 2.5 * 3.0**2
+    model[cell, :, 1] = -mu * np.array([0.25, 0.25, 0.25, 0.25])  # the sum at the corner (1, 1, 1)
+    np.testing.assert_allclose(problem.least_stiffness(model), 0.0, atol=1e-14)

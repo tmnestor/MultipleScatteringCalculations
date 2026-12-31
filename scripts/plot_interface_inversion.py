@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The small inversions of ``measure_interface_inversion.py``, in greyscale for print.
 
-Rows one and two: for the moderate and the strong body, the change of mu over its value at the body's core on the
-plane y = 0: the truth in the inversion's cells, then each way of inverting at the smoothing chosen by the
-discrepancy principle, or at the least model error where no fit is good enough.
-Row three: for each body, the error of the model against the misfit, along the range of smoothing weights.
+The upper rows: for the moderate, the strong and the slow body, the change of mu over its value at the
+body's core on the plane y = 0: the truth in the inversion's cells, then each way of inverting at the
+smoothing chosen by the discrepancy principle, or at the least model error where no fit is good enough. The
+last row: for each body, the error of the model against the misfit, along the range of smoothing weights.
 
 Run:  python scripts/plot_interface_inversion.py
 Writes LatexPDFs/reports/AdjointStateGradients/figures/fig_inversion.pdf.
@@ -54,7 +54,9 @@ def section(cells: np.ndarray, model: np.ndarray) -> np.ndarray:
     return image
 
 
-def draw_sections(fig: plt.Figure, cell: SubplotSpec, body: str, record: dict, top: float) -> None:
+def draw_sections(
+    fig: plt.Figure, cell: SubplotSpec, body: str, record: dict, top: float, last: bool
+) -> None:
     """One row: the truth and the three recovered models."""
     cells, ways = np.array(record["cells"]), record["ways"]
     models = [("Truth", np.array(record["truth"]))]
@@ -70,8 +72,9 @@ def draw_sections(fig: plt.Figure, cell: SubplotSpec, body: str, record: dict, t
         ax.axhline(0.0, color=INK, lw=0.7, ls=(0, (4, 2)))
         ax.plot(1.2 * np.cos(angle), 0.8 * np.sin(angle), color=INK, lw=0.8)
         ax.set_title(label.replace(" Jac", "\nJac"), fontsize=7.5, color=INK)
-        ax.set_xlabel("x (km)")
         ax.set_xticks([-1, 0, 1])
+        if last:
+            ax.set_xlabel("x (km)")
         ax.set_yticks([-1, 0, 1])
         if i == 0:
             ax.set_ylabel(f"{body.capitalize()} body\nDepth z (km)")
@@ -107,10 +110,10 @@ def draw_paths(ax: plt.Axes, body: str, record: dict) -> None:
     ax.set_title(f"{body.capitalize()} body", fontsize=7.5, color=INK)
     ax.set_xscale("log")
     ax.set_xticks([1, 2, 5, 10, 20, 50], ["1", "2", "5", "10", "20", "50"])
-    ax.set_xlim(0.8, 50)
+    ax.set_xlim(0.8, 60)
     ax.minorticks_off()
     ax.set_xlabel("Misfit over the number of data")
-    ax.set_ylim(0.2, 0.6)  # single scattering goes on rising with less smoothing
+    ax.set_ylim(0.2, 0.65)  # single scattering goes on rising with less smoothing
     ax.spines[["top", "right"]].set_visible(False)
 
 
@@ -128,25 +131,28 @@ def main() -> None:
             "pdf.fonttype": 42,
         }
     )
-    fig = plt.figure(figsize=(6.4, 6.4), constrained_layout=True)
-    grid = fig.add_gridspec(3, 1, height_ratios=[1, 1, 1.7])
+    fig = plt.figure(figsize=(6.4, 7.6), constrained_layout=True)
+    grid = fig.add_gridspec(len(records) + 1, 1, height_ratios=[1] * len(records) + [1.7])
     drawn = [
         section(np.array(r["cells"]), np.array(shown(way)["model"])).max()
         for r in records.values()
         for way in r["ways"].values()
     ]
     top = max(1.0, *(float(v) for v in drawn))  # one scale for both bodies
-    pair = grid[2].subgridspec(1, 2)
-    first = None
+    panels = grid[len(records)].subgridspec(1, len(records))
+    first: plt.Axes | None = None
     for i, (body, record) in enumerate(records.items()):
-        draw_sections(fig, grid[i], body, record, top)
-        ax = fig.add_subplot(pair[0, i], sharex=first, sharey=first)
+        draw_sections(fig, grid[i], body, record, top, last=i == len(records) - 1)
+        ax = fig.add_subplot(panels[0, i], sharex=first, sharey=first)
         draw_paths(ax, body, record)
         if first is None:
             ax.set_ylabel("Relative error of the model")
             first = ax
         else:
-            ax.legend(frameon=False, handlelength=3.2, loc="upper center", bbox_to_anchor=(0.47, 0.94))
+            ax.tick_params(labelleft=False)
+    assert first is not None  # the record holds at least one body
+    handles, labels = first.get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, handlelength=3.2, ncols=3, loc="outside lower center")
     OUT.parent.mkdir(exist_ok=True)
     fig.savefig(OUT)
     print(OUT)

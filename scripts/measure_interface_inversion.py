@@ -1,11 +1,15 @@
 """A small inversion: the ellipsoid across the interface recovered from its scattered field, with and
-without multiple scattering.
+without
+multiple scattering.
 
 THE TRUTH is the smooth ellipsoid of the Interface paper's comparison with an independent code: half-axes
-1.2, 1.2 and 0.8 km, centred on the interface. Two contrasts at its core: ``moderate``, that of the
-comparison, 8 GPa in lambda and mu and 0.3 g/cm3 in rho; and ``strong``, 24 GPa and 0.6 g/cm3, which gives P
+1.2, 1.2 and 0.8 km, centred on the interface. Three contrasts at its core: ``moderate``, that of the
+comparison, 8 GPa in lambda and mu and 0.3 g/cm3 in rho; ``strong``, 24 GPa and 0.6 g/cm3, which gives P
 velocities of 6.6 and 7.5 km/s on the two sides, S velocities of 3.9 and 4.2 and densities of 3.1 and 3.4,
-those of dense mafic and ultramafic rocks.
+those of dense mafic and ultramafic rocks; and ``slow``, -12 GPa and -0.3 g/cm3, which gives 3.5 and 5.7
+km/s, 2.2 and 3.1 km/s, and 2.2 and 2.5 g/cm3, those of shales and porous sandstones above and of sound
+sediments below. A slower body has S waves too short for the inversion's cells. A step of the inversion that
+would leave no solid (mu, the bulk modulus or rho not positive somewhere) is halved.
 
 THE DATA are the scattered displacement at 32 receivers, a square of 4 x 4 at 1.8 km on each side of the
 interface, for ten plane waves out of medium A (P at 25 and SV at 20 degrees from the normal, each from four
@@ -24,7 +28,8 @@ record holds the number.) The inversion knows the two half-spaces and starts fro
 the first sum over real and imaginary parts, each over the standard deviation of its noise, m the changes
 over those at the core, D the differences between neighbouring nodes. The weight alpha is lowered by factors
 of sqrt(10) from a large value, each solution the start of the next, until the misfit falls to the noise; at
-each weight it steps until the objective falls by less than a thousandth. Three ways, with the same data,
+each weight it steps until the objective falls by less than a thousandth, or eight times. Three ways,
+with the same data,
 weights and D:
 
 - ``full``: Gauss-Newton with the exact Jacobian (one transposed solve for each receiver and component);
@@ -34,7 +39,7 @@ weights and D:
 
 WHAT IS COMPARED. The misfit over the number of data, and the error of the model: the root mean square of
 its difference from the truth over that of the truth, each as linear functions in the cells. The noise alone
-gives a misfit of one; the error of the inversion's own grid adds to it, and the truth reaches about 1.2.
+gives a misfit of one; the error of the inversion's own grid adds to it, and the truth reaches 1.2 to 1.4.
 Two choices of alpha: the largest whose misfit falls to that of the truth (the discrepancy principle; the
 truth is known here, and in practice the grid's error would be estimated on a trial model), and the one of
 least model error, which shows each way at its best.
@@ -65,7 +70,11 @@ from cubic_scattering.interface_gradient import LinearisedScattering, jacobian, 
 OUT = Path(__file__).with_suffix(".json")
 DATA = OUT.with_name("measure_interface_inversion_data.json")
 A, B, H = ReferenceMedium(5.0, 3.0, 2.5), ReferenceMedium(6.5, 3.6, 2.8), 0.05
-BODIES = {"moderate": (8.0, 8.0, 0.3), "strong": (24.0, 24.0, 0.6)}  # at the core: GPa, GPa, g/cm3
+BODIES = {  # the changes at the core: GPa, GPa, g/cm3
+    "moderate": (8.0, 8.0, 0.3),
+    "strong": (24.0, 24.0, 0.6),
+    "slow": (-12.0, -12.0, -0.3),
+}
 HALF_AXES = np.array([0.8, 1.2, 1.2])  # z, x, y, km
 OMEGAS = (6.0, 10.0)  # rad/s
 NOISE = 0.03
@@ -202,6 +211,20 @@ class Problem:
         """The cells' coefficients, (N, 4, 3), of the values m at the nodes, (nodes, 3)."""
         return (self.to_cells @ m).reshape(self.truth.shape)
 
+    def least_stiffness(self, model: NDArray) -> float:
+        """The least of mu, of the bulk modulus and of rho over all corners of the cells, each over its
+        value in the
+        half-space there; a real solid has all three positive."""
+        above = self.grid.idx[:, 0] < 0
+        rho = np.where(above, A.rho, B.rho)
+        mu = rho * np.where(above, A.beta, B.beta) ** 2
+        lam = rho * np.where(above, A.alpha, B.alpha) ** 2 - 2 * mu
+        signs = np.array([[1, z, x, y] for z in (-1, 1) for x in (-1, 1) for y in (-1, 1)])
+        d_lam, d_mu, d_rho = np.moveaxis(np.einsum("ca,nal->ncl", signs, model * self.core), -1, 0)
+        bulk = lam + 2 * mu / 3
+        ratios = (d_mu / mu[:, None], (d_lam + 2 * d_mu / 3) / bulk[:, None], d_rho / rho[:, None])
+        return 1 + min(float(x.min()) for x in ratios)
+
     def scatterings(self, model: NDArray) -> list[list[LinearisedScattering]]:
         """Every wave at every frequency for the cells' coefficients, (N, 4, 3), over the core's."""
         self.solves += len(OMEGAS) * len(WAVES)
@@ -288,6 +311,9 @@ def invert(problem: Problem, full: bool, j0: NDArray) -> list[dict]:
             now, length = objective(m, residual, alpha), 1.0
             while length > 0.1:
                 trial = m + length * (wanted - m)
+                if problem.least_stiffness(problem.cells(trial)) <= 0:  # no solid
+                    length /= 2
+                    continue
                 waves_t = problem.scatterings(problem.cells(trial))
                 residual_t = problem.residual(waves_t)
                 if objective(trial, residual_t, alpha) <= now * (1 + 1e-9):
@@ -301,9 +327,11 @@ def invert(problem: Problem, full: bool, j0: NDArray) -> list[dict]:
                 break
         out.append(problem.entry(alpha, problem.cells(m), residual))
         out[-1] |= {"steps": steps, "solves_so_far": problem.solves}
+        out[-1]["least_stiffness"] = problem.least_stiffness(problem.cells(m))
         print(
             f"  alpha {alpha:8.3g}  misfit {out[-1]['misfit_over_data']:9.4f}  "
-            f"model error {out[-1]['model_error']:.4f}  steps {steps}  solves {problem.solves}",
+            f"model error {out[-1]['model_error']:.4f}  steps {steps}  solves {problem.solves}  "
+            f"least stiffness {out[-1]['least_stiffness']:.3f}",
             flush=True,
         )
         if out[-1]["misfit_over_data"] <= 1.0:

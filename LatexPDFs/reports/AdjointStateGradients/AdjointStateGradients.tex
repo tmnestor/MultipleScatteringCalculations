@@ -93,9 +93,10 @@ against the exact thin-layer reflection, a dot-product test, and a Taylor test a
 nonlinear misfit. The last two reach spectral radius $0.74$--$0.80$.
 Section \ref{sec:three} carries the gradient to three dimensions, for a body across a welded interface
 solved by Galerkin cells: one transposed solve again serves every parameter, and it agrees with the forward
-derivative to $3\times10^{-11}$. In a small inversion of a moderate and of a strong body, the predicted data need the multiple
-scattering, but the Jacobian hardly does: that of single scattering fits the data with as good a model, for a
-sixth to a quarter of the solves.
+derivative to $3\times10^{-11}$. In small inversions of a moderate, a strong and a slow body, the predicted data need the multiple
+scattering, but the Jacobian little: that of single scattering fits the data with nearly as good a model, for a
+sixth to three eighths of the solves. More angles of incidence and higher frequencies sharpen the models; more
+receivers hardly do.
 \end{abstract}
 
 \bigskip
@@ -885,12 +886,15 @@ The derivative is of use if a body can be recovered with it. The question here i
 is worth in that: in the predicted data, and in the derivative. The script is
 \nolinkurl{measure_interface_inversion.py}.
 
-\paragraph{Data.} The body is the ellipsoid of \S\ref{sec:three-measured}, between the same two half-spaces, with two
+\paragraph{Data.} The body is the ellipsoid of \S\ref{sec:three-measured}, between the same two half-spaces, with three
 contrasts at its core. The \emph{moderate} body is the one above: $8$\,GPa in $\lambda$ and $\mu$ and
 $0.3$\,g\,cm$^{-3}$ in $\rho$. The \emph{strong} body has $24$\,GPa and $0.6$\,g\,cm$^{-3}$, which gives at the core, on the sides of
 media A and B, $\alpha=6.6$ and $7.5$\,km\,s$^{-1}$, $\beta=3.9$ and $4.2$\,km\,s$^{-1}$ and $\rho=3.1$ and
-$3.4$\,g\,cm$^{-3}$, the values of dense mafic and ultramafic rocks. Single scattering misses the data of the moderate body by
-$18\%$ and those of the strong one by $55\%$. Ten plane waves arrive out of medium A: P at $25^\circ$ and SV at $20^\circ$ from the normal, each from four
+$3.4$\,g\,cm$^{-3}$, the values of dense mafic and ultramafic rocks. The \emph{slow} body has $-12$\,GPa and $-0.3$\,g\,cm$^{-3}$, which gives
+$\alpha=3.5$ and $5.7$\,km\,s$^{-1}$, $\beta=2.2$ and $3.1$\,km\,s$^{-1}$ and $\rho=2.2$ and $2.5$\,g\,cm$^{-3}$, those of
+shales or porous sandstones above the interface and of firmer sediments below it. A slower one was tried and set aside: with $-16$\,GPa in $\mu$ its S waves are too short for the
+cells of the inversion, whose own error passes twice the noise. Single scattering misses the data of the three bodies by
+$18\%$, $55\%$ and $36\%$. Ten plane waves arrive out of medium A: P at $25^\circ$ and SV at $20^\circ$ from the normal, each from four
 sides, and each at normal incidence. The $32$ receivers form a square of $4\times4$, $3.6$\,km wide, at $1.8$\,km on each
 side of the interface, and record the three components of the scattered displacement at $\omega=6$ and
 $10$\,rad\,s$^{-1}$ ($0.95$ and $1.59$\,Hz): $3840$ real numbers. The data are computed on $12\times12\times8$ cells of $0.2$\,km, with a contrast
@@ -900,7 +904,7 @@ linear in each cell, and Gaussian noise of $3\%$ of the root mean square of each
 does not invert its own output. The unknowns are the changes of $\lambda$, $\mu$ and $\rho$ at the
 $7\times7\times5$ inner corners of the cells, joined linearly and zero on the box: $735$ numbers, collected in $m$ in units of
 the changes at the core. Each cell takes the projection of that field on $1,\xi_z,\xi_x,\xi_y$. With this contrast the grid's own
-error, for the true body, is $0.43$ and $0.47$ of the noise for the two bodies. With a contrast uniform in each cell it would be $4.3$ and $4.1$ times the noise, and
+error, for the true body, is $0.43$, $0.47$ and $0.59$ of the noise for the three bodies. With a contrast uniform in each cell it would be more than four times the noise, and
 even the true body would not fit the data.
 
 \paragraph{Method.} The two half-spaces are known and the starting model has no body. The inversion minimises
@@ -909,7 +913,7 @@ even the true body would not fit the data.
 \end{equation}
 where $i$ runs over the real and imaginary parts, $\sigma_i$ is the standard deviation of their noise, and $\mathbf D m$ holds the
 differences between neighbouring corners. The weight $\alpha$ falls from $10^3$ in steps of $\sqrt{10}$, with
-Gauss--Newton steps at each until \eqref{eq:three-objective} falls by less than a thousandth, and each solution starts the next. With so few receivers the whole Jacobian is formed: one transposed solve
+Gauss--Newton steps at each until \eqref{eq:three-objective} falls by less than a thousandth, or for eight steps, and each solution starts the next. A step that would leave no solid somewhere, with $\mu$, the bulk modulus or $\rho$ negative, is halved. With so few receivers the whole Jacobian is formed: one transposed solve
 \eqref{eq:three-vjp} for each receiver and component serves all ten waves (\nolinkurl{jacobian}). Three ways
 are compared, with the same data, weights and $\mathbf D$:
 \begin{itemize}
@@ -920,7 +924,7 @@ are compared, with the same data, weights and $\mathbf D$:
 \end{itemize}
 
 \paragraph{What is compared.} The \emph{misfit} is the first sum of \eqref{eq:three-objective} over the number of data.
-The noise alone would give $1$; with the grid's own error the true body gives $1.20$ or $1.23$. A fit much below that is a fit to noise and grid error.
+The noise alone would give $1$; with the grid's own error the true body gives $1.20$, $1.23$ or $1.38$. A fit much below that is a fit to noise and grid error.
 The \emph{error of the model} is the root mean square of its difference from the truth over that of the truth.
 The nodal model nearest to the truth has an error of $0.136$, the least that these unknowns allow. Two choices of
 $\alpha$ are listed: the largest at which the misfit falls to that of the true body, and the one of least model error,
@@ -941,6 +945,11 @@ Exact Jacobian & $1.17$, $0.266$ & $1.09$, $0.251$ & $1928$ \\
 Single scattering & never; $20.8$ at the least $\alpha$ & $29.0$, $0.452$ & \\
 Single-scattering Jacobian & $1.16$, $0.282$ & $1.15$, $0.278$ & $500$ \\
 Exact Jacobian & $1.16$, $0.288$ & $1.03$, $0.257$ & $2140$ \\
+\addlinespace
+\multicolumn{4}{@{}l}{\emph{Slow body} (misfit of the true body $1.38$)} \\
+Single scattering & never; $23.3$ at the least $\alpha$ & $38.5$, $0.584$ & \\
+Single-scattering Jacobian & $1.28$, $0.285$ & $1.18$, $0.279$ & $880$ \\
+Exact Jacobian & $1.20$, $0.275$ & $1.12$, $0.269$ & $2352$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -950,40 +959,135 @@ Exact Jacobian & $1.16$, $0.288$ & $1.03$, $0.257$ & $2140$ \\
 \begin{figure}[p]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_inversion}
-\caption{The small inversion. Rows one and two, for the moderate and the strong body: the change of $\mu$ over its value
-at the core, on the plane $y=0$. Truth is the true body as the cells of the inversion hold it. The next three are
-the models marked by the filled or enlarged symbols in row three: at the true body's misfit where that is reached, and
-for single scattering, which never reaches it, at its least model error. The outline is the edge of the true body and the
-broken line the interface. Row three: the error of the model against the misfit. Each symbol is one weight $\alpha$, which
-falls along each curve from right to left; the vertical line is the misfit of the true body. The curves of single scattering go
-on beyond the frame, to errors of $2.7$ and $5.8$.}
+\caption{The small inversion. The upper rows, for the moderate, the strong and the slow body: the change of $\mu$ over its
+value at the core, on the plane $y=0$. Truth is the true body as the cells of the inversion hold it. The next three
+are the models marked by the filled or enlarged symbols in the last row: at the true body's misfit where that is
+reached, and for single scattering, which never reaches it, at its least model error. The outline is the edge of the
+true body and the broken line the interface. The last row: the error of the model against the misfit. Each symbol
+is one weight $\alpha$, which falls along each curve from right to left; the vertical line is the misfit of the true
+body. The curves of single scattering go on beyond the frame, to errors of $2.7$, $5.8$ and $7.2$.}
 \label{fig:three-inversion}
 \end{figure}
 
-\paragraph{Result.} \emph{The predicted data need the multiple scattering.} With single scattering throughout, neither body's data
-can be fitted: the misfit stays above $4.4$ for the moderate body and above $20$ for the strong one. When $\alpha$ is lowered, the model turns
-the missing scattering into structure, and its error grows nearly ninefold and nearly thirteenfold.
+\paragraph{Result.} \emph{The predicted data need the multiple scattering.} With single scattering throughout, no body's data
+can be fitted: the misfit stays above $4.4$ for the moderate body and above $20$ for the other two. When $\alpha$ is lowered, the model
+turns the missing scattering into structure, and its error grows about tenfold.
 
-\emph{The derivative hardly needs it.} With the right predicted data, the Jacobian at zero contrast reaches the true body's misfit for
-both bodies, with the same error of the model as the exact Jacobian, for a sixth of the solves with the moderate body and a quarter
-with the strong one. The likely reason is that the residual decides where an inversion stops and the Jacobian mostly how it gets there: once the
-residual is small, the error that a wrong Jacobian makes, which is in proportion to it, is small too.
+\emph{The derivative needs it little.} With the right predicted data, the Jacobian at zero contrast reaches the true body's misfit for
+all three bodies. For the two fast bodies its model there is as good as that of the exact Jacobian, for a sixth and a quarter of
+the solves. For the slow body it is slightly worse, $0.285$ against $0.275$, for three eighths of the solves. The likely
+reason is that the residual decides where an inversion stops and the Jacobian mostly how it gets there: once the residual is small, the
+error that a wrong Jacobian makes, which is in proportion to it, is small too.
 
-The strong body does show a difference below that misfit. The single-scattering Jacobian stops at $1.15$, whatever the
-weight, while the exact one goes on, and at its best its model is better by a twelfth, $0.257$ against $0.278$. That best lies at a misfit of
-$1.03$, below the $1.23$ of the true body, where only a known answer shows that the model still improves. With the moderate body the
-best models differ by one part in a hundred.
+\emph{Where the exact one gains.} It takes fewer steps where the residual is still large. With the slow body at the greatest weight, eight steps with the
+single-scattering Jacobian leave a misfit of $9.0$, and five with the exact one $4.7$. It also goes on where the other stalls, at $1.15$ for the strong
+body and $1.17$ for the slow one, but below the misfit of the true body, where only a known answer shows whether the model still improves. Its best
+models are better by a hundredth, a twelfth and a thirtieth. (For the slow body it came to the true body's misfit within $10^{-4}$ of it at
+the weight before the one listed, after $1928$ solves.)
 
-All three ways put the bodies in their place (Figure~\ref{fig:three-inversion}), across the interface. With multiple scattering in the data the models are also
-too compact: at the centre the recovered change of $\mu$ is $1.8$ to $2.0$ times the true one, and the flat core comes out as a peak. The smoothing
-and the wavelengths, between $1.9$ and $6.8$\,km, against a body of $2.4\times2.4\times1.6$\,km, are the likely causes; the present test does
-not separate them.
+With multiple scattering in the data, all the bodies come out in their place (Figure~\ref{fig:three-inversion}), across the interface. The two fast
+ones are too compact: at the centre the recovered change of $\mu$ is $1.8$ to $2.0$ times the true one, and the flat core comes out as a
+peak. The slow body, in which the waves are shorter, is less so, with $1.3$ and $1.4$ times. That points to resolution as the cause, which
+\S\ref{sec:three-design} takes up.
 
 \paragraph{Limits.} This is one shape, one draw of the noise and a known background, with receivers close to the body on both sides of it. The
-data come from the same solver on a finer grid, not from an independent code. Both bodies are faster and denser than their surroundings and at
-most $1.3$ of the shortest wavelengths across; a slow body, or one of many wavelengths, for which the phase of the field inside departs
-further from that of the half-spaces, was not tried.
+data come from the same solver on a finer grid, not from an independent code. The bodies are at
+most $1.8$ of the shortest wavelengths in them across; one of many wavelengths, for which the phase of the field inside departs further
+from that of the half-spaces, was not tried.
 
+\subsection{More angles or higher frequencies?}\label{sec:three-design}
+
+What limits these models: the noise, or what the data can show? And which addition would show more? A linear study answers this
+for many designs at once, and the solver then tests four of them.
+
+\paragraph{Linear study} (\nolinkurl{measure_inversion_design.py}). Around the half-spaces without a body the derivative of the
+data needs no solve. With $\mathbf J$ that derivative over the noise, $\mathbf G=\mathbf J^{\T}\mathbf J$ and $t$ the true model, the smoothed solution is
+\begin{equation}\label{eq:three-resolution}
+  \hat m=\mathbf B\,\mathbf G\,t+\text{noise},\qquad \mathbf B=(\mathbf G+\alpha\mathbf D^{\T}\mathbf D)^{-1},\qquad
+  \operatorname{cov}\hat m=\mathbf B\,\mathbf G\,\mathbf B .
+\end{equation}
+Its expected error has therefore two parts: what the data and the smoothing do not show, $\mathbf B\mathbf Gt-t$, and the noise let
+through. Both are computed without a draw of the noise, and $\alpha$ is the one of least expected error. The noise is $3\%$ at each frequency,
+as before; the cells are of $0.2$\,km, in a box of $2.8\times2.8\times2.0$\,km with $4563$ unknowns.
+
+The first design is the one used so far. Fifty waves in place of its ten are P and SV at $15^\circ$, $30^\circ$ and $45^\circ$ from the normal, each from
+eight sides, and at normal incidence. The further receivers are $32$ more, in squares of $7.2$\,km on both sides of the interface. The higher frequencies are
+$16$ and $24$\,rad\,s$^{-1}$ ($2.5$ and $3.8$\,Hz). Since more waves are also more data, which average the noise, each design has a
+\emph{control}: the first design with its noise lowered by the square root of the ratio of the numbers of data. Only a gain beyond the control
+comes from the angles or the frequencies themselves.
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{0.42\textwidth}rrrr@{}}
+\toprule
+Design & Expected error & Not shown & Noise & Control \\
+\midrule
+First: 10 waves, 32 receivers, 6 and 10\,rad\,s$^{-1}$ & $0.247$ & $0.233$ & $0.080$ & \\
+64 receivers & $0.237$ & $0.224$ & $0.079$ & $0.240$ \\
+50 waves & $0.203$ & $0.186$ & $0.081$ & $0.231$ \\
+50 waves and 64 receivers & $0.189$ & $0.172$ & $0.080$ & $0.223$ \\
+16\,rad\,s$^{-1}$ added & $0.179$ & $0.160$ & $0.081$ & $0.243$ \\
+16 and 24\,rad\,s$^{-1}$ added & $0.127$ & $0.116$ & $0.051$ & $0.240$ \\
+16 and 24\,rad\,s$^{-1}$ alone & $0.136$ & $0.125$ & $0.053$ & $0.247$ \\
+50 waves, 16 and 24\,rad\,s$^{-1}$ added & $0.090$ & $0.085$ & $0.029$ & $0.223$ \\
+All of these & $0.080$ & $0.075$ & $0.027$ & $0.215$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The first row answers the first question: of the error, nearly all is what the data do not show. That is why more data of
+the same kind help little: with ten times as many, the control goes only from $0.247$ to $0.223$.
+
+\paragraph{With all multiple scattering} (\nolinkurl{measure_inversion_angles_frequencies.py}). Four designs were then run through the solver for the moderate body, with the
+single-scattering Jacobian and the exact residual, the way that \S\ref{sec:three-inversion} recommends. For the shorter waves the inversion has
+$10\times10\times8$ cells of $0.267$\,km, with $1701$ unknowns, and the data come from cells of $0.2$\,km; at $16$\,rad\,s$^{-1}$ the
+inversion's grid is off by $1.1\%$. The four share both grids. The models below are those at the misfit of the true body.
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{0.36\textwidth}rrrr@{}}
+\toprule
+Design & Misfit of the true body & Misfit & Error of the model & Solves \\
+\midrule
+10 waves, 6 and 10\,rad\,s$^{-1}$ & $1.02$ & $0.98$ & $0.235$ & $420$ \\
+50 waves, 6 and 10\,rad\,s$^{-1}$ & $1.00$ & $0.99$ & $0.196$ & $1800$ \\
+10 waves, 6, 10 and 16\,rad\,s$^{-1}$ & $1.05$ & $1.02$ & $0.201$ & $540$ \\
+50 waves, 6, 10 and 16\,rad\,s$^{-1}$ & $1.04$ & $1.02$ & $0.164$ & $2700$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_design}
+\caption{More angles and higher frequencies. Top: the change of $\mu$ over its value at the core of the moderate body, on the plane
+$y=0$: the truth, and the models of the last table, with all multiple scattering in the data. The outline is the edge of the
+true body and the broken line the interface. Bottom: the expected error of the model by the linear study. A filled
+symbol is a design and carries its value; the open symbol joined to it is its control, the first design with as much less noise as the richer one has
+more data. The distance between them is what the angles, receivers or frequencies themselves bring.}
+\label{fig:three-design}
+\end{figure}
+
+\paragraph{Result.} Both help, and they add up (Figure~\ref{fig:three-design}). In the linear study the frequency helps more than the
+angles, for fewer data. One frequency more takes the error from $0.247$ to $0.179$ with half as many data again, and five times the waves take it to $0.203$. The two higher frequencies
+alone, with as many data as the first design, nearly halve it. More receivers add almost nothing beyond their control. The solver confirms the gains, with all multiple scattering in the data. The first design
+leaves an error of $0.235$, the angles $0.196$, the frequency $0.201$ and both $0.164$. There the angles and the frequency are worth the same,
+but the frequency takes $540$ solves and the angles $1800$.
+
+The models show what the number does not. The angles flatten the peak of the first design into something like the true core. The
+frequency sharpens the shell, but overshoots there and leaves a dip at the centre that is not in the body; the linear
+study has the same dip, with $0.64$ of the true change of $\mu$ at the centre, and with $24$\,rad\,s$^{-1}$ as well it is gone ($1.21$). It is a band of
+wavenumbers still missing, and not an effect of multiple scattering.
+
+The reason is the range of wavenumbers that the data hold. A wave that arrives along the unit vector $\hat{\mathbf s}$ and leaves along
+$\hat{\mathbf r}$ sees the Fourier component of the body at $\omega(\hat{\mathbf r}/c_r-\hat{\mathbf s}/c_s)$, $c_s$ and $c_r$ its speeds before
+and after. The frequency scales the whole of that set outwards; angles fill it in, but cannot pass its edge, $2\omega/\beta$. The first design lacks the large
+wavenumbers that make a flat core and a sharp shell, and gives a smooth peak instead.
+
+\paragraph{Limits.} The linear study leaves out multiple scattering and assumes that the inversion arrives. At high frequency that is not given: the higher frequencies were
+used here with the lower ones, and alone they may lead an inversion that starts from no body to a wrong model. The noise is $3\%$ at every frequency, where real noise and
+attenuation would weigh against the higher ones. $24$\,rad\,s$^{-1}$ was not run through the solver, for which the cells would have to be
+smaller still. All waves come from one side.
 %==============================================================================
 \section{Status}\label{sec:status}
 %==============================================================================
@@ -1011,7 +1115,7 @@ Reference-layer gradient & 1-D term gated elsewhere; coupling terms \unval & \S\
 \midrule
 Gradient code, 2\textonehalf-D, one $k_y$ node & built; passes A0--A5 & \S\ref{sec:impl} \\
 Gradient code, 3-D layered Galerkin solver & built; \meas, $3\times10^{-11}$ & \S\ref{sec:three-measured} \\
-Inversion in three dimensions & two small synthetic cases & \S\ref{sec:three-inversion} \\
+Inversion in three dimensions & small synthetic cases, three bodies & \S\ref{sec:three-inversion} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1061,13 +1165,15 @@ the operator's scale (\S\ref{sec:a1b}).
 
 \vfill
 \noindent\rule{\linewidth}{0.4pt}\\
-{\footnotesize The measured values in this note are reproducible from
+{\footnotesize\emergencystretch=4em The measured values in this note are reproducible from
 \nolinkurl{scripts/gate_t0_reciprocity.py}, \nolinkurl{scripts/gate_a1_sweep_reciprocity.py},
 \nolinkurl{scripts/gate_a1b_receiver_transpose.py},
 \nolinkurl{scripts/gate_a2_t0_derivative.py}, \nolinkurl{scripts/gate_a3_dk_limit.py},
 \nolinkurl{scripts/gate_a4_dot_product.py} and \nolinkurl{scripts/gate_a5_taylor.py}, and those of
 \S\ref{sec:three} from \nolinkurl{scripts/measure_interface_gradient.py},
-\nolinkurl{scripts/measure_interface_inversion.py} and \nolinkurl{scripts/plot_interface_inversion.py}.
+\nolinkurl{scripts/measure_interface_inversion.py}, \nolinkurl{scripts/measure_inversion_design.py},
+\nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
+\nolinkurl{scripts/plot_inversion_design.py}.
 Values quoted from other notes are reproducible from the gates those notes cite.}
 
 \end{document}

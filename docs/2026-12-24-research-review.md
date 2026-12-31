@@ -1119,8 +1119,8 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
   arrives and in the field sent back; it is wrong by 13 % here, which is modest. Stronger and larger bodies were not tried.
 - *Limits.* Field and contrast of degree 0 or 1 with the matrix-free operator. Receivers must be clear of every cell of the grid, not only of the body. The exchanged products hold as much memory again in mode factors.
 - *A small inversion* (`scripts/measure_interface_inversion.py`): the ellipsoid recovered from its scattered field at 32 receivers, for ten P and SV waves and two frequencies (0.95 and 1.59 Hz), with 3 %
-  noise. The data come from cells of 0.2 km; the inversion has cells of 0.4 km and 735 unknowns, starts from the two half-spaces alone and is smoothed. Two contrasts at the core: moderate (8 GPa, 0.3 g/cm3;
-  single scattering misses its data by 18 %) and strong (24 GPa, 0.6 g/cm3; by 55 %). Misfit over the number of data, then relative error of the model (0.136 is the least these unknowns allow):
+  noise. The data come from cells of 0.2 km; the inversion has cells of 0.4 km and 735 unknowns, starts from the two half-spaces alone and is smoothed. Three contrasts at the core: moderate (8 GPa, 0.3 g/cm3;
+  single scattering misses its data by 18 %) strong (24 GPa, 0.6 g/cm3; by 55 %) and slow (-12 GPa, -0.3 g/cm3; by 36 %). Misfit over the number of data, then relative error of the model (0.136 is the least these unknowns allow):
 
 | Body (misfit of the truth) | Way | At the true body's misfit | At the least model error | Solves to reach the true body's misfit |
 | --- | --- | --- | --- | --- |
@@ -1130,10 +1130,27 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
 | Strong (1.23) | Single scattering throughout | never: 20.8 at best | 29.0, 0.452 | |
 | | Multiple scattering in the data, single-scattering Jacobian | 1.16, 0.282 | 1.15, 0.278 | 500 |
 | | Multiple scattering in both | 1.16, 0.288 | 1.03, 0.257 | 2140 |
+| Slow (1.38) | Single scattering throughout | never: 23.3 at best | 38.5, 0.584 | |
+| | Multiple scattering in the data, single-scattering Jacobian | 1.28, 0.285 | 1.18, 0.279 | 880 |
+| | Multiple scattering in both | 1.20, 0.275 | 1.12, 0.269 | 2352 |
 
-- *What it says.* The predicted data need the multiple scattering. The derivative hardly does, even for the strong body: the Jacobian at zero contrast fits the data with as good a model for a sixth to a quarter
-  of the solves. The exact one gains a twelfth in the best model of the strong body, but only below the misfit at which one would stop. The bodies come out in their place but too compact, with 1.8 to 2.0 times the
-  true change of mu at the centre. One shape about a wavelength across, one draw of the noise; slow bodies and bodies of many wavelengths were not tried.
+- *What it says.* The predicted data need the multiple scattering. The derivative needs it little: the Jacobian at zero contrast fits the data with as good a model for the fast bodies and a slightly worse one for
+  the slow body, for a sixth to three eighths of the solves. The bodies come out in their place, the fast ones too compact, with 1.8 to 2.0 times the true change of mu at the centre.
+- *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
+  show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
+
+| Design | Linear theory | Its control | Through the solver, at the true body's misfit |
+| --- | --- | --- | --- |
+| 10 waves, 32 receivers, 6 and 10 rad/s | 0.247 | | 0.235 |
+| 64 receivers | 0.237 | 0.240 | |
+| 50 waves | 0.203 | 0.231 | 0.196 |
+| 16 rad/s added | 0.179 | 0.243 | 0.201 |
+| 50 waves and 16 rad/s | | | 0.164 |
+| 16 and 24 rad/s added | 0.127 | 0.240 | |
+| 50 waves, 16 and 24 rad/s added | 0.090 | 0.223 | |
+
+  Both help and they add up; more receivers hardly do. The frequency needs fewer data and solves (540 against 1800). With 16 rad/s alone added, the shell is sharp but a false dip is left at the centre, which
+  24 rad/s removes in the linear theory. Not tried: high frequencies without the low ones from a start without a body, noise that grows with frequency, and 24 rad/s through the solver.
 - *Written up* in Section 10 of the report `LatexPDFs/reports/AdjointStateGradients`; in no paper.
 - *Cost over a sweep.* The set-up (218 s here) serves every frequency; the operator (136 s) and the exchanged products (18 s) are built once a frequency and serve every wave and every step of an inversion.
 
