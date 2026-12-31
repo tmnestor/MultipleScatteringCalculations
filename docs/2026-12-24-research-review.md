@@ -746,6 +746,9 @@ in its core (S speed up by 10 % on one side of the interface and 5 % on the othe
 - *The test set beforehand* was a difference no larger than the measured errors together. It is met at all three frequencies, with room to spare.
 - *Our error converges as predicted.* Grids of 12, 18 and 24 cells across give orders of 4.1, 4.2 and 4.7 from their differences, where four is expected.
 - *What it does not show.* One body, one incident P wave, one contrast, and frequencies up to 3.8 S wavelengths across the body. The surface of the body is smooth; a sharp one was not tried.
+- *The interface matters in this test.* With the reflected and transmitted coupling between cells left out, our field changes by 9, 26 and 27 % at the three frequencies, 280 to 500 times the difference between the codes
+  (`measure_interface_share.json`, same folder).
+- *In the Interface paper* since 31 December 2026, as its Section 8 with a drawing of the scattering geometry.
 - *Cost.* Eight SPECFEM3D runs in 90 minutes on 8 Graviton cores, about US$0.85; our nine solutions about 40 minutes on the Mac.
 
 ### 10.2 Cells cut by a surface: averages fail to restore the order, cells that end at the surface do it
@@ -1369,8 +1372,8 @@ calibrates the law that the spheres then test.
 #### Why the Interface paper is held and not turned into a report
 
 Section 7.3 calls it the most original of the closed-form papers, and the one with the thinnest literature
-beside it. What it lacks is an end-to-end use. It waits for a stratified solver that needs it, and stays a
-paper meanwhile.
+beside it. What it lacked on 26 December was an end-to-end use. Since 31 December it has one: the layered solver
+built on its integrals agrees with SPECFEM3D on a body across the interface (Section 10.1). It is still held.
 
 ### 17.3 What each paper may claim
 

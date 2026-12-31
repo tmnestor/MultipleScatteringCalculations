@@ -28,7 +28,7 @@
 \title{\bfseries Coupling Integrals of Polynomial Cubes at a Welded Elastic Interface\\[4pt]
 \large The Static Image in Closed Form, and the Plane Waves for the Rest}
 \author{T. M. Nestor\\[2pt]\small Independent researcher, Australia}
-\date{Draft, 11 October 2026}
+\date{Draft, 31 December 2026}
 
 \begin{document}
 \maketitle
@@ -60,7 +60,9 @@ plane-wave remainder converges as $Q^{-4}$ in the cutoff $Q$ instead of $Q^{-2}$
 kernels, of order $\omega^2$ with a coefficient that does not depend on the frequency, is derived in the
 wavenumber domain; subtracted as well, it leaves a remainder that converges as $Q^{-6}$, so that a
 double-precision plane-wave integral truncated at $Qh=10$ gives the block of a touching cell to
-$4\times10^{-10}$ at $\omega h/\beta=1/6$.
+$4\times10^{-10}$ at $\omega h/\beta=1/6$. For a smooth body across the interface, the scattered field computed with these
+blocks agrees to $0.1\%$ or better with that of an independent spectral-element program, within the measured errors of the
+two.
 \end{abstract}
 
 % =====================================================================================================
@@ -118,7 +120,9 @@ This paper removes that obstacle. Its contributions are the following.
   problem, and its subtraction in the wavenumber domain with a frequency-independent coefficient; the
   remainder then converges as $Q^{-6}$, and a cutoff low enough for double-precision mode sums suffices
   (Section~\ref{sec:omega2}).
-  \item Verification of each step against routes that share no step with it (Section~\ref{sec:verification}).
+  \item Verification of each step against routes that share no step with it (Section~\ref{sec:verification}), and of
+  the whole calculation against an independent spectral-element program, for a smooth body across the interface
+  (Section~\ref{sec:independent}).
 \end{enumerate}
 The dynamic remainder, smooth by construction, is left to the plane waves; Section~\ref{sec:discussion}
 describes how they carry it through a stack of layers.
@@ -1700,6 +1704,112 @@ $8\times3\times3$ & $247$\,s & $167$\,s / $35$\,s & $0.02$\,s / $8.2$\,s \\
 \end{table}
 
 \FloatBarrier
+\section{Comparison with an independent code}\label{sec:independent}
+
+The checks of Section~\ref{sec:verification} test the blocks one by one, and the solver against itself. This
+section tests the whole calculation, from the blocks to the scattered field, against a program that shares
+nothing with it: SPECFEM3D \citep{Komatitsch1999,Peter2011}, which solves the equations of motion in the time
+domain by spectral elements. It has no Green's tensor, no reference medium and no integral equation. No exact
+solution is known for a body that crosses an interface, so each program's own error is measured first, from its
+own runs, and the two are then compared.
+
+\paragraph{The problem.} A smooth body lies across the interface between the media A and B of
+Section~\ref{sec:verification} (Figure~\ref{fig:geometry}). It is an ellipsoid centred on the interface, with
+half-axes $a_x=a_y=1.2$\,km and $a_z=0.8$\,km. With $\varrho=(x^2/a_x^2+y^2/a_y^2+z^2/a_z^2)^{1/2}$ the relative
+distance from its centre, the medium is that of the half-space plus
+\begin{equation}\label{eq:bodyprofile}
+  f(\varrho)\,(\Delta\lambda,\Delta\mu,\Delta\rho),\qquad
+  f=s^3(10-15s+6s^2),\quad s=\min\{1,\max[0,2(1-\varrho)]\},
+\end{equation}
+with $\Delta\lambda=\Delta\mu=8$\,GPa and $\Delta\rho=0.3$\,g\,cm$^{-3}$ on both sides. The change is thus full in
+the core, $\varrho\le\tfrac12$, and falls to zero at the surface, $\varrho=1$, with two continuous derivatives. In
+the core the S speed is $10\%$ above that of A and $5\%$ above that of B. The body is smooth so that both programs
+converge fast enough for their errors to be measured. A plane P wave comes from A at $20^\circ$ from the normal, at
+the angular frequencies $\omega=10$, $20$ and $30$\,rad\,s$^{-1}$, or $1.59$, $3.18$ and $4.77$\,Hz; the body is then
+$1.3$, $2.5$ and $3.8$ S~wavelengths of A across. The scattered displacement, the field with the body less the field
+of the two half-spaces without it, is compared at eight receivers outside the body, four on each side of the
+interface.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_scattering_geometry.pdf}
+\caption{The scattering problem of Section~\ref{sec:independent}, to scale. (a) Vertical section through the centre
+of the body; $z$ is depth and the heavy line is the interface $z=0$. The body (solid outline) lies half in medium A
+and half in medium B; inside the dashed line its contrast is full, and between the two lines it falls smoothly to
+zero. The grid is that of the finest solution, $24\times24\times16$ cells of side $0.1$\,km. The thick arrow is the
+incident P wave, with three of its wave fronts; the thin arrows are the P and SV waves that the interface reflects
+and transmits where there is no body, at their true angles. (b) The same seen from above, with the lateral direction
+of the incident wave. The numbered points are the receivers, filled in A and open in B. In (a) they are moved along
+$y$ into the plane of the section, so that receivers $3$, $4$, $7$ and $8$ look nearer to the body than they are; in (b)
+receivers $1$ and $2$ lie at the same $x$ and $y$, as do $5$ and $6$, and are drawn side by side.
+Drawn with TikZ code written with the help of Claude (Anthropic) and checked by the author.}
+\label{fig:geometry}
+\end{figure}
+
+\paragraph{The volume-integral solution.} The cells carry a field of degree one, and the contrast is projected onto
+polynomials of degree one in each cell. The source density is then of degree two, which the blocks of
+Section~\ref{sec:blocks} cover. The coupling is the matrix-free operator of Section~\ref{sec:verification}, and GMRES
+to a relative residual of $10^{-7}$ takes $8$ to $11$ products. The field at a receiver is the integral of the cells'
+sources against the propagator of the two half-spaces: the direct wave by a Gauss rule over each cell, and the
+reflected or transmitted wave by plane waves with the cells' moments in closed form. It uses none of the coupling
+blocks. Grids of $12$, $18$ and $24$ cells across the body are solved. For a smooth body such cells are of fourth
+order \citep{NestorError2026}, so the changes from $12$ to $18$ and from $18$ to $24$ cells should be in the ratio
+$5.9$; they are in the ratios $6.2$, $6.3$ and $7.6$ at the three frequencies. The error of the finest solution is
+therefore taken as the last change divided by $(24/18)^4-1$.
+
+\paragraph{The spectral-element solution.} The incident wave is a pulse, and the spectrum of each seismogram is
+divided by that of the pulse. The published program puts a free surface on the upper layer; it was changed to make
+that layer a half-space, and two defects of its incident plane wave were corrected. Those changes were tested on
+problems with exact solutions, the two half-spaces without a body and a graded sphere in one medium, before this one
+was run. The body is computed with elements of $250$\,m, the absorbing boundary $8$\,km from the centre and time steps
+of $2$ and $1$\,ms. The time scheme is of second order, so the two steps are extrapolated to zero, which changes the
+field by $0.009$, $0.07$ and $0.23\%$ at the three frequencies. Two further runs measure what remains: elements of
+$333$\,m in place of $250$\,m, and a boundary at $12$\,km in place of $8$\,km. Both are upper estimates, since each
+change is mostly the error of the poorer run.
+
+\paragraph{The result.} The criterion was fixed before the programs were compared: they agree if they differ by no
+more than the sum of their own errors. Table~\ref{tab:independent} gives those errors and the difference. Every entry
+is the root of the summed squares over the eight receivers and three components of displacement, relative to the same
+norm of the finest volume-integral solution. The first two rows are the two parts of the spectral elements' error and
+the third is that of the cells; the fourth is their sum, the largest difference that would count as agreement; the
+last is the difference found.
+
+\begin{table}[htbp]
+\centering
+\caption{The scattered field of the body of Figure~\ref{fig:geometry} by two independent programs: the error of each,
+measured from its own runs, and the difference between them, in per cent of the scattered field.}
+\label{tab:independent}
+\begin{tabular}{lccc}
+\toprule
+ & $1.59$\,Hz & $3.18$\,Hz & $4.77$\,Hz \\
+\midrule
+spectral elements: size of the elements    & $0.012$ & $0.079$ & $0.316$ \\
+spectral elements: distance of the boundary & $0.034$ & $0.118$ & $0.361$ \\
+volume integral: $24$ cells across          & $0.006$ & $0.036$ & $0.077$ \\
+\midrule
+sum of the errors                           & $0.051$ & $0.233$ & $0.754$ \\
+difference between the programs             & $0.030$ & $0.051$ & $0.096$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The programs agree at every frequency, to $0.1\%$ or better, and the difference is $0.6$, $0.2$ and $0.1$ of what
+their errors allow. The largest difference at a single receiver is $0.45\%$ of the field there, at receiver $7$ and
+the highest frequency.
+
+Such an agreement tests the coupling through the interface only if that coupling matters here. To measure how much it
+does, the problem was solved again on $18$ cells across with parts of the coupling left out, while the incident field
+and the radiation to the receivers kept the interface. Without the reflected and transmitted blocks, so that cells on
+one side act on one another through the whole space of their own medium and cells on opposite sides not at all, the
+scattered field at the receivers changes by $9$, $26$ and $27\%$ at the three frequencies. Without any coupling, which is
+single scattering, it changes by $21$, $29$ and $42\%$. The blocks of this paper therefore carry a part of the field
+$280$ to $500$ times the difference between the programs.
+
+The test has limits. It is one smooth body, at one moderate contrast, under one P wave. It says nothing about a body
+with a sharp surface, where the order of the cells falls \citep{NestorError2026}, about an incident S wave or about a
+stronger contrast.
+
+\FloatBarrier
 \section{Discussion}\label{sec:discussion}
 
 The static image carries the whole singularity of the coupling at a welded interface, and in closed form it
@@ -1766,7 +1876,13 @@ studies of Tables~\ref{tab:subtraction} and~\ref{tab:omega2},
 \path{scripts/measure_interface_omega2_subtraction.py}, whose local orders are computed from the stored
 shell contributions by \path{scripts/compute_convergence_orders.py} and read from its record
 (\path{scripts/compute_convergence_orders.json}); the split at many frequencies,
-\path{cubic_scattering/interface_spectral.py}, checked by \path{scripts/gate_interface_spectral.py}.\par}
+\path{cubic_scattering/interface_spectral.py}, checked by \path{scripts/gate_interface_spectral.py}; the solver and the
+field outside the body, \path{cubic_scattering/interface_solver.py} and \path{cubic_scattering/interface_receivers.py}.
+The comparison of Section~\ref{sec:independent} is in the folder \path{comparison/specfem} of the branch
+\path{specfem-comparison} of the same repository: the cases (\path{cases.yml}), the changes to SPECFEM3D and the commit
+they apply to, our solutions (\path{solve_body.py}), the fields of both programs, and the scripts and records of
+Table~\ref{tab:independent} (\path{compare_body.py}) and of the part played by the interface
+(\path{measure_interface_share.py}).\par}
 
 \section*{Acknowledgments}
 This work began thirty years ago in the author's doctoral research at the Research School of Earth

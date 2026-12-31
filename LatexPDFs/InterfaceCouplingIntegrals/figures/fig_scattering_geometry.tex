@@ -1,0 +1,96 @@
+% Standalone source of the figure fig:geometry: the body across the interface, the incident wave and the receivers.
+% Build: lualatex fig_scattering_geometry.tex; the paper includes the PDF. Grey scale only.
+% To scale, one unit = 1 km. The numbers are those of the case `body' in comparison/specfem/cases.yml (branch specfem-comparison).
+% (a) Vertical section y = 0: x to the right, z down (tikz y = -z). (b) Plan seen from above: x to the right, y down (tikz y = -y), so
+%     that (x, y, z) is right-handed.
+% Angles from the vertical by Snell's law, sin(theta) / c = sin(20 deg) / 5.0 km/s: P 20 and SV 11.8 in A, P 26.4 and SV 14.3 in B.
+\documentclass[border=2pt]{standalone}
+\input{fig_preamble}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, x=1.52cm, y=1.52cm, font=\footnotesize]
+  \newcommand{\recA}[3]{\fill (#1,#2) circle (1.9pt) node[#3, inner sep=2.5pt]}
+  \newcommand{\recB}[3]{\filldraw[fill=white, draw=black, semithick] (#1,#2) circle (1.9pt) node[#3, inner sep=2.5pt]}
+  % ---------------------------------------------------------------- (a) vertical section
+  \begin{scope}
+    \fill[black!4] (-3.1,0) rectangle (2.2,2.1);
+    \fill[black!13] (-3.1,-2.1) rectangle (2.2,0);
+    \node[font=\small] at (-2.95,2.32) {(a)};
+    % the cells: 24 across and 16 deep, of side 0.1 km
+    \fill[white] (-1.2,-0.8) rectangle (1.2,0.8);
+    \begin{scope}
+      \clip (0,0) ellipse [x radius=1.2, y radius=0.8];
+      \fill[black!16] (-1.2,-0.8) rectangle (1.2,0.8);
+      \fill[black!32] (0,0) ellipse [x radius=0.6, y radius=0.4];
+    \end{scope}
+    \draw[black!45, line width=0.15pt, step=0.1] (-1.2,-0.8) grid (1.2,0.8);
+    \draw[thin] (-1.2,-0.8) rectangle (1.2,0.8);
+    \draw[semithick] (0,0) ellipse [x radius=1.2, y radius=0.8];
+    \draw[semithick, dashed] (0,0) ellipse [x radius=0.6, y radius=0.4];
+    \draw[very thick] (-3.1,0) -- (2.2,0);
+    % media
+    \node[anchor=north east, align=right] at (2.2,2.1) {medium A};
+    \node[anchor=south east, align=right] at (2.2,-2.1) {medium B};
+    % the waves without the body, at a point of the interface beside it
+    \begin{scope}[shift={(-2.15,0)}]
+      \draw[->, thick] (110:2.0) -- (110:0.04);
+      \draw[thin] ($(110:1.45)+(200:0.16)$) -- ($(110:1.45)+(20:0.16)$);
+      \draw[thin] ($(110:1.36)+(200:0.16)$) -- ($(110:1.36)+(20:0.16)$);
+      \draw[thin] ($(110:1.27)+(200:0.16)$) -- ($(110:1.27)+(20:0.16)$);
+      \node[anchor=east, inner sep=2pt] at ($(110:0.95)+(-0.04,0)$) {P};
+      \draw[densely dotted] (0,0) -- (0,1.95);
+      \draw[thin] (90:1.72) arc [start angle=90, end angle=110, radius=1.72];
+      \node[inner sep=1pt, anchor=south] at (99:1.74) {$20^\circ$};
+      \draw[->] (0,0) -- (70:1.35) node[above, inner sep=2pt, xshift=2pt] {P};
+      \draw[->] (0,0) -- (78.16:1.0) node[above, inner sep=2pt, xshift=1pt] {SV};
+      \draw[->] (0,0) -- (-63.6:1.5) node[below, inner sep=2pt] {P};
+      \draw[->] (0,0) -- (-75.74:1.35) node[below, inner sep=2pt] {SV};
+    \end{scope}
+    % receivers, brought to the plane of the section
+    \recA{0}{1.5}{right} {1};
+    \recA{0.9}{1.2}{right} {3};
+    \recA{1.7}{0.6}{right} {5};
+    \recA{-0.6}{0.8}{above left} {7};
+    \recB{0}{-1.5}{right} {2};
+    \recB{-0.9}{-1.2}{above right} {4};
+    \recB{1.7}{-0.6}{right} {6};
+    \recB{-1.1}{-1.3}{below} {8};
+    % half-axes
+    \draw[<->, thin] (0,-0.93) -- (1.2,-0.93) node[midway, below, inner sep=2pt] {$1.2$ km};
+    \draw[densely dotted] (1.2,-0.8) -- (1.2,-1.0) (0,-0.8) -- (0,-1.0);
+    \draw[<->, thin] (1.32,0.02) -- (1.32,0.8);
+    \draw[densely dotted] (1.2,0.8) -- (1.38,0.8);
+    \node[anchor=south, inner sep=2pt] at (1.42,0.8) {$0.8$ km};
+    % axes
+    \draw[->] (-2.95,-1.4) -- (-2.55,-1.4) node[right, inner sep=2pt] {$x$};
+    \draw[->] (-2.95,-1.4) -- (-2.95,-1.8) node[below, inner sep=2pt] {$z$};
+  \end{scope}
+  % ---------------------------------------------------------------- (b) plan
+  \begin{scope}[xshift=7.35cm]
+    \draw[thin] (-2.0,-2.1) rectangle (2.2,2.1);
+    \node[font=\small] at (-1.85,2.32) {(b)};
+    \begin{scope}
+      \clip (0,0) circle [radius=1.2];
+      \fill[black!16] (-1.2,-1.2) rectangle (1.2,1.2);
+      \fill[black!32] (0,0) circle [radius=0.6];
+    \end{scope}
+    \draw[black!45, line width=0.15pt, step=0.1] (-1.2,-1.2) grid (1.2,1.2);
+    \draw[thin] (-1.2,-1.2) rectangle (1.2,1.2);
+    \draw[semithick] (0,0) circle [radius=1.2];
+    \draw[semithick, dashed] (0,0) circle [radius=0.6];
+    % lateral direction of the incident wave
+    \draw[->, thick] (-1.95,0) -- (-1.3,0) node[midway, above, inner sep=2pt] {P};
+    % receivers, seen from above; y points down the page
+    \recA{-0.055}{0}{left, fill=black!32, inner sep=0.8pt, xshift=-3pt} {1};
+    \recB{0.055}{0}{right, fill=black!32, inner sep=0.8pt, xshift=3pt} {2};
+    \recA{0.9}{-0.6}{left, fill=black!16, inner sep=0.8pt, xshift=-3pt} {3};
+    \recB{-0.9}{-0.6}{right, fill=black!16, inner sep=0.8pt, xshift=3pt} {4};
+    \recA{1.645}{0}{left} {5};
+    \recB{1.755}{0}{right} {6};
+    \recA{-0.6}{1.6}{right} {7};
+    \recB{-1.1}{-1.2}{below} {8};
+    % axes
+    \draw[->] (-1.85,-1.45) -- (-1.45,-1.45) node[right, inner sep=2pt] {$x$};
+    \draw[->] (-1.85,-1.45) -- (-1.85,-1.85) node[right, inner sep=2pt] {$y$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
