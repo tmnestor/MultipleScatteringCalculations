@@ -1140,7 +1140,11 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
   wrong by 15, 35 and 45 %, but the residual is only 3 % of that at the start; one step with the exact Jacobian changes the model's error from 0.262, 0.282 and 0.285 to 0.266, 0.290 and 0.275.
 - *Does the full Hessian improve the fit?* No (`scripts/measure_inversion_hessian.py`; `hessian` in `interface_gradient.py`). Gauss-Newton leaves out the residual times the second derivative of the data.
   With it the inversions end at the same models: misfits within 0.13 % and errors within 0.0006 at every weight, for 1.8 to 2.0 times the solves. It changes the curvature (at the start of the slow body it is
-  negative along one direction) but not the gradient, which decides where an inversion ends. Not tried: its use for the uncertainty of the model.
+  negative along one direction) but not the gradient, which decides where an inversion ends.
+- *How uncertain is the body?* (`scripts/measure_inversion_uncertainty.py`.) The inverse Hessian at the weight chosen by the misfit is three times too sure (it predicts an error of 0.09 where it is 0.23 to
+  0.25), because the weight then says that bodies hardly vary. With the weight that makes the data most probable (1.4 to 1.8, where the true bodies imply 2.5) it predicts 0.28 to 0.33 against 0.23 to 0.29, and
+  96 to 98 % of the nodes lie within two standard deviations. The full Hessian changes a typical standard deviation by less than 0.1 %, and single ones by up to 42 % (strong body). Still wrong: the bars are nearly
+  uniform while the errors sit in the body (82 to 87 % within two there; the slow body's centre is six away), and the test of all nodes at once fails.
 - *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
   show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
 

@@ -96,7 +96,8 @@ solved by Galerkin cells: one transposed solve again serves every parameter, and
 derivative to $3\times10^{-11}$. In small inversions of a moderate, a strong and a slow body, the predicted data need the multiple
 scattering, but the Jacobian little: that of single scattering fits the data with nearly as good a model, for a
 sixth to three eighths of the solves. The full Hessian in place of that of Gauss--Newton
-leaves the fit as it is. More angles of incidence and higher frequencies sharpen the models; more
+leaves the fit as it is. The inverse of the Hessian gives error bars of the right size only if the weight of the smoothing is
+the one that makes the data most probable. More angles of incidence and higher frequencies sharpen the models; more
 receivers hardly do.
 \end{abstract}
 
@@ -1094,8 +1095,104 @@ $\mathbf S$ is not small on the way. For the slow body, at the start, the curvat
 residual is the whole data. From the true body's misfit on, the ratio lies between $0.6$ and $2.0$ for the three bodies. It changes the route and not the end.
 
 \paragraph{What it leaves open.} The full Hessian at the solution also gives the uncertainty of the model, and a ratio of $0.6$ to $2.0$ in some directions says that Gauss--Newton may misjudge it
-there. That was not tried. The result is for data fitted almost to the noise, and for an inversion that starts at a large $\alpha$ and lowers it; a large residual that stays, from a wrong background for example,
+there; \S\ref{sec:three-uncertainty} takes that up. The result is for data fitted almost to the noise, and for an inversion that starts at a large $\alpha$ and lowers it; a large residual that stays, from a wrong background for example,
 would give $\mathbf S$ more weight.
+
+\subsection{How uncertain is the recovered body?}\label{sec:three-uncertainty}
+
+The inverse of the Hessian at the solution measures the uncertainty of the model. This subsection says what it takes for that measure to be right, computes it with the full Hessian,
+and tests it on the true bodies. The script is \nolinkurl{measure_inversion_uncertainty.py}.
+
+\paragraph{The statement.} Let the noise be $s$ times as large as stated, and let the differences $\mathbf Dm$ between neighbouring corners, before any data are seen, be random with
+variance $s^2/\alpha$. Then half of \eqref{eq:three-objective} over $s^2$ is, but for a constant and its sign, the logarithm of the probability of $m$ given the data. Near its maximum that
+probability is a Gaussian with the covariance
+\begin{equation}\label{eq:three-covariance}
+  \mathbf C=s^2\,\mathbf H^{-1},\qquad \mathbf H=\mathbf J^{\T}\mathbf J+\alpha\mathbf D^{\T}\mathbf D+\mathbf S ,
+\end{equation}
+and the square roots of its diagonal are the standard deviations of the unknowns. So $\alpha$ is here a statement about bodies: how much they vary between neighbouring corners. Where the
+data see little, that statement alone sets the uncertainty. A weight chosen by the misfit was never meant as one. At $\alpha=31.6$ it says that neighbours differ by about $1/\sqrt{31.6}=0.18$ of the core's
+change; the true bodies, with $735/|\mathbf Dt|^2=2.5$, vary by $0.64$.
+
+\paragraph{The weight from the data.} The data themselves can choose. With the data linear in the model near the solution, their probability for a given $\alpha$ and $s$, summed over all models,
+is known, and it is greatest where
+\begin{equation}\label{eq:three-evidence}
+  -\frac N2\log O(\alpha)+\frac12\log\det(\alpha\mathbf D^{\T}\mathbf D)-\frac12\log\det(\mathbf J^{\T}\mathbf J+\alpha\mathbf D^{\T}\mathbf D)
+\end{equation}
+is greatest, with $s^2=O(\alpha)/N$. Here $N=3840$ is the number of data and $O(\alpha)$ the least value of \eqref{eq:three-objective}. The first term asks for a fit and the other two charge for the freedom that
+the fit was given. Weight and model depend on each other, so this maximum and Gauss--Newton steps take turns until neither changes. The true body is not used.
+
+\paragraph{The inverse of the full Hessian.} With $\mathbf L\mathbf L^{\T}$ the Gauss--Newton Hessian, $\mathbf H=\mathbf L(\mathbf I+\mathbf X)\mathbf L^{\T}$ with $\mathbf X=\mathbf L^{-1}\mathbf S\mathbf L^{-\T}$. For the
+eigenvalues $x$ and unit eigenvectors $q$ of $\mathbf X$,
+\begin{equation}\label{eq:three-lowrank}
+  \mathbf H^{-1}=(\mathbf J^{\T}\mathbf J+\alpha\mathbf D^{\T}\mathbf D)^{-1}-\sum\frac{x}{1+x}\,u\,u^{\T},\qquad u=\mathbf L^{-\T}q .
+\end{equation}
+The eigenvalues that matter are those far from zero. $40$ Lanczos iterations find them, each with one product with the full Hessian; the least and the greatest had settled to half a per cent after $20$.
+
+\paragraph{The test.} Since the true body $t$ is known, the predicted error of the model, the root mean square of the standard deviations over that of the true body, can be compared with the actual one.
+The truth should lie within one standard deviation at $68\%$ of the nodes and within two at $95\%$. Both shares are given over all $735$ values and over the $141$ at the $47$ nodes inside the
+body, where $t$ exceeds a tenth. The last column tests all combinations of nodes at once: $e^{\T}\mathbf C^{-1}e/735$, with $e$ the error, which should be $1$. For $t$ the nodal model nearest to the
+true body is taken, so that the errors here are smaller than those of \S\ref{sec:three-inversion}, which include the $0.136$ that no nodal model can remove.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& & Predicted & Actual & Within 1, 2 s.d. & In the body & All \\
+Weight and Hessian & $\alpha$ & error & error & (\%) & (\%) & at once \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Moderate body}} \\
+By the misfit, Gauss--Newton & $31.6$ & $0.086$ & $0.228$ & $59$, $81$ & $33$, $47$ & $20.0$ \\
+Most probable, Gauss--Newton & $1.78$ & $0.297$ & $0.242$ & $85$, $98$ & $48$, $87$ & $12.4$ \\
+Most probable, full Hessian & $1.78$ & $0.298$ & $0.242$ & $85$, $98$ & $49$, $87$ & $12.4$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Strong body}} \\
+By the misfit, Gauss--Newton & $31.6$ & $0.085$ & $0.254$ & $59$, $81$ & $33$, $48$ & $24.1$ \\
+Most probable, Gauss--Newton & $1.78$ & $0.281$ & $0.233$ & $84$, $96$ & $46$, $81$ & $17.0$ \\
+Most probable, full Hessian & $1.78$ & $0.283$ & $0.233$ & $84$, $96$ & $46$, $82$ & $17.0$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Slow body}} \\
+By the misfit, Gauss--Newton & $31.6$ & $0.091$ & $0.238$ & $45$, $73$ & $16$, $36$ & $19.4$ \\
+Most probable, Gauss--Newton & $1.41$ & $0.331$ & $0.291$ & $82$, $96$ & $55$, $83$ & $16.5$ \\
+Most probable, full Hessian & $1.41$ & $0.332$ & $0.291$ & $83$, $96$ & $55$, $83$ & $16.4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_uncertainty}
+\caption{The uncertainty of the recovered bodies, for the change of $\mu$ over its value at the core. The upper rows, on the plane $y=0$, one square for each node: the true
+body, the one recovered at the most probable weight, the size of its actual error, and the standard deviation from the inverse of the full Hessian, on the scale of the error. White in the first two
+columns is zero or below. The outline is the edge of the true body and the broken line the interface. The last row: the same change along the line $y=z=0$. The line is the true
+body as the nodes hold it. The bars are two standard deviations each way: open squares at the weight chosen by the misfit, with the Gauss--Newton Hessian, and filled circles at the most probable weight, with the
+full one. The two are drawn slightly apart.}
+\label{fig:three-uncertainty}
+\end{figure}
+
+\paragraph{Result: the weight decides.} At the weight chosen by the misfit the inverse Hessian is about three times too sure: it predicts an error of $0.09$ where the actual one is $0.23$ to $0.25$, and inside the
+bodies fewer than half of the true values lie within two standard deviations. The most probable weight is $1.8$, $1.8$ and $1.4$ for the three bodies, near the $2.5$ of the true ones. With it the predicted
+errors are $0.28$ to $0.33$ against $0.23$ to $0.29$, and the truth lies within two standard deviations at $96$ to $98\%$ of all nodes. The scale $s$ of the noise comes out as $1.05$ to $1.06$: the data notice the
+error of the inversion's own grid. They determine $315$ to $340$ of the $735$ unknowns; the rest is set by the statement about bodies.
+
+\emph{The full Hessian changes little.} The standard deviation of a typical node changes by less than $0.1\%$, and the predicted error by at most $0.6\%$. It matters at single places: for the strong body one standard deviation grows
+by $42\%$, and $21$ of the $735$ change by more than a tenth; for the slow body one does, and for the moderate body none. The curvature along single directions differs much more, from $0.21$ to $1.9$ of the
+Gauss--Newton one, but each direction is a small part of the variance of a node.
+
+\paragraph{Where the error bars are still wrong.} They are right in size and wrong in place. The standard deviation is nearly the same everywhere, for $\mu$ on average $0.21$ to $0.23$ inside the bodies and $0.15$ to
+$0.19$ outside. The errors are not: they
+sit in the body (Figure~\ref{fig:three-uncertainty}). Outside it nearly every value lies within two standard deviations, and inside only $82$ to $87\%$. The reason is the statement about bodies, which lets every place vary alike, where
+the true one varies in its shell and not at all outside. The worst place is the centre of the slow body: $-0.42\pm0.20$, where the truth is $0.87$. There the Gaussian around the
+solution is in doubt too, since the model comes within $4\%$ of having no stiffness somewhere, where the misfit may be far from quadratic.
+
+The test of all combinations fails throughout. It gives most weight to the combinations that the data see best, whose standard deviations are smallest. The likely reason is the nodal
+model itself: the one nearest to the truth does not give the data of the truth (for the slow body its misfit is $2.7$, against $1.4$ for the true body in the cells), and $\mathbf C$ knows nothing of that error. This was not
+separated further. So the bars serve for single nodes, not for sharp statements about averages of many.
+
+\paragraph{The most probable weight is not the best for the model.} Its model is no better than that at the misfit's weight for the moderate and slow bodies ($0.242$ against $0.228$, $0.291$ against $0.238$), and better for the strong one ($0.233$
+against $0.254$). It is the better one for saying what is not known.
+
+\paragraph{Limits.} There are three bodies of one shape and one draw of the noise, the same for all three, and neighbouring nodes are not independent, so that the shares are rough. A statement about bodies that knows they are
+compact, or data of higher frequency (\S\ref{sec:three-design}), would be the next things to try.
 
 \subsection{More angles or higher frequencies?}\label{sec:three-design}
 
@@ -1297,9 +1394,10 @@ the operator's scale (\S\ref{sec:a1b}).
 \nolinkurl{scripts/gate_a4_dot_product.py} and \nolinkurl{scripts/gate_a5_taylor.py}, and those of
 \S\ref{sec:three} from \nolinkurl{scripts/measure_interface_gradient.py},
 \nolinkurl{scripts/measure_interface_inversion.py}, \nolinkurl{scripts/measure_inversion_jacobians.py},
-\nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_design.py},
+\nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_uncertainty.py},
+\nolinkurl{scripts/plot_inversion_uncertainty.py}, \nolinkurl{scripts/measure_inversion_design.py},
 \nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
 \nolinkurl{scripts/plot_inversion_design.py}.
-Values quoted from other notes are reproducible from the gates those notes cite.}
+Values quoted from other notes are reproducible from the gates those notes cite.\par}
 
 \end{document}
