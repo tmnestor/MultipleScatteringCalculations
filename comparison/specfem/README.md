@@ -20,6 +20,7 @@ tested here on two problems with exact solutions, and then compared with the vol
 | `check_exact.py` | compares the seismograms with the exact solutions and writes a JSON record |
 | `solve_body.py` | our solution for the body across the interface, on grids of 12, 18 and 24 cells |
 | `compare_body.py` | compares the two codes on that body, each with its own measured error |
+| `measure_interface_share.py` | our solution again with the coupling through the interface, or all coupling, left out |
 | `model_external_values.F90` | the graded body, in place of the file of that name in SPECFEM3D; GPL 3, as the original |
 
 ## Changes to SPECFEM3D
@@ -85,6 +86,8 @@ body, on both sides of the interface. All numbers are relative to our finest sca
   extrapolation, at 0.001 s, the difference is 0.03, 0.08 and 0.26 %.
 - Its two errors are upper estimates, being measured on the coarser mesh; the difference is well below their sum.
 - At single receivers the difference is at most 0.45 % of the field there, at the highest frequency.
+- The interface matters here. With the reflected and transmitted coupling between cells left out, our field changes by 9, 26 and 27 %; with all
+  coupling left out, by 21, 29 and 42 % (`measure_interface_share.json`).
 - Our three grids give orders of 4.1, 4.2 and 4.7 from their differences, where four is expected.
 - The eight runs took 90 minutes (`compare_body_times.json`), the nine solutions of ours about 40 minutes on ten cores of a Mac.
 
