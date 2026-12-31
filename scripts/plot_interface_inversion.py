@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The small inversion of ``measure_interface_inversion.py``, in greyscale for print.
+"""The small inversions of ``measure_interface_inversion.py``, in greyscale for print.
 
-Top: the change of mu over its value at the body's core on the plane y = 0: the truth in the inversion's
-cells, then each way of inverting at the smoothing chosen by the discrepancy principle, or at the least
-model error where no fit is good enough.
-Bottom: the error of the model against the misfit, along the whole range of smoothing weights.
+Rows one and two: for the moderate and the strong body, the change of mu over its value at the body's core on the
+plane y = 0: the truth in the inversion's cells, then each way of inverting at the smoothing chosen by the
+discrepancy principle, or at the least model error where no fit is good enough.
+Row three: for each body, the error of the model against the misfit, along the range of smoothing weights.
 
 Run:  python scripts/plot_interface_inversion.py
 Writes LatexPDFs/reports/AdjointStateGradients/figures/fig_inversion.pdf.
@@ -19,6 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.gridspec import SubplotSpec
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORD = ROOT / "scripts" / "measure_interface_inversion.json"
@@ -53,29 +54,13 @@ def section(cells: np.ndarray, model: np.ndarray) -> np.ndarray:
     return image
 
 
-def main() -> None:
-    record = json.loads(RECORD.read_text())
+def draw_sections(fig: plt.Figure, cell: SubplotSpec, body: str, record: dict, top: float) -> None:
+    """One row: the truth and the three recovered models."""
     cells, ways = np.array(record["cells"]), record["ways"]
-    plt.rcParams.update(
-        {
-            "font.family": "DejaVu Sans",
-            "font.size": 7.5,
-            "axes.edgecolor": MUTED,
-            "axes.labelcolor": INK2,
-            "axes.linewidth": 0.6,
-            "xtick.color": INK2,
-            "ytick.color": INK2,
-            "pdf.fonttype": 42,
-        }
-    )
-    fig = plt.figure(figsize=(6.4, 4.6), constrained_layout=True)
-    grid = fig.add_gridspec(2, 4, height_ratios=[1, 1.5])
-
     models = [("Truth", np.array(record["truth"]))]
     models += [(label, np.array(shown(ways[key])["model"])) for key, label, _, _ in WAYS]
-    top = max(1.0, max(float(section(cells, m).max()) for _, m in models))
     angle = np.linspace(0, 2 * np.pi, 200)
-    axes, image = [], None
+    grid, axes, image = cell.subgridspec(1, 4), [], None
     for i, (label, model) in enumerate(models):
         ax = fig.add_subplot(grid[0, i])
         values = section(cells, model)
@@ -89,7 +74,7 @@ def main() -> None:
         ax.set_xticks([-1, 0, 1])
         ax.set_yticks([-1, 0, 1])
         if i == 0:
-            ax.set_ylabel("Depth z (km)")
+            ax.set_ylabel(f"{body.capitalize()} body\nDepth z (km)")
         else:
             ax.set_yticklabels([])
         axes.append(ax)
@@ -97,14 +82,16 @@ def main() -> None:
     bar.set_label("Change of μ over its\nvalue at the core")
     bar.outline.set_linewidth(0.4)
 
-    ax = fig.add_subplot(grid[1, :])
+
+def draw_paths(ax: plt.Axes, body: str, record: dict) -> None:
+    """The error of the model against the misfit, for each way."""
     for key, label, style, marker in WAYS:
-        path = ways[key]["path"]
-        x = [e["misfit_over_data"] for e in path]
-        y = [e["model_error"] for e in path]
-        ax.plot(x, y, color=INK, lw=1.2, ls=style, marker=marker, ms=4.5, mfc="white", mew=0.9, label=label)
-        one = shown(ways[key])
-        size = 8 if marker == "s" else 5  # two of them nearly coincide
+        way = record["ways"][key]
+        x = [e["misfit_over_data"] for e in way["path"]]
+        y = [e["model_error"] for e in way["path"]]
+        ax.plot(x, y, color=INK, lw=1.1, ls=style, marker=marker, ms=4, mfc="white", mew=0.8, label=label)
+        one = shown(way)
+        size = 6.5 if marker == "s" else 4.5  # two of them nearly coincide
         face = "white" if marker == "o" else INK
         ax.plot(one["misfit_over_data"], one["model_error"], marker, ms=size, color=INK, mfc=face, zorder=5)
     reachable = record["misfit_of_the_truth"]
@@ -117,14 +104,49 @@ def main() -> None:
         textcoords="offset points",
         color=INK2,
     )
+    ax.set_title(f"{body.capitalize()} body", fontsize=7.5, color=INK)
     ax.set_xscale("log")
-    ax.set_xticks([1, 2, 3, 5, 10], ["1", "2", "3", "5", "10"])
+    ax.set_xticks([1, 2, 5, 10, 20, 50], ["1", "2", "5", "10", "20", "50"])
+    ax.set_xlim(0.8, 50)
     ax.minorticks_off()
     ax.set_xlabel("Misfit over the number of data")
-    ax.set_ylabel("Relative error of the model")
     ax.set_ylim(0.2, 0.6)  # single scattering goes on rising with less smoothing
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, handlelength=3.2)
+
+
+def main() -> None:
+    records = json.loads(RECORD.read_text())
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "font.size": 7.5,
+            "axes.edgecolor": MUTED,
+            "axes.labelcolor": INK2,
+            "axes.linewidth": 0.6,
+            "xtick.color": INK2,
+            "ytick.color": INK2,
+            "pdf.fonttype": 42,
+        }
+    )
+    fig = plt.figure(figsize=(6.4, 6.4), constrained_layout=True)
+    grid = fig.add_gridspec(3, 1, height_ratios=[1, 1, 1.7])
+    drawn = [
+        section(np.array(r["cells"]), np.array(shown(way)["model"])).max()
+        for r in records.values()
+        for way in r["ways"].values()
+    ]
+    top = max(1.0, *(float(v) for v in drawn))  # one scale for both bodies
+    pair = grid[2].subgridspec(1, 2)
+    first = None
+    for i, (body, record) in enumerate(records.items()):
+        draw_sections(fig, grid[i], body, record, top)
+        ax = fig.add_subplot(pair[0, i], sharex=first, sharey=first)
+        draw_paths(ax, body, record)
+        if first is None:
+            ax.set_ylabel("Relative error of the model")
+            first = ax
+        else:
+            ax.legend(frameon=False, handlelength=3.2, loc="upper center", bbox_to_anchor=(0.47, 0.94))
     OUT.parent.mkdir(exist_ok=True)
     fig.savefig(OUT)
     print(OUT)

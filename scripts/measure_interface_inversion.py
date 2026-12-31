@@ -2,13 +2,16 @@
 without multiple scattering.
 
 THE TRUTH is the smooth ellipsoid of the Interface paper's comparison with an independent code: half-axes
-1.2, 1.2 and 0.8 km, centred on the interface, 8 GPa in lambda and mu and 0.3 g/cm3 in rho at its core.
+1.2, 1.2 and 0.8 km, centred on the interface. Two contrasts at its core: ``moderate``, that of the
+comparison, 8 GPa in lambda and mu and 0.3 g/cm3 in rho; and ``strong``, 24 GPa and 0.6 g/cm3, which gives P
+velocities of 6.6 and 7.5 km/s on the two sides, S velocities of 3.9 and 4.2 and densities of 3.1 and 3.4,
+those of dense mafic and ultramafic rocks.
 
 THE DATA are the scattered displacement at 32 receivers, a square of 4 x 4 at 1.8 km on each side of the
-interface, for ten plane waves out of medium A (P at 25 and SV at 20 degrees from the normal, each from
-four sides and at normal incidence) and two frequencies. They are computed on 12 x 12 x 8 cells of 0.2 km
-whose contrast varies within the cell. Complex Gaussian noise of 3 % of the root mean square of each
-frequency's data is added.
+interface, for ten plane waves out of medium A (P at 25 and SV at 20 degrees from the normal, each from four
+sides and at normal incidence) and two frequencies. They are computed on 12 x 12 x 8 cells of 0.2 km whose
+contrast varies within the cell. Complex Gaussian noise of 3 % of the root mean square of each frequency's
+data is added.
 
 THE INVERSION has 8 x 8 x 6 cells of 0.4 km, a box of 3.2 x 3.2 x 2.4 km. Its unknowns are the changes of
 lambda, mu and rho at the 7 x 7 x 5 inner nodes of the cells, joined linearly and zero on the box: 735
@@ -19,9 +22,10 @@ record holds the number.) The inversion knows the two half-spaces and starts fro
     sum ((data - observed) / noise)^2  +  alpha sum (D m)^2,
 
 the first sum over real and imaginary parts, each over the standard deviation of its noise, m the changes
-over 8 GPa, 8 GPa and 0.3 g/cm3, D the differences between neighbouring nodes. The weight alpha is lowered
-by factors of sqrt(10) from a large value, each solution the start of the next, until the misfit falls to
-the noise. Three ways, with the same data, weights and D:
+over those at the core, D the differences between neighbouring nodes. The weight alpha is lowered by factors
+of sqrt(10) from a large value, each solution the start of the next, until the misfit falls to the noise; at
+each weight it steps until the objective falls by less than a thousandth. Three ways, with the same data,
+weights and D:
 
 - ``full``: Gauss-Newton with the exact Jacobian (one transposed solve for each receiver and component);
 - ``born jacobian``: every residual with multiple scattering, but the Jacobian of single scattering, which
@@ -35,7 +39,7 @@ Two choices of alpha: the largest whose misfit falls to that of the truth (the d
 truth is known here, and in practice the grid's error would be estimated on a trial model), and the one of
 least model error, which shows each way at its best.
 
-Run:  PYTHONPATH=. OMP_NUM_THREADS=1 python -u scripts/measure_interface_inversion.py
+Run:  PYTHONPATH=. OMP_NUM_THREADS=1 python -u scripts/measure_interface_inversion.py [moderate] [strong]
 Writes scripts/measure_interface_inversion_data.json (the data without noise, read again if there) and
 measure_interface_inversion.json, from which scripts/plot_interface_inversion.py draws.
 """
@@ -44,6 +48,7 @@ import copy
 import json
 import math
 import multiprocessing
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
@@ -60,14 +65,15 @@ from cubic_scattering.interface_gradient import LinearisedScattering, jacobian, 
 OUT = Path(__file__).with_suffix(".json")
 DATA = OUT.with_name("measure_interface_inversion_data.json")
 A, B, H = ReferenceMedium(5.0, 3.0, 2.5), ReferenceMedium(6.5, 3.6, 2.8), 0.05
-CORE = np.array([8.0, 8.0, 0.3])  # GPa, GPa, g/cm3
+BODIES = {"moderate": (8.0, 8.0, 0.3), "strong": (24.0, 24.0, 0.6)}  # at the core: GPa, GPa, g/cm3
 HALF_AXES = np.array([0.8, 1.2, 1.2])  # z, x, y, km
 OMEGAS = (6.0, 10.0)  # rad/s
 NOISE = 0.03
 FINE = (12, 8, 0.2)  # cells across, cells deep, side in km
 COARSE = (8, 6, 0.4)
 ALPHAS = 10.0 ** np.arange(3.0, -2.01, -0.5)
-STEPS = 2  # Gauss-Newton steps at each alpha, at most
+STEPS = 8  # Gauss-Newton steps at each alpha, at most
+GAIN = 1e-3  # and until the objective falls by less than this fraction
 WORKERS = 6
 SIDE = np.array([-1.8, -0.6, 0.6, 1.8])
 RECEIVERS = np.array([(z, x, y) for z in (-1.8, 1.8) for x in SIDE for y in SIDE])
@@ -95,14 +101,16 @@ def on_grid(c: iso.InterfaceCouplings, grid: iso.InterfaceGrid) -> iso.Interface
 
 
 def means_of_the_truth(grid: iso.InterfaceGrid, scale: float, degree: int) -> NDArray:
-    """The profile's coefficients in each cell, (N, 1 or 4)."""
+    """The coefficients in each cell of the fraction of the core's contrast, (N, 1 or 4)."""
 
     def profile(x: NDArray) -> NDArray:
         r = np.linalg.norm((x - np.array([0.0, -H, -H])) / (scale * HALF_AXES), axis=1)
         s = np.clip(2.0 * (1.0 - r), 0.0, 1.0)
         return s**3 * (10.0 - 15.0 * s + 6.0 * s**2)
 
-    coeff = _projection_all(BatchProfile(profile), grid.centres, H, MaterialContrast(*CORE), A, degree)
+    coeff = _projection_all(
+        BatchProfile(profile), grid.centres, H, MaterialContrast(1.0, 1.0, 1.0), A, degree
+    )
     return coeff[:, : 1 if degree == 0 else 4]
 
 
@@ -164,15 +172,18 @@ def differences(across: int, deep: int) -> NDArray:
 class Problem:
     """The coarse grid's operators at every frequency, the observed data and the smoothing."""
 
-    def __init__(self, ops: list[iso.LateralOperator], clean: list[NDArray]) -> None:
+    def __init__(
+        self, ops: list[iso.LateralOperator], rows: list[NDArray], clean: list[NDArray], core: NDArray
+    ) -> None:
+        self.core = core
         across, deep, side = COARSE
         self.grid = grid_of(across, deep)
         scale = 2 * H / side
-        self.truth = means_of_the_truth(self.grid, scale, 1)[:, :, None] * np.ones(3)  # over CORE
+        self.truth = means_of_the_truth(self.grid, scale, 1)[:, :, None] * np.ones(3)  # over the core's
         self.to_cells = nodes_to_cells(across, deep)
         self.shift = np.array([0.0, H, H])
         self.ops = ops
-        self.rows = [receiver_rows(op, scale * RECEIVERS - self.shift, workers=WORKERS) for op in ops]
+        self.rows = rows
         # to the origin of this grid's incident waves
         self.clean = [
             d * phases(omega, side).conj()[:, None, None] for d, omega in zip(clean, OMEGAS, strict=True)
@@ -192,7 +203,7 @@ class Problem:
         return (self.to_cells @ m).reshape(self.truth.shape)
 
     def scatterings(self, model: NDArray) -> list[list[LinearisedScattering]]:
-        """Every wave at every frequency for the cells' coefficients, (N, 4, 3), over CORE."""
+        """Every wave at every frequency for the cells' coefficients, (N, 4, 3), over the core's."""
         self.solves += len(OMEGAS) * len(WAVES)
         points = 2 * H / COARSE[2] * RECEIVERS - self.shift
         jobs = [
@@ -201,7 +212,9 @@ class Problem:
         with ThreadPoolExecutor(WORKERS) as pool:
             got = list(
                 pool.map(
-                    lambda a: LinearisedScattering(a[0], model * CORE, *a[2], points, tol=1e-6, rows=a[1]),
+                    lambda a: LinearisedScattering(
+                        a[0], model * self.core, *a[2], points, tol=1e-6, rows=a[1]
+                    ),
                     jobs,
                 )
             )
@@ -228,7 +241,7 @@ class Problem:
         self.solves += len(OMEGAS) * 3 * len(RECEIVERS)
         out = []
         for at in waves:
-            j = jacobian(at, WORKERS) * CORE
+            j = jacobian(at, WORKERS) * self.core
             j = np.tensordot(j.reshape(-1, len(self.to_cells), 3), self.to_cells, axes=([1], [0]))
             out.append(np.swapaxes(j, 1, 2).reshape(len(j), -1))
         return self.weigh(out)
@@ -265,7 +278,9 @@ def invert(problem: Problem, full: bool, j0: NDArray) -> list[dict]:
         return float(residual @ residual + alpha * rough @ rough)
 
     for alpha in ALPHAS:
-        for _ in range(STEPS):
+        steps = 0
+        while steps < STEPS:
+            steps += 1
             j = problem.jacobian(waves) if full else j0
             # J (m + dm) = J m - residual, solved for the whole model, so that the smoothing acts on it and
             # not on the step
@@ -282,12 +297,13 @@ def invert(problem: Problem, full: bool, j0: NDArray) -> list[dict]:
                 break  # no descent along this direction: the best this Jacobian can do at this alpha
             gain = 1 - objective(trial, residual_t, alpha) / now
             m, waves, residual = trial, waves_t, residual_t
-            if gain < 1e-3:
+            if gain < GAIN:
                 break
         out.append(problem.entry(alpha, problem.cells(m), residual))
+        out[-1] |= {"steps": steps, "solves_so_far": problem.solves}
         print(
             f"  alpha {alpha:8.3g}  misfit {out[-1]['misfit_over_data']:9.4f}  "
-            f"model error {out[-1]['model_error']:.4f}",
+            f"model error {out[-1]['model_error']:.4f}  steps {steps}  solves {problem.solves}",
             flush=True,
         )
         if out[-1]["misfit_over_data"] <= 1.0:
@@ -302,17 +318,23 @@ def chosen(path: list[dict], reachable: float) -> dict:
     return {"discrepancy": fits[0] if fits else None, "least_model_error": best}
 
 
-def true_data(couplings: iso.InterfaceCouplings, omega: float) -> NDArray:
-    """The data without noise at one frequency, from the fine grid: (waves, receivers, 3); the waves have
-    phase zero at the body's centre."""
+def true_data(couplings: iso.InterfaceCouplings, omega: float) -> dict[str, NDArray]:
+    """Each body's data without noise at one frequency, from the fine grid: (waves, receivers, 3); the waves
+    have phase zero at the centre of the body."""
     across, deep, side = FINE
     grid, scale = grid_of(across, deep), 2 * H / side
-    model = means_of_the_truth(grid, scale, 1)[:, :, None] * CORE
     op = iso.LateralOperator(on_grid(couplings, grid), omega / scale, p=1, r=1)
     points = scale * RECEIVERS - np.array([0.0, H, H])
     rows = receiver_rows(op, points)
-    waves = [LinearisedScattering(op, model, *w, points, tol=1e-8, rows=rows) for w in waves_at(op.omega)]
-    return np.array([w.data for w in waves]) * phases(omega, side)[:, None, None]
+    profile = means_of_the_truth(grid, scale, 1)[:, :, None]
+    out = {}
+    for body, core in BODIES.items():
+        model = profile * np.array(core)
+        waves = [
+            LinearisedScattering(op, model, *w, points, tol=1e-8, rows=rows) for w in waves_at(op.omega)
+        ]
+        out[body] = np.array([w.data for w in waves]) * phases(omega, side)[:, None, None]
+    return out
 
 
 def coarse_operator(couplings: iso.InterfaceCouplings, omega: float) -> iso.LateralOperator:
@@ -326,42 +348,18 @@ def described() -> dict:
         "fine": list(FINE),
         "waves": [list(w) for w in WAVES],
         "receivers": RECEIVERS.tolist(),
-        "core": CORE.tolist(),
+        "bodies": {body: list(core) for body, core in BODIES.items()},
         "half_axes": HALF_AXES.tolist(),
         "phase": "zero at the centre of the body",
     }
 
 
-def main() -> None:
-    start = time.perf_counter()
+def measure(problem: Problem) -> dict:
+    """The three ways of inverting one body's data."""
 
     def log(text: str) -> None:
-        print(f"[{time.perf_counter() - start:6.0f} s] {text}", flush=True)
+        print(f"  {text}", flush=True)
 
-    couplings = iso.InterfaceCouplings(
-        grid_of(*FINE[:2]), window=isp.Window(0.25), radius=8.0, depth_radius=4.0, split=True, workers=8
-    )
-    log("set-up")
-    stored = json.loads(DATA.read_text()) if DATA.exists() else {}
-    fresh = stored.get("described") != described()
-    # the builds do not depend on one another, and each uses about one core
-    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("spawn")) as pool:
-        coarse = [
-            pool.submit(coarse_operator, on_grid(couplings, grid_of(*COARSE[:2])), omega)
-            for omega in OMEGAS
-        ]
-        fine = [pool.submit(true_data, couplings, omega) for omega in OMEGAS] if fresh else []
-        ops = [f.result() for f in coarse]
-        log("operators of the coarse grid")
-        if fresh:
-            clean = [f.result() for f in fine]
-            parts = [np.stack([d.real, d.imag], -1).tolist() for d in clean]
-            DATA.write_text(json.dumps({"described": described(), "data": parts}) + "\n")
-            log("data")
-        else:
-            clean = [np.array(d) @ np.array([1.0, 1.0j]) for d in stored["data"]]
-    problem = Problem(ops, clean)
-    log("receivers of the coarse grid")
     record: dict = {
         "omegas": list(OMEGAS),
         "noise": NOISE,
@@ -396,7 +394,9 @@ def main() -> None:
 
     nothing = problem.scatterings(np.zeros_like(problem.truth))
     j0, target = problem.jacobian(nothing), -problem.residual(nothing)
-    linear = problem.weigh([np.array([w.jvp(problem.truth * CORE) for w in at]).ravel() for at in nothing])
+    linear = problem.weigh(
+        [np.array([w.jvp(problem.truth * problem.core) for w in at]).ravel() for at in nothing]
+    )
     at = problem.weigh([d.ravel() for d in problem.clean])
     record["single_scattering_error_of_the_data"] = float(np.linalg.norm(linear - at) / np.linalg.norm(at))
     log(
@@ -426,12 +426,55 @@ def main() -> None:
         for i, e in enumerate(way["path"]):
             if i not in way["chosen"].values():
                 del e["model"]
-    OUT.write_text(json.dumps(record) + "\n")
-    log("done")
     for name, way in record["ways"].items():
         for rule, i in way["chosen"].items():
             e = None if i is None else way["path"][i]
             print(name, rule, None if e is None else {k: v for k, v in e.items() if k != "model"})
+    return record
+
+
+def main() -> None:
+    bodies = sys.argv[1:] or list(BODIES)
+    if not set(bodies) <= set(BODIES):
+        raise SystemExit(
+            f"{Path(__file__).name}: the bodies are {', '.join(BODIES)}; got {' '.join(bodies)}."
+        )
+    start = time.perf_counter()
+
+    def log(text: str) -> None:
+        print(f"[{time.perf_counter() - start:6.0f} s] {text}", flush=True)
+
+    couplings = iso.InterfaceCouplings(
+        grid_of(*FINE[:2]), window=isp.Window(0.25), radius=8.0, depth_radius=4.0, split=True, workers=8
+    )
+    log("set-up")
+    stored = json.loads(DATA.read_text()) if DATA.exists() else {}
+    fresh = stored.get("described") != described()
+    # the builds do not depend on one another, and each uses about one core
+    with ProcessPoolExecutor(4, mp_context=multiprocessing.get_context("spawn")) as pool:
+        coarse = [
+            pool.submit(coarse_operator, on_grid(couplings, grid_of(*COARSE[:2])), omega)
+            for omega in OMEGAS
+        ]
+        fine = [pool.submit(true_data, couplings, omega) for omega in OMEGAS] if fresh else []
+        ops = [f.result() for f in coarse]
+        log("operators of the coarse grid")
+        if fresh:
+            made = [f.result() for f in fine]
+            parts = {b: [np.stack([d[b].real, d[b].imag], -1).tolist() for d in made] for b in BODIES}
+            stored = {"described": described(), "data": parts}
+            DATA.write_text(json.dumps(stored) + "\n")
+            log("data")
+    points = 2 * H / COARSE[2] * RECEIVERS - np.array([0.0, H, H])
+    rows = [receiver_rows(op, points, workers=WORKERS) for op in ops]
+    log("receivers of the coarse grid")
+    for body in bodies:
+        log(f"the {body} body")
+        clean = [np.array(d) @ np.array([1.0, 1.0j]) for d in stored["data"][body]]
+        measured = measure(Problem(ops, rows, clean, np.array(BODIES[body])))
+        record = json.loads(OUT.read_text()) if OUT.exists() else {}
+        OUT.write_text(json.dumps(record | {body: measured}) + "\n")
+    log("done")
 
 
 if __name__ == "__main__":

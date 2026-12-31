@@ -1119,17 +1119,21 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
   arrives and in the field sent back; it is wrong by 13 % here, which is modest. Stronger and larger bodies were not tried.
 - *Limits.* Field and contrast of degree 0 or 1 with the matrix-free operator. Receivers must be clear of every cell of the grid, not only of the body. The exchanged products hold as much memory again in mode factors.
 - *A small inversion* (`scripts/measure_interface_inversion.py`): the ellipsoid recovered from its scattered field at 32 receivers, for ten P and SV waves and two frequencies (0.95 and 1.59 Hz), with 3 %
-  noise. The data come from cells of 0.2 km; the inversion has cells of 0.4 km and 735 unknowns, starts from the two half-spaces alone and is smoothed. Misfit over the number of data (the true body itself gives 1.20 on
-  the inversion's grid), and relative error of the model (0.136 is the least these unknowns allow):
+  noise. The data come from cells of 0.2 km; the inversion has cells of 0.4 km and 735 unknowns, starts from the two half-spaces alone and is smoothed. Two contrasts at the core: moderate (8 GPa, 0.3 g/cm3;
+  single scattering misses its data by 18 %) and strong (24 GPa, 0.6 g/cm3; by 55 %). Misfit over the number of data, then relative error of the model (0.136 is the least these unknowns allow):
 
-| | At the true body's misfit | At the least model error | Solves |
-| --- | --- | --- | --- |
-| Single scattering throughout | never reached: 4.4 at best | misfit 5.89, error 0.312 | none |
-| Multiple scattering in the data, single-scattering Jacobian | 1.16, 0.263 | 1.10, 0.255 | 620 |
-| Multiple scattering in both | 1.17, 0.266 | 1.09, 0.251 | 3412 |
+| Body (misfit of the truth) | Way | At the true body's misfit | At the least model error | Solves to reach the true body's misfit |
+| --- | --- | --- | --- | --- |
+| Moderate (1.20) | Single scattering throughout | never: 4.4 at best | 5.89, 0.312 | |
+| | Multiple scattering in the data, single-scattering Jacobian | 1.16, 0.262 | 1.09, 0.254 | 320 |
+| | Multiple scattering in both | 1.17, 0.266 | 1.09, 0.251 | 1928 |
+| Strong (1.23) | Single scattering throughout | never: 20.8 at best | 29.0, 0.452 | |
+| | Multiple scattering in the data, single-scattering Jacobian | 1.16, 0.282 | 1.15, 0.278 | 500 |
+| | Multiple scattering in both | 1.16, 0.288 | 1.03, 0.257 | 2140 |
 
-- *What it says.* The predicted data need the multiple scattering; the derivative, for this body, does not, and the Jacobian at zero contrast costs a fifth of the solves. All three put the body in its place but too
-  compact, with 1.6 to 1.8 times the true change of mu at its centre. One moderate body and one draw of the noise; whether the exact Jacobian pays for a stronger body is open.
+- *What it says.* The predicted data need the multiple scattering. The derivative hardly does, even for the strong body: the Jacobian at zero contrast fits the data with as good a model for a sixth to a quarter
+  of the solves. The exact one gains a twelfth in the best model of the strong body, but only below the misfit at which one would stop. The bodies come out in their place but too compact, with 1.8 to 2.0 times the
+  true change of mu at the centre. One shape about a wavelength across, one draw of the noise; slow bodies and bodies of many wavelengths were not tried.
 - *Written up* in Section 10 of the report `LatexPDFs/reports/AdjointStateGradients`; in no paper.
 - *Cost over a sweep.* The set-up (218 s here) serves every frequency; the operator (136 s) and the exchanged products (18 s) are built once a frequency and serve every wave and every step of an inversion.
 
