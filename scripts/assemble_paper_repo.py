@@ -356,7 +356,7 @@ def tests_needing_more(tests: Iterable[str], files: set[str]) -> dict[str, str]:
         named = set(re.findall(r"scripts[./]([A-Za-z_]\w+)", re.sub(r'"""[\s\S]*?"""', "", text)))
         need = {t for t in index.matching(f"{m}.py" for m in modules | named) if t.startswith("scripts/")}
         need |= index.matching(patterns)
-        if re.search(r'"(LatexPDFs|aws|docs)"', text):
+        if re.search(r'"(LatexPDFs|aws|docs|comparison/specfem)"', text):
             need.add("the manuscripts or folders outside this deposit")
         if missing := sorted(need - files):
             out[test] = missing[0]
