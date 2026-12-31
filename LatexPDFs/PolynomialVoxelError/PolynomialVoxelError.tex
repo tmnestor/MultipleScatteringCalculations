@@ -2650,7 +2650,11 @@ in transmission ($z_o>D$) are, for any profile,
 The first-order reflection is the Fourier transform of the profile at the wavenumber $2k$, and the
 first-order transmission its integral. In each second-order term the last integral is the local term of
 the kernel, in which both scatterings are at one point and the profile appears squared; the others are
-the two scatterings at different depths. In transmission the wave scattered twice forwards carries the
+the two scatterings at different depths. The local term contains the modulus and not the density. A
+contrast of density acts as a force, and the displacement that a force radiates is continuous where it acts; a
+contrast of modulus acts as a source of strain, and its own strain contains the $\delta(z)$ of
+$g''=-k^2g-\delta(z)/M_P$, by which the strain adjusts on the spot and keeps the traction continuous.
+In transmission the wave scattered twice forwards carries the
 contrast of velocity twice, $(a-bk^2)^2$, and the wave scattered backwards and then forwards again the
 contrast of impedance twice, $(a+bk^2)^2$. For the uniform layer ($f=1$) the integrals give
 \begin{equation}\label{eq:born1closed}
@@ -2785,7 +2789,14 @@ $k^2\bigl[a(z)\,b(z')-b(z)\,a(z')\bigr]$, change sign when the two depths exchan
 when the profile is common. Secondly, the local term belongs to the choice of parameter and not to the wave. Let the
 compliance $1/M$ be the parameter, and let $\gamma$ be its contrast. Then $\Delta M=-M_P^2\gamma+M_P^3\gamma^2-\dots$,
 and the part in $\gamma^2$, put into $T_1$, cancels the local term in reflection and in transmission alike; only the
-scatterings at two depths are left. For the layer with its modulus alone varied, at $\omega=300$\,rad\,s$^{-1}$
+scatterings at two depths are left. The same holds at every order: the repeated scatterings at one depth
+are a geometric series, and with the first scattering they give the source
+\begin{equation}\label{eq:localsum}
+  \Delta M\Bigl[1-\frac{\Delta M}{M_P}+\Bigl(\frac{\Delta M}{M_P}\Bigr)^2-\dots\Bigr]\varepsilon^0
+    =\frac{M_P\,\Delta M}{M_P+\Delta M}\,\varepsilon^0=-M_P^2\,\gamma\,\varepsilon^0,
+\end{equation}
+which is exactly linear in $\gamma$; the sum on the right holds at any contrast, although the series converges
+only for $\lvert\Delta M\rvert<M_P$. For the layer with its modulus alone varied, at $\omega=300$\,rad\,s$^{-1}$
 ($kD=0.12$), the second derivative with respect to the compliance is $0.060$ times that with respect to the modulus,
 each parameter taken relative to its background value, and the ratio falls as $kD$. At normal incidence the field
 of a thin layer is therefore much closer to linear in the compliance than in the modulus. The harmonic mean, which
@@ -2793,7 +2804,9 @@ restores the order for a cell cut by an interface (\S\ref{sec:overtaking}), is t
 In three dimensions the local term depends on the direction of
 the strain, and whether another parameter would remove it has not been examined. Equation~\eqref{eq:born2separate},
 its counterpart in transmission and the cancellation agree with the second derivative of the exact layer to
-$10^{-21}$ at three frequencies (\path{scripts/check_layer_second_derivative.py}).
+$10^{-21}$ at three frequencies. With the modulus of the whole layer raised by half, the reflection of the exact
+layer differs from the term linear in $\gamma$ by $0.4\%$, $2\%$ and $4\%$ at $kD=0.024$, $0.12$ and $0.24$, and from
+the term linear in $\Delta M$ by $50\%$ at all three (\path{scripts/check_layer_second_derivative.py}).
 
 \FloatBarrier
 

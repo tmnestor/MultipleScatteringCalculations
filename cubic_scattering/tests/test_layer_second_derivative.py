@@ -38,6 +38,14 @@ def test_density_and_modulus_exchanged_change_the_sign_of_the_reflection_only():
         assert cld.difference(one, kernel)[0] == pytest.approx(2.0)
 
 
+def test_scattering_repeated_at_one_depth_is_linear_in_the_compliance():
+    errors = {w: cld.measure(w)["first-order term at 1.5 M_P"] for w in (60, 600)}
+    for n in range(2):
+        assert errors[60]["compliance"][n] < 5e-3
+        assert errors[600]["compliance"][n] == pytest.approx(10 * errors[60]["compliance"][n], rel=0.05)
+        assert errors[60]["modulus"][n] == pytest.approx(0.5, abs=0.01)
+
+
 def test_the_stored_record_is_what_the_paper_quotes():
     record = json.loads(cld.OUT.read_text())
     assert [r["omega"] for r in record["rows"]] == [60, 300, 600]

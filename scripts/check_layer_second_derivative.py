@@ -15,6 +15,12 @@ and of a local term, -+ (k^2 / M_P) int b^2. Three checks, each against the exac
   [2] the whole layer, its modulus varied: the kernels and the local term;
   [3] the whole layer, its COMPLIANCE 1/M varied: the kernels alone, the local term gone.
 
+and one at a finite contrast, the modulus of the whole layer raised by half:
+
+  [4] the exact field against its first-order term, linear in the modulus or in the compliance. The scatterings
+      repeated at one depth sum to a source exactly linear in the compliance, so the second difference vanishes
+      with k D and the first does not.
+
 Amplitudes are those of the reflected and the transmitted wave for an incident exp(i k z). The layer, the background
 and the frequency are the paper's.
 
@@ -113,6 +119,18 @@ class Layer:
         local = (-2 * c * size * first, 2 * c * size * d)
         return exact, kernels, local
 
+    def finite(self, ratio: float) -> dict[str, list[float]]:
+        """Relative error of the first-order term for the modulus ``ratio`` M_P, by the parameter it is linear in."""
+        part = [self.m * (mp.mpf(ratio) - 1)] * 3
+        exact, none = self.field([mp.mpf(0)] * 3, part), self.field([mp.mpf(0)] * 3, [mp.mpf(0)] * 3)
+        scattered = tuple(p - q for p, q in zip(exact, none, strict=True))
+        c, size, d, two_ik = 1j / (2 * self.m * self.k), self.k**2 * self.m, self.edges[-1], 2j * self.k
+        first = (mp.exp(two_ik * d) - 1) / two_ik
+        out = {}
+        for name, x in (("modulus", mp.mpf(ratio) - 1), ("compliance", 1 - 1 / mp.mpf(ratio))):
+            out[name] = difference((c * size * x * first, -c * size * x * d), scattered)
+        return out
+
 
 def difference(x: Field, y: Field) -> list[float]:
     """Relative difference, in reflection and in transmission."""
@@ -136,6 +154,7 @@ def measure(omega: float = OMEGA) -> dict:
             float(abs(p / q)) for p, q in zip(exact, in_modulus, strict=True)
         ]
         out["whole"]["compliance, kernels alone"] = difference(exact, kernels)
+        out["first-order term at 1.5 M_P"] = layer.finite(1.5)
     return out
 
 
@@ -148,6 +167,7 @@ def main() -> None:
             for name, values in row[group].items():
                 print(f"  {name:28s} " + "  ".join(f"{v:.1e}" for v in values))
         print("  size, compliance over modulus", row["size, compliance over modulus"])
+        print("  first-order term at 1.5 M_P", row["first-order term at 1.5 M_P"])
     OUT.write_text(
         json.dumps({"digits": DIGITS, "step": STEP, "parts": PARTS, "rows": rows}, indent=1) + "\n"
     )
