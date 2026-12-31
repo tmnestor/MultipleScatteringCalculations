@@ -652,6 +652,53 @@ exact solution exists.
 **Risks.** The recursion may lose accuracy at interfaces. Building an independent comparison is real
 work. A time-domain code must be compared through a Fourier transform, with its own error.
 
+**Can it be done? A study of 31 December 2026.** Yes, and the outside code is the cheap part. Nothing was installed or run; the sizes, times and prices are in
+`scripts/estimate_layered_comparison.py` and its `.json`.
+
+*Which code.* SPECFEM3D Cartesian, in its development version.
+
+| Code | For | Against |
+| --- | --- | --- |
+| [SPECFEM3D](https://github.com/SPECFEM/specfem3d) (GPL 3) | Its elements can end at the interface. It sends a plane wave into a layered model, which is the only incident wave our layered solver takes. Runs on ARM processors and on GPUs | The last release, 4.1.1 of March 2024, is not enough: the plane-wave part was reworked for GPUs later, and its S wave was corrected on 6 October 2026 |
+| [SW4](https://github.com/geodynamics/sw4) (GPL) | Fourth order in space and time, GPUs | Finite differences on a grid. We found no plane wave from below in its guide, so our solver would need a point source first |
+| [Devito](https://github.com/devitocodes/devito) (MIT) | Generates its own finite-difference code | The comparison code would be ours to write, hence less independent |
+
+No open three-dimensional elastic code that works at one frequency was found, in a search that was not a survey.
+
+*The model.* Two half-spaces, 5.0, 3.0 km/s and 2.5 g/cm3 above 6.5, 3.6 and 2.8, with a smooth body of 2.4 by 2.4 by 1.6 km across the interface: 24 x 24 x 16 cells. One SPECFEM3D run gives three frequencies, at which the body is 1.3, 2.5
+and 3.8 S wavelengths across. SPECFEM3D's plane wave comes from below, so the model is turned upside down for it. Its free surface goes to the far side of the mesh and is kept out by the time window: our solver has none.
+
+*What each side costs.*
+
+| | Size | Time | Price |
+| --- | --- | --- | --- |
+| SPECFEM3D, boundary 13 km away, so that nothing it reflects arrives in the 4 s compared | 750,000 elements, 2,300 steps, 7 GB in single precision, 15 GB in double | about half an hour on 8 Graviton cores, good to a factor of a few | about US$0.30 |
+| The same, boundary 3 km away and trusted to absorb | 20,000 elements | under a minute | under a cent |
+| Our solver, one frequency, one wave | 9,216 cells, 4 GB | on the Mac 6 to 11 minutes to set up once, then 15 to 18 minutes (56 s a product, measured; 16 to 19 products, from smaller boxes) | none |
+
+SPECFEM3D's speed is taken from one published run on another ARM processor, in single precision. The products per solve were counted on boxes of at most 32 layers and 24 cells across, not on this one.
+
+*Where to run.* **Graviton first** (r7g.2xlarge, 8 cores, 64 GB, US$0.51 an hour in Sydney). Our image already exists for it, both solvers run there, and SPECFEM3D can use double precision and its better absorbing layer. **An L4** (g6.2xlarge, US$1.27 an hour) suits SPECFEM3D alone
+and only in single precision: its source says double is not supported on GPUs, and its absorbing layer is [reported not to work there](https://arxiv.org/html/2609.03644). Our layered solver has no GPU version. The L4 becomes worth its price for a much larger model. The whole comparison,
+with checks and a finer mesh, should stay below US$20.
+
+*What must be added to our solver.*
+
+1. A contrast that varies within the cell. `cell_contrasts` takes one value for each cell, which gives second order only in a graded body.
+2. Receivers away from the body. The solver returns fields in its cells, and a cell without contrast serves as a receiver; this has not been tried for a plane of them outside the body.
+
+*Order of work*, each step a condition for the next:
+
+1. SPECFEM3D on the two half-spaces without a body, P and S, against the exact plane waves. This tests the plane wave and its recent correction.
+2. SPECFEM3D on the graded sphere in a uniform medium, against the exact series. This measures its own error, without which a difference between the two codes says nothing.
+3. The two additions to our solver, each tested by itself.
+4. The body at the interface, on two grids of ours and two meshes of theirs. Success is a difference no larger than the two measured errors together.
+
+*Risks.* The scattered field is the difference of two SPECFEM3D runs, with and without the body, so that single precision costs digits. SPECFEM3D treats a wave at exactly vertical incidence as one very slightly inclined; an inclined wave avoids the question. The development version must be
+pinned to one commit.
+
+The comparison code goes on a branch of its own; this review and the solver stay on `main`.
+
 ### 10.2 Cells cut by a surface: averages fail to restore the order, cells that end at the surface do it
 
 **Result, 29 December 2026.** The order $2p+2$ of a smooth medium is restored at a sharp surface on the regular grid, for
