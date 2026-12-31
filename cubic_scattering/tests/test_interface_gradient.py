@@ -62,8 +62,15 @@ def model_of(r: int, seed: int = 2) -> np.ndarray:
     return m
 
 
-def lin(op, model, points=POINTS) -> LinearisedScattering:
-    return LinearisedScattering(op, model, *WAVE, points, tol=1e-13)
+def made_up_rows(op: iso.LateralOperator) -> np.ndarray:
+    """A map to the receivers drawn at random, for the algebra that holds with any; the real one takes seconds."""
+    rng = np.random.default_rng(13)
+    shape = (len(POINTS), 3, len(CELLS), op.n_source, 9)
+    return rng.normal(size=shape) + 1j * rng.normal(size=shape)
+
+
+def lin(op, model, points=POINTS, rows=None) -> LinearisedScattering:
+    return LinearisedScattering(op, model, *WAVE, points, tol=1e-13, rows=rows)
 
 
 @pytest.mark.parametrize(("p", "r"), [(0, 0), (1, 1), (2, 2)])
@@ -147,6 +154,39 @@ def test_the_gauss_newton_hessian():
     assert (h_dm * dm).sum() > 0
     up, down = (lin(op, truth + s * dm, one).misfit(observed)[0] for s in (step, -step))
     assert (h_dm * dm).sum() == pytest.approx((up + down) / step**2, rel=1e-4)
+
+
+@pytest.mark.parametrize(("p", "r"), [(0, 0), (1, 1)])
+def test_the_full_hessian_is_the_derivative_of_the_gradient(p, r):
+    """Against central differences of the gradient, whose error falls as the square of the step; symmetric; and
+    another than that of Gauss-Newton, unless the data are fitted."""
+    op, m, dm = made_up(p, r), model_of(r), model_of(r, seed=5)
+    dm[4] = dm[3]  # also a cell that has no contrast in the model
+    rows = made_up_rows(op)
+    here = lin(op, m, rows=rows)
+    observed = lin(op, model_of(r, seed=9), rows=rows).data
+    times = here.hessian(observed)
+    want = times(dm)
+    errors = []
+    for step in (0.2, 0.1):
+        up, down = (lin(op, m + s * dm, rows=rows).misfit(observed)[1] for s in (step, -step))
+        errors.append(np.linalg.norm((up - down) / (2 * step) - want) / np.linalg.norm(want))
+    assert errors[1] < 1e-2
+    assert errors[0] / errors[1] == pytest.approx(4.0, rel=0.05)
+    other = model_of(r, seed=8)
+    assert (other * want).sum() == pytest.approx((dm * times(other)).sum(), rel=1e-9)
+    assert np.linalg.norm(here.gauss_newton(dm) - want) > 1e-2 * np.linalg.norm(want)
+    np.testing.assert_allclose(here.hessian(here.data)(dm), here.gauss_newton(dm), rtol=1e-8)
+
+
+def test_the_full_hessian_without_a_body():
+    op, dm = made_up(1, 1), model_of(1)
+    nothing = np.zeros_like(dm)
+    rows = made_up_rows(op)
+    observed = lin(op, model_of(1, seed=9), rows=rows).data
+    got = lin(op, nothing, rows=rows).hessian(observed)(dm)
+    up, down = (lin(op, s * dm, rows=rows).misfit(observed)[1] for s in (1e-2, -1e-2))
+    np.testing.assert_allclose((up - down) / 2e-2, got, atol=1e-4 * np.abs(got).max())
 
 
 def test_the_whole_jacobian_of_two_waves():

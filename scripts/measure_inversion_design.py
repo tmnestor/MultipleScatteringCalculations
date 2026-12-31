@@ -143,8 +143,7 @@ def main() -> None:
     }
 
     # normal matrix, J^T data, sum of squares and count of the data, for each frequency, set of waves
-    # and set of
-    # receivers; the wide receivers alone, for all = near + wide
+    # and set of receivers; the wide receivers alone, for all = near + wide
     kinds = [(w, r) for w in of_waves for r in ("near", "wide")]
     sums = {(o, *k): [np.zeros((n, n)), np.zeros(n), 0.0, 0] for o in OMEGAS for k in kinds}
     jobs = [(omega, k) for omega in OMEGAS for k in range(len(RECEIVERS))]

@@ -24,6 +24,15 @@ functions exchanged, by reciprocity (``MatrixFreeOperator._convolve_transposed``
 that point sources g at the receivers send into the body.  The 2 1/2-dimensional counterpart is
 ``sweep_gradient``.
 
+THE FULL HESSIAN of a misfit has a second part, the residual times the second derivative of the data, which
+Gauss-Newton leaves out.  With g the weights and lam their adjoint field, it takes a change dm to
+
+    lam . dE_unit dpsi + dlam . dE_unit psi,
+    dpsi = (M - K E)^-1 K dE psi,    dlam = K^T (M - K E)^-T dE^T lam
+
+for a unit change of every parameter.  It is symmetric but need not be positive (``hessian``: two solves for
+each dm, as for Gauss-Newton, after one for lam).
+
 One object serves one incident wave and one frequency; misfits and gradients of several add up.
 
 THE WHOLE JACOBIAN.  The adjoint field of a receiver does not depend on the incident wave.  With few
@@ -33,7 +42,7 @@ The map from the sources to the receivers depends on neither the wave nor the mo
 (``receiver_rows``).
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import partial
 
@@ -235,6 +244,32 @@ class LinearisedScattering:
     def gauss_newton(self, change: NDArray) -> NDArray:
         """The Gauss-Newton Hessian of ``misfit`` times a change of the model: a ``jvp`` and a ``vjp``."""
         return self.vjp(self.jvp(change).conj()).real
+
+    def hessian(self, observed: NDArray) -> Callable[[NDArray], NDArray]:
+        """The full Hessian of ``misfit`` as a function that multiplies a change of the model by it.
+
+        One transposed solve now, and one forward and one transposed solve for each product."""
+        lam, count = self._adjoint(self._sent_back((self.data - np.asarray(observed)).conj()))
+        self.products += count
+
+        def product(change: NDArray) -> NDArray:
+            e = self._expansions(np.asarray(change, dtype=float))
+            source = np.einsum("ncbij,nbj->nci", e, self.psi)
+            dpsi, n = solve_system(
+                self.op, self._delta, self.op._convolve(source.reshape(len(source), -1)), self.tol
+            )
+            self.products += n + 1
+            ddata = self._received(source + np.einsum("ncbij,nbj->nci", self._e, dpsi))
+            # both transposed solves in one: that of Gauss-Newton and that of the change of lam
+            sent = self._sent_back(ddata.conj())
+            rhs = np.einsum("ncbij,nci->nbj", self._e, sent) + np.einsum("ncbij,nci->nbj", e, lam)
+            if rhs.any():
+                y, n = solve_system(self.op, self._delta, rhs, self.tol, transposed=True)
+                self.products += n + 1
+                sent = sent + self.op._convolve_transposed(y.reshape(len(y), -1))
+            return (self.pair(sent, self.psi) + self.pair(lam, dpsi)).real
+
+        return product
 
 
 def jacobian(waves: Sequence[LinearisedScattering], workers: int = 1) -> NDArray:

@@ -17,8 +17,8 @@ OMEGA, GRID = 5.0, grid_of(2, 2)
 
 
 def test_the_incident_field_has_its_own_value_and_slope_in_a_cell():
-    """In cells small against the wavelength the first coefficient is the field at the centre and the others are h
-    times its derivatives, on both sides of the interface and beyond the critical angle."""
+    """In cells small against the wavelength the first coefficient is the field at the centre and the
+    others are h times its derivatives, on both sides of the interface and beyond the critical angle."""
     waves = [wavenumbers(OMEGA)[i] for i in (0, 5, 50)]
     got = incident(GRID, OMEGA, waves)
     for g, (kx, ky, wave) in zip(got, waves, strict=True):

@@ -95,7 +95,8 @@ Section \ref{sec:three} carries the gradient to three dimensions, for a body acr
 solved by Galerkin cells: one transposed solve again serves every parameter, and it agrees with the forward
 derivative to $3\times10^{-11}$. In small inversions of a moderate, a strong and a slow body, the predicted data need the multiple
 scattering, but the Jacobian little: that of single scattering fits the data with nearly as good a model, for a
-sixth to three eighths of the solves. More angles of incidence and higher frequencies sharpen the models; more
+sixth to three eighths of the solves. The full Hessian in place of that of Gauss--Newton
+leaves the fit as it is. More angles of incidence and higher frequencies sharpen the models; more
 receivers hardly do.
 \end{abstract}
 
@@ -922,6 +923,15 @@ are compared, with the same data, weights and $\mathbf D$:
   contrast, computed once;
 \item \emph{exact Jacobian}: both with all multiple scattering.
 \end{itemize}
+Write $r_i=(d_i-d_i^{\mathrm{obs}})/\sigma_i$ for the residual, the part of the data that the model does not yet explain, and
+$\mathbf J$ for the Jacobian, the matrix of the derivatives of the $d_i/\sigma_i$ with respect to the unknowns. Half of
+\eqref{eq:three-objective} has the gradient and the Hessian
+\begin{equation}\label{eq:three-hessian}
+  \mathbf J^{\T}r+\alpha\mathbf D^{\T}\mathbf D\,m,\qquad
+  \underbrace{\mathbf J^{\T}\mathbf J+\alpha\mathbf D^{\T}\mathbf D}_{\text{Gauss--Newton}}
+  \;+\;\underbrace{\textstyle\sum_i r_i\,\nabla^2(d_i/\sigma_i)}_{\mathbf S,\ \text{left out}} .
+\end{equation}
+All three ways use the Gauss--Newton part only; \S\ref{sec:three-hessian} puts $\mathbf S$ back.
 
 \paragraph{What is compared.} The \emph{misfit} is the first sum of \eqref{eq:three-objective} over the number of data.
 The noise alone would give $1$; with the grid's own error the true body gives $1.20$, $1.23$ or $1.38$. A fit much below that is a fit to noise and grid error.
@@ -975,9 +985,50 @@ turns the missing scattering into structure, and its error grows about tenfold.
 
 \emph{The derivative needs it little.} With the right predicted data, the Jacobian at zero contrast reaches the true body's misfit for
 all three bodies. For the two fast bodies its model there is as good as that of the exact Jacobian, for a sixth and a quarter of
-the solves. For the slow body it is slightly worse, $0.285$ against $0.275$, for three eighths of the solves. The likely
-reason is that the residual decides where an inversion stops and the Jacobian mostly how it gets there: once the residual is small, the
-error that a wrong Jacobian makes, which is in proportion to it, is small too.
+the solves. For the slow body it is slightly worse, $0.285$ against $0.275$, for three eighths of the solves: $880$ against $2352$.
+
+\emph{What the cheap Jacobian leaves out.} Write $\mathbf J_0$ for it. At zero contrast $\mathbf E=0$, and \eqref{eq:three-jvp} keeps only
+$\mathbf R\,\delta\mathbf E\,\psi_0$, with $\psi_0$ the field of the half-spaces: each part of the body is lit by the wave that would be there without the body, and what it scatters goes
+straight to the receivers, by way of the interface too. Left out are the change that the body makes in the field that lights it, and the
+scattering of the new waves by the rest of the body. $\mathbf J_0$ is used only to choose the next model. That model is
+always judged by a residual with all multiple scattering.
+
+\emph{Where the solves go.} A residual takes $20$ solves, one for each of ten waves at two frequencies. The exact Jacobian takes
+$192$ more, one for each of $32$ receivers, three components and two frequencies, and has to be made again at every
+step. $\mathbf J_0$ takes none and never changes. For the slow body the exact way took $11$ steps, $20+11\times212=2352$ solves. The cheap way took
+$32$ steps, almost three times as many, and some of them had to be shortened and tried again: $44$ residuals, $880$ solves.
+
+\emph{Why a wrong Jacobian does so little harm.} An inversion that keeps $\mathbf J_0$ comes to rest where $\mathbf J_0^{\T}r+\alpha\mathbf D^{\T}\mathbf D\,m=0$, and
+not where the true gradient \eqref{eq:three-hessian} vanishes. To first order the two resting places differ by
+\begin{equation}\label{eq:three-shift}
+  (\mathbf J^{\T}\mathbf J+\alpha\mathbf D^{\T}\mathbf D)^{-1}(\mathbf J-\mathbf J_0)^{\T}r ,
+\end{equation}
+a product of how wrong $\mathbf J_0$ is and of how much is still unexplained. The two are never large together. At the start there is no
+body, the residual is the whole data and $\mathbf J_0$ is exact. At the end $\mathbf J_0$ is at its worst, but the residual is little
+more than noise. This was measured (\nolinkurl{measure_inversion_jacobians.py}) at the models that $\mathbf J_0$ reached at the true body's
+misfit:
+
+\begin{center}
+\small
+\begin{tabular}{@{}L{0.55\textwidth}rrr@{}}
+\toprule
+& Moderate & Strong & Slow \\
+\midrule
+Difference $\mathbf J-\mathbf J_0$, over $\mathbf J$ & $15\%$ & $35\%$ & $45\%$ \\
+Residual, over that at the start & $3.2\%$ & $3.2\%$ & $3.4\%$ \\
+Shift \eqref{eq:three-shift}, over the true body & $3.4\%$ & $9.4\%$ & $5.5\%$ \\
+Change by one step with the exact Jacobian, over the true body & $3.2\%$ & $7.4\%$ & $5.7\%$ \\
+Error of the model before that step & $0.262$ & $0.282$ & $0.285$ \\
+\quad and after it & $0.266$ & $0.290$ & $0.275$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The first two rows are the roots of sums of squares over all entries, each datum over its noise. So a Jacobian that is wrong by almost a half moves the slow body by only
+$5.7\%$, against an error of $28\%$ that both ways share and that comes mostly from what the data can show
+(\S\ref{sec:three-design}). One exact step from the cheap model is enough to reach the error of the exact way, $0.275$. For the fast bodies that step makes the
+model no better, and even slightly worse. The predicted data have no such protection: an error there enters the residual whole, and
+no step can remove it. That is why the single-scattering way fails with the same $\mathbf J_0$.
 
 \emph{Where the exact one gains.} It takes fewer steps where the residual is still large. With the slow body at the greatest weight, eight steps with the
 single-scattering Jacobian leave a misfit of $9.0$, and five with the exact one $4.7$. It also goes on where the other stalls, at $1.15$ for the strong
@@ -995,21 +1046,94 @@ data come from the same solver on a finer grid, not from an independent code. Th
 most $1.8$ of the shortest wavelengths in them across; one of many wavelengths, for which the phase of the field inside departs further
 from that of the half-spaces, was not tried.
 
+\subsection{Does the full Hessian improve the fit?}\label{sec:three-hessian}
+
+The steps so far leave $\mathbf S$ out of the Hessian \eqref{eq:three-hessian}. It is the residual times the second derivative of the data, and that
+derivative is
+\[
+  \delta^2d=2\,\mathbf R\,(\mathbf I+\mathbf E\mathbf A^{-1}\mathbf K)\,\delta\mathbf E\,\mathbf A^{-1}\mathbf K\,\delta\mathbf E\,\psi ,
+\]
+the waves that the change of the model scatters twice. In the single-scattering way the data are linear in the model, and $\mathbf S=0$.
+
+\paragraph{What to expect.} At a given $\alpha$ an inversion ends where the gradient $\mathbf J^{\T}r+\alpha\mathbf D^{\T}\mathbf D\,m$ vanishes. The gradient does not
+contain $\mathbf S$, and with the exact Jacobian it is exact. So the full Hessian cannot move a solution that has been reached. It could still improve the fit in two ways: if Gauss--Newton
+stopped short of its solution, or if there were several and the full Hessian led to a better one. It could also save steps. This is unlike $\mathbf J_0$, which changes the gradient
+and so the solution.
+
+\paragraph{Method.} The product of the full Hessian with a change of the model takes one forward and one transposed solve for each wave, as that of Gauss--Newton does, after one
+transposed solve for the residual (\nolinkurl{hessian} in \nolinkurl{interface_gradient.py}). It agrees with central differences of the exact gradient, whose
+error falls by four when the step is halved, and it is symmetric. Each step of the inversion (\nolinkurl{measure_inversion_hessian.py}) solves the full Newton system by
+conjugate gradients to a hundredth, with the Gauss--Newton Hessian as the preconditioner. If a direction $p$ has no positive curvature $p^{\T}\mathbf Hp$, $\mathbf H$ the full
+Hessian, the step found so far is taken, or that of Gauss--Newton if there is none. The data, the weights $\alpha$, the shortening of steps and the rule that ends them are those of
+\S\ref{sec:three-inversion}, down to the weight of least model error.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & Gauss--Newton: & Full Hessian: & Models & Solves: Gauss--Newton, \\
+Body & Weight $\alpha$ & misfit, error & misfit, error & apart & full Hessian \\
+\midrule
+Moderate & at the true body's misfit & $1.168$, $0.266$ & $1.168$, $0.266$ & $<0.1\%$ & $1928$, $3652$ \\
+ & of least model error & $1.093$, $0.251$ & $1.093$, $0.251$ & $<0.1\%$ & $2352$, $4276$ \\
+Strong & at the true body's misfit & $1.164$, $0.288$ & $1.164$, $0.288$ & $<0.1\%$ & $2140$, $4364$ \\
+ & of least model error & $1.029$, $0.257$ & $1.028$, $0.257$ & $0.5\%$ & $3200$, $6244$ \\
+Slow & at the true body's misfit & $1.200$, $0.275$ & $1.199$, $0.275$ & $0.1\%$ & $2352$, $3884$ \\
+ & of least model error & $1.122$, $0.269$ & $1.121$, $0.269$ & $0.5\%$ & $2776$, $4980$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent `Error' is the error of the model, and `Models apart' the root mean square of the difference between the two models over that of the true body.
+
+\paragraph{Result.} The full Hessian does not improve the fit. Over all bodies and weights the two misfits differ by at most $0.13\%$ and the errors of the model by at most
+$0.0006$. Both ways reach the same solution, so Gauss--Newton had not stopped short, and no better solution was found. Nor does it save work: it took $13$, $17$ and $15$ steps against
+$11$, $15$ and $13$, and $1.8$ to $2.0$ times the solves in all.
+
+$\mathbf S$ is not small on the way. For the slow body, at the start, the curvature along one direction is $-0.56$ of the Gauss--Newton one: the full Hessian is not even positive there, where the
+residual is the whole data. From the true body's misfit on, the ratio lies between $0.6$ and $2.0$ for the three bodies. It changes the route and not the end.
+
+\paragraph{What it leaves open.} The full Hessian at the solution also gives the uncertainty of the model, and a ratio of $0.6$ to $2.0$ in some directions says that Gauss--Newton may misjudge it
+there. That was not tried. The result is for data fitted almost to the noise, and for an inversion that starts at a large $\alpha$ and lowers it; a large residual that stays, from a wrong background for example,
+would give $\mathbf S$ more weight.
+
 \subsection{More angles or higher frequencies?}\label{sec:three-design}
 
-What limits these models: the noise, or what the data can show? And which addition would show more? A linear study answers this
+What limits these models: the noise, or what the data can show? And which addition would show more? Linear theory answers this
 for many designs at once, and the solver then tests four of them.
 
-\paragraph{Linear study} (\nolinkurl{measure_inversion_design.py}). Around the half-spaces without a body the derivative of the
-data needs no solve. With $\mathbf J$ that derivative over the noise, $\mathbf G=\mathbf J^{\T}\mathbf J$ and $t$ the true model, the smoothed solution is
-\begin{equation}\label{eq:three-resolution}
-  \hat m=\mathbf B\,\mathbf G\,t+\text{noise},\qquad \mathbf B=(\mathbf G+\alpha\mathbf D^{\T}\mathbf D)^{-1},\qquad
-  \operatorname{cov}\hat m=\mathbf B\,\mathbf G\,\mathbf B .
+\paragraph{Linear theory.} The scattered field is not linear in the body: twice the contrast does not give twice the field, because
+the body changes the waves that light it. For a weak body that change is small, and the data are nearly the first term of their expansion about the
+half-spaces without a body,
+\begin{equation}\label{eq:three-linear}
+  d/\sigma=\mathbf J_0\,t ,
 \end{equation}
-Its expected error has therefore two parts: what the data and the smoothing do not show, $\mathbf B\mathbf Gt-t$, and the noise let
-through. Both are computed without a draw of the noise, and $\alpha$ is the one of least expected error. The noise is $3\%$ at each frequency,
-as before; the cells are of $0.2$\,km, in a box of $2.8\times2.8\times2.0$\,km with $4563$ unknowns.
+with $t$ the true body and $\mathbf J_0$ the Jacobian at zero contrast of \S\ref{sec:three-inversion}. That is \emph{linear theory}: single scattering, or the Born
+approximation, with the interface still treated exactly. It is used here for the data and for the inversion alike. That is not the single-scattering way of
+\S\ref{sec:three-inversion}, which took data \emph{with} multiple scattering for data without, and failed. Here the theory and the data agree, and the only
+question is how much of a body the waves, receivers, frequencies and noise of a design can show.
 
+With noise $n$ of unit variance the observed data are $\mathbf J_0t+n$. The model that minimises \eqref{eq:three-objective} is then
+known in closed form,
+\begin{equation}\label{eq:three-resolution}
+  \hat m=\mathbf B\,\mathbf G\,t+\mathbf B\,\mathbf J_0^{\T}n,\qquad \mathbf G=\mathbf J_0^{\T}\mathbf J_0,\qquad
+  \mathbf B=(\mathbf G+\alpha\mathbf D^{\T}\mathbf D)^{-1}.
+\end{equation}
+The first term is the true body seen through the matrix $\mathbf B\mathbf G$, which would be the identity if the data showed everything; here it is a blur. The
+second is the noise that comes through, with covariance $\mathbf B\mathbf G\mathbf B$. The expected square of the error is the sum of two squares,
+\begin{equation}\label{eq:three-expected}
+  |\mathbf B\mathbf G\,t-t|^2+\operatorname{tr}(\mathbf B\mathbf G\mathbf B) ,
+\end{equation}
+both measured as the error of the model was. They are the columns `Not shown' and `Noise' of the table below, as roots: in its first
+row $0.233^2+0.080^2=0.247^2$. A larger $\alpha$ hides more of the body and lets less noise through; the $\alpha$ taken is the one of least sum.
+
+Three things make the theory useful. Nothing is solved, since without a body both fields in the derivative \eqref{eq:three-vjp} are those of the
+half-spaces. The error is an average over all noise, not the result of one draw. And the strength of the body drops out,
+because the noise is a fixed part of the data. It is a guide and not a bound: it cannot say whether an inversion with
+multiple scattering finds its way, nor count what multiple scattering itself may show.
+
+\paragraph{The designs} (\nolinkurl{measure_inversion_design.py}). The noise is $3\%$ at each frequency, as before; the cells are of
+$0.2$\,km, in a box of $2.8\times2.8\times2.0$\,km with $4563$ unknowns.
 The first design is the one used so far. Fifty waves in place of its ten are P and SV at $15^\circ$, $30^\circ$ and $45^\circ$ from the normal, each from
 eight sides, and at normal incidence. The further receivers are $32$ more, in squares of $7.2$\,km on both sides of the interface. The higher frequencies are
 $16$ and $24$\,rad\,s$^{-1}$ ($2.5$ and $3.8$\,Hz). Since more waves are also more data, which average the noise, each design has a
@@ -1062,21 +1186,22 @@ Design & Misfit of the true body & Misfit & Error of the model & Solves \\
 \includegraphics[width=\textwidth]{figures/fig_design}
 \caption{More angles and higher frequencies. Top: the change of $\mu$ over its value at the core of the moderate body, on the plane
 $y=0$: the truth, and the models of the last table, with all multiple scattering in the data. The outline is the edge of the
-true body and the broken line the interface. Bottom: the expected error of the model by the linear study. A filled
+true body and the broken line the interface. Bottom: the expected error of the model by linear theory. A filled
 symbol is a design and carries its value; the open symbol joined to it is its control, the first design with as much less noise as the richer one has
 more data. The distance between them is what the angles, receivers or frequencies themselves bring.}
 \label{fig:three-design}
 \end{figure}
 
-\paragraph{Result.} Both help, and they add up (Figure~\ref{fig:three-design}). In the linear study the frequency helps more than the
+\paragraph{Result.} Both help, and they add up (Figure~\ref{fig:three-design}). In linear theory the frequency helps more than the
 angles, for fewer data. One frequency more takes the error from $0.247$ to $0.179$ with half as many data again, and five times the waves take it to $0.203$. The two higher frequencies
-alone, with as many data as the first design, nearly halve it. More receivers add almost nothing beyond their control. The solver confirms the gains, with all multiple scattering in the data. The first design
+alone, with as many data as the first design, nearly halve it. More receivers add almost nothing beyond their control. The solver confirms the gains, with all multiple scattering in the data. (Its errors
+need not equal those of the theory: its cells are larger, its $\alpha$ is chosen by the misfit, and its noise is one draw.) The first design
 leaves an error of $0.235$, the angles $0.196$, the frequency $0.201$ and both $0.164$. There the angles and the frequency are worth the same,
 but the frequency takes $540$ solves and the angles $1800$.
 
 The models show what the number does not. The angles flatten the peak of the first design into something like the true core. The
-frequency sharpens the shell, but overshoots there and leaves a dip at the centre that is not in the body; the linear
-study has the same dip, with $0.64$ of the true change of $\mu$ at the centre, and with $24$\,rad\,s$^{-1}$ as well it is gone ($1.21$). It is a band of
+frequency sharpens the shell, but overshoots there and leaves a dip at the centre that is not in the body; linear
+theory has the same dip, with $0.64$ of the true change of $\mu$ at the centre, and with $24$\,rad\,s$^{-1}$ as well it is gone ($1.21$). It is a band of
 wavenumbers still missing, and not an effect of multiple scattering.
 
 The reason is the range of wavenumbers that the data hold. A wave that arrives along the unit vector $\hat{\mathbf s}$ and leaves along
@@ -1084,7 +1209,7 @@ $\hat{\mathbf r}$ sees the Fourier component of the body at $\omega(\hat{\mathbf
 and after. The frequency scales the whole of that set outwards; angles fill it in, but cannot pass its edge, $2\omega/\beta$. The first design lacks the large
 wavenumbers that make a flat core and a sharp shell, and gives a smooth peak instead.
 
-\paragraph{Limits.} The linear study leaves out multiple scattering and assumes that the inversion arrives. At high frequency that is not given: the higher frequencies were
+\paragraph{Limits.} Linear theory assumes that the inversion arrives. At high frequency that is not given: the higher frequencies were
 used here with the lower ones, and alone they may lead an inversion that starts from no body to a wrong model. The noise is $3\%$ at every frequency, where real noise and
 attenuation would weigh against the higher ones. $24$\,rad\,s$^{-1}$ was not run through the solver, for which the cells would have to be
 smaller still. All waves come from one side.
@@ -1165,13 +1290,14 @@ the operator's scale (\S\ref{sec:a1b}).
 
 \vfill
 \noindent\rule{\linewidth}{0.4pt}\\
-{\footnotesize\emergencystretch=4em The measured values in this note are reproducible from
+{\footnotesize\raggedright The measured values in this note are reproducible from
 \nolinkurl{scripts/gate_t0_reciprocity.py}, \nolinkurl{scripts/gate_a1_sweep_reciprocity.py},
 \nolinkurl{scripts/gate_a1b_receiver_transpose.py},
 \nolinkurl{scripts/gate_a2_t0_derivative.py}, \nolinkurl{scripts/gate_a3_dk_limit.py},
 \nolinkurl{scripts/gate_a4_dot_product.py} and \nolinkurl{scripts/gate_a5_taylor.py}, and those of
 \S\ref{sec:three} from \nolinkurl{scripts/measure_interface_gradient.py},
-\nolinkurl{scripts/measure_interface_inversion.py}, \nolinkurl{scripts/measure_inversion_design.py},
+\nolinkurl{scripts/measure_interface_inversion.py}, \nolinkurl{scripts/measure_inversion_jacobians.py},
+\nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_design.py},
 \nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
 \nolinkurl{scripts/plot_inversion_design.py}.
 Values quoted from other notes are reproducible from the gates those notes cite.}

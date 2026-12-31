@@ -1,0 +1,700 @@
+{
+ "moderate": [
+  {
+   "alpha": 1000.0,
+   "misfit_over_data": 4.778281638165248,
+   "model_error": 0.39322026820916234,
+   "model_error_by_parameter": [
+    0.5605144114155577,
+    0.2534907260173497,
+    0.29228852938513433
+   ],
+   "objective": 99764.14307273921,
+   "solves_so_far": 1780,
+   "steps": [
+    {
+     "products": 6,
+     "ratios": [
+      1.2576321102747716,
+      2.75566789940976
+     ],
+     "stopped": false
+    },
+    {
+     "products": 3,
+     "ratios": [
+      1.1886619302284656,
+      1.3763498372998013
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0702493945426654,
+      1.114570912023495
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0045094544931614,
+      1.049278905051636
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.998658998739058,
+      1.039836684164427
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 4.776342845634961,
+    "model_error": 0.3931950636553328,
+    "solves_so_far": 656,
+    "steps": 3
+   }
+  },
+  {
+   "alpha": 316.22776601683796,
+   "misfit_over_data": 2.0042179089497227,
+   "model_error": 0.33502576757497066,
+   "model_error_by_parameter": [
+    0.4566084594414267,
+    0.24901551094207497,
+    0.25734565256553116
+   ],
+   "objective": 38974.857803605315,
+   "solves_so_far": 2404,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      1.0117171864355432,
+      1.0336882905847788
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0063627454714323,
+      1.0235504421861061
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 2.0046844666294072,
+    "model_error": 0.33506321856044424,
+    "solves_so_far": 1080,
+    "steps": 2
+   }
+  },
+  {
+   "alpha": 100.0,
+   "misfit_over_data": 1.347509420090547,
+   "model_error": 0.2942808343927902,
+   "model_error_by_parameter": [
+    0.3700591531187146,
+    0.24673509054851223,
+    0.24896113503482353
+   ],
+   "objective": 16374.321831482466,
+   "solves_so_far": 3028,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      1.0116450997225341,
+      1.041000793561839
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0135381792667368,
+      1.0214862216418727
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.3475677946096931,
+    "model_error": 0.29429453369261,
+    "solves_so_far": 1504,
+    "steps": 2
+   }
+  },
+  {
+   "alpha": 31.622776601683793,
+   "misfit_over_data": 1.167677678497013,
+   "model_error": 0.26582930496616475,
+   "model_error_by_parameter": [
+    0.30346023645169307,
+    0.2403728567134903,
+    0.2492557577759459
+   ],
+   "objective": 8396.232616565225,
+   "solves_so_far": 3652,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      1.0090216698682837,
+      1.0443810485940839
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.015025822852019,
+      1.0254804394761765
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.1676928097007062,
+    "model_error": 0.265834877775073,
+    "solves_so_far": 1928,
+    "steps": 2,
+    "objective": 8396.231975106504
+   },
+   "models_apart_over_truth": 3.864491989030475e-05
+  },
+  {
+   "alpha": 10.0,
+   "misfit_over_data": 1.0926970723112732,
+   "model_error": 0.25071742432651173,
+   "model_error_by_parameter": [
+    0.26215798521465206,
+    0.23392079140506147,
+    0.2552095897872656
+   ],
+   "objective": 5593.956077003189,
+   "solves_so_far": 4276,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      0.9951378384350815,
+      1.0056247132293656
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0081623487698637,
+      1.0633670833432411
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.0927500297110717,
+    "model_error": 0.25072980121540184,
+    "solves_so_far": 2352,
+    "steps": 2,
+    "objective": 5593.957766515046
+   },
+   "models_apart_over_truth": 0.00018175284957890945
+  }
+ ],
+ "strong": [
+  {
+   "alpha": 1000.0,
+   "misfit_over_data": 5.51344501532667,
+   "model_error": 0.43300193603572484,
+   "model_error_by_parameter": [
+    0.6239068314410391,
+    0.2416315465392038,
+    0.33886057786401375
+   ],
+   "objective": 93927.22374767018,
+   "solves_so_far": 2452,
+   "steps": [
+    {
+     "products": 12,
+     "ratios": [
+      1.5849676842054994,
+      4.404169285047421
+     ],
+     "stopped": false
+    },
+    {
+     "products": 5,
+     "ratios": [
+      1.4237179483472948,
+      2.1736157965787344
+     ],
+     "stopped": false
+    },
+    {
+     "products": 3,
+     "ratios": [
+      1.2192324517049102,
+      1.4726395496297795
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.1126368592802574,
+      1.2512609876560048
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.018555953466254,
+      1.126395992265456
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.9974204657142134,
+      1.0964655916351844
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 5.506247332514445,
+    "model_error": 0.43288652579371484,
+    "solves_so_far": 868,
+    "steps": 4
+   }
+  },
+  {
+   "alpha": 316.22776601683796,
+   "misfit_over_data": 2.2489515363458983,
+   "model_error": 0.36954283879733635,
+   "model_error_by_parameter": [
+    0.5268170661967491,
+    0.24160926053253642,
+    0.2716145671865806
+   ],
+   "objective": 38228.85995628256,
+   "solves_so_far": 3116,
+   "steps": [
+    {
+     "products": 3,
+     "ratios": [
+      0.989435730443489,
+      1.0917215395603863
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0355193089646169,
+      1.0368056214997035
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 2.2517846599244478,
+    "model_error": 0.369711550858134,
+    "solves_so_far": 1292,
+    "steps": 2
+   }
+  },
+  {
+   "alpha": 100.0,
+   "misfit_over_data": 1.3917369670432602,
+   "model_error": 0.32318780470758934,
+   "model_error_by_parameter": [
+    0.4321387437870174,
+    0.2511391088751747,
+    0.2520641296311205
+   ],
+   "objective": 16418.716242957184,
+   "solves_so_far": 3740,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      1.0216025956272878,
+      1.086084760328533
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0444290273005918,
+      1.0482089789325995
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.3921477821326742,
+    "model_error": 0.32325148093371353,
+    "solves_so_far": 1716,
+    "steps": 2
+   }
+  },
+  {
+   "alpha": 31.622776601683793,
+   "misfit_over_data": 1.164137316418311,
+   "model_error": 0.2881366158110058,
+   "model_error_by_parameter": [
+    0.3461339862109883,
+    0.25524669481184603,
+    0.25319659652210424
+   ],
+   "objective": 8435.080270450044,
+   "solves_so_far": 4364,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      1.0191301261238084,
+      1.0711143975231712
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.0323522065990838,
+      1.072953598932677
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.1642212120177635,
+    "model_error": 0.2881507283283586,
+    "solves_so_far": 2140,
+    "steps": 2,
+    "objective": 8435.081709150647
+   },
+   "models_apart_over_truth": 0.00017614044005234835
+  },
+  {
+   "alpha": 10.0,
+   "misfit_over_data": 1.0807250078745632,
+   "model_error": 0.26228814340271367,
+   "model_error_by_parameter": [
+    0.27395236574500326,
+    0.2514789741484102,
+    0.2609475759092363
+   ],
+   "objective": 5581.691321672523,
+   "solves_so_far": 5028,
+   "steps": [
+    {
+     "products": 3,
+     "ratios": [
+      0.9118921676333401,
+      1.0095039745308545
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      1.013084649309223,
+      1.219908861095633
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.081026713209608,
+    "model_error": 0.2623021357985753,
+    "solves_so_far": 2564,
+    "steps": 2
+   }
+  },
+  {
+   "alpha": 3.1622776601683795,
+   "misfit_over_data": 1.0282227461732891,
+   "model_error": 0.25710385334007146,
+   "model_error_by_parameter": [
+    0.24543024013817744,
+    0.25360563027164856,
+    0.2715793727939869
+   ],
+   "objective": 4519.102510997686,
+   "solves_so_far": 6244,
+   "steps": [
+    {
+     "products": 5,
+     "ratios": [
+      0.703850528525562,
+      0.9783108702810361
+     ],
+     "stopped": false
+    },
+    {
+     "products": 3,
+     "ratios": [
+      1.0198878291196432,
+      1.9596712455423364
+     ],
+     "stopped": false
+    },
+    {
+     "products": 5,
+     "ratios": [
+      0.71535860344906,
+      0.9709133547039276
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.0289684593942294,
+    "model_error": 0.2568157773705769,
+    "solves_so_far": 3200,
+    "steps": 3,
+    "objective": 4519.217431610572
+   },
+   "models_apart_over_truth": 0.004565003682465966
+  }
+ ],
+ "slow": [
+  {
+   "alpha": 1000.0,
+   "misfit_over_data": 4.6539546968348136,
+   "model_error": 0.3782272771902007,
+   "model_error_by_parameter": [
+    0.4235061631153875,
+    0.2911173215074529,
+    0.4062768201039136
+   ],
+   "objective": 90808.66920451028,
+   "solves_so_far": 1620,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      -0.5586271843454779,
+      0.36442362391733346
+     ],
+     "stopped": true
+    },
+    {
+     "products": 2,
+     "ratios": [
+      -0.020395495498745978,
+      0.8016439472089052
+     ],
+     "stopped": true
+    },
+    {
+     "products": 3,
+     "ratios": [
+      1.0977437929507234,
+      1.9396127898386277
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.999669262503247,
+      1.068865296511047
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.89639873473126,
+      0.9821754508666065
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 4.654344749374412,
+    "model_error": 0.3782462745326377,
+    "solves_so_far": 1080,
+    "steps": 5
+   }
+  },
+  {
+   "alpha": 316.22776601683796,
+   "misfit_over_data": 2.038804522590666,
+   "model_error": 0.3181529055065436,
+   "model_error_by_parameter": [
+    0.3549103874740682,
+    0.25824856245632566,
+    0.3331817982708766
+   ],
+   "objective": 36168.1678443882,
+   "solves_so_far": 2596,
+   "steps": [
+    {
+     "products": 3,
+     "ratios": [
+      0.7175851247283985,
+      0.9706116042677561
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.9381619721989659,
+      0.9607705459454231
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.8827136406376773,
+      0.9568483595314801
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 2.0408131482339824,
+    "model_error": 0.3181997423926596,
+    "solves_so_far": 1504,
+    "steps": 2
+   }
+  },
+  {
+   "alpha": 100.0,
+   "misfit_over_data": 1.378068148071608,
+   "model_error": 0.28948894166799727,
+   "model_error_by_parameter": [
+    0.32653022738575826,
+    0.23162814183442343,
+    0.3018906367509741
+   ],
+   "objective": 15569.738098662743,
+   "solves_so_far": 3220,
+   "steps": [
+    {
+     "products": 2,
+     "ratios": [
+      0.9359264768004104,
+      0.9968738530802329
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.9851423375073848,
+      1.0020304522064563
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.3781293600250994,
+    "model_error": 0.2894713840592051,
+    "solves_so_far": 1928,
+    "steps": 2
+   }
+  },
+  {
+   "alpha": 31.622776601683793,
+   "misfit_over_data": 1.1994915273966142,
+   "model_error": 0.2745007242537254,
+   "model_error_by_parameter": [
+    0.3167046546534772,
+    0.21038753758493875,
+    0.2854596093972441
+   ],
+   "objective": 8224.508783734975,
+   "solves_so_far": 3884,
+   "steps": [
+    {
+     "products": 3,
+     "ratios": [
+      0.7634276734492215,
+      1.0001444473858334
+     ],
+     "stopped": false
+    },
+    {
+     "products": 2,
+     "ratios": [
+      0.9964588946256737,
+      1.0299187158201901
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.199730703719914,
+    "model_error": 0.2746478133608298,
+    "solves_so_far": 2352,
+    "steps": 2,
+    "objective": 8224.524742396765
+   },
+   "models_apart_over_truth": 0.0006647065013484811
+  },
+  {
+   "alpha": 10.0,
+   "misfit_over_data": 1.1209674489732866,
+   "model_error": 0.26879627701800574,
+   "model_error_by_parameter": [
+    0.3182487856990007,
+    0.19268946411540072,
+    0.27989783213925157
+   ],
+   "objective": 5618.772477835359,
+   "solves_so_far": 4980,
+   "steps": [
+    {
+     "products": 4,
+     "ratios": [
+      0.6276336449675916,
+      0.9743241900451436
+     ],
+     "stopped": false
+    },
+    {
+     "products": 3,
+     "ratios": [
+      1.0092164901664242,
+      1.2972599943090368
+     ],
+     "stopped": false
+    },
+    {
+     "products": 3,
+     "ratios": [
+      0.7422565385290084,
+      0.8851772377420125
+     ],
+     "stopped": false
+    }
+   ],
+   "gauss_newton": {
+    "misfit_over_data": 1.1221529881092602,
+    "model_error": 0.26937225660775255,
+    "solves_so_far": 2776,
+    "steps": 2,
+    "objective": 5619.06448233996
+   },
+   "models_apart_over_truth": 0.00495464832760047
+  }
+ ]
+}

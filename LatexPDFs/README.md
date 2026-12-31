@@ -8,11 +8,11 @@ the same in a Docker image with a fixed TeX Live and fonts (`envs/latex/Dockerfi
 Statuses:
 
 - **live**: a paper of the current series, kept consistent with the code.
-- **report**: a technical report; it records what was true when it was written, and the warnings
+- **report**: a finished study of a method, with its tests and a verdict; it records what was true when it was written, and the warnings
   below say where that has since changed.
 - **archived**: material taken out of a paper and kept as a record, not as a paper.
 - **retired**: superseded, never to be edited.
-- **note**: an early working note.
+- **note**: a short working piece, usually one derivation or identity.
 
 Equations, sections and tables of the live papers are cited by the label they carry in the `.tex` file, such as
 `eq:errorR`, because a number changes when something is moved. A label of the Error paper may be in the paper or
@@ -109,7 +109,7 @@ Technical reports of the stratified-background programme.
 
 | Folder | Date | What it records |
 |---|---|---|
-| `AdjointStateGradients/` | 31 Dec 2026 | Waveform-inversion gradients through the Foldy–Lax solve: one extra Krylov solve per source, frequency and transverse wavenumber; the Born limit is Dietrich and Kormendi's. Section 10: three dimensions, with the layered Galerkin solver, and a small inversion |
+| `AdjointStateGradients/` | 1 Jan 2027 | Waveform-inversion gradients through the Foldy–Lax solve: one extra Krylov solve per source, frequency and transverse wavenumber; the Born limit is Dietrich and Kormendi's. Section 10: three dimensions, with the layered Galerkin solver, and small inversions: what multiple scattering, the full Hessian, more angles and higher frequencies are worth |
 | `ContrastSourceVIE/` | 16 Jun 2026 | Background and literature: the contrast-source volume integral equation, FFT acceleration, the seismic grid T-matrix |
 | `DirectionalSweepSolver/` | 27 Sep 2026 | The propagator's product as alternating-direction partial-wave sweeps, lateral (k_x, k_y) and in depth (Kennett) |
 | `EwaldIntraPlanePropagator/` | 16 Jun 2026 | Coupling within a depth plane of a stratified medium: conditional convergence, cured by Ewald summation |

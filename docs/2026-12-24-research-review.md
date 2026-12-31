@@ -1136,6 +1136,11 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
 
 - *What it says.* The predicted data need the multiple scattering. The derivative needs it little: the Jacobian at zero contrast fits the data with as good a model for the fast bodies and a slightly worse one for
   the slow body, for a sixth to three eighths of the solves. The bodies come out in their place, the fast ones too compact, with 1.8 to 2.0 times the true change of mu at the centre.
+- *Why the cheap Jacobian is nearly enough* (`scripts/measure_inversion_jacobians.py`). It moves the solution by an amount in proportion to its own error times the residual. At the recovered bodies it is
+  wrong by 15, 35 and 45 %, but the residual is only 3 % of that at the start; one step with the exact Jacobian changes the model's error from 0.262, 0.282 and 0.285 to 0.266, 0.290 and 0.275.
+- *Does the full Hessian improve the fit?* No (`scripts/measure_inversion_hessian.py`; `hessian` in `interface_gradient.py`). Gauss-Newton leaves out the residual times the second derivative of the data.
+  With it the inversions end at the same models: misfits within 0.13 % and errors within 0.0006 at every weight, for 1.8 to 2.0 times the solves. It changes the curvature (at the start of the slow body it is
+  negative along one direction) but not the gradient, which decides where an inversion ends. Not tried: its use for the uncertainty of the model.
 - *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
   show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
 
