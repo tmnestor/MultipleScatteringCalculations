@@ -1152,6 +1152,10 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
 - *Averaging over the numbers of the description* (`scripts/measure_inversion_averaging.py`). Taken at their most probable values, the numbers tie the three parameters too tightly, and the test of all nodes failed for the
   strong body (27). With every correlation matrix equally probable beforehand it gives 1.12, and averaged over the six numbers 0.95 (0.54 and 0.56 for the other two). The bars of the parameters' ratios become 1.3 to 1.5
   times as long and hold. Those of single nodes change by 1 to 2 % only: that they are short inside the body comes from the description, not from its numbers.
+- *An outline that the data find* (`scripts/measure_inversion_outline.py`). The description gives a body an inside and an outside: an ellipsoid with a smooth edge, whose centre, half-axes and edge
+  the data find, averaged over its fifteen numbers. The model errors fall from 0.16, 0.16 and 0.13 to 0.03, 0.05 and 0.02 for the moderate, strong and slow bodies, which are ellipsoids themselves. Four bodies of
+  other shapes, in linear theory, gain 13 to 56 per cent, and a small detached piece is not denied. The bars are now longer inside than outside. They are long enough for the means over cells of the
+  moderate and the strong body, and 1.4 times too short for the slow one, which one draw of the noise does not settle. Without the average over the numbers the bars are far too short.
 - *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
   show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
 

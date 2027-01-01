@@ -31,10 +31,8 @@ ACROSS, DEEP, SIDE = GRID
 SHAPE = (DEEP - 1, ACROSS - 1, ACROSS - 1)  # the nodes: z, x, y
 MU = 1
 BODIES = ("moderate", "strong", "slow")
-SHOWN = (
-    ("first", "s", "white", MUTED, "Differences"),
-    ("second together", "o", INK, INK, "Smooth, together"),
-)
+SHOWN = (("first", "Differences"), ("second together", "Smooth, together"))
+MARKS = (("s", "white", MUTED), ("o", INK, INK))
 
 
 def along(nodes: list, line: str) -> NDArray:
@@ -44,8 +42,8 @@ def along(nodes: list, line: str) -> NDArray:
     return mu[z, :, y] if line == "x" else mu[:, x, y]
 
 
-def main() -> None:
-    record = json.loads(RECORD.read_text())
+def draw(truth: dict, shown: dict, out: Path) -> None:
+    """``truth``: body to nodal values; ``shown``: label to body to (model, standard deviations)."""
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
@@ -63,20 +61,21 @@ def main() -> None:
         n = SHAPE[1] if line == "x" else SHAPE[0]
         place = (np.arange(n) - n // 2) * SIDE
         for ax, body in zip(row, BODIES, strict=True):
-            one = record[body]
-            ax.plot(place, along(one["truth_at_the_nodes"], line), color=INK, lw=1.2, label="Truth")
-            for (name, mark, fill, line_ink, label), offset in zip(SHOWN, (-0.03, 0.03), strict=True):
-                got = one["descriptions"][name]
+            ax.plot(place, along(truth[body], line), color=INK, lw=1.2, label="Truth")
+            for (label, found), (mark, fill, ink), offset in zip(
+                shown.items(), MARKS, (-0.03, 0.03), strict=True
+            ):
+                model, sd = found[body]
                 ax.errorbar(
                     place + offset,
-                    along(got["model"], line),
-                    2 * along(got["sd"], line),
+                    along(model, line),
+                    2 * along(sd, line),
                     fmt=mark,
                     ms=3.5,
                     mfc=fill,
                     mec=INK,
                     mew=0.7,
-                    color=line_ink,
+                    color=ink,
                     elinewidth=0.9,
                     capsize=1.8,
                     label=label,
@@ -89,9 +88,19 @@ def main() -> None:
         row[0].set_ylabel("Change of μ over its\nvalue at the core")
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, frameon=False, ncols=3, loc="outside lower center")
-    OUT.parent.mkdir(exist_ok=True)
-    fig.savefig(OUT)
-    print(OUT)
+    out.parent.mkdir(exist_ok=True)
+    fig.savefig(out)
+    print(out)
+
+
+def main() -> None:
+    record = json.loads(RECORD.read_text())
+    of = {body: record[body]["descriptions"] for body in BODIES}
+    draw(
+        {body: record[body]["truth_at_the_nodes"] for body in BODIES},
+        {label: {b: (of[b][name]["model"], of[b][name]["sd"]) for b in BODIES} for name, label in SHOWN},
+        OUT,
+    )
 
 
 if __name__ == "__main__":

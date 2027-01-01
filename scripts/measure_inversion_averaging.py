@@ -185,18 +185,33 @@ def most_probable(target: Callable[[NDArray], float], start: NDArray, pool: Thre
     return minimize(cost, start, jac=True, method="L-BFGS-B", options={"maxiter": 200}).x
 
 
+def spread_of(chains: NDArray) -> float:
+    """Gelman and Rubin's R of the halves of the chains, the largest over the numbers."""
+    half = chains.shape[1] // 2
+    halves = np.concatenate([chains[:, :half], chains[:, half : 2 * half]])
+    within = np.mean(np.var(halves, axis=1, ddof=1), axis=0)
+    between = np.var(np.mean(halves, axis=1), axis=0, ddof=1)
+    return float(np.max(np.sqrt(1 + between / within)))
+
+
 def sample(
     target: Callable[[NDArray], float],
     start: NDArray,
     pool: ThreadPoolExecutor,
     seed: int = 11,
+    shape: NDArray | None = None,
+    steps: tuple[int, int] | None = None,
 ) -> tuple[NDArray, dict]:
-    """Samples (chain, step, number) of exp(target), and how well the chains agree."""
+    """Samples (chain, step, number) of exp(target), and how well the chains agree.
+
+    ``shape`` is the triangular factor of the covariance of the first steps, where it is known.
+    """
     k = len(start)
-    first, kept = STEPS[k]
+    first, kept = steps or STEPS[k]
     rngs = [np.random.default_rng([seed, c]) for c in range(CHAINS)]
-    shape, scale = 0.1 * np.eye(k), 2.4 / np.sqrt(k)
-    at = [start + 0.3 * rng.normal(size=k) for rng in rngs]
+    spread, scale = (0.3 * np.eye(k) if shape is None else shape), 2.4 / np.sqrt(k)
+    at = [start + spread @ rng.normal(size=k) for rng in rngs]
+    shape = 0.1 * np.eye(k) if shape is None else shape
     value = list(pool.map(target, at))
 
     def run(c: int, steps: int) -> tuple[NDArray, int]:
@@ -214,18 +229,15 @@ def sample(
         got = list(pool.map(run, range(CHAINS), [block] * CHAINS))
         # the shape of the samples of the latter half of this block, of all chains
         late = np.concatenate([g[0][block // 2 :] for g in got])
-        spread = np.atleast_2d(np.cov(late.T)) + 1e-8 * np.eye(k)
-        shape = np.linalg.cholesky(spread)
+        seen_so_far = np.atleast_2d(np.cov(late.T)) + 1e-8 * np.eye(k)
+        shape = np.linalg.cholesky(seen_so_far)
         share = sum(g[1] for g in got) / (block * CHAINS)
         scale *= float(np.exp(np.clip(2 * (share - 0.25), -0.7, 0.7)))
         done, block = done + block, min(2 * block, 400)
     got = list(pool.map(run, range(CHAINS), [kept] * CHAINS))
     chains = np.array([g[0] for g in got])
-    halves = np.concatenate([chains[:, : kept // 2], chains[:, kept // 2 : 2 * (kept // 2)]])
-    within = np.mean(np.var(halves, axis=1, ddof=1), axis=0)
-    between = np.var(np.mean(halves, axis=1), axis=0, ddof=1)
     return chains, {
-        "spread_of_chains": float(np.max(np.sqrt(1 + between / within))),
+        "spread_of_chains": spread_of(chains),
         "steps_taken": sum(g[1] for g in got) / (kept * CHAINS),
     }
 

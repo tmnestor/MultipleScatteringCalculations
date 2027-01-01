@@ -100,7 +100,8 @@ leaves the fit as it is. The inverse of the Hessian gives error bars of the righ
 the one that makes the data most probable. On a grid fine enough to give the data of the body, they nearly hold inside the
 bodies too if the model is taken to be smooth, and letting its three parameters vary together, as the data ask, lowers the
 error by a quarter to two fifths. Averaged over what the data leave open in that description, they also hold for the ratios
-of the parameters and for all nodes at once. More angles of incidence and higher frequencies sharpen the models; more
+of the parameters and for all nodes at once. Given an outline that the data find, the models of the three bodies, which have the
+shape assumed, become three to seven times better; those of bodies of other shapes gain less but do not suffer. More angles of incidence and higher frequencies sharpen the models; more
 receivers hardly do.
 \end{abstract}
 
@@ -1339,10 +1340,118 @@ the ratios are within $2.0$ standard deviations.
 
 \paragraph{What to use.} A grid fine enough to give the data of the body to the noise, a smooth description, and parameters that may vary together with every correlation matrix equally probable beforehand, averaged over the numbers. The bars then have
 the right length to within a sixth for two bodies and are half as long again as needed for the third. They hold $87$ to $95\%$ of the values in the body within two standard deviations, and they serve for single nodes, for the ratios of the parameters and for
-all nodes at once. The averaging costs no solve, and about three minutes for each body.
+all nodes at once. The averaging costs no solve, and about three minutes for each body. Where the target is a body, \S\ref{sec:three-outline} does better.
 
 \paragraph{Limits.} Inside the bodies the shares within one standard deviation are still $55$ to $68\%$, and outside they are $93$ to $98\%$: the bars remain somewhat short inside and too long outside. The bodies have one shape and one draw of the noise, and they are nearly uniform
-inside, which favours a smooth description.
+inside, which favours a smooth description. \S\ref{sec:three-outline} gives the body an outline.
+
+\subsection{An outline that the data find}\label{sec:three-outline}
+
+What is left wrong in \S\ref{sec:three-descriptions} comes from a description that treats all places alike. A body has an inside and an outside. Here the description says so, and the data find where the one ends. The script is
+\nolinkurl{measure_inversion_outline.py}; grid, data and solver are those of \S\ref{sec:three-descriptions}.
+
+\paragraph{The description.} Before the data, the covariance of the unknowns is $s^2\,\mathbf K\otimes\boldsymbol\Sigma$, with $\boldsymbol\Sigma$ between the three parameters as before, and between the nodes
+\begin{equation}\label{eq:three-outline}
+  \mathbf K=p\,p^{\T}+a^2\,\mathbf G_h\mathbf Q\mathbf G_h+b^2\,\mathbf Q+\epsilon^2\,\mathbf I,\qquad
+  h(x)=\tfrac12\Bigl[1-\tanh\Bigl(\frac{c}{w}\,(\rho(x)-1)\Bigr)\Bigr].
+\end{equation}
+Here $\rho$ is the distance from a centre in an ellipsoid of three half-axes along $z$, $x$ and $y$, scaled to be $1$ on its surface, $c$ is the geometric mean of the half-axes and $w$ the width of the edge. So $h$ is $1$ inside and $0$ outside. The first term of $\mathbf K$
+gives the whole inside one value of each parameter. The second, with $\mathbf G_h$ the diagonal matrix of $h$ at the nodes and $\mathbf Q=\mathbf L^{-2}$ scaled to a mean diagonal of $1$, lets the inside vary smoothly by a fraction $a$ of that value. The third lets every place vary smoothly by a fraction $b$,
+so that nothing is ruled out outside. The last, $\epsilon=0.01$, keeps $\mathbf K$ from being singular.
+
+\emph{The vector $p$ is $h$ as the grid can hold it.} The nodal model nearest to a smooth body is not that body at the nodes. For the true bodies it reaches $1.2$ at the shoulder and $-0.1$ just outside, where they are $1$ and $0$. An outline that does not know this
+takes the overshoot for an error. So $h$ goes through the same least-squares fit, from its projection on each cell to the nodes. This is a property of the grid and uses nothing of the true body.
+
+\paragraph{The numbers and their average.} There are fifteen numbers: the centre, the logarithms of the half-axes, of $w$, $a$ and $b$, and the six of $\boldsymbol\Sigma$. Each of the first nine has a broad Gaussian weight before the data (the half-axes, for instance, $0.8$~km, give or take a factor of $1.6$). The
+data are made linear at the model of the most probable numbers by turns of the solver and the choice, two or three of them, and the model is then averaged over the numbers as in \eqref{eq:three-average}. Plain random steps move slowly in fifteen dimensions. So a cubic is fitted to
+the logarithms of the probability that they compute, chains run on that stand-in at no cost, and the true probability decides whether their ends are taken. The samples stay exact however poor the stand-in is. The ratio of Gelman and Rubin is at most $1.09$.
+
+\paragraph{The cases.} The true bodies are ellipsoids, and so is the outline, which flatters it. Four bodies that it does not describe were therefore added, in linear theory with the Jacobian of the moderate body: two bodies side by side; a bent one; the one of \S\ref{sec:three-descriptions} whose parameters
+change sign and side; and one with a small detached piece of two fifths of its contrast, which an outline could wrongly deny.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & Predicted & Actual & In the body, & Outside, & Mean s.d. & All \\
+& & error & error & within 1, 2 & within 1, 2 & in the body, & at \\
+& $\Delta\ln p$ & & & s.d. (\%) & s.d. (\%) & outside & once \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Moderate body}} \\
+Smooth &  & $0.180$ & $0.161$ & $66$, $89$ & $93$, $100$ & $0.154$, $0.132$ & $0.60$ \\
+Outline & $223$ & $0.040$ & $0.030$ & $64$, $93$ & $86$, $96$ & $0.048$, $0.010$ & $0.36$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Strong body}} \\
+Smooth &  & $0.174$ & $0.156$ & $62$, $91$ & $95$, $100$ & $0.153$, $0.128$ & $1.09$ \\
+Outline & $247$ & $0.062$ & $0.053$ & $62$, $84$ & $74$, $93$ & $0.075$, $0.008$ & $0.62$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Slow body}} \\
+Smooth &  & $0.202$ & $0.131$ & $68$, $97$ & $97$, $100$ & $0.165$, $0.159$ & $0.69$ \\
+Outline & $233$ & $0.018$ & $0.020$ & $42$, $70$ & $92$, $99$ & $0.017$, $0.010$ & $0.85$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Two bodies}} \\
+Smooth &  & $0.176$ & $0.097$ & $94$, $100$ & $99$, $100$ & $0.118$, $0.106$ & $0.10$ \\
+Outline & $83$ & $0.152$ & $0.068$ & $98$, $100$ & $98$, $100$ & $0.119$, $0.039$ & $0.07$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Bent body}} \\
+Smooth &  & $0.200$ & $0.118$ & $90$, $100$ & $99$, $100$ & $0.115$, $0.107$ & $0.10$ \\
+Outline & $106$ & $0.153$ & $0.076$ & $96$, $100$ & $99$, $100$ & $0.116$, $0.036$ & $0.06$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Parameters that change sign and side}} \\
+Smooth &  & $0.345$ & $0.271$ & $77$, $89$ & $95$, $100$ & $0.114$, $0.102$ & $0.52$ \\
+Outline & $228$ & $0.193$ & $0.120$ & $83$, $99$ & $74$, $94$ & $0.110$, $0.010$ & $0.84$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{A small detached piece}} \\
+Smooth &  & $0.183$ & $0.107$ & $86$, $99$ & $100$, $100$ & $0.088$, $0.079$ & $0.10$ \\
+Outline & $69$ & $0.164$ & $0.094$ & $92$, $98$ & $98$, $100$ & $0.104$, $0.041$ & $0.08$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Smooth} is \emph{smooth, together} of \S\ref{sec:three-descriptions} at its most probable numbers, with the data linear around the same model as for the outline, and \emph{outline} the average. $\Delta\ln p$ is the logarithm of the probability of the data under the outline less that under the smooth description, each summed over its numbers in the
+Gaussian approximation around the most probable ones. The body is here where a parameter of $t$ exceeds a tenth in size.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_outline}
+\caption{The change of $\mu$ over its value at the core, with two standard deviations each way: along $x$ through the centre (above) and with depth through the centre (below). The line is the true body as the nodes hold it. Open squares: the smooth description, averaged over its
+numbers. Filled circles: the outline, averaged over its numbers. The two are drawn slightly apart.}
+\label{fig:three-outline}
+\end{figure}
+
+\paragraph{The models become three to seven times better.} For the three true bodies the errors fall from $0.16$, $0.16$ and $0.13$ to $0.03$, $0.05$ and $0.02$ (Figure~\ref{fig:three-outline}), with the same data. The data prefer the outline by $223$ to $247$ in the logarithm. They find the half-axes at half height as
+$0.59$, $0.92$, $0.91$~km for the moderate body, $0.59$, $0.95$, $0.93$~km for the strong one and $0.60$, $0.90$, $0.91$~km for the slow one; the true ones are $0.60$, $0.90$ and $0.90$~km. This is the gain at its largest, for bodies of the shape assumed.
+
+\paragraph{It helps where the shape is wrong, too.} For two bodies, for the bent one and for the one whose parameters change sign the errors fall by $30$, $36$ and $56\%$. There the data choose an outline around the whole and let the inside vary, with $a$ near $1$ or above for the first two. The detached piece is not denied:
+the mean change of $\mu$ over its $17$ nodes is $0.204\pm0.017$ with the outline and $0.183\pm0.018$ without, where the truth is $0.233$. Both are somewhat low.
+
+\paragraph{The error bars are longer where the errors are.} They are now $4.8$, $9.3$ and $1.8$ times as long in the true bodies as outside, where the smooth description had them alike. The predicted errors, $0.040$, $0.062$ and $0.018$, are near the actual ones, $0.030$, $0.053$ and $0.020$, and the test of all nodes passes. The averaging is
+needed here: at the most probable numbers only $54$, $72$ and $41\%$ of the values in the body lie within two standard deviations, and with the average $93$, $84$ and $70\%$. On $160$ small made-up bodies drawn from the description itself the average gives $72$ and $95\%$ within one and two, and $1.05\pm0.05$ for
+the test of all nodes; the most probable numbers give $56$ and $85\%$, and $3.2$.
+
+\paragraph{Nodes and cells.} The waves see the cells, not the nodes. The same test was therefore made for the mean of each parameter over each cell, for the average over the numbers. The errors and the standard deviations are root mean squares over the body, and the last two columns are the shares
+of the cells within one and two standard deviations.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Nodes in the body} & \multicolumn{2}{c}{Cells in the body} & In the body, & Outside, \\
+Body & Error & S.d. & Error & S.d. & 1, 2 s.d. (\%) & 1, 2 s.d. (\%) \\
+\midrule
+Moderate & $0.050$ & $0.054$ & $0.013$ & $0.018$ & $82$, $99$ & $83$, $95$ \\
+Strong & $0.081$ & $0.085$ & $0.024$ & $0.029$ & $74$, $97$ & $69$, $88$ \\
+Slow & $0.040$ & $0.018$ & $0.010$ & $0.007$ & $50$, $86$ & $91$, $100$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Most of the error at the nodes changes sign from one node to the next and is lost in the mean over a cell, where three to four times less is left. Part of it is the form of the edge. That of the true bodies is not a hyperbolic tangent, and the best outline of the form \eqref{eq:three-outline} still misses them by $0.031$ at the nodes,
+though by only $0.002$ in the cells. In the cells the bars are long enough for the moderate and the strong body.
+
+\paragraph{Limits.} For the slow body the bars in the body are too short: by a factor of about two at the nodes, which the form of the edge mostly explains, and of $1.4$ in the cells, which it does not. The data leave an outline little freedom, so that the errors of its cells go together and one draw of the noise cannot tell whether the
+bars are wrong or the draw unlucky; the test of all nodes, which allows for this, passes. Outside the strong body the bars are somewhat short as well. For the bodies that do not fit the outline the bars are too long, on the safe side. Those four were tested in linear theory only and with one draw of the noise. All the bodies lie well within
+the grid and are nearly uniform or smooth inside. A medium with no body in it, such as layers, was not tried, and there an outline has no meaning.
 
 \subsection{More angles or higher frequencies?}\label{sec:three-design}
 
@@ -1547,6 +1656,7 @@ the operator's scale (\S\ref{sec:a1b}).
 \nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_uncertainty.py},
 \nolinkurl{scripts/plot_inversion_uncertainty.py}, \nolinkurl{scripts/measure_inversion_descriptions.py},
 \nolinkurl{scripts/measure_inversion_averaging.py},
+\nolinkurl{scripts/measure_inversion_outline.py}, \nolinkurl{scripts/plot_inversion_outline.py},
 \nolinkurl{scripts/plot_inversion_descriptions.py}, \nolinkurl{scripts/measure_inversion_design.py},
 \nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
 \nolinkurl{scripts/plot_inversion_design.py}.
