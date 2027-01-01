@@ -99,7 +99,8 @@ sixth to three eighths of the solves. The full Hessian in place of that of Gauss
 leaves the fit as it is. The inverse of the Hessian gives error bars of the right size only if the weight of the smoothing is
 the one that makes the data most probable. On a grid fine enough to give the data of the body, they nearly hold inside the
 bodies too if the model is taken to be smooth, and letting its three parameters vary together, as the data ask, lowers the
-error by a quarter to two fifths. More angles of incidence and higher frequencies sharpen the models; more
+error by a quarter to two fifths. Averaged over what the data leave open in that description, they also hold for the ratios
+of the parameters and for all nodes at once. More angles of incidence and higher frequencies sharpen the models; more
 receivers hardly do.
 \end{abstract}
 
@@ -1282,17 +1283,66 @@ The data found by themselves that the three parameters change in proportion, wit
 $-0.42\pm0.20$ for $\mu$, the value is now $0.49\pm0.16$, where the truth is $0.87$ (Figure~\ref{fig:three-descriptions}).
 
 The price is in the last column. For the strong body the data put the parameters in the ratio $1:1.006:1.019$, where the truth is $1:1:1$, and the covariance takes that ratio as known to a few tenths of a per cent. Such a small
-error then counts as many standard deviations, and the test of all nodes fails again. $\mathbf P$ is itself uncertain, and $\mathbf C$ does not say so. The bars of single nodes do not suffer, but those of a ratio between two parameters should not be used.
+error then counts as many standard deviations, and the test of all nodes fails again. $\mathbf P$ is itself uncertain, and $\mathbf C$ does not say so. The bars of single nodes do not suffer, but those of a ratio between two parameters cannot be used. The averaging below repairs this.
 
 \paragraph{When the parameters do not change in proportion.} The test was repeated for a body of the same outline in which $\lambda$ rises on one side, $\mu$ falls on the other and $\rho$ rises at the front, in linear theory, with the three
 Jacobians found above and noise drawn afresh. The data then choose correlations between $-0.53$ and $0.67$, the actual errors go from $0.28$, $0.29$ and $0.27$ to $0.27$, $0.28$ and $0.26$, and the shares
 in the body are $75$ to $76\%$ and $89$ to $92\%$, where they were $73$ to $74\%$ and $89$ to $91\%$. So the freedom does no harm where there is nothing to gain.
 
-\paragraph{What to use.} A grid fine enough to give the data of the body to the noise, a smooth description, and parameters that may vary together, all with the weights that the data choose. The bars then have the right length to within a fifth for two bodies and are
-half as long again as needed for the third, and they hold $87$ to $96\%$ of the values in the body within two standard deviations.
+\paragraph{Averaging over the numbers of the description} (\nolinkurl{measure_inversion_averaging.py}). The numbers of a description are uncertain too, and the remedy for the last column is to average over them. For \emph{smooth, together}
+write $\mathbf P^{-1}=\boldsymbol\Sigma$, the covariance between the three parameters, as three sizes and a correlation matrix, and put $\alpha=1$. Before the data, the logarithm of each size is Gaussian about zero with a standard deviation of $3$, and every correlation
+matrix is equally probable. The runs above had instead a wide Gaussian on the entries of a triangular factor of $\mathbf P$, chosen for convenience, which let the parameters be tied without a limit.
 
-\paragraph{Limits.} Inside the bodies the shares within one standard deviation are still $55$ to $68\%$, and outside they are $93$ to $97\%$: the bars remain somewhat short inside and too long outside. The bodies have one shape and one draw of the noise, and they are nearly uniform
-inside, which favours a smooth description. Averaging over the numbers of a description, in place of taking the most probable ones, would be the remedy for the last column; it was not tried.
+Given the data and $\boldsymbol\Sigma$, the model is Gaussian with mean $\hat m(\boldsymbol\Sigma)$ and covariance $\mathbf C(\boldsymbol\Sigma)$. Averaged over what the data leave open in $\boldsymbol\Sigma$, its mean and covariance are
+\begin{equation}\label{eq:three-average}
+  \bar m=\langle\hat m\rangle,\qquad \bar{\mathbf C}=\langle\mathbf C\rangle+\langle(\hat m-\bar m)(\hat m-\bar m)^{\T}\rangle .
+\end{equation}
+The scale $s$ of the noise is averaged over too. The averages are over $200$ of $16\,000$ samples of the six numbers, drawn by eight chains of random steps that keep to their probability given the data. The chains agree: the usual ratio of the spread of all to
+the spread within each (Gelman and Rubin) is at most $1.04$. The exact Jacobian is that of the most probable model, which lies within a tenth of a standard deviation of the one where it was computed. On a small made-up problem, with numbers and bodies drawn from the description
+itself, the test of all nodes gave $1.025\pm0.011$ for the average over $1400$ bodies and $1.262\pm0.014$ for the most probable numbers, where $1$ is exact. Longer chains
+lowered the first by about $0.01$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& Predicted & Actual & In the body, & Ratio of the & Ratio of the & All \\
+& error & error & within 1, 2 & change of $\mu$ & change of $\rho$ & at \\
+\emph{Smooth, together} & & & s.d. (\%) & to that of $\lambda$ & to that of $\lambda$ & once \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Moderate body}} \\
+Most probable, as above & $0.18$ & $0.16$ & $64$, $90$ & & & $1.94$ \\
+Most probable, new statement & $0.18$ & $0.16$ & $61$, $88$ & $1.005\pm0.004$ & $1.011\pm0.005$ & $0.56$ \\
+Average & $0.18$ & $0.16$ & $62$, $88$ & $1.004\pm0.007$ & $1.010\pm0.007$ & $0.54$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Strong body}} \\
+Most probable, as above & $0.17$ & $0.16$ & $55$, $87$ & & & $27.0$ \\
+Most probable, new statement & $0.17$ & $0.17$ & $55$, $85$ & $0.998\pm0.007$ & $1.012\pm0.008$ & $1.12$ \\
+Average & $0.17$ & $0.16$ & $55$, $87$ & $0.998\pm0.010$ & $1.013\pm0.011$ & $0.95$ \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Slow body}} \\
+Most probable, as above & $0.21$ & $0.13$ & $68$, $96$ & & & $1.00$ \\
+Most probable, new statement & $0.20$ & $0.13$ & $68$, $95$ & $1.007\pm0.003$ & $0.990\pm0.005$ & $0.73$ \\
+Average & $0.20$ & $0.13$ & $68$, $95$ & $1.006\pm0.004$ & $0.989\pm0.006$ & $0.56$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ratios are those of the mean changes over the nodes in the body, with one standard deviation; the true ones are $1$. The new statement is that about $\boldsymbol\Sigma$ above, and the average uses it too.
+
+\emph{The test of all nodes now passes}: $0.54$, $0.95$ and $0.56$, where it was $1.94$, $27.0$ and $1.00$. Most of this is the work of the better statement about correlations. It lets the parameters be tied only as closely as the data ask, with correlations of
+$0.995$ to $0.9995$ in place of more than $0.9999$. Averaging does the rest. It makes the standard deviations of the ratios $1.3$ to $1.5$ times as large, and all six true ratios then lie within $1.8$ of them. So the ratios can now be used.
+
+\emph{The bars of single nodes hardly change}, by $1$ to $2\%$ on average, and neither do the shares in the body. With only six numbers against $3840$ data, little is left to average over. For \emph{smooth}, which has one number, nothing changes at all. That the bars are
+short inside the body and long outside it is therefore not a matter of uncertain numbers, but of the description, which treats all places alike. For the bodies whose parameters do not change in proportion, averaging changes as little: the test of all nodes gives $0.43$ to $0.53$, and
+the ratios are within $2.0$ standard deviations.
+
+\paragraph{What to use.} A grid fine enough to give the data of the body to the noise, a smooth description, and parameters that may vary together with every correlation matrix equally probable beforehand, averaged over the numbers. The bars then have
+the right length to within a sixth for two bodies and are half as long again as needed for the third. They hold $87$ to $95\%$ of the values in the body within two standard deviations, and they serve for single nodes, for the ratios of the parameters and for
+all nodes at once. The averaging costs no solve, and about three minutes for each body.
+
+\paragraph{Limits.} Inside the bodies the shares within one standard deviation are still $55$ to $68\%$, and outside they are $93$ to $98\%$: the bars remain somewhat short inside and too long outside. The bodies have one shape and one draw of the noise, and they are nearly uniform
+inside, which favours a smooth description.
 
 \subsection{More angles or higher frequencies?}\label{sec:three-design}
 
@@ -1496,6 +1546,7 @@ the operator's scale (\S\ref{sec:a1b}).
 \nolinkurl{scripts/measure_interface_inversion.py}, \nolinkurl{scripts/measure_inversion_jacobians.py},
 \nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_uncertainty.py},
 \nolinkurl{scripts/plot_inversion_uncertainty.py}, \nolinkurl{scripts/measure_inversion_descriptions.py},
+\nolinkurl{scripts/measure_inversion_averaging.py},
 \nolinkurl{scripts/plot_inversion_descriptions.py}, \nolinkurl{scripts/measure_inversion_design.py},
 \nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
 \nolinkurl{scripts/plot_inversion_design.py}.

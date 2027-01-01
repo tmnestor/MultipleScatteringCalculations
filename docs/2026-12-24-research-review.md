@@ -1148,8 +1148,10 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
 - *What must the error bars know about bodies?* (`scripts/measure_inversion_descriptions.py`; 1701 unknowns in cells of 0.267 km.) On this finer grid the test of all nodes at once passes (0.57 to 1.16, where it was
   12 to 17): the failure came from the coarse nodal model. Taking the body to be smooth, and not only its neighbouring nodes alike, gives the bars nearly the right length (0.26 to 0.28 predicted, 0.22 actual) and 92 to
   98 % within two inside the body. Letting the size of the changes depend on the place, the remedy first thought of, does not pay. Letting the three parameters vary together does: errors of 0.16, 0.16 and 0.13, against
-  0.22. The true bodies favour that, as their parameters change in proportion; where they do not (linear theory) it does no harm. Still wrong: bars somewhat short inside and too long outside, and the ratio of the
-  parameters is taken as known too well.
+  0.22. The true bodies favour that, as their parameters change in proportion; where they do not (linear theory) it does no harm. Still wrong: bars somewhat short inside and too long outside.
+- *Averaging over the numbers of the description* (`scripts/measure_inversion_averaging.py`). Taken at their most probable values, the numbers tie the three parameters too tightly, and the test of all nodes failed for the
+  strong body (27). With every correlation matrix equally probable beforehand it gives 1.12, and averaged over the six numbers 0.95 (0.54 and 0.56 for the other two). The bars of the parameters' ratios become 1.3 to 1.5
+  times as long and hold. Those of single nodes change by 1 to 2 % only: that they are short inside the body comes from the description, not from its numbers.
 - *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
   show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
 
