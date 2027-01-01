@@ -101,7 +101,7 @@ the one that makes the data most probable. On a grid fine enough to give the dat
 bodies too if the model is taken to be smooth, and letting its three parameters vary together, as the data ask, lowers the
 error by a quarter to two fifths. Averaged over what the data leave open in that description, they also hold for the ratios
 of the parameters and for all nodes at once. Given an outline that the data find, the models of the three bodies, which have the
-shape assumed, become three to seven times better; those of bodies of other shapes gain less but do not suffer. More angles of incidence and higher frequencies sharpen the models; more
+shape assumed, become three to seven times better; those of bodies of other shapes gain less but do not suffer. The error bars do not know the error of the grid, which must stay below them. More angles of incidence and higher frequencies sharpen the models; more
 receivers hardly do.
 \end{abstract}
 
@@ -1449,8 +1449,30 @@ Slow & $0.040$ & $0.018$ & $0.010$ & $0.007$ & $50$, $86$ & $91$, $100$ \\
 Most of the error at the nodes changes sign from one node to the next and is lost in the mean over a cell, where three to four times less is left. Part of it is the form of the edge. That of the true bodies is not a hyperbolic tangent, and the best outline of the form \eqref{eq:three-outline} still misses them by $0.031$ at the nodes,
 though by only $0.002$ in the cells. In the cells the bars are long enough for the moderate and the strong body.
 
-\paragraph{Limits.} For the slow body the bars in the body are too short: by a factor of about two at the nodes, which the form of the edge mostly explains, and of $1.4$ in the cells, which it does not. The data leave an outline little freedom, so that the errors of its cells go together and one draw of the noise cannot tell whether the
-bars are wrong or the draw unlucky; the test of all nodes, which allows for this, passes. Outside the strong body the bars are somewhat short as well. For the bodies that do not fit the outline the bars are too long, on the safe side. Those four were tested in linear theory only and with one draw of the noise. All the bodies lie well within
+\paragraph{Fresh draws of the noise.} Was the slow body unlucky? It was inverted again for $15$ fresh draws (\nolinkurl{measure_inversion_noise.py}). The data were kept linear around the model found, and the numbers were chosen and averaged anew for each. For two of the draws another turn of the solver then moved the model by only $0.001$
+standard deviations. The bars are too short in every draw: in the cells of the body the errors are $1.3$ to $1.8$ times as long. Of their root mean square, $0.0087$, the part that is the same for all draws is $0.0081$. (The chains are shorter here. In three of the draws the ratio of Gelman and Rubin is above $1.2$, up to $1.5$; without these three the result is the same.)
+
+For fixed numbers of the outline the model is linear in the data, and its error is a sum of parts, each a model of its own. Their root mean squares over the cells of the body, for the first draw, are:
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Body & Grid & Description & Noise & Mean bar \\
+\midrule
+Moderate & $0.011$ & $0.008$ & $0.007$ & $0.018$ \\
+Strong & $0.025$ & $0.019$ & $0.014$ & $0.029$ \\
+Slow & $0.007$ & $0.004$ & $0.002$ & $0.007$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Grid} is the difference between the data, which come from a finer grid, and those of the true body on the grid of the inversion; \emph{description} is the pull of the outline away from the true body; and the \emph{mean bar} is the root mean square of the standard deviations. That the data are not quite linear adds less than $0.001$. The grid misses the data by only
+$0.35$, $0.46$ and $0.33$ of the noise, but by the same amount in every draw, and it is the largest part for each body. The bars know of the noise and of the description, not of the grid. For the moderate and the strong body they are long enough to cover it; for the slow one the grid alone is as large as they are.
+
+A control confirms this. With the part of the grid taken out of the data of the slow body, and $7$ fresh draws, the mean square of error over bar in the cells falls from $2.19\pm0.10$ to $0.90\pm0.15$, and the shares within one and two standard deviations rise from $50$ and $84\%$ to $73$ and $96\%$. At the nodes the bars stay too short, as the form of the edge is still missed there.
+
+\paragraph{Limits.} The bars do not know the error of the grid. Where the noise and the description leave bars as short as those of the slow body, the inversion needs a finer grid, or the error of the grid must be counted with the noise; neither was tried. Bars at single nodes should not be used for a sharp edge, as the form of the edge decides the values there. Outside the strong body the bars are somewhat short as well. For the bodies that do not fit the outline the bars are too long, on the safe side. Those four were tested in linear theory only and with one draw of the noise. All the bodies lie well within
 the grid and are nearly uniform or smooth inside. A medium with no body in it, such as layers, was not tried, and there an outline has no meaning.
 
 \subsection{More angles or higher frequencies?}\label{sec:three-design}
@@ -1656,7 +1678,7 @@ the operator's scale (\S\ref{sec:a1b}).
 \nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_uncertainty.py},
 \nolinkurl{scripts/plot_inversion_uncertainty.py}, \nolinkurl{scripts/measure_inversion_descriptions.py},
 \nolinkurl{scripts/measure_inversion_averaging.py},
-\nolinkurl{scripts/measure_inversion_outline.py}, \nolinkurl{scripts/plot_inversion_outline.py},
+\nolinkurl{scripts/measure_inversion_outline.py}, \nolinkurl{scripts/measure_inversion_noise.py}, \nolinkurl{scripts/plot_inversion_outline.py},
 \nolinkurl{scripts/plot_inversion_descriptions.py}, \nolinkurl{scripts/measure_inversion_design.py},
 \nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
 \nolinkurl{scripts/plot_inversion_design.py}.

@@ -1155,7 +1155,10 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
 - *An outline that the data find* (`scripts/measure_inversion_outline.py`). The description gives a body an inside and an outside: an ellipsoid with a smooth edge, whose centre, half-axes and edge
   the data find, averaged over its fifteen numbers. The model errors fall from 0.16, 0.16 and 0.13 to 0.03, 0.05 and 0.02 for the moderate, strong and slow bodies, which are ellipsoids themselves. Four bodies of
   other shapes, in linear theory, gain 13 to 56 per cent, and a small detached piece is not denied. The bars are now longer inside than outside. They are long enough for the means over cells of the
-  moderate and the strong body, and 1.4 times too short for the slow one, which one draw of the noise does not settle. Without the average over the numbers the bars are far too short.
+  moderate and the strong body, and too short for the slow one. Without the average over the numbers the bars are far too short.
+- *Why the slow body's bars are too short* (`scripts/measure_inversion_noise.py`). They are 1.3 to 1.8 times too short in each of 15 fresh draws of the noise, so the first was not unlucky. Nearly all of the error
+  is the same for all draws, and the largest part comes from the grid of the inversion, which is coarser than the one that made the data. The bars know nothing of it. With that part taken out of the data
+  the mean square of error over bar in the cells falls from 2.19 to 0.90 (1 is right). Next: a finer grid, or the error of the grid counted with the noise.
 - *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
   show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
 
