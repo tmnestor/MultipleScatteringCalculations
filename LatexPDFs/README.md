@@ -109,7 +109,7 @@ Technical reports of the stratified-background programme.
 
 | Folder | Date | What it records |
 |---|---|---|
-| `AdjointStateGradients/` | 1 Jan 2027 | Waveform-inversion gradients through the Foldy–Lax solve: one extra Krylov solve per source, frequency and transverse wavenumber; the Born limit is Dietrich and Kormendi's. Section 10: three dimensions, with the layered Galerkin solver, and small inversions: what multiple scattering, the full Hessian, more angles and higher frequencies are worth |
+| `AdjointStateGradients/` | 1 Jan 2027 | Waveform-inversion gradients through the Foldy–Lax solve: one extra Krylov solve per source, frequency and transverse wavenumber; the Born limit is Dietrich and Kormendi's. Section 10: three dimensions, with the layered Galerkin solver, and small inversions: what multiple scattering, the full Hessian, more angles and higher frequencies are worth, and error bars for the bodies |
 | `ContrastSourceVIE/` | 16 Jun 2026 | Background and literature: the contrast-source volume integral equation, FFT acceleration, the seismic grid T-matrix |
 | `DirectionalSweepSolver/` | 27 Sep 2026 | The propagator's product as alternating-direction partial-wave sweeps, lateral (k_x, k_y) and in depth (Kennett) |
 | `EwaldIntraPlanePropagator/` | 16 Jun 2026 | Coupling within a depth plane of a stratified medium: conditional convergence, cured by Ewald summation |

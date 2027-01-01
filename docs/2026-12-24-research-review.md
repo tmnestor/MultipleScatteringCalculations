@@ -1145,6 +1145,11 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
   0.25), because the weight then says that bodies hardly vary. With the weight that makes the data most probable (1.4 to 1.8, where the true bodies imply 2.5) it predicts 0.28 to 0.33 against 0.23 to 0.29, and
   96 to 98 % of the nodes lie within two standard deviations. The full Hessian changes a typical standard deviation by less than 0.1 %, and single ones by up to 42 % (strong body). Still wrong: the bars are nearly
   uniform while the errors sit in the body (82 to 87 % within two there; the slow body's centre is six away), and the test of all nodes at once fails.
+- *What must the error bars know about bodies?* (`scripts/measure_inversion_descriptions.py`; 1701 unknowns in cells of 0.267 km.) On this finer grid the test of all nodes at once passes (0.57 to 1.16, where it was
+  12 to 17): the failure came from the coarse nodal model. Taking the body to be smooth, and not only its neighbouring nodes alike, gives the bars nearly the right length (0.26 to 0.28 predicted, 0.22 actual) and 92 to
+  98 % within two inside the body. Letting the size of the changes depend on the place, the remedy first thought of, does not pay. Letting the three parameters vary together does: errors of 0.16, 0.16 and 0.13, against
+  0.22. The true bodies favour that, as their parameters change in proportion; where they do not (linear theory) it does no harm. Still wrong: bars somewhat short inside and too long outside, and the ratio of the
+  parameters is taken as known too well.
 - *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
   show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
 

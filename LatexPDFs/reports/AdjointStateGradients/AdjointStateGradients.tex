@@ -97,7 +97,9 @@ derivative to $3\times10^{-11}$. In small inversions of a moderate, a strong and
 scattering, but the Jacobian little: that of single scattering fits the data with nearly as good a model, for a
 sixth to three eighths of the solves. The full Hessian in place of that of Gauss--Newton
 leaves the fit as it is. The inverse of the Hessian gives error bars of the right size only if the weight of the smoothing is
-the one that makes the data most probable. More angles of incidence and higher frequencies sharpen the models; more
+the one that makes the data most probable. On a grid fine enough to give the data of the body, they nearly hold inside the
+bodies too if the model is taken to be smooth, and letting its three parameters vary together, as the data ask, lowers the
+error by a quarter to two fifths. More angles of incidence and higher frequencies sharpen the models; more
 receivers hardly do.
 \end{abstract}
 
@@ -1180,19 +1182,117 @@ Gauss--Newton one, but each direction is a small part of the variance of a node.
 
 \paragraph{Where the error bars are still wrong.} They are right in size and wrong in place. The standard deviation is nearly the same everywhere, for $\mu$ on average $0.21$ to $0.23$ inside the bodies and $0.15$ to
 $0.19$ outside. The errors are not: they
-sit in the body (Figure~\ref{fig:three-uncertainty}). Outside it nearly every value lies within two standard deviations, and inside only $82$ to $87\%$. The reason is the statement about bodies, which lets every place vary alike, where
-the true one varies in its shell and not at all outside. The worst place is the centre of the slow body: $-0.42\pm0.20$, where the truth is $0.87$. There the Gaussian around the
+sit in the body (Figure~\ref{fig:three-uncertainty}). Outside it nearly every value lies within two standard deviations, and inside only $82$ to $87\%$. A likely reason is the statement about bodies, which lets every place vary alike, where
+the true one varies in its shell and not at all outside; \S\ref{sec:three-descriptions} tests this. The worst place is the centre of the slow body: $-0.42\pm0.20$, where the truth is $0.87$. There the Gaussian around the
 solution is in doubt too, since the model comes within $4\%$ of having no stiffness somewhere, where the misfit may be far from quadratic.
 
 The test of all combinations fails throughout. It gives most weight to the combinations that the data see best, whose standard deviations are smallest. The likely reason is the nodal
-model itself: the one nearest to the truth does not give the data of the truth (for the slow body its misfit is $2.7$, against $1.4$ for the true body in the cells), and $\mathbf C$ knows nothing of that error. This was not
-separated further. So the bars serve for single nodes, not for sharp statements about averages of many.
+model itself: the one nearest to the truth does not give the data of the truth (for the slow body its misfit is $2.7$, against $1.4$ for the true body in the cells), and $\mathbf C$ knows nothing of that error. A finer
+grid confirms it (\S\ref{sec:three-descriptions}). On this one the bars serve for single nodes, not for sharp statements about averages of many.
 
 \paragraph{The most probable weight is not the best for the model.} Its model is no better than that at the misfit's weight for the moderate and slow bodies ($0.242$ against $0.228$, $0.291$ against $0.238$), and better for the strong one ($0.233$
 against $0.254$). It is the better one for saying what is not known.
 
-\paragraph{Limits.} There are three bodies of one shape and one draw of the noise, the same for all three, and neighbouring nodes are not independent, so that the shares are rough. A statement about bodies that knows they are
-compact, or data of higher frequency (\S\ref{sec:three-design}), would be the next things to try.
+\paragraph{Limits.} There are three bodies of one shape and one draw of the noise, the same for all three, and neighbouring nodes are not independent, so that the shares are rough. Better statements about bodies
+are the subject of \S\ref{sec:three-descriptions}, and data of higher frequency that of \S\ref{sec:three-design}.
+
+\subsection{What the error bars need to know about bodies}\label{sec:three-descriptions}
+
+The error bars of \S\ref{sec:three-uncertainty} are wrong in place, and its test of all nodes at once fails. Three changes are tried here: a finer grid, a statement about bodies that lets some
+places vary more than others, and statements that say something else about them. The script is \nolinkurl{measure_inversion_descriptions.py}.
+
+\paragraph{The grid.} The inversion now has $10\times10\times8$ cells of $0.267$~km, so $567$ inner nodes and $1701$ unknowns, in place of $735$. The data are the same. The nodal model nearest to the true body now gives the data of
+that body almost to the noise: its misfit is $1.13$, $1.22$ and $1.13$ for the moderate, strong and slow bodies, where the bodies themselves have $1.02$ to $1.03$.
+
+\paragraph{The descriptions.} Before any data are seen, the unknowns are Gaussian with the precision (the inverse of the covariance)
+\begin{equation}\label{eq:three-description}
+  \frac1{s^2}\,\mathbf A\otimes\mathbf P ,
+\end{equation}
+where $\mathbf A$ acts between the nodes, $\mathbf P$ between the changes of $\lambda$, $\mu$ and $\rho$ at one node, and $s$ is the scale of the noise. With $\mathbf L=\mathbf D^{\T}\mathbf D$, for one parameter, the descriptions are:
+\begin{itemize}
+\item \emph{differences}, $\mathbf A=\alpha\mathbf L$ and $\mathbf P=\mathbf I$: the description of \S\ref{sec:three-uncertainty}, neighbours differ at random;
+\item \emph{smooth}, $\mathbf A=\alpha\mathbf L^2$ and $\mathbf P=\mathbf I$: the sum of the second differences at a node is random, so that the changes vary smoothly;
+\item \emph{smooth, by place}, $\mathbf A=\alpha\mathbf G^{-1}\mathbf L^2\mathbf G^{-1}$, with $\mathbf G$ diagonal: each node has its own size $g>0$ of the changes. The logarithm of $g$ is a sum of $75$ Gaussian bumps $0.8$~km wide and
+$0.8$~km apart, with weights that the data choose;
+\item \emph{smooth, together}, $\mathbf A=\alpha\mathbf L^2$ and any positive $\mathbf P$: the three parameters may vary together, as strongly as the data ask for;
+\item \emph{smooth, by place, together}: both.
+\end{itemize}
+
+\paragraph{The choice.} As in \eqref{eq:three-evidence}, the data choose every number in a description, and $s$: those that make the data most probable, now with $\mathbf A\otimes\mathbf P$ in place of
+$\alpha\mathbf D^{\T}\mathbf D$. The weights of the bumps are held finite by a Gaussian of standard deviation $1.5$. The choice and Gauss--Newton steps with the exact Jacobian take turns until the objective changes by less than a thousandth, at most
+six times. The same probability compares the descriptions with one another. The true bodies are used only in the test, which is that of \S\ref{sec:three-uncertainty}; $161$ of the nodes are inside the body. The covariance is the Gauss--Newton one, since the full
+Hessian changed so little there.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & Predicted & Actual & In the body, & Outside, & Mean s.d. & All \\
+& & error & error & within 1, 2 & within 1, 2 & in the body, & at \\
+Description & $\Delta\ln p$ & & & s.d. (\%) & s.d. (\%) & outside & once \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Moderate body}} \\
+Differences & $0$ & $0.44$ & $0.23$ & $91$, $100$ & $100$, $100$ & $0.37$, $0.34$ & $0.57$ \\
+Smooth & $70$ & $0.26$ & $0.22$ & $63$, $92$ & $96$, $100$ & $0.20$, $0.18$ & $0.91$ \\
+Smooth, by place & $143$ & $0.24$ & $0.25$ & $64$, $90$ & $95$, $100$ & $0.22$, $0.13$ & $0.89$ \\
+Smooth, together & $278$ & $0.18$ & $0.16$ & $64$, $90$ & $93$, $100$ & $0.16$, $0.14$ & $1.94$ \\
+Smooth, by place, together & $303$ & $0.18$ & $0.14$ & $67$, $94$ & $94$, $100$ & $0.17$, $0.12$ & $19.0$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Strong body}} \\
+Differences & $0$ & $0.42$ & $0.22$ & $91$, $100$ & $99$, $100$ & $0.36$, $0.33$ & $1.16$ \\
+Smooth & $75$ & $0.26$ & $0.22$ & $61$, $92$ & $96$, $100$ & $0.20$, $0.17$ & $1.33$ \\
+Smooth, by place & $158$ & $0.23$ & $0.25$ & $63$, $90$ & $95$, $100$ & $0.22$, $0.12$ & $1.33$ \\
+Smooth, together & $286$ & $0.17$ & $0.16$ & $55$, $87$ & $93$, $100$ & $0.15$, $0.13$ & $27.0$ \\
+Smooth, by place, together & $312$ & $0.17$ & $0.15$ & $63$, $91$ & $94$, $100$ & $0.17$, $0.11$ & $6.10$ \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Slow body}} \\
+Differences & $0$ & $0.44$ & $0.24$ & $91$, $100$ & $100$, $100$ & $0.36$, $0.35$ & $0.71$ \\
+Smooth & $49$ & $0.28$ & $0.22$ & $69$, $98$ & $93$, $100$ & $0.20$, $0.20$ & $0.88$ \\
+Smooth, by place & $100$ & $0.25$ & $0.20$ & $71$, $96$ & $92$, $100$ & $0.22$, $0.15$ & $0.92$ \\
+Smooth, together & $213$ & $0.21$ & $0.13$ & $68$, $96$ & $97$, $100$ & $0.17$, $0.17$ & $1.00$ \\
+Smooth, by place, together$^\dagger$ & $245$ & $0.18$ & $0.14$ & $66$, $89$ & $95$, $100$ & $0.17$, $0.13$ & $3662$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $\Delta\ln p$ is the logarithm of the probability of the data, less that for \emph{differences}. The errors are relative to the true body and measured from the nodal model nearest to it. The last column is
+$e^{\T}\mathbf C^{-1}e/1701$, which should be near $1$. The dagger marks the one case that had not settled after six turns.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_descriptions}
+\caption{The change of $\mu$ over its value at the core, with two standard deviations each way, on the finer grid: along $x$ through the centre (above) and with depth through the centre (below). The line is the true body as the nodes hold
+it. Open squares: the description by differences. Filled circles: smooth, with the three parameters free to vary together. The two are drawn slightly apart.}
+\label{fig:three-descriptions}
+\end{figure}
+
+\paragraph{The finer grid repairs the test of all nodes.} With the same description by differences, the last column falls from $12.4$, $17.0$ and $16.5$ to $0.57$, $1.16$ and $0.71$. So the failure in \S\ref{sec:three-uncertainty} came from the
+coarse nodal model and not from the Gaussian form of the error, and the scale of the noise comes out as $1.00$. On this grid, however, the differences predict errors of $0.42$ to $0.44$ where the actual ones are $0.22$ to $0.24$: the bars are now twice
+too long.
+
+\paragraph{Smoothness repairs their length.} It makes the data more probable by factors of $e^{49}$ to $e^{75}$, with no further number to choose, and the predicted errors become $0.26$ to $0.28$ against $0.22$. Inside the bodies $92$ to
+$98\%$ of the values lie within two standard deviations, where the coarse grid with differences had $81$ to $87\%$.
+
+\paragraph{A size for every place does not pay.} This was the remedy that \S\ref{sec:three-uncertainty} suggested. The data do find the body: the standard deviations become $1.5$ to $1.8$ times as large inside it as outside. But the shares inside it
+stay as they were, and the model becomes better for the slow body only. The probability rises by $50$ to $83$ in the logarithm, about the number of sizes that were fitted, $75$, and a greatest probability
+does not charge for those. Once the parameters may vary together it rises by only $24$ to $32$.
+
+\paragraph{Letting the parameters vary together pays most.} The logarithm rises by another $164$ to $210$ for five more numbers, and the actual errors fall from $0.22$ to $0.16$, $0.16$ and $0.13$. The predicted ones are $0.18$, $0.17$ and $0.21$.
+The data found by themselves that the three parameters change in proportion, with correlations above $0.9999$. They do so in the true bodies, so they are the most favourable case for this freedom. At the centre of the slow body, the worst place before with
+$-0.42\pm0.20$ for $\mu$, the value is now $0.49\pm0.16$, where the truth is $0.87$ (Figure~\ref{fig:three-descriptions}).
+
+The price is in the last column. For the strong body the data put the parameters in the ratio $1:1.006:1.019$, where the truth is $1:1:1$, and the covariance takes that ratio as known to a few tenths of a per cent. Such a small
+error then counts as many standard deviations, and the test of all nodes fails again. $\mathbf P$ is itself uncertain, and $\mathbf C$ does not say so. The bars of single nodes do not suffer, but those of a ratio between two parameters should not be used.
+
+\paragraph{When the parameters do not change in proportion.} The test was repeated for a body of the same outline in which $\lambda$ rises on one side, $\mu$ falls on the other and $\rho$ rises at the front, in linear theory, with the three
+Jacobians found above and noise drawn afresh. The data then choose correlations between $-0.53$ and $0.67$, the actual errors go from $0.28$, $0.29$ and $0.27$ to $0.27$, $0.28$ and $0.26$, and the shares
+in the body are $75$ to $76\%$ and $89$ to $92\%$, where they were $73$ to $74\%$ and $89$ to $91\%$. So the freedom does no harm where there is nothing to gain.
+
+\paragraph{What to use.} A grid fine enough to give the data of the body to the noise, a smooth description, and parameters that may vary together, all with the weights that the data choose. The bars then have the right length to within a fifth for two bodies and are
+half as long again as needed for the third, and they hold $87$ to $96\%$ of the values in the body within two standard deviations.
+
+\paragraph{Limits.} Inside the bodies the shares within one standard deviation are still $55$ to $68\%$, and outside they are $93$ to $97\%$: the bars remain somewhat short inside and too long outside. The bodies have one shape and one draw of the noise, and they are nearly uniform
+inside, which favours a smooth description. Averaging over the numbers of a description, in place of taking the most probable ones, would be the remedy for the last column; it was not tried.
 
 \subsection{More angles or higher frequencies?}\label{sec:three-design}
 
@@ -1395,7 +1495,8 @@ the operator's scale (\S\ref{sec:a1b}).
 \S\ref{sec:three} from \nolinkurl{scripts/measure_interface_gradient.py},
 \nolinkurl{scripts/measure_interface_inversion.py}, \nolinkurl{scripts/measure_inversion_jacobians.py},
 \nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_uncertainty.py},
-\nolinkurl{scripts/plot_inversion_uncertainty.py}, \nolinkurl{scripts/measure_inversion_design.py},
+\nolinkurl{scripts/plot_inversion_uncertainty.py}, \nolinkurl{scripts/measure_inversion_descriptions.py},
+\nolinkurl{scripts/plot_inversion_descriptions.py}, \nolinkurl{scripts/measure_inversion_design.py},
 \nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
 \nolinkurl{scripts/plot_inversion_design.py}.
 Values quoted from other notes are reproducible from the gates those notes cite.\par}
