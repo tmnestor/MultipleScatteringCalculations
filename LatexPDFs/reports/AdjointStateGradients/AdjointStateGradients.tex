@@ -101,7 +101,7 @@ the one that makes the data most probable. On a grid fine enough to give the dat
 bodies too if the model is taken to be smooth, and letting its three parameters vary together, as the data ask, lowers the
 error by a quarter to two fifths. Averaged over what the data leave open in that description, they also hold for the ratios
 of the parameters and for all nodes at once. Given an outline that the data find, the models of the three bodies, which have the
-shape assumed, become three to seven times better; those of bodies of other shapes gain less but do not suffer. The error bars do not know the error of the grid, which must stay below them. More angles of incidence and higher frequencies sharpen the models; more
+shape assumed, become three to seven times better; those of bodies of other shapes gain less but do not suffer. The error bars know neither the error of the grid, which a finer grid removes, nor a wrong form of the body's edge, which then sets the limit. More angles of incidence and higher frequencies sharpen the models; more
 receivers hardly do.
 \end{abstract}
 
@@ -1472,7 +1472,40 @@ $0.35$, $0.46$ and $0.33$ of the noise, but by the same amount in every draw, an
 
 A control confirms this. With the part of the grid taken out of the data of the slow body, and $7$ fresh draws, the mean square of error over bar in the cells falls from $2.19\pm0.10$ to $0.90\pm0.15$, and the shares within one and two standard deviations rise from $50$ and $84\%$ to $73$ and $96\%$. At the nodes the bars stay too short, as the form of the edge is still missed there.
 
-\paragraph{Limits.} The bars do not know the error of the grid. Where the noise and the description leave bars as short as those of the slow body, the inversion needs a finer grid, or the error of the grid must be counted with the noise; neither was tried. Bars at single nodes should not be used for a sharp edge, as the form of the edge decides the values there. Outside the strong body the bars are somewhat short as well. For the bodies that do not fit the outline the bars are too long, on the safe side. Those four were tested in linear theory only and with one draw of the noise. All the bodies lie well within
+\paragraph{A finer grid.} The bodies were inverted again with cells of $0.2$~km in place of $0.267$~km, $14\times14\times10$ of them with $4563$ unknowns (\nolinkurl{measure_inversion_finer.py}). The data so far came from cells of $0.2$~km themselves, which would have hidden the error of such a grid. They were therefore made anew
+from cells of $0.133$~km; the old ones were off by no more than $0.05$ of the noise. Both grids were given the new data, the slow body with eight draws of the noise and the others with four. On each grid the data were made linear twice, the second time around the model found there. In the \emph{control} the slow body is replaced, in linear theory,
+by the outline nearest to it, so that the description has the right form. The values are for the cells of the body: first the three parts of the error for the first draw, then the error and the bar over all draws, the mean square of error over bar, which should be $1$, and the shares within one and two standard deviations.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& Cells & \multicolumn{3}{c}{Part of the error} & & & Error over & 1, 2 \\
+Body & (km) & Grid & Description & Noise & Error & Bar & bar, squared & s.d. (\%) \\
+\midrule
+Slow & $0.267$ & $0.0078$ & $0.0043$ & $0.0024$ & $0.0098$ & $0.0067$ & $2.45\pm0.12$ & $47$, $81$ \\
+ & $0.2$ & $0.0021$ & $0.0066$ & $0.0018$ & $0.0066$ & $0.0063$ & $1.28\pm0.17$ & $63$, $92$ \\
+\addlinespace
+Slow, control & $0.267$ & $0.0079$ & $0.0043$ & $0.0026$ & $0.0103$ & $0.0068$ & $2.53\pm0.11$ & $41$, $82$ \\
+ & $0.2$ & $0.0021$ & $0.0018$ & $0.0016$ & $0.0044$ & $0.0060$ & $0.54\pm0.07$ & $82$, $99$ \\
+\addlinespace
+Moderate & $0.267$ & $0.0124$ & $0.0093$ & $0.0077$ & $0.0174$ & $0.0208$ & $0.82\pm0.11$ & $74$, $97$ \\
+ & $0.2$ & $0.0012$ & $0.0098$ & $0.0019$ & $0.0085$ & $0.0075$ & $2.20\pm0.19$ & $55$, $80$ \\
+\addlinespace
+Strong & $0.267$ & $0.0260$ & $0.0207$ & $0.0139$ & $0.0243$ & $0.0287$ & $0.93\pm0.06$ & $74$, $96$ \\
+ & $0.2$ & $0.0027$ & $0.0109$ & $0.0029$ & $0.0090$ & $0.0094$ & $1.88\pm0.13$ & $58$, $83$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The finer grid removes most of its own error.} It misses the data by $0.08$ to $0.12$ of the noise, where the coarser one missed them by $0.35$ to $0.48$, and its part of the error in the cells becomes four to ten times smaller. For the slow body the bars are then nearly long enough: the mean square falls from $2.45$ to $1.28$.
+
+\emph{The form of the edge is what remains.} For the moderate and the strong body the errors fall to a half and less, but the bars fall further, and they are now too short by a factor of $1.4$ to $1.5$. The largest part of the error is the description for all three bodies. The edge of the true bodies is not a hyperbolic tangent, and the finer grid shows the difference:
+the nearest outline misses the true body by $0.054$ at its nodes, against $0.031$ on the coarser grid. In the control, where the edge has the right form, the error is the smallest of all and the bars are long enough, even somewhat too long. At single nodes the bars of the three bodies are four to five times too short.
+
+In $14$ of the $48$ inversions the ratio of Gelman and Rubin was above $1.2$. Without these the mean squares change by no more than $0.2$, and the conclusions not at all.
+
+\paragraph{Limits.} The bars know neither the error of the grid nor a wrong form of the edge. The first can be made small by a finer grid. The second then sets the limit. A finer grid alone lowers the errors but does not make the bars right: for that the outline needs an edge whose form the data can choose, which was not tried. Bars at single nodes should not be used for a sharp edge. Outside the strong body the bars are somewhat short as well. For the bodies that do not fit the outline the bars are too long, on the safe side. Those four were tested in linear theory only and with one draw of the noise. All the bodies lie well within
 the grid and are nearly uniform or smooth inside. A medium with no body in it, such as layers, was not tried, and there an outline has no meaning.
 
 \subsection{More angles or higher frequencies?}\label{sec:three-design}
@@ -1678,7 +1711,7 @@ the operator's scale (\S\ref{sec:a1b}).
 \nolinkurl{scripts/measure_inversion_hessian.py}, \nolinkurl{scripts/measure_inversion_uncertainty.py},
 \nolinkurl{scripts/plot_inversion_uncertainty.py}, \nolinkurl{scripts/measure_inversion_descriptions.py},
 \nolinkurl{scripts/measure_inversion_averaging.py},
-\nolinkurl{scripts/measure_inversion_outline.py}, \nolinkurl{scripts/measure_inversion_noise.py}, \nolinkurl{scripts/plot_inversion_outline.py},
+\nolinkurl{scripts/measure_inversion_outline.py}, \nolinkurl{scripts/measure_inversion_noise.py}, \nolinkurl{scripts/measure_inversion_finer.py}, \nolinkurl{scripts/plot_inversion_outline.py},
 \nolinkurl{scripts/plot_inversion_descriptions.py}, \nolinkurl{scripts/measure_inversion_design.py},
 \nolinkurl{scripts/measure_inversion_angles_frequencies.py}, \nolinkurl{scripts/plot_interface_inversion.py} and
 \nolinkurl{scripts/plot_inversion_design.py}.

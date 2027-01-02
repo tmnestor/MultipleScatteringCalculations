@@ -442,8 +442,8 @@ def in_cells(mean: NDArray, covariance: NDArray, truth: NDArray, to_cells: NDArr
     }
 
 
-def misfit_of_form(grid: Grid, truth: NDArray, to_cells: NDArray, start: NDArray) -> dict:
-    """How closely any outline of this form can follow ``truth`` (one value to a node), by least squares."""
+def nearest_outline(grid: Grid, truth: NDArray, to_cells: NDArray, start: NDArray) -> NDArray:
+    """The outline of this form, times a number, nearest to ``truth`` (one value to a node) in the cells."""
 
     def shape(q: NDArray) -> NDArray:
         return q[7] * grid.fitted(outline(grid.points, np.r_[q[:7], start[7:SHAPE]]))
@@ -451,7 +451,12 @@ def misfit_of_form(grid: Grid, truth: NDArray, to_cells: NDArray, start: NDArray
     fit = scipy.optimize.least_squares(
         lambda q: to_cells @ (shape(q) - truth), np.r_[start[:7], 1.0], x_scale=0.05
     )
-    e, means = shape(fit.x) - truth, to_cells[::4]
+    return shape(fit.x)
+
+
+def misfit_of_form(grid: Grid, truth: NDArray, to_cells: NDArray, start: NDArray) -> dict:
+    """How closely any outline of this form can follow ``truth``."""
+    e, means = nearest_outline(grid, truth, to_cells, start) - truth, to_cells[::4]
     body, node = np.abs(means @ truth) > 0.1, np.abs(truth) > 0.1
     return {
         "nodes_in_the_body": float(np.sqrt(np.mean(e[node] ** 2))),

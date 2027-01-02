@@ -1158,7 +1158,10 @@ One more solve, of the transposed equations, serves all the parameters. Multiple
   moderate and the strong body, and too short for the slow one. Without the average over the numbers the bars are far too short.
 - *Why the slow body's bars are too short* (`scripts/measure_inversion_noise.py`). They are 1.3 to 1.8 times too short in each of 15 fresh draws of the noise, so the first was not unlucky. Nearly all of the error
   is the same for all draws, and the largest part comes from the grid of the inversion, which is coarser than the one that made the data. The bars know nothing of it. With that part taken out of the data
-  the mean square of error over bar in the cells falls from 2.19 to 0.90 (1 is right). Next: a finer grid, or the error of the grid counted with the noise.
+  the mean square of error over bar in the cells falls from 2.19 to 0.90 (1 is right).
+- *A finer grid* (`scripts/measure_inversion_finer.py`): cells of 0.2 km, 4563 unknowns, with data made anew from cells of 0.133 km. The grid's part of the error becomes four to ten times smaller. The slow body's bars are
+  then nearly long enough (mean square of error over bar 2.45 to 1.28). The errors of the moderate and strong bodies fall to a half and less, but their bars fall further and are now 1.4 to 1.5 times too short: what
+  remains is the form of the outline's edge, which a control confirms. Next: an edge whose form the data can choose. `LateralOperator(single=True)` keeps the kernels in half the memory.
 - *More angles or higher frequencies?* (`scripts/measure_inversion_design.py`, linear theory; `scripts/measure_inversion_angles_frequencies.py`, through the solver.) Nearly all the error is what the data cannot
   show, not noise. Relative error of the model, where a control has the first design's angles and frequencies and as much less noise as the richer design has more data:
 
