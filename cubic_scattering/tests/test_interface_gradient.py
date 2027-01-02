@@ -239,3 +239,16 @@ def test_the_matrix_free_operator_gives_the_same_derivative():
     w = rng.normal(size=(2, 3)) + 1j * rng.normal(size=(2, 3))
     one, two = (w * here.jvp(dm)).sum(), (here.vjp(w) * dm).sum()
     assert abs(one - two) < 1e-8 * abs(one)
+
+
+def test_single_precision_kernels_give_the_same_products_and_data():
+    op, half = made_up(1, 1), made_up(1, 1)
+    half.kernels = {k: v.astype(np.complex64) for k, v in op.kernels.items()}
+    rng = np.random.default_rng(5)
+    for name, size in (("_convolve", op.n_source * 9), ("_convolve_transposed", op.na * 9)):
+        x = rng.normal(size=(len(CELLS), size)) + 1j * rng.normal(size=(len(CELLS), size))
+        full = getattr(op, name)(x)
+        error = np.abs(getattr(half, name)(x) - full).max() / np.abs(full).max()
+        assert 0 < error < 1e-6
+    data = [LinearisedScattering(o, model_of(1), *WAVE, POINTS, tol=1e-6).data for o in (op, half)]
+    np.testing.assert_allclose(data[1], data[0], atol=3e-6 * np.abs(data[0]).max())

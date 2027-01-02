@@ -755,6 +755,8 @@ class LateralOperator:
         p, r: Field and contrast degree (``field_sizes``).
         parts: Also keep the whole-space and the interface kernels of each pair apart (``ws_kernels``,
             ``if_kernels``), for preconditioners that split them (``interface_downup``).
+        single: Keep the kernels in single precision: half the memory, and products to about 1e-7, so solve to
+            a tolerance of 1e-6 or so.
     """
 
     def __init__(
@@ -764,6 +766,7 @@ class LateralOperator:
         p: int = 1,
         r: int = 0,
         parts: bool = False,
+        single: bool = False,
     ) -> None:
         if couplings.matrix_free:
             raise ValueError(
@@ -793,6 +796,7 @@ class LateralOperator:
             pr, ps = self.pos[by_layer[zr]], self.pos[by_layer[zs]]
             d = (pr[:, None, :] - ps[None, :, :]).reshape(-1, 2)
             realised[zr, zs] = {tuple(v) for v in np.unique(d, axis=0).tolist()}
+        kind = np.complex64 if single else np.complex128
         self.kernels: dict = {}
         self.ws_kernels: dict = {}  # with parts: the whole-space kernel of each same-side pair
         # with parts: the interface kernel (reflection or transmission) of each pair
@@ -828,7 +832,8 @@ class LateralOperator:
                 )
                 if dx == 0 and dy == 0 and zr == zs:
                     self.self_blocks[zr] = k[:na, :n_source]
-            self.kernels[zr, zs] = np.fft.fft2(kh, axes=(2, 3)).reshape(rows, cols, -1)
+            transformed = np.fft.fft2(kh, axes=(2, 3)).reshape(rows, cols, -1)
+            self.kernels[zr, zs] = transformed.astype(kind, copy=False)
             if parts:
                 assert kw is not None  # allocated whenever parts is set
                 if same:
@@ -849,10 +854,11 @@ class LateralOperator:
         rows = self.na * 9
         out = np.zeros((len(src), rows), dtype=complex)
         spec = {}
+        kind = self.kernels[self.layers[0], self.layers[0]].dtype
         for zs, cells in self.by_layer.items():
             grid = np.zeros((src.shape[1],) + self.shape, dtype=complex)
             grid[:, self.pos[cells, 0], self.pos[cells, 1]] = src[cells].T
-            spec[zs] = np.fft.fft2(grid, axes=(1, 2)).reshape(src.shape[1], -1)
+            spec[zs] = np.fft.fft2(grid, axes=(1, 2)).reshape(src.shape[1], -1).astype(kind, copy=False)
         for zr, cells in self.by_layer.items():
             acc = np.zeros((rows, spec[zr].shape[1]), dtype=complex)
             for zs in self.by_layer:
@@ -868,10 +874,11 @@ class LateralOperator:
         cols = self.n_source * 9
         out = np.zeros((len(y), cols), dtype=complex)
         spec = {}
+        kind = self.kernels[self.layers[0], self.layers[0]].dtype
         for zr, cells in self.by_layer.items():
             grid = np.zeros((y.shape[1],) + self.shape, dtype=complex)
             grid[:, self.pos[cells, 0], self.pos[cells, 1]] = y[cells].T
-            spec[zr] = np.fft.ifft2(grid, axes=(1, 2)).reshape(y.shape[1], -1)
+            spec[zr] = np.fft.ifft2(grid, axes=(1, 2)).reshape(y.shape[1], -1).astype(kind, copy=False)
         for zs, cells in self.by_layer.items():
             acc = np.zeros((cols, spec[zs].shape[1]), dtype=complex)
             for zr in self.by_layer:
